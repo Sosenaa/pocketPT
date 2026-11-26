@@ -558,7 +558,7 @@
       "name": "Savoury Egg and Spinach Oats",
       "category": "breakfast",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": false,
@@ -572,9 +572,9 @@
           "base_grams": 50.0,
           "role": "carbohydrate",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 30,
+          "max_grams": 80,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -582,9 +582,9 @@
           "base_grams": 100.0,
           "role": "protein",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 75,
+          "max_grams": 175,
+          "step_grams": 25,
           "substitution_group": null
         },
         {
@@ -592,9 +592,9 @@
           "base_grams": 80.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 80.0,
+          "max_grams": 80.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -602,9 +602,9 @@
           "base_grams": 100.0,
           "role": "vegetable",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100.0,
+          "max_grams": 100.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -612,12 +612,33 @@
           "base_grams": 5.0,
           "role": "fat",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 3,
+          "max_grams": 13,
+          "step_grams": 2,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 22.476225,
+        "fat_g": 17.967,
+        "carbohydrates_g": 41.842775,
+        "energy_kcal": 413.0330615
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "oats": "2346396",
+          "egg": "171287",
+          "spinach": "168462",
+          "tomato": "170457",
+          "olive_oil": "171413"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "breakfast-011",
@@ -1072,7 +1093,7 @@
       "name": "Cottage Cheese with Tomato and Cucumber Toast",
       "category": "breakfast",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": null,
@@ -1086,9 +1107,9 @@
           "base_grams": 150.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100,
+          "max_grams": 250,
+          "step_grams": 25,
           "substitution_group": null
         },
         {
@@ -1096,9 +1117,9 @@
           "base_grams": 100.0,
           "role": "vegetable",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100.0,
+          "max_grams": 100.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -1106,9 +1127,9 @@
           "base_grams": 80.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 80.0,
+          "max_grams": 80.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -1116,12 +1137,32 @@
           "base_grams": 60.0,
           "role": "carbohydrate",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 40,
+          "max_grams": 120,
+          "step_grams": 10,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 25.549999999999994,
+        "fat_g": 8.838000000000001,
+        "carbohydrates_g": 37.489999999999995,
+        "energy_kcal": 328.2
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "cottage": "172179",
+          "tomato": "170457",
+          "cucumber": "168409",
+          "bread": "172688"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "breakfast-020",
@@ -1235,14 +1276,14 @@
         }
       ],
       "base_nutrition": {
-        "energy_kcal": 356.8,
         "protein_g": 22.318,
+        "fat_g": 16.921999999999997,
         "carbohydrates_g": 29.249999999999996,
-        "fat_g": 16.922
+        "energy_kcal": 356.8
       },
       "nutrition_review": {
         "status": "calculated",
-        "reviewed_on": "2026-11-03",
+        "reviewed_on": "2026-11-26",
         "missing_food_keys": [],
         "approval_status": "draft",
         "source_food_ids": {
@@ -1251,7 +1292,7 @@
           "bread": "172688",
           "olive_oil": "171413"
         },
-        "note": "Base-serving nutrition only. Allergen/product suitability, portion adjustment bounds and substitutions remain pending. Not fitted to individual targets."
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
       },
       "portion_bounds_review_status": "provisional_test_limits"
     },
@@ -2129,14 +2170,14 @@
         }
       ],
       "base_nutrition": {
-        "energy_kcal": 406.4,
         "protein_g": 16.634999999999998,
+        "fat_g": 13.889999999999997,
         "carbohydrates_g": 57.854,
-        "fat_g": 13.889999999999999
+        "energy_kcal": 406.4
       },
       "nutrition_review": {
         "status": "calculated",
-        "reviewed_on": "2026-11-03",
+        "reviewed_on": "2026-11-26",
         "missing_food_keys": [],
         "approval_status": "draft",
         "source_food_ids": {
@@ -2146,7 +2187,7 @@
           "tomato": "170457",
           "lemon": "167747"
         },
-        "note": "Base-serving nutrition only. Allergen/product suitability, portion adjustment bounds and substitutions remain pending. Not fitted to individual targets."
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
       },
       "portion_bounds_review_status": "provisional_test_limits"
     },
@@ -2534,10 +2575,10 @@
     },
     {
       "catalogue_id": "breakfast-043",
-      "name": "Banana and Oat Pancakes with Yogurt",
+      "name": "Banana and Oat Pancakes with Fat-Free Greek Yogurt",
       "category": "breakfast",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": false,
@@ -2551,9 +2592,9 @@
           "base_grams": 50.0,
           "role": "carbohydrate",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 30,
+          "max_grams": 70,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -2561,9 +2602,9 @@
           "base_grams": 50.0,
           "role": "protein",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 50,
+          "max_grams": 100,
+          "step_grams": 25,
           "substitution_group": null
         },
         {
@@ -2571,19 +2612,19 @@
           "base_grams": 100.0,
           "role": "fruit",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 80,
+          "max_grams": 140,
+          "step_grams": 20,
           "substitution_group": null
         },
         {
-          "food_key": "yogurt",
+          "food_key": "greek_yogurt_nonfat",
           "base_grams": 100.0,
           "role": "protein",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100,
+          "max_grams": 200,
+          "step_grams": 25,
           "substitution_group": null
         },
         {
@@ -2591,12 +2632,33 @@
           "base_grams": 5.0,
           "role": "fat",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 3,
+          "max_grams": 9,
+          "step_grams": 2,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 24.418225,
+        "fat_g": 13.399999999999999,
+        "carbohydrates_g": 61.168775,
+        "energy_kcal": 455.1330615
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "oats": "2346396",
+          "egg": "171287",
+          "banana": "173944",
+          "greek_yogurt_nonfat": "330137",
+          "olive_oil": "171413"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "breakfast-044",
@@ -3035,7 +3097,7 @@
       "name": "Chicken with Brown Rice and Broccoli",
       "category": "lunch",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": false,
@@ -3059,8 +3121,8 @@
           "base_grams": 70.0,
           "role": "carbohydrate",
           "position": 2,
-          "min_grams": 20,
-          "max_grams": 300,
+          "min_grams": 40,
+          "max_grams": 120,
           "step_grams": 5,
           "substitution_group": null
         },
@@ -3080,20 +3142,20 @@
           "role": "fat",
           "position": 4,
           "min_grams": 3,
-          "max_grams": 15,
+          "max_grams": 20,
           "step_grams": 1,
           "substitution_group": null
         }
       ],
       "base_nutrition": {
-        "energy_kcal": 516.85433715,
-        "protein_g": 42.719635000000004,
+        "protein_g": 42.719635,
+        "fat_g": 10.7252,
         "carbohydrates_g": 63.086565,
-        "fat_g": 10.7252
+        "energy_kcal": 516.85433715
       },
       "nutrition_review": {
         "status": "calculated",
-        "reviewed_on": "2026-11-03",
+        "reviewed_on": "2026-11-26",
         "missing_food_keys": [],
         "approval_status": "draft",
         "source_food_ids": {
@@ -3102,8 +3164,9 @@
           "broccoli": "747447",
           "olive_oil": "171413"
         },
-        "note": "Base-serving nutrition only. Allergen/product suitability, portion adjustment bounds and substitutions remain pending. Not fitted to individual targets."
-      }
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      },
+      "portion_bounds_review_status": "provisional_test_limits"
     },
     {
       "catalogue_id": "lunch-002",
@@ -3876,7 +3939,7 @@
       "name": "Turkey and Quinoa Salad",
       "category": "lunch",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": false,
@@ -3890,9 +3953,9 @@
           "base_grams": 150.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100,
+          "max_grams": 250,
+          "step_grams": 25,
           "substitution_group": null
         },
         {
@@ -3900,9 +3963,9 @@
           "base_grams": 65.0,
           "role": "carbohydrate",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 35,
+          "max_grams": 105,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -3910,9 +3973,9 @@
           "base_grams": 100.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100.0,
+          "max_grams": 100.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -3920,9 +3983,9 @@
           "base_grams": 100.0,
           "role": "vegetable",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100.0,
+          "max_grams": 100.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -3930,12 +3993,33 @@
           "base_grams": 5.0,
           "role": "fat",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 5,
+          "max_grams": 25,
+          "step_grams": 2,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 46.198,
+        "fat_g": 11.4755,
+        "carbohydrates_g": 49.434,
+        "energy_kcal": 487.4
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "turkey": "171098",
+          "quinoa": "168874",
+          "cucumber": "168409",
+          "tomato": "170457",
+          "olive_oil": "171413"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "lunch-014",
@@ -4668,7 +4752,7 @@
       "name": "Salmon and Quinoa Salad",
       "category": "lunch",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": false,
@@ -4682,9 +4766,9 @@
           "base_grams": 140.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100,
+          "max_grams": 220,
+          "step_grams": 20,
           "substitution_group": null
         },
         {
@@ -4692,9 +4776,9 @@
           "base_grams": 60.0,
           "role": "carbohydrate",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 40,
+          "max_grams": 100,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -4702,9 +4786,9 @@
           "base_grams": 70.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 70.0,
+          "max_grams": 70.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -4712,9 +4796,9 @@
           "base_grams": 100.0,
           "role": "vegetable",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100.0,
+          "max_grams": 100.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -4722,12 +4806,33 @@
           "base_grams": 10.0,
           "role": "flavouring",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 10.0,
+          "max_grams": 10.0,
+          "step_grams": 1,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 39.747,
+        "fat_g": 22.837,
+        "carbohydrates_g": 45.357,
+        "energy_kcal": 545.3000000000001
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "salmon": "175167",
+          "quinoa": "168874",
+          "spinach": "168462",
+          "cucumber": "168409",
+          "lemon": "167747"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "lunch-026",
@@ -5125,14 +5230,14 @@
         }
       ],
       "base_nutrition": {
-        "energy_kcal": 490.3,
-        "protein_g": 19.906,
+        "protein_g": 19.905999999999995,
+        "fat_g": 12.8275,
         "carbohydrates_g": 77.29299999999999,
-        "fat_g": 12.8275
+        "energy_kcal": 490.29999999999995
       },
       "nutrition_review": {
         "status": "calculated",
-        "reviewed_on": "2026-11-03",
+        "reviewed_on": "2026-11-26",
         "missing_food_keys": [],
         "approval_status": "draft",
         "source_food_ids": {
@@ -5143,7 +5248,7 @@
           "olive_oil": "171413",
           "lemon": "167747"
         },
-        "note": "Base-serving nutrition only. Allergen/product suitability, portion adjustment bounds and substitutions remain pending. Not fitted to individual targets."
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
       },
       "portion_bounds_review_status": "provisional_test_limits"
     },
@@ -5700,7 +5805,7 @@
       "name": "Kidney Bean and Brown Rice Bowl",
       "category": "lunch",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": true,
@@ -5714,9 +5819,9 @@
           "base_grams": 180.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 120,
+          "max_grams": 270,
+          "step_grams": 30,
           "substitution_group": null
         },
         {
@@ -5724,9 +5829,9 @@
           "base_grams": 65.0,
           "role": "carbohydrate",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 35,
+          "max_grams": 105,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -5734,9 +5839,9 @@
           "base_grams": 120.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 120.0,
+          "max_grams": 120.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -5744,9 +5849,9 @@
           "base_grams": 100.0,
           "role": "vegetable",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100.0,
+          "max_grams": 100.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -5754,12 +5859,33 @@
           "base_grams": 5.0,
           "role": "fat",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 3,
+          "max_grams": 19,
+          "step_grams": 2,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 20.9932325,
+        "fat_g": 9.68962,
+        "carbohydrates_g": 99.8329775,
+        "energy_kcal": 557.219126525
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "kidney_beans": "174285",
+          "rice": "2512380",
+          "pepper": "2258590",
+          "tinned_tomato": "333281",
+          "olive_oil": "171413"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "lunch-041",
@@ -6030,7 +6156,7 @@
       "name": "Egg and Avocado Sandwich",
       "category": "lunch",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": false,
@@ -6044,9 +6170,9 @@
           "base_grams": 100.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100,
+          "max_grams": 200,
+          "step_grams": 25,
           "substitution_group": null
         },
         {
@@ -6054,9 +6180,9 @@
           "base_grams": 50.0,
           "role": "fat",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 30,
+          "max_grams": 90,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -6064,9 +6190,9 @@
           "base_grams": 90.0,
           "role": "carbohydrate",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 50,
+          "max_grams": 130,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -6074,9 +6200,9 @@
           "base_grams": 60.0,
           "role": "vegetable",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 60.0,
+          "max_grams": 60.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -6084,21 +6210,21 @@
           "base_grams": 80.0,
           "role": "vegetable",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 80.0,
+          "max_grams": 80.0,
+          "step_grams": 1,
           "substitution_group": null
         }
       ],
       "base_nutrition": {
-        "energy_kcal": 474.40000000000003,
         "protein_g": 26.207,
+        "fat_g": 20.33,
         "carbohydrates_g": 48.51,
-        "fat_g": 20.33
+        "energy_kcal": 474.4
       },
       "nutrition_review": {
         "status": "calculated",
-        "reviewed_on": "2026-11-03",
+        "reviewed_on": "2026-11-26",
         "missing_food_keys": [],
         "approval_status": "draft",
         "source_food_ids": {
@@ -6108,8 +6234,9 @@
           "lettuce": "169247",
           "tomato": "170457"
         },
-        "note": "Base-serving nutrition only. Allergen/product suitability, portion adjustment bounds and substitutions remain pending. Not fitted to individual targets."
-      }
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      },
+      "portion_bounds_review_status": "provisional_test_limits"
     },
     {
       "catalogue_id": "lunch-046",
@@ -6644,7 +6771,7 @@
       "name": "Chicken with Quinoa and Courgette",
       "category": "dinner",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": false,
@@ -6658,9 +6785,9 @@
           "base_grams": 180.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 120,
+          "max_grams": 260,
+          "step_grams": 20,
           "substitution_group": null
         },
         {
@@ -6668,9 +6795,9 @@
           "base_grams": 75.0,
           "role": "carbohydrate",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 45,
+          "max_grams": 115,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -6678,9 +6805,9 @@
           "base_grams": 180.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 180.0,
+          "max_grams": 180.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -6688,9 +6815,9 @@
           "base_grams": 100.0,
           "role": "vegetable",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100.0,
+          "max_grams": 100.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -6698,12 +6825,33 @@
           "base_grams": 5.0,
           "role": "fat",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 5,
+          "max_grams": 25,
+          "step_grams": 2,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 54.20862499999999,
+        "fat_g": 13.7353,
+        "carbohydrates_g": 60.371174999999994,
+        "energy_kcal": 579.75251775
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "chicken": "2646170",
+          "quinoa": "168874",
+          "courgette": "169291",
+          "pepper": "2258590",
+          "olive_oil": "171413"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "dinner-005",
@@ -7212,7 +7360,7 @@
       "name": "Turkey with Potatoes and Broccoli",
       "category": "dinner",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": false,
@@ -7226,9 +7374,9 @@
           "base_grams": 180.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 120,
+          "max_grams": 280,
+          "step_grams": 20,
           "substitution_group": null
         },
         {
@@ -7236,9 +7384,9 @@
           "base_grams": 250.0,
           "role": "carbohydrate",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 150,
+          "max_grams": 350,
+          "step_grams": 25,
           "substitution_group": null
         },
         {
@@ -7246,9 +7394,9 @@
           "base_grams": 180.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 180.0,
+          "max_grams": 180.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -7256,12 +7404,32 @@
           "base_grams": 10.0,
           "role": "fat",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 5,
+          "max_grams": 25,
+          "step_grams": 5,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 52.339,
+        "fat_g": 13.501,
+        "carbohydrates_g": 55.263000000000005,
+        "energy_kcal": 541.9
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "turkey": "171098",
+          "potato": "170026",
+          "broccoli": "747447",
+          "olive_oil": "171413"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "dinner-013",
@@ -7857,14 +8025,14 @@
         }
       ],
       "base_nutrition": {
-        "energy_kcal": 605.2,
         "protein_g": 44.5175,
+        "fat_g": 23.687,
         "carbohydrates_g": 56.046,
-        "fat_g": 23.687
+        "energy_kcal": 605.1999999999999
       },
       "nutrition_review": {
         "status": "calculated",
-        "reviewed_on": "2026-11-03",
+        "reviewed_on": "2026-11-26",
         "missing_food_keys": [],
         "approval_status": "draft",
         "source_food_ids": {
@@ -7873,7 +8041,7 @@
           "broccoli": "747447",
           "lemon": "167747"
         },
-        "note": "Base-serving nutrition only. Allergen/product suitability, portion adjustment bounds and substitutions remain pending. Not fitted to individual targets."
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
       },
       "portion_bounds_review_status": "provisional_test_limits"
     },
@@ -7932,7 +8100,26 @@
           "substitution_group": null
         }
       ],
-      "portion_bounds_review_status": "provisional_test_limits"
+      "portion_bounds_review_status": "provisional_test_limits",
+      "base_nutrition": {
+        "protein_g": 44.4962875,
+        "fat_g": 25.914500000000004,
+        "carbohydrates_g": 63.995962500000005,
+        "energy_kcal": 667.668855875
+      },
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "salmon": "175167",
+          "rice": "2512380",
+          "spinach": "168462",
+          "lemon": "167747"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "dinner-023",
@@ -8061,7 +8248,7 @@
       "name": "Cod and Chickpea Tomato Bowl",
       "category": "dinner",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": false,
@@ -8075,9 +8262,9 @@
           "base_grams": 180.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 120,
+          "max_grams": 260,
+          "step_grams": 20,
           "substitution_group": null
         },
         {
@@ -8085,9 +8272,9 @@
           "base_grams": 180.0,
           "role": "protein",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 120,
+          "max_grams": 240,
+          "step_grams": 30,
           "substitution_group": null
         },
         {
@@ -8095,9 +8282,9 @@
           "base_grams": 200.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 200.0,
+          "max_grams": 200.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -8105,9 +8292,9 @@
           "base_grams": 80.0,
           "role": "vegetable",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 80.0,
+          "max_grams": 80.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -8115,12 +8302,33 @@
           "base_grams": 10.0,
           "role": "fat",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 5,
+          "max_grams": 25,
+          "step_grams": 5,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 48.715999999999994,
+        "fat_g": 17.504,
+        "carbohydrates_g": 50.098,
+        "energy_kcal": 540.5999999999999
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "cod": "171955",
+          "chickpeas": "173800",
+          "tinned_tomato": "333281",
+          "spinach": "168462",
+          "olive_oil": "171413"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "dinner-026",
@@ -9139,7 +9347,7 @@
       "name": "Chickpea and Quinoa Pepper Bowl",
       "category": "dinner",
       "base_servings": 1,
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "dietary_suitability_provisional": {
         "vegan": true,
@@ -9153,9 +9361,9 @@
           "base_grams": 180.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 120,
+          "max_grams": 300,
+          "step_grams": 30,
           "substitution_group": null
         },
         {
@@ -9163,9 +9371,9 @@
           "base_grams": 75.0,
           "role": "carbohydrate",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 45,
+          "max_grams": 115,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -9173,9 +9381,9 @@
           "base_grams": 180.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 180.0,
+          "max_grams": 180.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -9183,9 +9391,9 @@
           "base_grams": 150.0,
           "role": "vegetable",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 150.0,
+          "max_grams": 150.0,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -9193,12 +9401,33 @@
           "base_grams": 10.0,
           "role": "fat",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 5,
+          "max_grams": 25,
+          "step_grams": 5,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 26.152125,
+        "fat_g": 20.514580000000002,
+        "carbohydrates_g": 105.62971500000002,
+        "energy_kcal": 690.17917715
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "chickpeas": "173800",
+          "quinoa": "168874",
+          "pepper": "2258590",
+          "tinned_tomato": "333281",
+          "olive_oil": "171413"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "dinner-041",
@@ -9952,7 +10181,24 @@
           "step_grams": 20,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 17.769999999999996,
+        "fat_g": 6.78,
+        "carbohydrates_g": 27.91,
+        "energy_kcal": 236.0
+      },
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "cottage": "172179",
+          "banana": "173944"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     },
     {
       "catalogue_id": "snack-002",
@@ -9989,7 +10235,338 @@
           "step_grams": 10,
           "substitution_group": null
         }
-      ]
+      ],
+      "base_nutrition": {
+        "protein_g": 5.78,
+        "fat_g": 7.263999999999999,
+        "carbohydrates_g": 20.496,
+        "energy_kcal": 164.8
+      },
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "avocado": "171705",
+          "bread": "172688"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
+    },
+    {
+      "catalogue_id": "breakfast-051",
+      "name": "Fat-Free Greek Yogurt with Banana, Walnuts and Oats",
+      "category": "breakfast",
+      "base_servings": 1,
+      "version": 1,
+      "status": "draft",
+      "dietary_suitability_provisional": {
+        "vegan": null,
+        "vegetarian": null,
+        "pescatarian": null
+      },
+      "allergen_review_status": "pending",
+      "ingredients": [
+        {
+          "food_key": "greek_yogurt_nonfat",
+          "base_grams": 200,
+          "role": "protein",
+          "position": 1,
+          "min_grams": 150,
+          "max_grams": 300,
+          "step_grams": 25,
+          "substitution_group": null
+        },
+        {
+          "food_key": "banana",
+          "base_grams": 100,
+          "role": "fruit",
+          "position": 2,
+          "min_grams": 80,
+          "max_grams": 160,
+          "step_grams": 20,
+          "substitution_group": null
+        },
+        {
+          "food_key": "walnuts",
+          "base_grams": 15,
+          "role": "fat",
+          "position": 3,
+          "min_grams": 10,
+          "max_grams": 30,
+          "step_grams": 5,
+          "substitution_group": null
+        },
+        {
+          "food_key": "oats",
+          "base_grams": 30,
+          "role": "carbohydrate",
+          "position": 4,
+          "min_grams": 20,
+          "max_grams": 60,
+          "step_grams": 10,
+          "substitution_group": null
+        }
+      ],
+      "base_nutrition": {
+        "protein_g": 28.023435000000003,
+        "fat_g": 12.6185,
+        "carbohydrates_g": 52.77376500000001,
+        "energy_kcal": 422.75983690000004
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "greek_yogurt_nonfat": "330137",
+          "banana": "173944",
+          "walnuts": "170187",
+          "oats": "2346396"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
+    },
+    {
+      "catalogue_id": "snack-003",
+      "name": "Fat-Free Greek Yogurt with Oats",
+      "category": "snack",
+      "base_servings": 1,
+      "version": 1,
+      "status": "draft",
+      "dietary_suitability_provisional": {
+        "vegan": null,
+        "vegetarian": null,
+        "pescatarian": null
+      },
+      "allergen_review_status": "pending",
+      "ingredients": [
+        {
+          "food_key": "greek_yogurt_nonfat",
+          "base_grams": 150,
+          "role": "protein",
+          "position": 1,
+          "min_grams": 100,
+          "max_grams": 200,
+          "step_grams": 25,
+          "substitution_group": null
+        },
+        {
+          "food_key": "oats",
+          "base_grams": 20,
+          "role": "carbohydrate",
+          "position": 2,
+          "min_grams": 10,
+          "max_grams": 40,
+          "step_grams": 5,
+          "substitution_group": null
+        }
+      ],
+      "base_nutrition": {
+        "protein_g": 18.14929,
+        "fat_g": 1.733,
+        "carbohydrates_g": 19.19151,
+        "energy_kcal": 167.2732246
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "greek_yogurt_nonfat": "330137",
+          "oats": "2346396"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
+    },
+    {
+      "catalogue_id": "snack-004",
+      "name": "Eggs with Tomato",
+      "category": "snack",
+      "base_servings": 1,
+      "version": 1,
+      "status": "draft",
+      "dietary_suitability_provisional": {
+        "vegan": null,
+        "vegetarian": null,
+        "pescatarian": null
+      },
+      "allergen_review_status": "pending",
+      "ingredients": [
+        {
+          "food_key": "egg",
+          "base_grams": 100,
+          "role": "protein",
+          "position": 1,
+          "min_grams": 50,
+          "max_grams": 150,
+          "step_grams": 25,
+          "substitution_group": null
+        },
+        {
+          "food_key": "tomato",
+          "base_grams": 100,
+          "role": "vegetable",
+          "position": 2,
+          "min_grams": 100,
+          "max_grams": 100,
+          "step_grams": 1,
+          "substitution_group": null
+        }
+      ],
+      "base_nutrition": {
+        "protein_g": 13.440000000000001,
+        "fat_g": 9.709999999999999,
+        "carbohydrates_g": 4.61,
+        "energy_kcal": 161.0
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "egg": "171287",
+          "tomato": "170457"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
+    },
+    {
+      "catalogue_id": "snack-005",
+      "name": "Chickpea and Cucumber Pot",
+      "category": "snack",
+      "base_servings": 1,
+      "version": 1,
+      "status": "draft",
+      "dietary_suitability_provisional": {
+        "vegan": null,
+        "vegetarian": null,
+        "pescatarian": null
+      },
+      "allergen_review_status": "pending",
+      "ingredients": [
+        {
+          "food_key": "chickpeas",
+          "base_grams": 100,
+          "role": "protein",
+          "position": 1,
+          "min_grams": 60,
+          "max_grams": 160,
+          "step_grams": 20,
+          "substitution_group": null
+        },
+        {
+          "food_key": "cucumber",
+          "base_grams": 100,
+          "role": "vegetable",
+          "position": 2,
+          "min_grams": 100,
+          "max_grams": 100,
+          "step_grams": 1,
+          "substitution_group": null
+        },
+        {
+          "food_key": "lemon",
+          "base_grams": 10,
+          "role": "flavouring",
+          "position": 3,
+          "min_grams": 10,
+          "max_grams": 10,
+          "step_grams": 1,
+          "substitution_group": null
+        },
+        {
+          "food_key": "olive_oil",
+          "base_grams": 5,
+          "role": "fat",
+          "position": 4,
+          "min_grams": 3,
+          "max_grams": 9,
+          "step_grams": 2,
+          "substitution_group": null
+        }
+      ],
+      "base_nutrition": {
+        "protein_g": 7.735,
+        "fat_g": 7.904,
+        "carbohydrates_g": 26.85,
+        "energy_kcal": 200.39999999999998
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "chickpeas": "173800",
+          "cucumber": "168409",
+          "lemon": "167747",
+          "olive_oil": "171413"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
+    },
+    {
+      "catalogue_id": "snack-006",
+      "name": "Banana and Walnuts",
+      "category": "snack",
+      "base_servings": 1,
+      "version": 1,
+      "status": "draft",
+      "dietary_suitability_provisional": {
+        "vegan": null,
+        "vegetarian": null,
+        "pescatarian": null
+      },
+      "allergen_review_status": "pending",
+      "ingredients": [
+        {
+          "food_key": "banana",
+          "base_grams": 100,
+          "role": "fruit",
+          "position": 1,
+          "min_grams": 80,
+          "max_grams": 160,
+          "step_grams": 20,
+          "substitution_group": null
+        },
+        {
+          "food_key": "walnuts",
+          "base_grams": 20,
+          "role": "fat",
+          "position": 2,
+          "min_grams": 10,
+          "max_grams": 30,
+          "step_grams": 5,
+          "substitution_group": null
+        }
+      ],
+      "base_nutrition": {
+        "protein_g": 4.136,
+        "fat_g": 13.371999999999998,
+        "carbohydrates_g": 25.582,
+        "energy_kcal": 219.8
+      },
+      "portion_bounds_review_status": "provisional_test_limits",
+      "nutrition_review": {
+        "status": "calculated",
+        "reviewed_on": "2026-11-26",
+        "missing_food_keys": [],
+        "approval_status": "draft",
+        "source_food_ids": {
+          "banana": "173944",
+          "walnuts": "170187"
+        },
+        "note": "Base-serving arithmetic checked against archived USDA records. Practical portion bounds are provisional preview settings. Product suitability, allergens and substitutions remain pending; no individual-target or clinical approval."
+      }
     }
   ]
 }

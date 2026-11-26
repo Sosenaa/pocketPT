@@ -686,23 +686,38 @@
     },
     {
       "food_key": "turkey",
-      "name": "Turkey breast, boneless, skinless",
+      "name": "Turkey breast, meat only, skinless",
       "food_group": "meat_poultry",
       "measurement_state": "raw",
-      "source": null,
-      "source_food_id": null,
+      "source": "usda",
+      "source_food_id": "171098",
       "nutrition_basis": {
         "quantity": 100,
         "unit": "g"
       },
-      "nutrition": null,
+      "nutrition": {
+        "basic_grams": 100,
+        "protein_g": 23.66,
+        "fat_g": 1.48,
+        "carbohydrates_g": 0.14,
+        "energy_kcal": 114.0,
+        "energy_nutrient_id": 1008
+      },
       "dietary_suitability": {
         "vegan": false,
         "vegetarian": false,
         "pescatarian": false
       },
       "allergen_review_status": "pending",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "source_description": "Turkey, whole, breast, meat only, raw",
+      "source_data_type": "SR Legacy",
+      "source_url": "https://fdc.nal.usda.gov/food-details/171098/nutrients",
+      "source_snapshot": "review/sources/171098.json",
+      "source_snapshot_sha256": "442c059c887dc1808fb1effd844eeee9924135a65896c55484bd1cfaa5196fff",
+      "nutrition_review_status": "reference_checked",
+      "nutrition_reviewed_on": "2026-11-26",
+      "source_match_notes": "Generic USDA reference with the specified food identity and measurement state; not a retailer-specific product. Allergen and product suitability remain pending."
     },
     {
       "food_key": "turkey_mince",
@@ -821,23 +836,38 @@
     },
     {
       "food_key": "cod",
-      "name": "Cod fillet, boneless",
+      "name": "Atlantic cod fillet, boneless",
       "food_group": "fish_seafood",
       "measurement_state": "raw",
-      "source": null,
-      "source_food_id": null,
+      "source": "usda",
+      "source_food_id": "171955",
       "nutrition_basis": {
         "quantity": 100,
         "unit": "g"
       },
-      "nutrition": null,
+      "nutrition": {
+        "basic_grams": 100,
+        "protein_g": 17.81,
+        "fat_g": 0.67,
+        "carbohydrates_g": 0.0,
+        "energy_kcal": 82.0,
+        "energy_nutrient_id": 1008
+      },
       "dietary_suitability": {
         "vegan": false,
         "vegetarian": false,
         "pescatarian": true
       },
       "allergen_review_status": "pending",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "source_description": "Fish, cod, Atlantic, raw",
+      "source_data_type": "SR Legacy",
+      "source_url": "https://fdc.nal.usda.gov/food-details/171955/nutrients",
+      "source_snapshot": "review/sources/171955.json",
+      "source_snapshot_sha256": "66cbced28295b00982b1753b5f9d5049a79bf6f33fcb1f4303685878686325ac",
+      "nutrition_review_status": "reference_checked",
+      "nutrition_reviewed_on": "2026-11-26",
+      "source_match_notes": "Generic USDA reference with the specified food identity and measurement state; not a retailer-specific product. Allergen and product suitability remain pending."
     },
     {
       "food_key": "prawns",
@@ -1273,23 +1303,38 @@
     },
     {
       "food_key": "courgette",
-      "name": "Courgette",
+      "name": "Courgette, with skin",
       "food_group": "vegetables",
       "measurement_state": "raw",
-      "source": null,
-      "source_food_id": null,
+      "source": "usda",
+      "source_food_id": "169291",
       "nutrition_basis": {
         "quantity": 100,
         "unit": "g"
       },
-      "nutrition": null,
+      "nutrition": {
+        "basic_grams": 100,
+        "protein_g": 1.21,
+        "fat_g": 0.32,
+        "carbohydrates_g": 3.11,
+        "energy_kcal": 17.0,
+        "energy_nutrient_id": 1008
+      },
       "dietary_suitability": {
         "vegan": true,
         "vegetarian": true,
         "pescatarian": true
       },
       "allergen_review_status": "pending",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "source_description": "Squash, summer, zucchini, includes skin, raw",
+      "source_data_type": "SR Legacy",
+      "source_url": "https://fdc.nal.usda.gov/food-details/169291/nutrients",
+      "source_snapshot": "review/sources/169291.json",
+      "source_snapshot_sha256": "8866b8f5d0a86466907391d25d079331e7da33034fde3986f681ecbadfb1bcda",
+      "nutrition_review_status": "reference_checked",
+      "nutrition_reviewed_on": "2026-11-26",
+      "source_match_notes": "Generic USDA reference with the specified food identity and measurement state; not a retailer-specific product. Allergen and product suitability remain pending."
     },
     {
       "food_key": "mushroom",
@@ -1813,23 +1858,38 @@
     },
     {
       "food_key": "walnuts",
-      "name": "Walnuts",
+      "name": "English walnuts, shelled",
       "food_group": "nuts_seeds",
-      "measurement_state": "raw",
-      "source": null,
-      "source_food_id": null,
+      "measurement_state": "as_sold",
+      "source": "usda",
+      "source_food_id": "170187",
       "nutrition_basis": {
         "quantity": 100,
         "unit": "g"
       },
-      "nutrition": null,
+      "nutrition": {
+        "basic_grams": 100,
+        "protein_g": 15.23,
+        "fat_g": 65.21,
+        "carbohydrates_g": 13.71,
+        "energy_kcal": 654.0,
+        "energy_nutrient_id": 1008
+      },
       "dietary_suitability": {
         "vegan": true,
         "vegetarian": true,
         "pescatarian": true
       },
       "allergen_review_status": "pending",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "source_description": "Nuts, walnuts, english",
+      "source_data_type": "SR Legacy",
+      "source_url": "https://fdc.nal.usda.gov/food-details/170187/nutrients",
+      "source_snapshot": "review/sources/170187.json",
+      "source_snapshot_sha256": "cc8b74822d34553cbab09d8f4e0c11c9ed61660ef401d4b9e747b2c52d9ada1d",
+      "nutrition_review_status": "reference_checked",
+      "nutrition_reviewed_on": "2026-11-26",
+      "source_match_notes": "Generic USDA reference with the specified food identity and measurement state; not a retailer-specific product. Allergen and product suitability remain pending."
     },
     {
       "food_key": "chia",
@@ -2292,6 +2352,41 @@
       },
       "allergen_review_status": "pending",
       "verification_status": "draft"
+    },
+    {
+      "food_key": "greek_yogurt_nonfat",
+      "name": "Greek yogurt, plain, fat-free",
+      "food_group": "dairy_alternatives",
+      "measurement_state": "as_sold",
+      "source": "usda",
+      "source_food_id": "330137",
+      "nutrition_basis": {
+        "quantity": 100,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basic_grams": 100,
+        "protein_g": 10.3,
+        "fat_g": 0.37,
+        "carbohydrates_g": 3.64,
+        "energy_kcal": 61.0,
+        "energy_nutrient_id": 1008
+      },
+      "dietary_suitability": {
+        "vegan": false,
+        "vegetarian": true,
+        "pescatarian": true
+      },
+      "allergen_review_status": "pending",
+      "verification_status": "draft",
+      "source_description": "Yogurt, Greek, plain, nonfat",
+      "source_data_type": "Foundation",
+      "source_url": "https://fdc.nal.usda.gov/food-details/330137/nutrients",
+      "source_snapshot": "review/sources/330137.json",
+      "source_snapshot_sha256": "83128f4ae53da9bc68738ab45ada09fee1f2d280180ff920f80ccd0828cb5cfc",
+      "nutrition_review_status": "reference_checked",
+      "nutrition_reviewed_on": "2026-11-26",
+      "source_match_notes": "Generic USDA reference with the specified food identity and measurement state; not a retailer-specific product. Allergen and product suitability remain pending."
     }
   ]
 }

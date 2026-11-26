@@ -280,11 +280,13 @@ class WeeklyCatalogueTests(unittest.TestCase):
         client, plan_id, original = self.saved_refresh_fixture(31, 5, (
             "breakfast-021", "snack-001", "lunch-001", "snack-002", "dinner-021",
         ))
-        response = client.post("/api/weeklyDietPlan/refreshMeal", json={
-            "plan_id": plan_id, "day_name": "Monday", "slot_id": "snack_1",
-        })
-        self.assertEqual(response.status_code, 409)
-        self.assertIn("No unused snack", response.get_json()["error"])
+        # Exhausted-pool fallback still applies to a deliberately limited pool.
+        with patch("catalog_loader.SAMPLE_MEAL_POOLS", {"snack": ("snack-001", "snack-002")}):
+            response = client.post("/api/weeklyDietPlan/refreshMeal", json={
+                "plan_id": plan_id, "day_name": "Monday", "slot_id": "snack_1",
+            })
+            self.assertEqual(response.status_code, 409)
+            self.assertIn("No unused snack", response.get_json()["error"])
         current = client.get("/api/weeklyDietPlan").get_json()
         self.assertEqual(current["id"], plan_id)
         self.assertEqual(current["plan"], original)
@@ -298,9 +300,21 @@ class WeeklyCatalogueTests(unittest.TestCase):
         })
         self.assertEqual(response.status_code, 200)
         refreshed = response.get_json()["plan"]
-        self.assertEqual(refreshed["days"][0]["meals"][1]["catalogue_id"], "snack-002")
+        self.assertNotEqual(refreshed["days"][0]["meals"][1]["catalogue_id"], "snack-001")
         self.assertEqual(refreshed["days"][0]["meals"][3], original["days"][0]["meals"][3])
-        self.assertTrue(refreshed["days"][0]["variety_notice"])
+        self.assertEqual(refreshed["days"][0]["meals"][1]["refresh_history"], ["snack-001"])
+
+    def test_expanded_snack_pool_can_replace_one_of_two_distinct_snacks(self):
+        client, plan_id, original = self.saved_refresh_fixture(37, 5, (
+            "breakfast-021", "snack-001", "lunch-001", "snack-002", "dinner-021",
+        ))
+        response = client.post("/api/weeklyDietPlan/refreshMeal", json={
+            "plan_id": plan_id, "day_name": "Monday", "slot_id": "snack_1",
+        })
+        self.assertEqual(response.status_code, 200)
+        day = response.get_json()["plan"]["days"][0]
+        self.assertNotIn(day["meals"][1]["catalogue_id"], {meal["catalogue_id"] for meal in original["days"][0]["meals"]})
+        self.assertEqual(day["meals"][3], original["days"][0]["meals"][3])
 
     def test_refresh_is_authenticated_isolated_validated_and_rejects_stale_plan(self):
         client, plan_id, original = self.saved_refresh_fixture(33)

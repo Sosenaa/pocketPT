@@ -5,13 +5,36 @@ import math
 from itertools import product
 from copy import deepcopy
 from collections import Counter
+from contextvars import ContextVar
+from functools import wraps
 CATALOGUE_DIR = Path(__file__).resolve().parent / "catalogue"
 SAMPLE_MEAL_POOLS = {
-    "breakfast": ("breakfast-021", "breakfast-035"),
-    "lunch": ("lunch-001", "lunch-031"),
-    "dinner": ("dinner-021", "dinner-022"),
-    "snack": ("snack-001", "snack-002"),
+    "breakfast": ("breakfast-010", "breakfast-019", "breakfast-021", "breakfast-035", "breakfast-043", "breakfast-051"),
+    "lunch": ("lunch-001", "lunch-013", "lunch-025", "lunch-031", "lunch-040", "lunch-045"),
+    "dinner": ("dinner-004", "dinner-012", "dinner-021", "dinner-022", "dinner-025", "dinner-040"),
+    "snack": ("snack-001", "snack-002", "snack-003", "snack-004", "snack-005", "snack-006"),
 }
+_LEGACY_PREVIEW_POOLS = {
+    "breakfast": ("breakfast-021", "breakfast-035"), "lunch": ("lunch-001", "lunch-031"),
+    "dinner": ("dinner-021", "dinner-022"), "snack": ("snack-001", "snack-002"),
+}
+MAX_OPTIMISED_DAY_CANDIDATES = 96
+_NUTRIENTS = ("protein_g", "fat_g", "carbohydrates_g", "energy_kcal")
+_catalogue_context = ContextVar("catalogue_search", default=None)
+
+
+def _catalogue_session(function):
+    """Reuse immutable search inputs only for this call, never across requests."""
+    @wraps(function)
+    def wrapped(*args, **kwargs):
+        if _catalogue_context.get() is not None:
+            return function(*args, **kwargs)
+        token = _catalogue_context.set({})
+        try:
+            return function(*args, **kwargs)
+        finally:
+            _catalogue_context.reset(token)
+    return wrapped
 
 
 class NoAlternativeMealError(ValueError):
@@ -19,13 +42,29 @@ class NoAlternativeMealError(ValueError):
 
 
 def load_catalogue():
+    context = _catalogue_context.get()
+    if context is not None and "catalogue" in context:
+        return context["catalogue"]
     with (CATALOGUE_DIR / "foods.json").open(encoding="utf-8") as file:
         foods = json.load(file)["foods"]
 
     with (CATALOGUE_DIR / "meals.json").open(encoding="utf-8") as file:
         meals = json.load(file)["meals"]
 
+    if context is not None:
+        context["catalogue"] = (foods, meals)
     return foods, meals
+
+
+def _catalogue_maps():
+    context = _catalogue_context.get()
+    if context is not None and "maps" in context:
+        return context["maps"]
+    foods, meals = load_catalogue()
+    maps = ({food["food_key"]: food for food in foods}, {meal["catalogue_id"]: meal for meal in meals})
+    if context is not None:
+        context["maps"] = maps
+    return maps
 
 def validate_portion(ingredient, grams):
     minimum = ingredient.get("min_grams")
@@ -63,13 +102,8 @@ def validate_portion(ingredient, grams):
     return grams
 
 def calculate_catalogue_meal(catalogue_id, portion_overrides=None):
-    foods, meals = load_catalogue()
-    foods_by_key = {food["food_key"]: food for food in foods}
-
-    meal = next(
-        (meal for meal in meals if meal["catalogue_id"] == catalogue_id),
-        None,            
-    )
+    foods_by_key, meals = _catalogue_maps()
+    meal = meals.get(catalogue_id)
 
     if meal is None:
         raise ValueError(f"Meal not found: {catalogue_id}")
@@ -300,6 +334,7 @@ def get_portion_options(ingredient):
     ]
 
 
+@_catalogue_session
 def optimise_meal_portions(
     breakfast_id,
     lunch_id,
@@ -331,11 +366,8 @@ def _optimise_slot_portions(selections, targets, slot_id, portion_overrides=None
     if slot_id not in meal_ids:
         raise ValueError(f"Unknown meal type: {slot_id}")
 
-    _, templates = load_catalogue()
-    template = next(
-        meal for meal in templates
-        if meal["catalogue_id"] == meal_ids[slot_id]
-    )
+    _, templates = _catalogue_maps()
+    template = templates[meal_ids[slot_id]]
 
     selected_meal = next(
         meal for meal in base_day["meals"]
@@ -356,6 +388,26 @@ def _optimise_slot_portions(selections, targets, slot_id, portion_overrides=None
 
 def _optimise_against_fixed_totals(template, selected_meal, fixed_totals, targets):
     """Adjust one recipe while preserving the other meals' nutrition snapshots."""
+    keys, variants = _meal_portion_candidates(template, selected_meal)
+    p_target, f_target, c_target, e_target = (targets[key] for key in _NUTRIENTS)
+    p_fixed, f_fixed, c_fixed, e_fixed = (fixed_totals[key] for key in _NUTRIENTS)
+    best_score, best_grams = math.inf, None
+    for grams, (protein, fat, carbs, energy) in variants:
+        score = (((p_fixed + protein - p_target) / p_target) ** 2
+                 + ((f_fixed + fat - f_target) / f_target) ** 2
+                 + ((c_fixed + carbs - c_target) / c_target) ** 2
+                 + ((e_fixed + energy - e_target) / e_target) ** 2)
+        if score < best_score:
+            best_score, best_grams = score, grams
+    return dict(zip(keys, best_grams))
+
+
+def _meal_portion_candidates(template, selected_meal):
+    context = _catalogue_context.get()
+    cache = context.setdefault("portion_options", {}) if context is not None else {}
+    cache_key = template["catalogue_id"]
+    if cache_key in cache:
+        return cache[cache_key]
     foods = {ingredient["food_key"]: ingredient for ingredient in selected_meal["ingredients"]}
 
     keys = []
@@ -373,27 +425,13 @@ def _optimise_against_fixed_totals(template, selected_meal, fixed_totals, target
     if math.prod(len(choices) for choices in options) > 100_000:
         raise ValueError("Too many combinations for this prototype search")
 
-    best_score = math.inf
-    best_overrides = None
-
+    variants = []
     for combination in product(*options):
-        totals = {
-            nutrient: fixed_totals[nutrient] + sum(
-                portion[nutrient] for _, portion in combination
-            )
-            for nutrient in fixed_totals
-        }
-
-        score = score_day({"totals": totals}, targets)
-
-        if score < best_score:
-            best_score = score
-            best_overrides = dict(zip(
-                keys,
-                (grams for grams, _ in combination),
-            ))
-
-    return best_overrides
+        grams = tuple(grams for grams, _ in combination)
+        totals = tuple(sum(portion[key] for _, portion in combination) for key in _NUTRIENTS)
+        variants.append((grams, totals))
+    cache[cache_key] = (keys, variants)
+    return keys, variants
 
 
 def validate_targets(targets):
@@ -569,6 +607,7 @@ def _select_varied_week(candidates):
     return days
 
 
+@_catalogue_session
 def generate_catalogue_week(targets, meal_ids=None, meals_per_day=3):
     """Build a varied draft week, preferring days within target tolerance."""
     validate_targets(targets)
@@ -630,6 +669,7 @@ def _recalculate_week(week):
     return week
 
 
+@_catalogue_session
 def refresh_catalogue_meal(week, day_name, slot_id):
     """Replace one slot with an unused recipe, preserving every other meal."""
     if not isinstance(day_name, str) or not isinstance(slot_id, str):
@@ -649,6 +689,12 @@ def refresh_catalogue_meal(week, day_name, slot_id):
     selected = original["meals"][meal_index]
     category = selected.get("category", selected["meal_type"])
     used = {meal["catalogue_id"] for meal in original["meals"]}
+    # Persist recent choices per slot so repeated refreshes explore fitting
+    # alternatives instead of immediately bouncing back to the previous recipe.
+    history = [meal_id for meal_id in selected.get("refresh_history", [])
+               if isinstance(meal_id, str) and meal_id != selected["catalogue_id"]]
+    history.append(selected["catalogue_id"])
+    history = list(dict.fromkeys(history))[-len(SAMPLE_MEAL_POOLS.get(category, ())):]
     alternatives = [meal_id for meal_id in SAMPLE_MEAL_POOLS.get(category, ()) if meal_id not in used]
     if not alternatives:
         raise NoAlternativeMealError(
@@ -666,6 +712,7 @@ def refresh_catalogue_meal(week, day_name, slot_id):
         replacement = calculate_catalogue_meal(meal_id)
         portions = _optimise_against_fixed_totals(templates[meal_id], replacement, fixed_totals, targets)
         replacement = calculate_catalogue_meal(meal_id, portions)
+        replacement["refresh_history"] = history
         replacement["slot_id"] = slot_id
         replacement["meal_type"] = category
         day = deepcopy(original)
@@ -675,6 +722,9 @@ def refresh_catalogue_meal(week, day_name, slot_id):
     chosen, _ = min(candidates, key=lambda candidate: (
         not candidate[0]["within_target_tolerance"],
         candidate[1] if candidate[0]["within_target_tolerance"] else (0, 0, 0),
+        ((history.index(candidate[0]["meals"][meal_index]["catalogue_id"])
+          if candidate[0]["meals"][meal_index]["catalogue_id"] in history else -1)
+         if candidate[0]["within_target_tolerance"] else 0),
         score_day(candidate[0], targets),
         candidate[1],
     ))
@@ -684,11 +734,48 @@ def refresh_catalogue_meal(week, day_name, slot_id):
     return _recalculate_week(refreshed)
 
 
+def _shortlist_meal_combinations(targets, meals_per_day):
+    """Bound expensive portion searches while retaining broad recipe coverage."""
+    combinations = get_sample_meal_combinations(meals_per_day)
+    if len(combinations) <= MAX_OPTIMISED_DAY_CANDIDATES:
+        return combinations
+    slots = get_meal_slots(meals_per_day)
+    base_meals = {meal_id: calculate_catalogue_meal(meal_id) for pool in SAMPLE_MEAL_POOLS.values() for meal_id in pool}
+    main_keys = {meal_id: {i["food_key"] for i in meal["ingredients"]
+                          if i["role"] in {"protein", "carbohydrate", "fat", "fruit"}
+                          and i["food_group"] not in {"oils_fats", "sauces_seasonings"}}
+                 for meal_id, meal in base_meals.items()}
+    ranked = []
+    for ids in combinations:
+        totals = {key: sum(base_meals[mid]["totals"][key] for mid in ids) for key in targets}
+        adjacent = sum(len(main_keys[left] & main_keys[right]) for left, right in zip(ids, ids[1:]))
+        snacks = [mid for mid, slot in zip(ids, slots) if slot["category"] == "snack"]
+        duplicates = len(snacks) - len(set(snacks))
+        ranked.append((score_day({"totals": totals}, targets), (adjacent, duplicates), ids))
+    ranked.sort()
+    selected = dict.fromkeys(ids for _, _, ids in ranked[:24])
+    # Keep the previously supported menus as seeds, including their known fits.
+    for ids in product(*(_LEGACY_PREVIEW_POOLS[slot["category"]] for slot in slots)):
+        if all(mid in SAMPLE_MEAL_POOLS[slot["category"]] for mid, slot in zip(ids, slots)):
+            selected[ids] = None
+    # Each enabled recipe gets a chance even if its base serving is a poor match.
+    for index, slot in enumerate(slots):
+        for recipe_id in SAMPLE_MEAL_POOLS[slot["category"]]:
+            best = next(ids for _, _, ids in ranked if ids[index] == recipe_id)
+            selected[best] = None
+    for _, _, ids in sorted(ranked, key=lambda entry: (entry[1], entry[0], entry[2])):
+        if len(selected) >= MAX_OPTIMISED_DAY_CANDIDATES:
+            break
+        selected[ids] = None
+    return list(selected)[:MAX_OPTIMISED_DAY_CANDIDATES]
+
+
+@_catalogue_session
 def rank_sample_meal_combinations(targets, meals_per_day=3):
     validate_targets(targets)
     candidates = []
 
-    for meal_ids in get_sample_meal_combinations(meals_per_day):
+    for meal_ids in _shortlist_meal_combinations(targets, meals_per_day):
         day = _optimise_catalogue_day(targets, meal_ids, meals_per_day)
 
         candidates.append({

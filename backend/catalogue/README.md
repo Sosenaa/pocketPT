@@ -1,11 +1,11 @@
 # PocketPT starter catalogue
 
 This is catalogue content, not an application-code or database migration.
-It contains **150 draft main meals: 50 breakfasts, 50 lunches and 50 dinners**,
-referencing 97 reusable draft food records. No cooking instructions are included.
-Two additional draft snacks use the existing source-checked food references:
-cottage cheese with banana, and avocado on wholemeal toast. Their portion limits
-are provisional test settings; product suitability and allergens remain pending.
+It contains **151 draft main meals: 51 breakfasts, 50 lunches and 50 dinners**,
+plus six draft snacks, referencing 98 reusable draft food records. No cooking
+instructions are included. The enabled preview has six choices per category,
+using source-checked nutrition and provisional portion limits. Product
+suitability and allergens remain pending.
 
 ## Files
 
@@ -15,7 +15,9 @@ are provisional test settings; product suitability and allergens remain pending.
   dietary suitability. `food_key` joins these records to meal ingredients.
 - `review/SAMPLE_REVIEW.md`: review of three meals per category, including six
   complete base-serving nutrition calculations and three pending samples.
-- `review/sources/`: original USDA records used to check 23 food references.
+- `review/EXPANDED_PREVIEW_REVIEW.md`: the 24 enabled preview recipes, five
+  additional food references, serving limits and search limitations.
+- `review/sources/`: original USDA records used to check 28 food references.
 
 ## Meaning of quantities
 
@@ -68,8 +70,9 @@ The app offers an explicitly labelled **preview week** with a choice of 2–5
 eating occasions per day, including snacks. Two means lunch and dinner; three
 adds breakfast; four adds one snack; five includes two separately identified
 snack slots. Generation ranks combinations once for the entire week
-from two breakfasts (021, 035), two lunches (001, 031), two dinners (021, 022),
-and the two snacks. Combinations within the 10% tolerance are ranked first.
+from six breakfasts (010, 019, 021, 035, 043, 051), six lunches
+(001, 013, 025, 031, 040, 045), six dinners (004, 012, 021, 022, 025, 040),
+and six snacks (001–006). Combinations within the 10% tolerance are ranked first.
 Within that group, prefer fewer shared main ingredients between consecutive
 eating occasions, then fewer repeated snack recipes, then fewer ingredient
 repeats across the day and a lower nutrition-error score. Main ingredients use
@@ -78,13 +81,13 @@ vegetable garnishes do not count. Calculated ingredients snapshot their role and
 food group. For older saved meals, only missing classification metadata is looked
 up; stored quantities and nutrient snapshots are preserved.
 
-The week uses only combinations that meet the tolerance when any are available.
+The week uses only tested combinations that meet the tolerance when any are available.
 Before weekly rotation, it keeps the combinations with the least adjacent
 ingredient overlap and repeated snacks, so unused but repetitive days do not
 re-enter the plan just to increase the menu count. It favours the least-used daily menus,
 then fewer same-slot repeats from the previous day, less-used recipes and a lower
 nutrition-error score. Swapping two snacks is not counted as a new daily menu.
-Selection is deterministic; the small preview pool can still require repetition.
+Selection is deterministic; target and portion constraints can still require repetition.
 If only one suitable menu exists, it repeats. If none fit, the closest tested
 menu repeats and both the plan notice and day flags report the mismatch.
 Supplying explicit `meal_ids` keeps that chosen menu throughout the week.
@@ -117,6 +120,20 @@ Old daily-plan records are kept.
 Diet generation makes no AI or USDA requests. Existing training generation still
 uses its original flow.
 
+## Search size
+
+Six choices at five eating occasions create 7,776 possible ordered menus.
+Cheap base-serving scores screen those menus; expensive portion optimisation is
+limited to 96 candidates. The shortlist includes the best 24 base-serving scores,
+the earlier preview menus as seeds, at least one candidate for every enabled
+recipe in each applicable slot, then low-repetition candidates. Smaller pools
+are searched in full. Explicit `meal_ids` bypass the shortlist.
+
+The shortlist is a heuristic: an untested menu may fit better. Only tested menus
+are labelled as meeting targets. Each call loads the catalogue once and reuses
+compiled portion combinations within that call. No global result cache or new
+numeric dependency is required; later calls read fresh catalogue data.
+
 ## Refresh one meal
 
 Each meal on the weekly diet page has a refresh button. POST
@@ -125,19 +142,21 @@ It uses the saved plan's targets and excludes every recipe already present on
 that day, including the current recipe. Only replacement portions are optimised;
 the other meal snapshots and all other days remain unchanged. The day and week
 totals, target comparison, variety feedback and shopping list are recalculated.
-Fitting replacements are preferred, followed by ingredient variety. If none
+Fitting replacements are preferred, followed by ingredient variety. Among fitting
+choices, per-slot recent refresh history favours alternatives not recently shown,
+then nutrition score breaks ties. If none
 fit, use the closest unused replacement and report the target mismatch through
 the usual day flag. A new latest plan snapshot is saved; historical rows remain.
 
-No unused recipe returns 409 without saving a new plan. With only two draft
-snacks, a five-occasion day already using both has no third snack to refresh to.
+No unused recipe returns 409 without saving a new plan. With six snack choices,
+a five-occasion day using two different snacks has four unused alternatives.
 Stale plan IDs also return 409 with reload guidance. A transaction checks the
 latest user-owned plan again while saving, preventing concurrent refreshes from
 overwriting each other. Bad day/slot/count inputs and other users' plans cannot
 be used to change a saved plan. The frontend serialises generation and refresh
 requests and replaces its saved plan ID after each success.
 
-An initial review of nine meals is recorded in `review/SAMPLE_REVIEW.md`: six have
+The historical 3 November review of nine meals is recorded in `review/SAMPLE_REVIEW.md`: six have
 complete base-serving totals; three await suitable milk, peanuts-only peanut
 butter or canned drained lentil references. Prices and pack counts remain deferred.
 
