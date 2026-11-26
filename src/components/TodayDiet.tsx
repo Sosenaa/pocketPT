@@ -12,8 +12,8 @@ export default function TodayDiet() {
       {loading ? <p role="status">Loading meals…</p> : error ? <p role="alert">{error}</p> : !day ? <p>No weekly meal plan yet.</p> : <>
         <NutritionSummary totals={day.totals} />
         <ul className="my-4 list-none p-0">
-          {day.meals.map((meal) => <li key={meal.meal_type} className="border-b border-[#2a2a2e] py-3">
-            <span className="mr-3 capitalize text-[#c8ff00]">{meal.meal_type}</span>{meal.meal_name}
+          {day.meals.map((meal) => <li key={meal.slot_id ?? meal.meal_type} className="border-b border-[#2a2a2e] py-3">
+            <span className="mr-3 capitalize text-[#c8ff00]">{(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}</span>{meal.meal_name}
           </li>)}
         </ul>
       </>}

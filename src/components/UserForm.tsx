@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../api";
 import "../App.css";
 import NutritionTargetFields from "./NutritionTargetFields";
+import MealCountField from "./MealCountField";
 import type { Nutrition } from "../types/diet";
 const UserForm = () => {
   const navigate = useNavigate();
@@ -19,6 +20,7 @@ const UserForm = () => {
     energy_kcal: 0, protein_g: 0, carbohydrates_g: 0, fat_g: 0,
   });
   const [useManualTargets, setUseManualTargets] = useState(false);
+  const [mealsPerDay, setMealsPerDay] = useState(3);
 
   useState(() => {
     const CheckAuth = async () => {
@@ -72,9 +74,12 @@ const UserForm = () => {
             credentials: "include",
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(useManualTargets
-              ? { target_mode: "manual", targets }
-              : { target_mode: "automatic" }),
+            body: JSON.stringify({
+              meals_per_day: mealsPerDay,
+              ...(useManualTargets
+                ? { target_mode: "manual", targets }
+                : { target_mode: "automatic" }),
+            }),
           },
         );
 
@@ -295,6 +300,7 @@ const UserForm = () => {
             <div className="text-slate-200 ">
               <h2 className="text-center">Create</h2>
             </div>
+            <MealCountField value={mealsPerDay} onChange={setMealsPerDay} disabled={loading} />
             <p className="text-sm text-slate-300">Diet calories and macros are calculated from your body details, activity and goal. These are starting estimates for adults, not medical prescriptions; they are not intended for pregnancy or breastfeeding.</p>
             <label className="mb-4 flex items-center gap-2 text-slate-100">
               <input type="checkbox" checked={useManualTargets}
@@ -303,7 +309,7 @@ const UserForm = () => {
             </label>
             {useManualTargets && <NutritionTargetFields values={targets} onChange={setTargets}
               required={action !== "generateTrainingPlan"} />}
-            <p className="text-sm text-slate-300">Diet generation currently creates a preview week using three repeated sample meals. Dietary restrictions and allergens are not supported yet.</p>
+            <p className="text-sm text-slate-300">Diet generation creates a preview week with your chosen number of meals and snacks. Meals vary across the week when suitable choices are available; some repetition is expected. Dietary restrictions and allergens are not supported yet.</p>
             <div className="pt-2 overflow-auto sm:flex ">
               <button
                 type="submit"

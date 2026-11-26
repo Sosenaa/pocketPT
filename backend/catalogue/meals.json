@@ -2082,9 +2082,9 @@
           "base_grams": 60.0,
           "role": "fat",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 40,
+          "max_grams": 100,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -2092,9 +2092,9 @@
           "base_grams": 100.0,
           "role": "protein",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 60,
+          "max_grams": 160,
+          "step_grams": 20,
           "substitution_group": null
         },
         {
@@ -2102,9 +2102,9 @@
           "base_grams": 60.0,
           "role": "carbohydrate",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 40,
+          "max_grams": 120,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -2112,9 +2112,9 @@
           "base_grams": 100.0,
           "role": "vegetable",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100,
+          "max_grams": 100,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -2122,9 +2122,9 @@
           "base_grams": 10.0,
           "role": "flavouring",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 10,
+          "max_grams": 10,
+          "step_grams": 5,
           "substitution_group": null
         }
       ],
@@ -2147,7 +2147,8 @@
           "lemon": "167747"
         },
         "note": "Base-serving nutrition only. Allergen/product suitability, portion adjustment bounds and substitutions remain pending. Not fitted to individual targets."
-      }
+      },
+      "portion_bounds_review_status": "provisional_test_limits"
     },
     {
       "catalogue_id": "breakfast-036",
@@ -5067,9 +5068,9 @@
           "base_grams": 150.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100,
+          "max_grams": 250,
+          "step_grams": 25,
           "substitution_group": null
         },
         {
@@ -5077,9 +5078,9 @@
           "base_grams": 55.0,
           "role": "carbohydrate",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 35,
+          "max_grams": 100,
+          "step_grams": 5,
           "substitution_group": null
         },
         {
@@ -5087,9 +5088,9 @@
           "base_grams": 100.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100,
+          "max_grams": 100,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -5097,9 +5098,9 @@
           "base_grams": 100.0,
           "role": "vegetable",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100,
+          "max_grams": 100,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -5107,9 +5108,9 @@
           "base_grams": 5.0,
           "role": "fat",
           "position": 5,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 3,
+          "max_grams": 15,
+          "step_grams": 1,
           "substitution_group": null
         },
         {
@@ -5117,9 +5118,9 @@
           "base_grams": 10.0,
           "role": "flavouring",
           "position": 6,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 10,
+          "max_grams": 10,
+          "step_grams": 5,
           "substitution_group": null
         }
       ],
@@ -5143,7 +5144,8 @@
           "lemon": "167747"
         },
         "note": "Base-serving nutrition only. Allergen/product suitability, portion adjustment bounds and substitutions remain pending. Not fitted to individual targets."
-      }
+      },
+      "portion_bounds_review_status": "provisional_test_limits"
     },
     {
       "catalogue_id": "lunch-032",
@@ -7894,9 +7896,9 @@
           "base_grams": 170.0,
           "role": "protein",
           "position": 1,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 100,
+          "max_grams": 250,
+          "step_grams": 10,
           "substitution_group": null
         },
         {
@@ -7904,9 +7906,9 @@
           "base_grams": 75.0,
           "role": "carbohydrate",
           "position": 2,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 40,
+          "max_grams": 120,
+          "step_grams": 5,
           "substitution_group": null
         },
         {
@@ -7914,9 +7916,9 @@
           "base_grams": 150.0,
           "role": "vegetable",
           "position": 3,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 150,
+          "max_grams": 150,
+          "step_grams": 25,
           "substitution_group": null
         },
         {
@@ -7924,12 +7926,13 @@
           "base_grams": 15.0,
           "role": "flavouring",
           "position": 4,
-          "min_grams": null,
-          "max_grams": null,
-          "step_grams": null,
+          "min_grams": 15,
+          "max_grams": 15,
+          "step_grams": 5,
           "substitution_group": null
         }
-      ]
+      ],
+      "portion_bounds_review_status": "provisional_test_limits"
     },
     {
       "catalogue_id": "dinner-023",
@@ -9913,6 +9916,80 @@
         },
         "note": "Base-serving nutrition only. Allergen/product suitability, portion adjustment bounds and substitutions remain pending. Not fitted to individual targets."
       }
+    },
+    {
+      "catalogue_id": "snack-001",
+      "name": "Cottage Cheese and Banana",
+      "category": "snack",
+      "base_servings": 1,
+      "version": 1,
+      "status": "draft",
+      "dietary_suitability_provisional": {
+        "vegan": false,
+        "vegetarian": null,
+        "pescatarian": null
+      },
+      "allergen_review_status": "pending",
+      "portion_bounds_review_status": "provisional_test_limits",
+      "ingredients": [
+        {
+          "food_key": "cottage",
+          "base_grams": 150,
+          "role": "protein",
+          "position": 1,
+          "min_grams": 100,
+          "max_grams": 200,
+          "step_grams": 25,
+          "substitution_group": null
+        },
+        {
+          "food_key": "banana",
+          "base_grams": 100,
+          "role": "fruit",
+          "position": 2,
+          "min_grams": 80,
+          "max_grams": 160,
+          "step_grams": 20,
+          "substitution_group": null
+        }
+      ]
+    },
+    {
+      "catalogue_id": "snack-002",
+      "name": "Avocado on Wholemeal Toast",
+      "category": "snack",
+      "base_servings": 1,
+      "version": 1,
+      "status": "draft",
+      "dietary_suitability_provisional": {
+        "vegan": null,
+        "vegetarian": null,
+        "pescatarian": null
+      },
+      "allergen_review_status": "pending",
+      "portion_bounds_review_status": "provisional_test_limits",
+      "ingredients": [
+        {
+          "food_key": "avocado",
+          "base_grams": 40,
+          "role": "fat",
+          "position": 1,
+          "min_grams": 20,
+          "max_grams": 60,
+          "step_grams": 10,
+          "substitution_group": null
+        },
+        {
+          "food_key": "bread",
+          "base_grams": 40,
+          "role": "carbohydrate",
+          "position": 2,
+          "min_grams": 20,
+          "max_grams": 60,
+          "step_grams": 10,
+          "substitution_group": null
+        }
+      ]
     }
   ]
 }

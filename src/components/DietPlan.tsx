@@ -5,6 +5,7 @@ import { useWeeklyDiet } from "../hooks/useWeeklyDiet";
 import type { AutomaticNutritionTargets, Nutrition, WeeklyDiet } from "../types/diet";
 import NutritionSummary from "./NutritionSummary";
 import NutritionTargetFields from "./NutritionTargetFields";
+import MealCountField from "./MealCountField";
 
 export default function DietPlan() {
   const navigate = useNavigate();
@@ -16,6 +17,8 @@ export default function DietPlan() {
   const [targetsLoading, setTargetsLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [selectedDay, setSelectedDay] = useState("Monday");
+  const [mealCountOverride, setMealCountOverride] = useState<number | null>(null);
+  const mealsPerDay = mealCountOverride ?? diet?.meals_per_day ?? 3;
   const generation = useRef<AbortController | null>(null);
   useEffect(() => () => generation.current?.abort(), []);
 
@@ -51,9 +54,12 @@ export default function DietPlan() {
       const response = await fetch(`${API_BASE_URL}/api/weeklyDietPlan`, {
         method: "POST", credentials: "include", signal: controller.signal,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(useManualTargets
-          ? { target_mode: "manual", targets }
-          : { target_mode: "automatic" }),
+        body: JSON.stringify({
+          meals_per_day: mealsPerDay,
+          ...(useManualTargets
+            ? { target_mode: "manual", targets }
+            : { target_mode: "automatic" }),
+        }),
       });
       if (response.status === 401) { navigate("/Login"); return; }
       const data: { plan: WeeklyDiet; error?: string } = await response.json();
@@ -73,6 +79,7 @@ export default function DietPlan() {
         <h1 className="mb-4 text-3xl font-bold text-[#c8ff00]">Weekly Meal Plan</h1>
         {loading ? <p role="status">Loading your meal plan…</p> : <>
           <form onSubmit={generate} className="mb-6 rounded-sm border border-[#2a2a2e] bg-[#111] p-5">
+            <MealCountField value={mealsPerDay} onChange={setMealCountOverride} disabled={generating} />
             <h2 className="text-xl">Your daily nutrition targets</h2>
             {!useManualTargets && <>
               {targetsLoading ? <p role="status">Calculating from your saved body details…</p> : calculation ? <>
@@ -109,6 +116,7 @@ export default function DietPlan() {
             <p className="mb-4 text-sm text-slate-300">{diet.notice}</p>
             <section className="mb-6 rounded-sm border border-[#2a2a2e] bg-[#111] p-5">
               <h2 className="text-xl">Daily targets used for this plan</h2>
+              <p className="text-sm text-slate-300">{diet.meals_per_day ?? diet.days[0]?.meals.length ?? 3} meals per day, including snacks. Changing the selection applies when you generate a new week.</p>
               <p className="text-sm text-slate-400">{diet.target_calculation?.mode === "automatic" ? "Calculated from body details and goal when this plan was created." : "Manually supplied targets."} Generate a new week to apply changed body details.</p>
               <NutritionSummary totals={diet.targets} />
               <h2 className="mt-4 text-xl">Weekly totals</h2>
@@ -127,8 +135,8 @@ export default function DietPlan() {
               <NutritionSummary totals={day.totals} />
               {!day.within_target_tolerance && <p className="mt-2 text-amber-300">At least one daily total is more than 10% from your target. These meals and portion limits may not fit your targets.</p>}
             </section>
-            {day.meals.map((meal) => <section key={meal.meal_type} className="mb-4 rounded-sm border border-[#2a2a2e] bg-[#111] p-5">
-              <p className="mb-1 text-sm uppercase text-[#c8ff00]">{meal.meal_type}</p>
+            {day.meals.map((meal) => <section key={meal.slot_id ?? meal.meal_type} className="mb-4 rounded-sm border border-[#2a2a2e] bg-[#111] p-5">
+              <p className="mb-1 text-sm uppercase text-[#c8ff00]">{(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}</p>
               <h3 className="text-xl">{meal.meal_name}</h3>
               <NutritionSummary totals={meal.totals} />
               <details className="mt-4" open>

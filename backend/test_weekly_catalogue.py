@@ -1,5 +1,7 @@
 """Offline integration checks. All writes use a temporary database."""
 import math
+from collections import Counter
+from copy import deepcopy
 import sqlite3
 from pathlib import Path
 import tempfile
@@ -7,11 +9,81 @@ import unittest
 from unittest.mock import patch
 
 from catalog_loader import (
-    generate_catalogue_week, load_catalogue, validate_portion, validate_targets,
+    generate_catalogue_week, get_meal_slots, load_catalogue, validate_portion, validate_targets,
+    score_day,
 )
 from nutrition_targets import calculate_nutrition_targets
 
 TARGETS = {"energy_kcal": 2000, "protein_g": 130, "fat_g": 70, "carbohydrates_g": 210}
+
+
+class WeekVarietyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.candidates = []
+        for meal_ids in (
+            ("breakfast-021", "lunch-001", "dinner-021"),
+            ("breakfast-035", "lunch-001", "dinner-021"),
+            ("breakfast-035", "lunch-031", "dinner-021"),
+            ("breakfast-035", "lunch-031", "dinner-022"),
+        ):
+            day = generate_catalogue_week(TARGETS, meal_ids=meal_ids)["days"][0]
+            cls.candidates.append({
+                "meal_ids": meal_ids, "day": day, "score": score_day(day, TARGETS),
+                "within_target_tolerance": day["within_target_tolerance"],
+            })
+
+    def test_variety_keeps_target_fit_and_ranks_only_once(self):
+        candidates = deepcopy(self.candidates)
+        self.assertEqual([c["within_target_tolerance"] for c in candidates], [True, True, False, False])
+        with patch("catalog_loader.rank_sample_meal_combinations", return_value=candidates) as ranking:
+            week = generate_catalogue_week(TARGETS)
+        ranking.assert_called_once_with(TARGETS, 3)
+        menus = [tuple(m["catalogue_id"] for m in day["meals"]) for day in week["days"]]
+        self.assertEqual(set(menus), {c["meal_ids"] for c in candidates[:2]})
+        self.assertTrue(all(day["within_target_tolerance"] for day in week["days"]))
+        self.assertTrue(all(current != previous for current, previous in zip(menus[1:], menus)))
+        uses = Counter(menus)
+        self.assertLessEqual(max(uses.values()) - min(uses.values()), 1)
+        self.assertIn("2 different daily menus", week["notice"])
+        # Changing a saved day cannot mutate another day or its ranked source.
+        original = candidates[0]["day"]["meals"][0]["ingredients"][0]["portion"]["portion_grams"]
+        week["days"][0]["meals"][0]["ingredients"][0]["portion"]["portion_grams"] = -1
+        self.assertEqual(candidates[0]["day"]["meals"][0]["ingredients"][0]["portion"]["portion_grams"], original)
+
+    def test_only_one_suitable_menu_is_repeated(self):
+        with patch("catalog_loader.rank_sample_meal_combinations", return_value=[self.candidates[2], self.candidates[0]]):
+            week = generate_catalogue_week(TARGETS)
+        self.assertTrue(all(day["within_target_tolerance"] for day in week["days"]))
+        self.assertTrue(all(tuple(m["catalogue_id"] for m in day["meals"]) == self.candidates[0]["meal_ids"]
+                            for day in week["days"]))
+        self.assertIn("One daily menu repeats", week["notice"])
+
+    def test_no_suitable_menu_repeats_closest_result_with_warning(self):
+        failed = self.candidates[2:]
+        best = min(failed, key=lambda candidate: candidate["score"])
+        with patch("catalog_loader.rank_sample_meal_combinations", return_value=list(reversed(failed))):
+            week = generate_catalogue_week(TARGETS)
+        self.assertTrue(all(not day["within_target_tolerance"] for day in week["days"]))
+        self.assertTrue(all(tuple(m["catalogue_id"] for m in day["meals"]) == best["meal_ids"]
+                            for day in week["days"]))
+        self.assertIn("No tested combination meets every daily target within 10%", week["notice"])
+
+    def test_snack_order_changes_do_not_count_as_menu_variety(self):
+        meal_ids = ("breakfast-021", "snack-001", "lunch-001", "snack-002", "dinner-021")
+        day = generate_catalogue_week(TARGETS, meal_ids=meal_ids, meals_per_day=5)["days"][0]
+        self.assertTrue(day["within_target_tolerance"])
+        swapped = deepcopy(day)
+        swapped["meals"][1], swapped["meals"][3] = swapped["meals"][3], swapped["meals"][1]
+        swapped["meals"][1]["slot_id"] = "snack_1"
+        swapped["meals"][3]["slot_id"] = "snack_2"
+        candidates = [{
+            "meal_ids": tuple(m["catalogue_id"] for m in entry["meals"]),
+            "day": entry, "score": score_day(entry, TARGETS), "within_target_tolerance": True,
+        } for entry in (day, swapped)]
+        with patch("catalog_loader.rank_sample_meal_combinations", return_value=candidates):
+            week = generate_catalogue_week(TARGETS, meals_per_day=5)
+        self.assertIn("One daily menu repeats", week["notice"])
 
 
 class WeeklyCatalogueTests(unittest.TestCase):
@@ -56,6 +128,9 @@ class WeeklyCatalogueTests(unittest.TestCase):
         reloaded = client.get("/api/weeklyDietPlan").get_json()
         self.assertEqual(reloaded["id"], saved["id"])
         self.assertEqual(reloaded["plan"], saved["plan"])
+        self.assertEqual(saved["plan"]["meals_per_day"], 3)
+        self.assertGreater(len({tuple(m["catalogue_id"] for m in day["meals"])
+                                for day in saved["plan"]["days"]}), 1)
         self.assertEqual(self.signed_in_client(2).get("/api/weeklyDietPlan").status_code, 404)
 
     def test_authentication(self):
@@ -109,18 +184,104 @@ class WeeklyCatalogueTests(unittest.TestCase):
 
     def test_existing_generation_routes_and_combined_flow(self):
         client = self.signed_in_client(4)
-        for endpoint in ("/api/dailyDietPlan", "/api/generateDietPlan"):
-            result = client.post(endpoint, json={"targets": TARGETS})
+        for endpoint, count in (("/api/dailyDietPlan", 4), ("/api/generateDietPlan", 2)):
+            result = client.post(endpoint, json={"targets": TARGETS, "meals_per_day": count})
             self.assertEqual(result.status_code, 201)
-            self.assertEqual(len(result.get_json()["plan"]["days"]), 7)
+            plan = result.get_json()["plan"]
+            self.assertEqual(len(plan["days"]), 7)
+            self.assertEqual(plan["meals_per_day"], count)
+            self.assertTrue(all(len(day["meals"]) == count for day in plan["days"]))
         with patch.object(self.module, "trainingPlanGen", return_value=({"ok": True}, 201)) as training:
-            result = client.post("/api/generateFullPlan", json={"targets": TARGETS})
+            result = client.post("/api/generateFullPlan", json={"targets": TARGETS, "meals_per_day": 5})
             self.assertEqual(result.status_code, 201)
+            self.assertEqual(result.get_json()["plan"]["meals_per_day"], 5)
             training.assert_called_once()
         with patch.object(self.module, "trainingPlanGen") as training:
             result = client.post("/api/generateFullPlan", json={"targets": {**TARGETS, "fat_g": 0}})
             self.assertEqual(result.status_code, 422)
             training.assert_not_called()
+
+    def test_meal_counts_save_reload_totals_and_shopping(self):
+        client = self.signed_in_client(20)
+        _, templates = load_catalogue()
+        templates = {meal["catalogue_id"]: meal for meal in templates}
+        for count in (2, 4, 5):
+            with self.subTest(count=count):
+                result = client.post("/api/weeklyDietPlan", json={
+                    "targets": TARGETS, "meals_per_day": count,
+                })
+                self.assertEqual(result.status_code, 201)
+                plan = result.get_json()["plan"]
+                self.assertEqual(plan["meals_per_day"], count)
+                self.assertEqual(plan["targets"], TARGETS)
+                self.assertEqual(client.get("/api/weeklyDietPlan").get_json()["plan"], plan)
+                if count in (4, 5):
+                    self.assertGreater(len({tuple(m["catalogue_id"] for m in day["meals"])
+                                            for day in plan["days"]}), 1)
+                    self.assertTrue(all(day["within_target_tolerance"] for day in plan["days"]))
+                expected_slots = get_meal_slots(count)
+                shopping = {}
+                for day in plan["days"]:
+                    self.assertEqual(len(day["meals"]), count)
+                    self.assertEqual([m["slot_id"] for m in day["meals"]],
+                                     [slot["slot_id"] for slot in expected_slots])
+                    self.assertEqual([m["meal_type"] for m in day["meals"]],
+                                     [slot["category"] for slot in expected_slots])
+                    for meal in day["meals"]:
+                        limits = {i["food_key"]: i for i in templates[meal["catalogue_id"]]["ingredients"]}
+                        for ingredient in meal["ingredients"]:
+                            key = ingredient["food_key"]
+                            grams = ingredient["portion"]["portion_grams"]
+                            validate_portion(limits[key], grams)
+                            shopping[key] = shopping.get(key, 0) + grams
+                        for nutrient in TARGETS:
+                            self.assertAlmostEqual(meal["totals"][nutrient],
+                                math.fsum(i["portion"][nutrient] for i in meal["ingredients"]))
+                    for nutrient in TARGETS:
+                        self.assertAlmostEqual(day["totals"][nutrient],
+                            math.fsum(m["totals"][nutrient] for m in day["meals"]))
+                    expected_fit = all(abs(day["totals"][key] - target) / target <= 0.10
+                                       for key, target in TARGETS.items())
+                    self.assertEqual(day["within_target_tolerance"], expected_fit)
+                for nutrient in TARGETS:
+                    self.assertAlmostEqual(plan["totals"][nutrient],
+                        math.fsum(d["totals"][nutrient] for d in plan["days"]))
+                for ingredient in plan["shopping_list"]:
+                    self.assertAlmostEqual(ingredient["grams"], shopping.pop(ingredient["food_key"]))
+                self.assertEqual(shopping, {})
+
+    def test_invalid_meal_counts_have_no_side_effects(self):
+        client = self.signed_in_client(21)
+        for count in (None, True, False, 1, 6, 3.0, "4", [], {}):
+            with self.subTest(count=count):
+                payload = {"targets": TARGETS, "meals_per_day": count}
+                self.assertEqual(client.post("/api/weeklyDietPlan", json=payload).status_code, 422)
+                with patch.object(self.module, "trainingPlanGen") as training:
+                    self.assertEqual(client.post("/api/generateFullPlan", json=payload).status_code, 422)
+                    training.assert_not_called()
+        self.assertEqual(client.get("/api/weeklyDietPlan").status_code, 404)
+
+    def test_two_snacks_can_use_the_same_recipe_independently(self):
+        plan = generate_catalogue_week(TARGETS, meals_per_day=5, meal_ids=(
+            "breakfast-021", "snack-001", "lunch-001", "snack-001", "dinner-021",
+        ))
+        snacks = [meal for meal in plan["days"][0]["meals"] if meal["meal_type"] == "snack"]
+        self.assertEqual([meal["slot_id"] for meal in snacks], ["snack_1", "snack_2"])
+        first_weight = snacks[1]["ingredients"][0]["portion"]["portion_grams"]
+        snacks[0]["ingredients"][0]["portion"]["portion_grams"] = -1
+        self.assertEqual(snacks[1]["ingredients"][0]["portion"]["portion_grams"], first_weight)
+
+    def test_legacy_saved_plans_are_not_rewritten(self):
+        from diet_storage import save_weekly_plan
+        legacy = generate_catalogue_week(TARGETS, meal_ids=("breakfast-021", "lunch-001", "dinner-021"))
+        legacy.pop("meals_per_day")
+        legacy.pop("meal_slots")
+        legacy["schema_version"] = 1
+        for day in legacy["days"]:
+            for meal in day["meals"]:
+                meal.pop("slot_id")
+        save_weekly_plan(22, legacy)
+        self.assertEqual(self.signed_in_client(22).get("/api/weeklyDietPlan").get_json()["plan"], legacy)
 
     def test_equation_goal_and_activity_effects(self):
         profile = {"age": "30", "weight": "80", "height": "180", "gender": "male",
@@ -171,11 +332,12 @@ class WeeklyCatalogueTests(unittest.TestCase):
         estimate = preview.get_json()
         self.assertEqual(estimate["profile"]["weight"], 80)
         self.assertEqual(estimate["targets"]["energy_kcal"], 1816)
-        result = client.post("/api/weeklyDietPlan", json={"target_mode": "automatic"})
+        result = client.post("/api/weeklyDietPlan", json={"target_mode": "automatic", "meals_per_day": 4})
         self.assertEqual(result.status_code, 201)
         saved = client.get("/api/weeklyDietPlan").get_json()["plan"]
         self.assertEqual(saved["targets"], estimate["targets"])
         self.assertEqual(saved["target_calculation"], estimate)
+        self.assertEqual(saved["meals_per_day"], 4)
         manual = client.post("/api/weeklyDietPlan", json={"target_mode": "manual", "targets": TARGETS})
         self.assertEqual(manual.get_json()["plan"]["targets"], TARGETS)
         self.assertEqual(manual.get_json()["plan"]["target_calculation"]["mode"], "manual")

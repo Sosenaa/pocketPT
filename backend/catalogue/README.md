@@ -1,8 +1,11 @@
 # PocketPT starter catalogue
 
 This is catalogue content, not an application-code or database migration.
-It contains **150 draft meals: 50 breakfasts, 50 lunches and 50 dinners**,
+It contains **150 draft main meals: 50 breakfasts, 50 lunches and 50 dinners**,
 referencing 97 reusable draft food records. No cooking instructions are included.
+Two additional draft snacks use the existing source-checked food references:
+cottage cheese with banana, and avocado on wholemeal toast. Their portion limits
+are provisional test settings; product suitability and allergens remain pending.
 
 ## Files
 
@@ -61,13 +64,26 @@ user's saved plan, preserving the shared catalogue template. Recalculate portion
 nutrition and cost after a change. Source-backed serving weights will be needed
 for count-based displays such as eggs and bananas.
 
-The app now offers an explicitly labelled **preview week** using breakfast-021,
-lunch-001 and dinner-021, repeated Monday to Sunday. These sample entries have
-source-checked nutrition and provisional test portion limits; they remain drafts,
-not approved meals for dietary/allergen exclusions. The other catalogue entries
-are not automatically selected. No claim of full catalogue approval is made.
+The app offers an explicitly labelled **preview week** with a choice of 2–5
+eating occasions per day, including snacks. Two means lunch and dinner; three
+adds breakfast; four adds one snack; five includes two separately identified
+snack slots. Generation ranks combinations once for the entire week
+from two breakfasts (021, 035), two lunches (001, 031), two dinners (021, 022),
+and the two snacks. Combinations within the 10% tolerance are ranked first,
+followed by their relative-error score. The week uses only combinations that meet
+that tolerance when any are available. It favours the least-used daily menus,
+then fewer same-slot repeats from the previous day, less-used recipes and a lower
+nutrition-error score. Swapping two snacks is not counted as a new daily menu.
+Selection is deterministic; the small preview pool can still require repetition.
+If only one suitable menu exists, it repeats. If none fit, the closest tested
+menu repeats and both the plan notice and day flags report the mismatch.
+Supplying explicit `meal_ids` keeps that chosen menu throughout the week.
+All selected entries use source-checked
+nutrition and provisional test portion limits; they remain drafts, not approved
+for dietary/allergen exclusions. Other catalogue entries are not automatically
+selected. No claim of full catalogue approval is made.
 
-`catalog_loader.generate_catalogue_week(targets)` adjusts one meal at a time,
+`catalog_loader.generate_catalogue_week(targets, meals_per_day=3)` adjusts one eating occasion at a time,
 retaining the other meals' changes, for at most three passes. It is a local search,
 not a guarantee of a global optimum or an exact target match. It reports whether
 each nutrient is within 10% of the requested daily targets. Targets are explicitly
@@ -76,7 +92,15 @@ are an optional override. See `TARGETS.md` for the equation, app policy and limi
 
 GET/POST `/api/weeklyDietPlan` saves/loads the week and its combined shopping list
 as a user-owned JSON snapshot in `weekly_diet_plans`. The diet page, today's diet
-card and shopping page use this same saved plan. Old daily-plan records are kept.
+card and shopping page use this same saved plan. The JSON snapshot includes
+`meals_per_day`, ordered `meal_slots`, and unique per-meal `slot_id` values.
+Both snacks contribute independently to totals and shopping quantities, even
+when they use the same recipe. Meal count does not change the daily targets.
+Changing the selector applies to the next generated plan. Missing meal count
+defaults to three for existing API clients; saved older plans are not rewritten.
+The weekly, compatibility diet, and combined generation routes accept an integer
+`meals_per_day` from 2 through 5; invalid values return 422 before generation.
+Old daily-plan records are kept.
 Diet generation makes no AI or USDA requests. Existing training generation still
 uses its original flow.
 

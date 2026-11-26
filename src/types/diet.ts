@@ -16,6 +16,7 @@ export type DietMeal = {
   catalogue_id: string;
   meal_name: string;
   meal_type: string;
+  slot_id?: string;
   ingredients: DietIngredient[];
   totals: Nutrition;
 };
@@ -28,6 +29,7 @@ export type DietDay = {
 };
 
 export type WeeklyDiet = {
+  meals_per_day?: number;
   plan_name: string;
   status: string;
   notice: string;

@@ -4,6 +4,7 @@ from nutrition import calculate_portion
 import math
 from itertools import product
 from copy import deepcopy
+from collections import Counter
 CATALOGUE_DIR = Path(__file__).resolve().parent / "catalogue"
 
 
@@ -127,6 +128,17 @@ def calculate_catalogue_meal(catalogue_id, portion_overrides=None):
     }
 
 def build_catalogue_day(breakfast_id, lunch_id, dinner_id, portion_overrides=None,):
+    selections = [
+        {"slot_id": category, "category": category, "catalogue_id": catalogue_id}
+        for category, catalogue_id in zip(
+            ("breakfast", "lunch", "dinner"),
+            (breakfast_id, lunch_id, dinner_id),
+        )
+    ]
+    return _build_selected_day(selections, portion_overrides)
+
+
+def _build_selected_day(selections, portion_overrides=None):
     meals = []
     totals = {
         "protein_g": 0,
@@ -135,32 +147,30 @@ def build_catalogue_day(breakfast_id, lunch_id, dinner_id, portion_overrides=Non
         "energy_kcal": 0,
     }
 
-    selections = {
-        "breakfast": breakfast_id,
-        "lunch": lunch_id,
-        "dinner": dinner_id,
-    }
-
     if portion_overrides is None:
         portion_overrides = {}
 
-    unknown_meal_types = set(portion_overrides) - set(selections)
+    slot_ids = {selection["slot_id"] for selection in selections}
+    unknown_meal_types = set(portion_overrides) - slot_ids
 
     if unknown_meal_types:
         raise ValueError(
             f"Unknown meal types: {sorted(unknown_meal_types)}"
         )
 
-    for meal_type, catalogue_id in selections.items():
+    for selection in selections:
+        slot_id = selection["slot_id"]
+        catalogue_id = selection["catalogue_id"]
         meal = calculate_catalogue_meal(
             catalogue_id,
-            portion_overrides=portion_overrides.get(meal_type),
+            portion_overrides=portion_overrides.get(slot_id),
         )
 
-        if meal["category"] != meal_type:
-            raise ValueError(f"{catalogue_id} is not a {meal_type} meal")
+        if meal["category"] != selection["category"]:
+            raise ValueError(f"{catalogue_id} is not a {selection['category']} meal")
 
-        meal["meal_type"] = meal_type
+        meal["slot_id"] = slot_id
+        meal["meal_type"] = selection["category"]
         meals.append(meal)
 
         for nutrient in totals:
@@ -286,31 +296,38 @@ def optimise_meal_portions(
     meal_type="lunch",
     portion_overrides=None,
 ):
-    base_day = build_catalogue_day(
-        breakfast_id, lunch_id, dinner_id, portion_overrides=portion_overrides,
+    selections = [
+        {"slot_id": category, "category": category, "catalogue_id": catalogue_id}
+        for category, catalogue_id in zip(
+            ("breakfast", "lunch", "dinner"),
+            (breakfast_id, lunch_id, dinner_id),
+        )
+    ]
+    return _optimise_slot_portions(
+        selections, targets, meal_type, portion_overrides,
     )
+
+
+def _optimise_slot_portions(selections, targets, slot_id, portion_overrides=None):
+    base_day = _build_selected_day(selections, portion_overrides)
 
     # Validate targets before searching.
     score_day(base_day, targets)
 
-    meal_ids = {
-        "breakfast": breakfast_id,
-        "lunch": lunch_id,
-        "dinner": dinner_id,
-    }
+    meal_ids = {selection["slot_id"]: selection["catalogue_id"] for selection in selections}
 
-    if meal_type not in meal_ids:
-        raise ValueError(f"Unknown meal type: {meal_type}")
+    if slot_id not in meal_ids:
+        raise ValueError(f"Unknown meal type: {slot_id}")
 
     _, templates = load_catalogue()
     template = next(
         meal for meal in templates
-        if meal["catalogue_id"] == meal_ids[meal_type]
+        if meal["catalogue_id"] == meal_ids[slot_id]
     )
 
     selected_meal = next(
         meal for meal in base_day["meals"]
-        if meal["meal_type"] == meal_type
+        if meal["slot_id"] == slot_id
     )
 
     foods = {
@@ -323,7 +340,7 @@ def optimise_meal_portions(
         nutrient: sum(
             meal["totals"][nutrient]
             for meal in base_day["meals"]
-            if meal["meal_type"] != meal_type
+            if meal["slot_id"] != slot_id
         )
         for nutrient in base_day["totals"]
     }
@@ -373,13 +390,54 @@ def validate_targets(targets):
     score_day({"totals": dict.fromkeys(nutrients, 0)}, targets)
 
 
-def generate_catalogue_week(targets):
-    """Build a prototype week from the three source-checked sample meals."""
+def get_meal_slots(meals_per_day):
+    """Return ordered eating occasions, counting snacks toward the total."""
+    layouts = {
+        2: ("lunch", "dinner"),
+        3: ("breakfast", "lunch", "dinner"),
+        4: ("breakfast", "lunch", "snack_1", "dinner"),
+        5: ("breakfast", "snack_1", "lunch", "snack_2", "dinner"),
+    }
+
+    if (
+        isinstance(meals_per_day, bool)
+        or not isinstance(meals_per_day, int)
+        or meals_per_day not in layouts
+    ):
+        raise ValueError("Choose between 2 and 5 meals per day")
+
+    return [
+        {
+            "slot_id": slot,
+            "category": "snack" if slot.startswith("snack_") else slot,
+        }
+        for slot in layouts[meals_per_day]
+    ]
+
+
+def get_sample_meal_combinations(meals_per_day=3):
+    # Explicit preview pool: these remain drafts with provisional portion limits.
+    pool = {
+        "breakfast": ("breakfast-021", "breakfast-035"),
+        "lunch": ("lunch-001", "lunch-031"),
+        "dinner": ("dinner-021", "dinner-022"),
+        "snack": ("snack-001", "snack-002"),
+    }
+    return list(product(*(pool[slot["category"]] for slot in get_meal_slots(meals_per_day))))
+
+
+def _optimise_catalogue_day(targets, meal_ids, meals_per_day):
     validate_targets(targets)
+    slots = get_meal_slots(meals_per_day)
+    if len(meal_ids) != len(slots):
+        raise ValueError("Provide one meal selection for each eating occasion")
+    selections = [
+        {**slot, "catalogue_id": catalogue_id}
+        for slot, catalogue_id in zip(slots, meal_ids)
+    ]
     nutrients = ("protein_g", "fat_g", "carbohydrates_g", "energy_kcal")
 
-    meal_ids = ("breakfast-021", "lunch-001", "dinner-021")
-    day = build_catalogue_day(*meal_ids)
+    day = _build_selected_day(selections)
     best_score = score_day(day, targets)
     overrides = {}
 
@@ -387,15 +445,13 @@ def generate_catalogue_week(targets):
     # This is a bounded local search, not a guarantee of an exact target match.
     for _ in range(3):
         previous_score = best_score
-        for meal_type in ("breakfast", "lunch", "dinner"):
-            portions = optimise_meal_portions(
-                *meal_ids, targets, meal_type=meal_type,
-                portion_overrides=overrides,
+        for slot in slots:
+            slot_id = slot["slot_id"]
+            portions = _optimise_slot_portions(
+                selections, targets, slot_id, portion_overrides=overrides,
             )
-            candidate_overrides = {**overrides, meal_type: portions}
-            candidate = build_catalogue_day(
-                *meal_ids, portion_overrides=candidate_overrides,
-            )
+            candidate_overrides = {**overrides, slot_id: portions}
+            candidate = _build_selected_day(selections, candidate_overrides)
             candidate_score = score_day(candidate, targets)
             if candidate_score < best_score:
                 overrides = candidate_overrides
@@ -408,25 +464,89 @@ def generate_catalogue_week(targets):
         abs(day["totals"][key] - targets[key]) / targets[key] <= 0.10
         for key in nutrients
     )
+    return day
+
+
+def _daily_menu_key(day):
+    # Swapping the order of two snacks does not create a different daily menu.
+    return tuple(sorted((meal["meal_type"], meal["catalogue_id"]) for meal in day["meals"]))
+
+
+def _select_varied_week(candidates):
+    if not candidates:
+        raise ValueError("No sample meal combinations are available")
+
+    suitable = [candidate for candidate in candidates if candidate["within_target_tolerance"]]
+    # Preserve target fit: when none fit, repeat the closest tested result.
+    eligible = suitable or [min(candidates, key=lambda candidate: candidate["score"])]
+    menus = {}
+    for candidate in sorted(eligible, key=lambda candidate: candidate["score"]):
+        menus.setdefault(_daily_menu_key(candidate["day"]), candidate)
+
+    menu_uses = Counter()
+    recipe_uses = Counter()
+    previous_ids = ()
     days = []
     for weekday in (
         "Monday", "Tuesday", "Wednesday", "Thursday",
         "Friday", "Saturday", "Sunday",
     ):
-        entry = deepcopy(day)
+        chosen = min(menus.values(), key=lambda candidate: (
+            menu_uses[_daily_menu_key(candidate["day"])],
+            sum(current == previous for current, previous in zip(candidate["meal_ids"], previous_ids)),
+            sum(recipe_uses[recipe_id] for recipe_id in candidate["meal_ids"]),
+            candidate["score"],
+            candidate["meal_ids"],
+        ))
+        entry = deepcopy(chosen["day"])
         entry["day_name"] = weekday
         days.append(entry)
+        menu_uses[_daily_menu_key(entry)] += 1
+        recipe_uses.update(chosen["meal_ids"])
+        previous_ids = chosen["meal_ids"]
+    return days
+
+
+def generate_catalogue_week(targets, meal_ids=None, meals_per_day=3):
+    """Build a varied draft week, preferring days within target tolerance."""
+    validate_targets(targets)
+    slots = get_meal_slots(meals_per_day)
+    if meal_ids is None:
+        candidates = rank_sample_meal_combinations(targets, meals_per_day)
+    else:
+        day = _optimise_catalogue_day(targets, meal_ids, meals_per_day)
+        candidates = [{
+            "meal_ids": tuple(meal_ids),
+            "day": day,
+            "score": score_day(day, targets),
+            "within_target_tolerance": day["within_target_tolerance"],
+        }]
+    nutrients = ("protein_g", "fat_g", "carbohydrates_g", "energy_kcal")
+    days = _select_varied_week(candidates)
+    menu_count = len({_daily_menu_key(day) for day in days})
+    variety_notice = (
+        f"{menu_count} different daily menus across the week. Some meals may repeat. "
+        if menu_count > 1 else "One daily menu repeats across the week because suitable choices are limited. "
+    )
+    if not any(candidate["within_target_tolerance"] for candidate in candidates):
+        variety_notice = (
+            "No tested combination meets every daily target within 10%. "
+            "The closest tested menu repeats across the week. "
+        )
 
     week = {
-        "schema_version": 1,
+        "schema_version": 2,
         "plan_name": "Weekly Meal Plan",
         "status": "draft",
         "plan_kind": "catalogue_sample_week",
         "notice": (
-            "Preview using the same three sample meals each day. "
+            f"Preview with {meals_per_day} eating occasions per day, including snacks. "
+            f"{variety_notice}"
             "Portion limits are provisional; dietary suitability and allergens "
             "have not been approved. Targets may not be met within these limits."
         ),
+        "meals_per_day": meals_per_day,
+        "meal_slots": slots,
         "targets": dict(targets),
         "days": days,
         "totals": {
@@ -436,6 +556,29 @@ def generate_catalogue_week(targets):
     }
     week["shopping_list"] = build_shopping_list(week)
     return week
+
+def rank_sample_meal_combinations(targets, meals_per_day=3):
+    validate_targets(targets)
+    candidates = []
+
+    for meal_ids in get_sample_meal_combinations(meals_per_day):
+        day = _optimise_catalogue_day(targets, meal_ids, meals_per_day)
+
+        candidates.append({
+            "meal_ids": meal_ids,
+            "day": day,
+            "score": score_day(day, targets),
+            "within_target_tolerance": day["within_target_tolerance"],
+        })
+
+    candidates.sort(
+        key=lambda candidate: (
+            not candidate["within_target_tolerance"],
+            candidate["score"],
+        )
+    )
+
+    return candidates
 
 if __name__ == "__main__":
     # Example targets for testing.

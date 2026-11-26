@@ -13,7 +13,7 @@ from nutrition import calculate_portion, extract_nutrition
 from usda import search_usda_foods, get_usda_food
 from diet_storage import get_latest_daily_plan
 from diet_storage import save_weekly_plan, get_latest_weekly_plan
-from catalog_loader import generate_catalogue_week, validate_targets
+from catalog_loader import generate_catalogue_week, get_meal_slots, validate_targets
 from nutrition_targets import calculate_nutrition_targets
  
 load_dotenv()
@@ -203,8 +203,10 @@ def create_weekly_diet_plan():
     if not isinstance(payload, dict):
         return jsonify({"error": "Provide valid diet settings"}), 400
     try:
+        meals_per_day = payload.get("meals_per_day", 3)
+        get_meal_slots(meals_per_day)
         calculation = resolve_diet_targets(payload)
-        week = generate_catalogue_week(calculation["targets"])
+        week = generate_catalogue_week(calculation["targets"], meals_per_day=meals_per_day)
         week["target_calculation"] = calculation
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
@@ -391,6 +393,7 @@ def generatePlan():
     if not isinstance(payload, dict):
         return jsonify({"error": "Provide valid diet settings"}), 400
     try:
+        get_meal_slots(payload.get("meals_per_day", 3))
         resolve_diet_targets(payload)
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
