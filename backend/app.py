@@ -19,6 +19,10 @@ from catalog_loader import (
     refresh_catalogue_meal, NoAlternativeMealError,
 )
 from nutrition_targets import calculate_nutrition_targets
+from shopping_storage import (
+    get_shopping_list, add_custom_item, set_in_basket, delete_custom_item,
+    ShoppingItemNotFound, ShoppingPlanChanged,
+)
  
 load_dotenv()
 
@@ -57,6 +61,31 @@ def login_required(f):
 def checkAuth():
     return jsonify({"authenticated": True}), 200
     
+
+
+@app.route("/api/dashboardProfile", methods=["GET"])
+@login_required
+def dashboard_profile():
+    con = get_db_connection()
+    try:
+        user = con.execute("SELECT name FROM users WHERE id = ?", (session["id"],)).fetchone()
+        if user is None:
+            return jsonify({"error": "User not found"}), 404
+        details = con.execute(
+            "SELECT weight, goal FROM user_details WHERE user_id = ? ORDER BY id DESC LIMIT 1",
+            (session["id"],),
+        ).fetchone()
+        weight = None
+        if details is not None:
+            try:
+                value = float(details["weight"])
+                if math.isfinite(value) and value > 0:
+                    weight = value
+            except (TypeError, ValueError):
+                pass
+        return jsonify({"name": user["name"], "weight": weight, "goal": details["goal"] if details else None}), 200
+    finally:
+        con.close()
 
 
 @app.route("/api/register", methods=["POST"])
@@ -247,6 +276,45 @@ def refresh_weekly_diet_meal():
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
     return jsonify({"id": new_id, "plan": refreshed}), 200
+
+
+@app.route("/api/shoppingList", methods=["GET"])
+@login_required
+def read_shopping_list():
+    return jsonify(get_shopping_list(session["id"])), 200
+
+
+@app.route("/api/shoppingList/items", methods=["POST"])
+@login_required
+def add_shopping_item():
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "Provide an ingredient name and optional amount."}), 400
+    try:
+        result = add_custom_item(session["id"], payload.get("name"), payload.get("quantity", ""))
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 422
+    return jsonify(result), 201
+
+
+@app.route("/api/shoppingList/items/<string:item_id>", methods=["PATCH", "DELETE"])
+@login_required
+def update_shopping_item(item_id):
+    try:
+        if request.method == "DELETE":
+            result = delete_custom_item(session["id"], item_id)
+        else:
+            payload = request.get_json(silent=True)
+            if not isinstance(payload, dict):
+                return jsonify({"error": "Provide the basket status for this ingredient."}), 400
+            result = set_in_basket(session["id"], item_id, payload.get("in_basket"), payload.get("plan_id"))
+    except ShoppingItemNotFound as error:
+        return jsonify({"error": str(error)}), 404
+    except ShoppingPlanChanged as error:
+        return jsonify({"error": str(error)}), 409
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 422
+    return jsonify(result), 200
 
 
 def resolve_diet_targets(payload):

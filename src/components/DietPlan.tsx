@@ -6,6 +6,9 @@ import type { AutomaticNutritionTargets, Nutrition, WeeklyDiet } from "../types/
 import NutritionSummary from "./NutritionSummary";
 import NutritionTargetFields from "./NutritionTargetFields";
 import MealCountField from "./MealCountField";
+import UiIcon from "./UiIcon";
+import PlanNutrition from "./PlanNutrition";
+import MealThumbnail from "./MealThumbnail";
 
 export default function DietPlan() {
   const navigate = useNavigate();
@@ -20,7 +23,9 @@ export default function DietPlan() {
   const [mealMessage, setMealMessage] = useState("");
   const busy = generating || refreshing !== null;
   const mutationInFlight = useRef(false);
-  const [selectedDay, setSelectedDay] = useState("Monday");
+  const todayName = new Intl.DateTimeFormat("en-GB", { weekday: "long" }).format(new Date());
+  const [selectedDay, setSelectedDay] = useState(todayName);
+  const [view, setView] = useState<"day" | "week" | "settings">("day");
   const [mealCountOverride, setMealCountOverride] = useState<number | null>(null);
   const mealsPerDay = mealCountOverride ?? diet?.meals_per_day ?? 3;
   const generation = useRef<AbortController | null>(null);
@@ -73,6 +78,7 @@ export default function DietPlan() {
       if (!controller.signal.aborted) {
         setDiet(data.plan);
         setPlanId(data.id);
+        setView("day");
       }
     } catch (err) {
       if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Could not create your plan");
@@ -114,95 +120,142 @@ export default function DietPlan() {
     }
   }
 
-  return (
-    <main className="min-h-screen bg-[#080808] px-4 py-8 text-slate-100">
-      <div className="mx-auto max-w-4xl">
-        <h1 className="mb-4 text-3xl font-bold text-[#c8ff00]">Weekly Meal Plan</h1>
-        {loading ? <p role="status">Loading your meal plan…</p> : <>
-          <form onSubmit={generate} className="mb-6 rounded-sm border border-[#2a2a2e] bg-[#111] p-5">
-            <MealCountField value={mealsPerDay} onChange={setMealCountOverride} disabled={busy} />
-            <h2 className="text-xl">Your daily nutrition targets</h2>
-            {!useManualTargets && <>
-              {targetsLoading ? <p role="status">Calculating from your saved body details…</p> : calculation ? <>
-                <NutritionSummary totals={calculation.targets} />
-                <p className="mt-3 text-sm text-slate-300">
-                  Based on {calculation.profile.age} years, {calculation.profile.weight} kg, {calculation.profile.height} cm,
-                  {" "}{calculation.profile.activity.replaceAll("_", " ")} and goal: {calculation.profile.goal.replaceAll("_", " ")}.
-                  Estimated maintenance: {calculation.maintenance_kcal.toFixed(0)} kcal/day.
-                  Goal adjustment: {calculation.goal_adjustment_percent > 0 ? "+" : ""}{calculation.goal_adjustment_percent}%.
-                </p>
-                <p className="text-sm text-slate-400">{calculation.notice}</p>
-              </> : <p role="alert" className="text-amber-300">{targetError}</p>}
-              <Link to="/UserForm" className="mb-4 inline-block !text-[#c8ff00]">Update body details or goal</Link>
-            </>}
-            <label className="mb-4 flex items-center gap-2">
-              <input type="checkbox" checked={useManualTargets} disabled={busy}
-                onChange={(event) => {
-                  setUseManualTargets(event.target.checked);
-                  if (event.target.checked && calculation) setTargets({ ...calculation.targets });
-                }} />
-              Override with my own targets
-            </label>
-            {useManualTargets && <NutritionTargetFields values={targets} onChange={setTargets} disabled={busy} />}
-            {diet && <button type="button" disabled={busy} className="mr-4 mb-3 underline"
-              onClick={() => { setTargets({ ...diet.targets }); setUseManualTargets(true); }}>Use saved plan targets manually</button>}
-            <button type="submit" disabled={busy || (!useManualTargets && (targetsLoading || !calculation))} className="rounded-sm bg-[#c8ff00] px-4 py-3 font-semibold text-black disabled:opacity-50">
-              {generating ? "Building your week…" : diet ? "Generate new week" : "Generate weekly plan"}
-            </button>
-            {generating && <p role="status" className="mt-3">Adjusting portions and combining your shopping list…</p>}
-          </form>
-          {error && <p role="alert" className="mb-4 text-red-300">{error}</p>}
-          {mealMessage && <p role="status" className="mb-4 text-[#c8ff00]">{mealMessage}</p>}
-          {!diet && <p>No weekly plan yet. Generate a week using your calculated daily targets.</p>}
-          {diet && day && <>
-            <p className="mb-4 text-sm text-slate-300">{diet.notice}</p>
-            <section className="mb-6 rounded-sm border border-[#2a2a2e] bg-[#111] p-5">
-              <h2 className="text-xl">Daily targets used for this plan</h2>
-              <p className="text-sm text-slate-300">{diet.meals_per_day ?? diet.days[0]?.meals.length ?? 3} meals per day, including snacks. Changing the selection applies when you generate a new week.</p>
-              <p className="text-sm text-slate-400">{diet.target_calculation?.mode === "automatic" ? "Calculated from body details and goal when this plan was created." : "Manually supplied targets."} Generate a new week to apply changed body details.</p>
-              <NutritionSummary totals={diet.targets} />
-              <h2 className="mt-4 text-xl">Weekly totals</h2>
-              <NutritionSummary totals={diet.totals} />
-              <Link to="/ShoppingList" className="mt-4 inline-block !text-[#c8ff00]">View weekly shopping list →</Link>
-            </section>
-            <div role="group" aria-label="Choose a day" className="mb-5 flex flex-wrap gap-2">
-              {diet.days.map((entry) => <button key={entry.day_name} type="button" disabled={busy} aria-pressed={day.day_name === entry.day_name}
-                onClick={() => setSelectedDay(entry.day_name)}
-                className={`rounded-sm border px-3 py-2 ${day.day_name === entry.day_name ? "border-[#c8ff00] bg-[#c8ff00] text-black" : "border-[#555] bg-[#111] text-white"}`}>
-                {entry.day_name}
-              </button>)}
-            </div>
-            <section className="mb-5" aria-label="Daily totals">
-              <h2 className="text-2xl">{day.day_name}</h2>
-              <NutritionSummary totals={day.totals} />
-              {!day.within_target_tolerance && <p className="mt-2 text-amber-300">At least one daily total is more than 10% from your target. These meals and portion limits may not fit your targets.</p>}
-              {day.variety_notice && <p className="mt-2 text-amber-300">{day.variety_notice}</p>}
-            </section>
-            {day.meals.map((meal) => <section key={meal.slot_id ?? meal.meal_type} className="mb-4 rounded-sm border border-[#2a2a2e] bg-[#111] p-5">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-                <p className="mb-0 text-sm uppercase text-[#c8ff00]">{(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}</p>
-                <button type="button" disabled={busy || planId === null}
+  const activeView = diet ? view : "settings";
+  const format = (value: number) => new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 }).format(value);
+  const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const isToday = day?.day_name === todayName;
+  const selectedDate = new Date();
+  selectedDate.setDate(selectedDate.getDate() - ((selectedDate.getDay() + 6) % 7) + Math.max(0, weekdays.indexOf(day?.day_name ?? selectedDay)));
+  const menuCount = diet ? new Set(diet.days.map(entry => entry.meals.map(meal => `${meal.meal_type}:${meal.catalogue_id}`).sort().join("|"))).size : 0;
+  const targetFields: [keyof Nutrition, string, string][] = [["energy_kcal", "Calories", "kcal"], ["protein_g", "Protein", "g"], ["carbohydrates_g", "Carbs", "g"], ["fat_g", "Fat", "g"]];
+
+  function moveDay(direction: number) {
+    if (!diet || busy) return;
+    const index = diet.days.findIndex(entry => entry.day_name === day?.day_name);
+    setSelectedDay(diet.days[(index + direction + diet.days.length) % diet.days.length].day_name);
+  }
+
+  return <main className="pt-diet-page">
+    <header className="pt-diet-header">
+      <div className="pt-diet-title"><UiIcon name="utensils" size={34} /><div><h1>Diet Plan</h1><p>Your personalised nutrition plan</p></div></div>
+      <div className="pt-diet-date">
+        {diet && activeView === "day" && <button type="button" className="pt-date-control pt-date-arrow" disabled={busy} aria-label="Previous day" onClick={() => moveDay(-1)}><UiIcon name="chevron" size={17} className="pt-chevron-left" /></button>}
+        <span className="pt-date-control"><UiIcon name="calendar" size={18} />{activeView === "day" && day
+          ? `${isToday ? "Today, " : ""}${new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" }).format(selectedDate)}`
+          : activeView === "week" ? "Your saved week" : "Plan preferences"}</span>
+        {diet && activeView === "day" && <button type="button" className="pt-date-control pt-date-arrow" disabled={busy} aria-label="Next day" onClick={() => moveDay(1)}><UiIcon name="chevron" size={17} /></button>}
+      </div>
+    </header>
+
+    <div className="pt-diet-tabs" role="group" aria-label="Diet plan views">
+      {(["day", "week", "settings"] as const).map(value => <button type="button" key={value} disabled={busy || (!diet && value !== "settings")}
+        aria-pressed={activeView === value} className={activeView === value ? "is-active" : ""}
+        onClick={() => setView(value)}>{value === "day" ? "Day" : value === "week" ? "Week" : "Plan settings"}</button>)}
+    </div>
+
+    {error && <p role="alert" className="pt-diet-message is-error">{error}</p>}
+    {mealMessage && <p role="status" className="pt-diet-message is-success">{mealMessage}</p>}
+    {loading ? <p role="status" className="pt-empty">Loading your meal plan…</p> : <>
+      {diet && day && activeView === "day" && <div className="pt-diet-layout">
+        <section className="pt-panel pt-diet-meals" aria-label={`${day.day_name} meals`}>
+          <div className="pt-panel-heading"><div className="pt-diet-meal-heading"><h2>{isToday ? "Today's meals" : `${day.day_name}'s meals`}</h2><span>{day.meals.length} meals</span></div>
+            <button type="button" className="pt-primary-button" disabled={busy} onClick={() => setView("settings")}><UiIcon name="edit" size={15} />Edit plan</button>
+          </div>
+          {!day.within_target_tolerance && <p className="pt-diet-warning">Some planned totals are more than 10% from your daily targets. Check the nutrition summary before using this day.</p>}
+          {day.variety_notice && <p className="pt-diet-warning">{day.variety_notice}</p>}
+          <div className="pt-meal-cards">
+            {day.meals.map((meal, index) => <article className="pt-diet-meal-card" key={meal.slot_id ?? meal.meal_type}>
+              <div className="pt-diet-meal-row">
+                <MealThumbnail catalogueId={meal.catalogue_id} />
+                <div className="pt-diet-meal-description">
+                  <p className="pt-diet-slot">Meal {index + 1} · {(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}</p>
+                  <h3>{meal.meal_name}</h3>
+                  <div className="pt-meal-macros" aria-label="Meal nutrition">
+                    <span><strong>{format(meal.totals.energy_kcal)}</strong> kcal</span>
+                    <span>P <strong>{format(meal.totals.protein_g)}</strong> g</span>
+                    <span>C <strong>{format(meal.totals.carbohydrates_g)}</strong> g</span>
+                    <span>F <strong>{format(meal.totals.fat_g)}</strong> g</span>
+                  </div>
+                </div>
+                <button type="button" className="pt-meal-refresh" disabled={busy || planId === null}
                   aria-label={`Refresh ${(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}`}
-                  onClick={() => void refreshMeal(meal.slot_id ?? meal.meal_type)}
-                  className="rounded-sm border border-[#c8ff00] px-3 py-2 text-sm text-[#c8ff00] disabled:opacity-50">
-                  {refreshing === (meal.slot_id ?? meal.meal_type) ? "Refreshing…" : "Refresh meal"}
+                  title="Choose a different meal not already on this day"
+                  onClick={() => void refreshMeal(meal.slot_id ?? meal.meal_type)}>
+                  <UiIcon name="refresh" size={16} /><span>{refreshing === (meal.slot_id ?? meal.meal_type) ? "Refreshing…" : "Refresh"}</span>
                 </button>
               </div>
-              <h3 className="text-xl">{meal.meal_name}</h3>
-              <NutritionSummary totals={meal.totals} />
-              <details className="mt-4" open>
-                <summary className="cursor-pointer text-[#c8ff00]">Ingredients and quantities</summary>
-                <ul className="m-0 mt-3 list-none divide-y divide-[#2a2a2e] p-0">
-                  {meal.ingredients.map((ingredient) => <li key={ingredient.food_key} className="flex justify-between gap-4 py-3">
-                    <span>{ingredient.name}<small className="ml-2 text-slate-400">({ingredient.measurement_state.replaceAll("_", " ")})</small></span>
-                    <span className="shrink-0">{ingredient.portion.portion_grams.toFixed(0)} g</span>
-                  </li>)}
-                </ul>
+              <details className="pt-meal-ingredients">
+                <summary>Ingredients and quantities</summary>
+                <ul>{meal.ingredients.map(ingredient => <li key={ingredient.food_key}>
+                  <span>{ingredient.name}<small>{ingredient.measurement_state.replaceAll("_", " ")}</small></span>
+                  <strong>{ingredient.portion.portion_grams.toFixed(0)} g</strong>
+                </li>)}</ul>
               </details>
-            </section>)}
-          </>}
+            </article>)}
+          </div>
+          <p className="pt-panel-footnote">Photos are placeholders. Use the saved ingredients and quantities for your meals.</p>
+        </section>
+
+        <aside className="pt-diet-aside" aria-label="Nutrition and plan tools">
+          <section className="pt-panel">
+            <div className="pt-panel-heading"><h2>Daily target</h2><span className="pt-calorie-total"><strong>{format(day.totals.energy_kcal)}</strong> / {format(diet.targets.energy_kcal)} kcal</span></div>
+            <PlanNutrition totals={day.totals} targets={diet.targets} />
+            <p className="pt-panel-footnote">Planned meals against your saved targets. Food intake is not logged here.</p>
+          </section>
+          <section className="pt-panel">
+            <div className="pt-panel-heading"><h2>Your plan tools</h2></div>
+            <Link to="/ShoppingList" className="pt-diet-action"><UiIcon name="bag" /><span>Shopping list<small>{diet.shopping_list.length} ingredients for the week</small></span><UiIcon name="chevron" /></Link>
+            <button type="button" className="pt-diet-action" disabled={busy} onClick={() => setView("settings")}><UiIcon name="settings" /><span>Meal count &amp; targets<small>Adjust your next generated week</small></span><UiIcon name="chevron" /></button>
+            <button type="button" className="pt-diet-action" disabled={busy} onClick={() => setView("week")}><UiIcon name="calendar" /><span>View the full week</span><UiIcon name="chevron" /></button>
+            <Link to="/UserForm" className="pt-diet-action"><UiIcon name="user" /><span>Body details &amp; goal</span><UiIcon name="chevron" /></Link>
+          </section>
+          <section className="pt-panel">
+            <div className="pt-panel-heading"><h2>Plan overview</h2></div>
+            <dl className="pt-diet-overview">
+              <div><dt>Meals per day</dt><dd>{diet.meals_per_day ?? day.meals.length}<small>including snacks</small></dd></div>
+              <div><dt>Daily menus</dt><dd>{menuCount}<small>across {diet.days.length} days</small></dd></div>
+            </dl>
+            <p className="pt-panel-footnote">Targets: {diet.target_calculation?.mode === "automatic" ? "calculated from your saved body details" : "manually supplied for this plan"}.</p>
+            <details className="pt-diet-plan-note"><summary>Weekly nutrition totals</summary><div className="pt-weekly-totals"><NutritionSummary totals={diet.totals} /></div></details>
+          </section>
+        </aside>
+      </div>}
+
+      {diet && activeView === "week" && <section className="pt-panel">
+        <div className="pt-panel-heading"><h2>Your week</h2><span className="pt-count-badge">{menuCount} daily menus · {diet.meals_per_day ?? diet.days[0]?.meals.length ?? 3} meals per day</span></div>
+        <div className="pt-diet-week-grid">{diet.days.map(entry => <button type="button" className="pt-diet-day-card" key={entry.day_name} disabled={busy}
+          aria-label={`View ${entry.day_name} meals`} onClick={() => { setSelectedDay(entry.day_name); setView("day"); }}>
+          <header><h3>{entry.day_name}{entry.day_name === todayName ? " · Today" : ""}</h3><UiIcon name="chevron" size={18} /></header>
+          <ul>{entry.meals.map(meal => <li key={meal.slot_id ?? meal.meal_type}>{meal.meal_name}</li>)}</ul>
+          <footer><span><strong>{format(entry.totals.energy_kcal)}</strong> kcal</span><span><strong>{format(entry.totals.protein_g)}</strong> g protein</span><span>{entry.within_target_tolerance ? "Within target range" : "Review target fit"}</span></footer>
+        </button>)}</div>
+      </section>}
+
+      {activeView === "settings" && <form onSubmit={generate} className="pt-panel pt-diet-settings">
+        <div className="pt-panel-heading"><h2>{diet ? "Plan settings" : "Create your meal plan"}</h2><UiIcon name="settings" size={22} /></div>
+        <p className="pt-settings-help">Choose how many meals and snacks you want each day. Changes apply when you generate a new week.</p>
+        <MealCountField value={mealsPerDay} onChange={setMealCountOverride} disabled={busy} />
+        <h3>Your daily nutrition targets</h3>
+        {!useManualTargets && <>
+          {targetsLoading ? <p role="status" className="pt-settings-help">Calculating from your saved body details…</p> : calculation ? <>
+            <div className="pt-settings-targets">{targetFields.map(([key, label, unit]) => <div key={key}><span>{label} ({unit})</span><strong>{format(calculation.targets[key])}</strong></div>)}</div>
+            <p className="pt-settings-calculation">Based on your saved goal: {calculation.profile.goal.replaceAll("_", " ")}. Estimated maintenance: {format(calculation.maintenance_kcal)} kcal/day.</p>
+            <details className="pt-diet-plan-note"><summary>How these targets were calculated</summary><p>Age {calculation.profile.age}, weight {calculation.profile.weight} kg, height {calculation.profile.height} cm, activity {calculation.profile.activity.replaceAll("_", " ")}. Goal adjustment {calculation.goal_adjustment_percent > 0 ? "+" : ""}{calculation.goal_adjustment_percent}%. {calculation.notice}</p></details>
+          </> : <p role="alert" className="pt-diet-warning">{targetError}</p>}
+          <Link to="/UserForm" className="pt-panel-link">Update body details or goal<UiIcon name="arrow" size={16} /></Link>
         </>}
-      </div>
-    </main>
-  );
+        <label className="pt-settings-check"><input type="checkbox" checked={useManualTargets} disabled={busy}
+          onChange={event => { setUseManualTargets(event.target.checked); if (event.target.checked && calculation) setTargets({ ...calculation.targets }); }} />Override with my own targets</label>
+        {useManualTargets && <NutritionTargetFields values={targets} onChange={setTargets} disabled={busy} />}
+        <div className="pt-settings-buttons">
+          <button type="submit" className="pt-primary-button" disabled={busy || (!useManualTargets && (targetsLoading || !calculation))}><UiIcon name="refresh" size={16} />{generating ? "Building your week…" : diet ? "Generate new week" : "Generate weekly plan"}</button>
+          {diet && <button type="button" disabled={busy} className="pt-settings-secondary" onClick={() => { setTargets({ ...diet.targets }); setUseManualTargets(true); }}>Use saved plan targets</button>}
+        </div>
+        {generating && <p role="status" className="pt-settings-calculation">Comparing meal combinations, adjusting portions and combining your shopping list…</p>}
+        <p className="pt-panel-footnote">Preview plans do not yet support dietary restrictions or allergen exclusions.</p>
+      </form>}
+
+      {diet && <details className="pt-diet-plan-note"><summary>About this saved plan</summary><p>{diet.notice}</p></details>}
+    </>}
+  </main>;
 }

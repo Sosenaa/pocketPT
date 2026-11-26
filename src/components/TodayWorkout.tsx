@@ -1,6 +1,7 @@
 import { Fragment, useState, useEffect } from "react";
 import { API_BASE_URL } from "../api";
 import { useNavigate } from "react-router-dom";
+import UiIcon from "./UiIcon";
 
 type Exercise = {
   exercise_id: number;
@@ -26,10 +27,11 @@ type LatestLogs = {
 type todayWorkoutProps = {
   workout: Workout | undefined;
 
-  setWorkoutSelection: React.Dispatch<React.SetStateAction<number>>;
+  onNextWorkout: () => void;
+  dayLabel?: string;
 };
 
-const TodayWorkout = ({ workout, setWorkoutSelection }: todayWorkoutProps) => {
+const TodayWorkout = ({ workout, onNextWorkout, dayLabel = "Today's workout" }: todayWorkoutProps) => {
   const navigate = useNavigate();
   const [cardIndex, setCardIndex] = useState<number | null>(null);
   const [latestLogs, setLatestLogs] = useState<Record<number, LatestLogs>>({});
@@ -127,14 +129,14 @@ const TodayWorkout = ({ workout, setWorkoutSelection }: todayWorkoutProps) => {
   };
 
   return (
-    <div className="bg-[#080808] sm:px-4 sm:py-10 ">
-      <div className="mx-auto max-w-4xl">
-        <div className="rounded-sm border-2 border-[#2a2a2e] bg-[#111] sm:p-2 shadow-xl pt-2">
-          <div className="flex border-b-2 border-[#2a2a2a] bg-[#111] px-4 py-1 items-center justify-between">
+    <div className="pt-workout-content">
+      <div>
+        <div>
+          <div className="pt-workout-sheet-header">
             <div>
               <div className="text-[#c8ff00]">
                 <h2 className="text-xl font-semibold text-left">
-                  Today's workout
+                  {dayLabel}
                 </h2>
               </div>
               <p className="text-sm text-slate-200">
@@ -143,11 +145,7 @@ const TodayWorkout = ({ workout, setWorkoutSelection }: todayWorkoutProps) => {
               </p>
             </div>
 
-            <div className="w-fit text-right rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-medium text-[#080808]">
-              <button onClick={() => setWorkoutSelection((prev) => prev + 1)}>
-                Next workout
-              </button>
-            </div>
+            <button type="button" className="pt-small-action" onClick={onNextWorkout}>Next day<UiIcon name="chevron" size={16} /></button>
           </div>
 
           <table className="min-w-full">
@@ -196,13 +194,13 @@ const TodayWorkout = ({ workout, setWorkoutSelection }: todayWorkoutProps) => {
                         >
                           <div className="flex flex-col ">
                             <h5 className="!text-lg !text-slate-300 mb-1 ">
-                              Last week weight
+                              Last logged weight
                             </h5>
                             <p className="text-lg text-slate-400 mb-1">
                               {latestLogs[exercise.exercise_id]?.weight ?? 0}kg
                             </p>
                             <h5 className="mt-2 !text-lg !text-slate-300 mb-1 font-light">
-                              Last week reps
+                              Last logged reps
                             </h5>
                             <p className="text-lg text-slate-400 mb-1">
                               {latestLogs[exercise.exercise_id]?.reps ?? 0}

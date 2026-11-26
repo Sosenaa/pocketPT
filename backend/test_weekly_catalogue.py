@@ -156,7 +156,15 @@ class WeeklyCatalogueTests(unittest.TestCase):
         import database
         cls.connection_patch = patch.object(database, "get_db_connection", side_effect=cls.connection)
         cls.connection_patch.start()
+        database.create_tables()
         import app as app_module
+        # Patch imported connection aliases too, so test suites can run in any order.
+        cls.imported_connection_patches = [
+            patch("app.get_db_connection", side_effect=cls.connection),
+            patch("diet_storage.get_db_connection", side_effect=cls.connection),
+        ]
+        for connection_patch in cls.imported_connection_patches:
+            connection_patch.start()
         cls.module = app_module
         cls.app = app_module.app
         cls.app.config.update(TESTING=True, SECRET_KEY="offline-test-only")
@@ -165,6 +173,8 @@ class WeeklyCatalogueTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.app.logger.disabled = False
+        for connection_patch in reversed(cls.imported_connection_patches):
+            connection_patch.stop()
         cls.connection_patch.stop()
         cls.directory.cleanup()
 
@@ -179,6 +189,37 @@ class WeeklyCatalogueTests(unittest.TestCase):
         with client.session_transaction() as session:
             session["id"] = user_id
         return client
+
+    def test_dashboard_profile_returns_only_current_users_latest_details(self):
+        con = self.connection()
+        try:
+            with con:
+                for user_id, name in ((90, "Member A"), (91, "Member B")):
+                    con.execute("INSERT INTO users (id, username, name, lastname, email, password) VALUES (?, ?, ?, ?, ?, ?)",
+                                (user_id, f"dashboard-{user_id}", name, "Test", f"dashboard-{user_id}@example.invalid", "test-only"))
+                for user_id, weight, goal in ((90, 89, "lose_weight"), (91, 101, "gain_muscle"), (90, 87.6, "maintain_weight")):
+                    con.execute("""INSERT INTO user_details
+                        (user_id, age, weight, height, gender, goal, trainingEnvironment, activity)
+                        VALUES (?, 30, ?, 180, 'male', ?, 'full_gym', 'low_activity')""", (user_id, weight, goal))
+        finally:
+            con.close()
+        response = self.signed_in_client(90).get("/api/dashboardProfile")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json(), {"name": "Member A", "weight": 87.6, "goal": "maintain_weight"})
+
+    def test_dashboard_profile_requires_auth_and_handles_missing_details(self):
+        con = self.connection()
+        try:
+            with con:
+                con.execute("INSERT INTO users (id, username, name, lastname, email, password) VALUES (92, ?, ?, ?, ?, ?)",
+                            ("dashboard-empty", "New member", "Test", "dashboard-empty@example.invalid", "test-only"))
+        finally:
+            con.close()
+        self.assertEqual(self.app.test_client().get("/api/dashboardProfile").status_code, 401)
+        response = self.signed_in_client(92).get("/api/dashboardProfile")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json(), {"name": "New member", "weight": None, "goal": None})
+        self.assertEqual(self.signed_in_client(93).get("/api/dashboardProfile").status_code, 404)
 
     def saved_refresh_fixture(self, user_id, meals_per_day=3, meal_ids=None, legacy=False):
         from diet_storage import save_weekly_plan

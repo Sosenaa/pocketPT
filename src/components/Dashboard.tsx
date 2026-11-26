@@ -1,171 +1,158 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import TodayWorkout from "./TodayWorkout";
-import TodayDiet from "./TodayDiet";
-import { API_BASE_URL } from "../api";
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import UiIcon from "./UiIcon";
+import PlanNutrition from "./PlanNutrition";
+import { useDashboardData } from "../hooks/useDashboardData";
+import { useWeeklyDiet } from "../hooks/useWeeklyDiet";
 
-type Exercise = {
-  exercise_id: number;
-  name: string;
-  sets: string;
-  reps: string;
+const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const goals: Record<string, string> = {
+  lose_weight: "Lose weight", maintain_weight: "Maintain weight", gain_muscle: "Build muscle",
+  increase_strength: "Build strength", improve_endurance: "Improve endurance",
 };
+const number = (value: number) => new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 }).format(value);
 
-type Workout = {
-  id: number;
-  day_name: string;
-  focus: string;
-  exercise_duration: string;
-  exercises: Exercise[];
-};
-
-type TrainingPlanData = {
-  plan_name: string;
-  workouts: Workout[];
-};
-
-const Dashboard = () => {
-  const navigate = useNavigate();
-  const [plan, setPlan] = useState<TrainingPlanData | null>(null);
-  const [workoutSelection, setWorkoutSelection] = useState(0);
-  const [workoutsThisMonth, setWorkoutsThisMonth] = useState("");
-  const [weeklyVolume, setWeeklyVolume] = useState("");
-
+export default function Dashboard() {
+  const data = useDashboardData();
+  const { diet, loading: dietLoading, error: dietError } = useWeeklyDiet();
+  const today = new Date();
+  const todayName = new Intl.DateTimeFormat("en-GB", { weekday: "long" }).format(today);
+  const [selectedDay, setSelectedDay] = useState(todayName);
+  const [workoutOpen, setWorkoutOpen] = useState(false);
+  const workoutSection = useRef<HTMLElement>(null);
   useEffect(() => {
-    /* Fetching training plan from database*/
-    fetch(`${API_BASE_URL}/api/getTrainingPlan`, {
-      credentials: "include",
-    })
-      .then((res) => {
-        if (res.status === 401) {
-          navigate("/Login");
-          return;
-        }
-        if (res.status === 404) {
-          navigate("/UserForm");
-          alert("Complete the form to create training plan");
-        }
-        return res.json();
-      })
-      .then((data) => {
-        setPlan(data);
-      })
-      .catch(console.error);
-  }, [navigate]);
+    if (workoutOpen) workoutSection.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start",
+    });
+  }, [workoutOpen]);
+  const workout = data.training?.workouts.find(entry => entry.day_name === selectedDay);
+  const day = diet?.days.find(entry => entry.day_name === selectedDay);
+  const hasExercises = Boolean(workout?.exercises.length);
+  const isToday = selectedDay === todayName;
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  const goalLabel = data.profile?.goal ? goals[data.profile.goal] ?? data.profile.goal.replaceAll("_", " ") : null;
 
-  /* Keep useEffect fetch separate for now. Later refactor into single function */
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const response = await fetch(
-          `${API_BASE_URL}/api/getCompletedThisMonth`,
-          {
-            credentials: "include",
-            method: "POST",
-          },
-        );
-        if (response.status === 401) {
-          navigate("/Login");
-          return;
-        }
-        if (!response.ok) {
-          throw new Error("Failed to fetch This Months completed workouts");
-        }
-        const data = await response.json();
-        setWorkoutsThisMonth(data.result);
+  function selectDay(value: string) {
+    setSelectedDay(value);
+    setWorkoutOpen(false);
+  }
 
-        console.log(data.result);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-    fetchStats();
-  }, [navigate]);
-
-  const weekday = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
-  const dayIndex = new Date();
-  const day = weekday[(dayIndex.getDay() + workoutSelection) % weekday.length];
-
-  const todayWorkout: Workout | undefined = plan?.workouts.find(
-    (w) => w.day_name === day,
-  );
-
-  useState(() => {
-    const fetchWeeklyVolume = async () => {
-      try {
-        const response = await fetch(`${API_BASE_URL}/api/getWeeklyVolume`, {
-          credentials: "include",
-          method: "GET",
-        });
-        if (response.status === 401) {
-          navigate("/Login");
-          return;
-        }
-        if (!response.ok) {
-          throw new Error("Failed to fetch Weekly volume");
-        }
-        const data = await response.json();
-        console.log(data.result);
-        setWeeklyVolume(data.result);
-      } catch (err) {
-        console.log(err);
-      }
-    };
-    fetchWeeklyVolume();
-  });
-
-  console.log(`This is workout selection ${workoutSelection}`);
-  return (
-    <div>
-      {/* Nav */}
-      {/* already exists */}
-
-      {/* Today's / Next Workout */}
-      {/* Fetch lates workout -> today's workout */}
-      {/* TodayWorkout - potentially create new button in nav Today Workout + today Plan and keep them separate */}
-      <TodayWorkout
-        workout={todayWorkout}
-        setWorkoutSelection={setWorkoutSelection}
-      />
-
-      <TodayDiet />
-
-      {/* Progression tracking */}
-      <div className="min-h-screen bg-[#080808] sm:px-4 sm:py-10 ">
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-4 gap-4 mx-auto max-w-4xl text-slate-200">
-          <div className="rounded-sm border-2 border-[#2a2a2e] bg-[#111] sm:p-6 shadow-xl pt-6 ">
-            <div className="mb-8 text-center">
-              <p>Workouts this month</p>
-              <h1>{workoutsThisMonth}</h1>
-            </div>
-          </div>
-
-          <div className="rounded-sm border-2 border-[#2a2a2e] bg-[#111] sm:p-6 shadow-xl pt-6">
-            <div className="mb-8 text-center">
-              <p>Weekly Volume (Reps)</p>
-              <h2>{weeklyVolume}</h2>
-            </div>
-          </div>
-        </div>
+  return <main className="pt-dashboard">
+    <header className="pt-dashboard-heading">
+      <div>
+        <p className="pt-eyebrow">YOUR DAILY OVERVIEW</p>
+        <h1>Welcome back{data.profile?.name ? <>, <span>{data.profile.name}</span></> : ""}.</h1>
+        <p className="pt-subtitle">Stay consistent. Reach your goal.</p>
       </div>
-      {/* User can input after each workout */}
+      <div className="pt-heading-meta">
+        <span className="pt-date"><UiIcon name="calendar" size={19} /><time dateTime={`${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`}>
+          {new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" }).format(today)}
+        </time></span>
+        <Link to="/UserForm" className="pt-goal"><UiIcon name="target" size={21} />{goalLabel ? `Goal: ${goalLabel}` : "Set your goal"}</Link>
+      </div>
+    </header>
 
-      {/* Workout history */}
-      {/* previous sessions */}
+    {data.errors.length > 0 && <p className="pt-dashboard-notice" role="alert">Could not load your {data.errors.join(", ")}. Refresh the page to try again.</p>}
 
-      {/*  */}
+    <section className="pt-stat-grid" aria-label="Your overview" aria-busy={data.loading}>
+      <article className="pt-stat-card">
+        <UiIcon name="scale" size={26} />
+        <div><h2>Current weight</h2>
+          <p className="pt-stat-value">{data.profile?.weight != null ? <>{data.profile.weight.toFixed(1)}<span>kg</span></> : "—"}</p>
+          <Link to="/UserForm" className="pt-stat-note">{data.loading ? "Loading details…" : data.profile?.weight != null ? "From your saved body details" : "Add your body details"}</Link>
+        </div>
+      </article>
+      <article className="pt-stat-card">
+        <UiIcon name="dumbbell" size={27} />
+        <div><h2>Workouts completed</h2><p className="pt-stat-value">{data.workoutsCompleted != null ? number(data.workoutsCompleted) : "—"}<span>sessions</span></p>
+          <p className="pt-stat-note">{data.loading ? "Loading training…" : "This month"}</p>
+        </div>
+      </article>
+      <article className="pt-stat-card">
+        <UiIcon name="chart" size={26} />
+        <div><h2>Weekly training volume</h2><p className="pt-stat-value">{data.weeklyVolume != null ? number(data.weeklyVolume) : "—"}<span>reps</span></p>
+          <p className="pt-stat-note">{data.loading ? "Loading activity…" : "Reps in completed workout plans"}</p>
+        </div>
+      </article>
+    </section>
 
-      {}
+    <div className="pt-dashboard-grid">
+      <section className="pt-panel pt-today-panel">
+        <div className="pt-panel-heading"><h2>{isToday ? "Today's plan" : `${selectedDay}'s plan`}</h2><span className="pt-panel-caption">A little progress, every day.</span></div>
+        {data.loading ? <p className="pt-empty" role="status">Loading your workout…</p> : data.training ?
+          <button type="button" className="pt-plan-action" disabled={!hasExercises} onClick={() => setWorkoutOpen(open => !open)}
+            aria-expanded={workoutOpen} aria-controls="pt-dashboard-workout">
+            <span className="pt-action-icon"><UiIcon name={hasExercises ? "dumbbell" : "rest"} size={30} /></span>
+            <span className="pt-plan-description"><strong>{hasExercises ? "Workout" : "Rest day"}</strong>
+              <span>{hasExercises ? `${workout?.focus} · ${workout?.exercise_duration}` : "No exercises scheduled."}</span></span>
+            {hasExercises && <span className="pt-play"><UiIcon name={workoutOpen ? "close" : "play"} size={17} /></span>}
+          </button>
+          : <Link to="/UserForm" className="pt-plan-action"><span className="pt-action-icon"><UiIcon name="dumbbell" size={30} /></span>
+            <span className="pt-plan-description"><strong>Create a training plan</strong><span>Build a week around your goal.</span></span><UiIcon name="chevron" size={19} /></Link>}
+        <Link to="/DietPlan" className="pt-plan-action">
+          <span className="pt-action-icon"><UiIcon name="utensils" size={28} /></span>
+          <span className="pt-plan-description"><strong>{day ? "Diet" : "Create a meal plan"}</strong>
+            <span>{day ? `${number(day.totals.energy_kcal)} kcal · ${number(day.totals.protein_g)} g protein · ${day.meals.length} meals` : dietLoading ? "Loading your meals…" : "Plan meals around your daily targets."}</span></span>
+          <UiIcon name="chevron" size={19} />
+        </Link>
+        <Link to="/Plan" className="pt-panel-link">View training plan<UiIcon name="arrow" size={17} /></Link>
+      </section>
+
+      <section className="pt-panel pt-nutrition-panel" aria-label="Planned nutrition">
+        <div className="pt-panel-heading"><h2>Planned nutrition</h2>
+          {day && diet && <span className="pt-calorie-total"><strong>{number(day.totals.energy_kcal)}</strong> / {number(diet.targets.energy_kcal)} kcal</span>}
+        </div>
+        {dietError ? <p className="pt-empty" role="alert">{dietError}</p> : dietLoading ? <p className="pt-empty" role="status">Loading your meal plan…</p> : day && diet ? <>
+          <PlanNutrition totals={day.totals} targets={diet.targets} />
+          <p className="pt-panel-footnote">From your saved meal plan. This shows planned food, not logged intake.</p>
+          {!day.within_target_tolerance && <p className="pt-dashboard-notice">Some planned totals are more than 10% from your targets. <Link to="/DietPlan">Review your plan.</Link></p>}
+        </> : <div className="pt-empty"><UiIcon name="utensils" size={30} /><h3>Your nutrition starts with a plan.</h3><p>Generate a meal plan to see your daily calories and macros here.</p><Link to="/DietPlan" className="pt-primary-button">Create meal plan<UiIcon name="arrow" size={17} /></Link></div>}
+      </section>
+
+      <section className="pt-panel pt-week-panel">
+        <div className="pt-panel-heading"><h2>This week</h2><span className="pt-panel-caption">Training schedule</span></div>
+        <div className="pt-week-days" role="group" aria-label="Choose a day to view">
+          {weekdays.map((name, index) => {
+            const date = new Date(monday);
+            date.setDate(monday.getDate() + index);
+            const planned = data.training?.workouts.find(entry => entry.day_name === name);
+            return <button key={name} type="button" className={`pt-week-day${selectedDay === name ? " is-selected" : ""}`}
+              aria-label={`${name}, ${date.getDate()} ${new Intl.DateTimeFormat("en-GB", { month: "long" }).format(date)}${name === todayName ? ", today" : ""}`}
+              aria-pressed={selectedDay === name} onClick={() => selectDay(name)}>
+              <span>{name.slice(0, 3)}</span><strong>{date.getDate()}</strong>
+              <UiIcon name={!data.training ? "calendar" : planned?.exercises.length ? "dumbbell" : "rest"} size={19} />
+              <span className={`pt-today-dot${name === todayName ? " is-today" : ""}`} />
+            </button>;
+          })}
+        </div>
+        <div className="pt-week-summary"><span><UiIcon name={hasExercises ? "dumbbell" : "calendar"} size={17} />{selectedDay}</span>
+          <strong>{data.loading ? "Loading…" : hasExercises ? workout?.focus : data.training ? "Rest day" : "No training plan yet"}</strong>
+        </div>
+        <p className="pt-panel-footnote">Select a day to see its workout and planned meals.</p>
+      </section>
+
+      <section className="pt-panel pt-meals-panel">
+        <div className="pt-panel-heading"><h2>{isToday ? "Today's meals" : `${selectedDay}'s meals`}</h2>
+          {day && <span className="pt-count-badge">{day.meals.length} meals</span>}
+        </div>
+        {dietLoading ? <p className="pt-empty" role="status">Loading your meals…</p> : day ? <>
+          <ul className="pt-meal-list">{day.meals.map(meal => <li key={meal.slot_id ?? meal.meal_type}>
+            <span className="pt-meal-dot" /><div><span className="pt-meal-category">{(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}</span><strong>{meal.meal_name}</strong></div>
+            <span className="pt-meal-calories">{number(meal.totals.energy_kcal)}<small>kcal</small></span>
+          </li>)}</ul>
+          <Link to="/DietPlan" className="pt-panel-link">View meals and ingredients<UiIcon name="arrow" size={17} /></Link>
+        </> : <div className="pt-empty"><p>{dietError ? "Your meals couldn't be loaded." : "No meals planned for this day yet."}</p><Link to="/DietPlan" className="pt-panel-link">Open meal planner<UiIcon name="arrow" size={17} /></Link></div>}
+      </section>
     </div>
-  );
-};
 
-export default Dashboard;
+    <section id="pt-dashboard-workout" ref={workoutSection} hidden={!workoutOpen || !hasExercises} className="pt-panel pt-workout-detail" aria-label={`${selectedDay} workout logging`}>
+      {workoutOpen && hasExercises && <>
+      <div className="pt-panel-heading"><span className="pt-eyebrow">{selectedDay.toUpperCase()} · WORKOUT LOG</span><button type="button" className="pt-small-action" onClick={() => setWorkoutOpen(false)}>Close<UiIcon name="close" size={16} /></button></div>
+      <TodayWorkout key={workout?.id ?? selectedDay} workout={workout} onNextWorkout={() => { setSelectedDay(weekdays[(weekdays.indexOf(selectedDay) + 1) % 7]); }} dayLabel={`${selectedDay}'s workout`} />
+      </>}
+    </section>
+    <footer className="pt-dashboard-footer"><span>Small steps. Stronger every day.</span><Link to="/UserForm">Update your plan<UiIcon name="arrow" size={15} /></Link></footer>
+  </main>;
+}

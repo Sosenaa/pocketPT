@@ -1,155 +1,66 @@
-import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { API_BASE_URL } from "../api";
+import UiIcon from "./UiIcon";
+import type { UiIconName } from "./UiIcon";
 
-const Nav = () => {
+const links: { to: string; label: string; icon: UiIconName; aliases?: string[] }[] = [
+  { to: "/Dashboard", label: "Dashboard", icon: "home" },
+  { to: "/Plan", label: "Training", icon: "dumbbell", aliases: ["/trainingplan"] },
+  { to: "/DietPlan", label: "Diet", icon: "utensils" },
+  { to: "/ShoppingList", label: "Shopping", icon: "bag" },
+  { to: "/UserForm", label: "Create plan", icon: "calendar" },
+];
+
+export default function Nav() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [loginButton, setLoginButton] = useState("Login");
+  const [authenticated, setAuthenticated] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/api/checkAuth`, { credentials: "include", signal: controller.signal })
+      .then(response => { if (!controller.signal.aborted) setAuthenticated(response.ok); })
+      .catch(() => { if (!controller.signal.aborted) setAuthenticated(false); });
+    return () => controller.abort();
+  }, [pathname]);
 
-  useState(() => {
-    const CheckAuth = async () => {
-      const response = await fetch(`${API_BASE_URL}/api/checkAuth`, {
-        credentials: "include",
-        method: "GET",
-      });
-      if (response.status === 200) {
-        setLoginButton("Logout");
-        console.log(response.status);
-      }
-    };
-    CheckAuth();
-  });
+  async function handleLogOut() {
+    const response = await fetch(`${API_BASE_URL}/api/logout`, { method: "POST", credentials: "include" });
+    if (response.ok) {
+      setAuthenticated(false);
+      setMenuOpen(false);
+      navigate("/Login");
+    }
+  }
 
-  const handleLogOut = async () => {
-    await fetch(`${API_BASE_URL}/api/logout`, {
-      method: "POST",
-      credentials: "include",
-    });
-    navigate("/Login");
-    setLoginButton("Login");
-  };
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
-
-  return (
-    <nav className="relative flex items-center border-b bg-[#080808] py-2">
-      <div className="flex w-full items-center justify-between  px-4 my-2 ">
-        <div className="">
-          <a href="/" id="title">
-            <h1 className="m-0 text-xl sm:text-2xl">POCKET PT</h1>
-          </a>
-        </div>
-
-        <div>
-          <button
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="mx-4 p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00] text-slate-400 lg:hidden"
-          >
-            |||
-          </button>
-
-          <ul className="hidden lg:flex m-0 p-0 ">
-            <li className="mx-4 p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00] text-slate-400 focus:ring-2 focus:ring-[#c8ff00]">
-              <Link to={"/Plan"} className="!no-underline !text-inherit">
-                PLAN
-              </Link>
-            </li>
-            <li className="mx-4 p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00] text-slate-400">
-              <Link to={"/Dashboard"} className="!no-underline !text-inherit">
-                DASHBOARD
-              </Link>
-            </li>
-            <li className="mx-4 p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00] text-slate-400">
-              <Link to={"/UserForm"} className="!no-underline !text-inherit">
-                CREATE PLAN
-              </Link>
-            </li>
-            <li className="mx-4 p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00] text-slate-400">
-              <Link to={"/DietPlan"} className="!no-underline !text-inherit">
-                Diet Plan
-              </Link>
-            </li>
-            <a>
-              <li className="mx-4 p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00] text-slate-400">
-                <button onClick={handleLogOut}>{loginButton}</button>
-              </li>
-            </a>
-            <li className="mx-4 p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00] text-slate-400">
-              <Link to={"/ShoppingList"} className="!no-underline !text-inherit">
-                Shopping List
-              </Link>
-            </li>
-          </ul>
-        </div>
+  return <header className="pt-topbar">
+    <nav className="pt-nav" aria-label="Main navigation">
+      <Link to={authenticated ? "/Dashboard" : "/Login"} className="pt-brand" onClick={() => setMenuOpen(false)}>
+        <img src="/brand/pocketpt-logo.png" alt="PocketPT" width={160} height={107} />
+      </Link>
+      <div id="pt-main-navigation" className={`pt-nav-links${menuOpen ? " is-open" : ""}`}>
+        {links.map(link => {
+          const active = pathname.toLowerCase() === link.to.toLowerCase() || link.aliases?.includes(pathname.toLowerCase());
+          return <Link key={link.to} to={link.to} className={`pt-nav-link${active ? " is-active" : ""}`}
+            aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+            <UiIcon name={link.icon} /><span>{link.label}</span>
+          </Link>;
+        })}
       </div>
-
-      {menuOpen && (
-        <div className="lg:hidden flex flex-col w-full absolute top-full bg-[#080808] border-b">
-          <ul className="p-4 m-4">
-            <li className="m-4  text-slate-400">
-              <Link
-                to={"/Plan"}
-                className="block !no-underline !text-inherit p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00] "
-                onClick={closeMenu}
-              >
-                PLAN
-              </Link>
-            </li>
-
-            <li className="m-4  text-slate-400">
-              <Link
-                to={"/Dashboard"}
-                className="block !no-underline !text-inherit p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00]"
-                onClick={closeMenu}
-              >
-                DASHBOARD
-              </Link>
-            </li>
-            <li className="m-4  text-slate-400">
-              <Link
-                to={"/UserForm"}
-                className="block !no-underline !text-inherit p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00]"
-                onClick={closeMenu}
-              >
-                CREATE PLAN
-              </Link>
-            </li>
-            <li className="m-4  text-slate-400">
-              <Link
-                to={"/DietPlan"}
-                className="block !no-underline !text-inherit p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00]"
-                onClick={closeMenu}
-              >
-                Diet Plan
-              </Link>
-            </li>
-
-            <li className="m-4  text-slate-400">
-              <Link
-                to={"/ShoppingList"}
-                className="block !no-underline !text-inherit p-2 px-4 border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00]"
-                onClick={closeMenu}
-              >
-                Shopping List
-              </Link>
-            </li>
-
-            <li className="m-4  text-slate-400">
-              <button
-                className="p-2 px-4 text-left border-2 rounded-sm hover:border-[#C8FF00] hover:text-[#C8FF00] w-full"
-                onClick={handleLogOut}
-              >
-                {loginButton}
-              </button>
-            </li>
-          </ul>
-        </div>
-      )}
+      <div className="pt-nav-actions">
+        <Link to="/UserForm" className={`pt-account-link${pathname.toLowerCase() === "/userform" ? " is-active" : ""}`}
+          aria-label="Personal details and create a plan" title="Personal details and create a plan" onClick={() => setMenuOpen(false)}>
+          <UiIcon name="user" /><span>Personal details</span>
+        </Link>
+        {authenticated
+          ? <button type="button" className="pt-session-button" onClick={() => void handleLogOut()}><UiIcon name="logout" size={17} /><span>Log out</span></button>
+          : <Link to="/Login" className="pt-session-button">Log in</Link>}
+        <button type="button" className="pt-menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen} aria-controls="pt-main-navigation" onClick={() => setMenuOpen(open => !open)}>
+          <UiIcon name={menuOpen ? "close" : "menu"} />
+        </button>
+      </div>
     </nav>
-  );
-};
-
-export default Nav;
+  </header>;
+}

@@ -146,6 +146,27 @@ def create_tables():
                          FOREIGN KEY (user_id) REFERENCES users(id)
                          )
      ''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS shopping_custom_items(
+                         id TEXT PRIMARY KEY,
+                         user_id INTEGER NOT NULL,
+                         name TEXT NOT NULL,
+                         quantity TEXT NOT NULL DEFAULT '',
+                         in_basket INTEGER NOT NULL DEFAULT 0,
+                         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+                         )
+     ''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS shopping_plan_checks(
+                         user_id INTEGER NOT NULL,
+                         plan_id INTEGER NOT NULL,
+                         food_key TEXT NOT NULL,
+                         in_basket INTEGER NOT NULL DEFAULT 0,
+                         PRIMARY KEY (user_id, plan_id, food_key),
+                         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+                         FOREIGN KEY (plan_id) REFERENCES weekly_diet_plans(id) ON DELETE CASCADE
+                         )
+     ''')
      con.commit()
      con.close()
 

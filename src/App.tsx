@@ -3,6 +3,11 @@ import UserForm from "./components/UserForm";
 import TrainingPlan from "./components/TrainingPlan";
 import "bootstrap/dist/css/bootstrap.css";
 import "./App.css";
+import "./styles/dashboard.css";
+import "./styles/shell.css";
+import "./styles/diet.css";
+import "./styles/training.css";
+import "./styles/shopping.css";
 import Nav from "./components/Nav";
 import Register from "./components/Register";
 import Login from "./components/Login";
@@ -13,10 +18,10 @@ import ShoppingListPage from "./components/ShoppingListPage";
 
 function App() {
   return (
-    <div>
+    <div className="pt-app-shell">
       <BrowserRouter>
         <Nav />
-
+        <div className="pt-app-main">
         <Routes>
           <Route path="/" element={<Register />} />
           <Route path="/Register" element={<Register />} />
@@ -28,6 +33,7 @@ function App() {
           <Route path="/DietPlan" element={<DietPlan />} />
           <Route path="/ShoppingList" element={<ShoppingListPage />} />
         </Routes>
+        </div>
       </BrowserRouter>
     </div>
   );
