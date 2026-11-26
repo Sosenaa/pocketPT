@@ -6,6 +6,7 @@ import type { WeeklyDiet } from "../types/diet";
 export function useWeeklyDiet() {
   const navigate = useNavigate();
   const [diet, setDiet] = useState<WeeklyDiet | null>(null);
+  const [planId, setPlanId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -18,8 +19,11 @@ export function useWeeklyDiet() {
         if (response.status === 401) { navigate("/Login"); return; }
         if (response.status === 404) return;
         if (!response.ok) throw new Error("Could not load your weekly meal plan");
-        const data: { plan: WeeklyDiet } = await response.json();
-        if (!controller.signal.aborted) setDiet(data.plan);
+        const data: { id: number; plan: WeeklyDiet } = await response.json();
+        if (!controller.signal.aborted) {
+          setDiet(data.plan);
+          setPlanId(data.id);
+        }
       } catch (err) {
         if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Could not load your plan");
       } finally {
@@ -29,5 +33,5 @@ export function useWeeklyDiet() {
     void load();
     return () => controller.abort();
   }, [navigate]);
-  return { diet, setDiet, loading, error, setError };
+  return { diet, setDiet, planId, setPlanId, loading, error, setError };
 }

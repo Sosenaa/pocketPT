@@ -22,6 +22,7 @@ export type DietMeal = {
 };
 
 export type DietDay = {
+  variety_notice?: string;
   day_name: string;
   meals: DietMeal[];
   totals: Nutrition;

@@ -9,13 +9,17 @@ import MealCountField from "./MealCountField";
 
 export default function DietPlan() {
   const navigate = useNavigate();
-  const { diet, setDiet, loading, error, setError } = useWeeklyDiet();
+  const { diet, setDiet, planId, setPlanId, loading, error, setError } = useWeeklyDiet();
   const [targets, setTargets] = useState<Nutrition>({ energy_kcal: 0, protein_g: 0, carbohydrates_g: 0, fat_g: 0 });
   const [useManualTargets, setUseManualTargets] = useState(false);
   const [calculation, setCalculation] = useState<AutomaticNutritionTargets | null>(null);
   const [targetError, setTargetError] = useState("");
   const [targetsLoading, setTargetsLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
+  const [refreshing, setRefreshing] = useState<string | null>(null);
+  const [mealMessage, setMealMessage] = useState("");
+  const busy = generating || refreshing !== null;
+  const mutationInFlight = useRef(false);
   const [selectedDay, setSelectedDay] = useState("Monday");
   const [mealCountOverride, setMealCountOverride] = useState<number | null>(null);
   const mealsPerDay = mealCountOverride ?? diet?.meals_per_day ?? 3;
@@ -45,11 +49,13 @@ export default function DietPlan() {
 
   async function generate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (generating) return;
+    if (mutationInFlight.current) return;
+    mutationInFlight.current = true;
     const controller = new AbortController();
     generation.current = controller;
     setGenerating(true);
     setError("");
+    setMealMessage("");
     try {
       const response = await fetch(`${API_BASE_URL}/api/weeklyDietPlan`, {
         method: "POST", credentials: "include", signal: controller.signal,
@@ -62,24 +68,59 @@ export default function DietPlan() {
         }),
       });
       if (response.status === 401) { navigate("/Login"); return; }
-      const data: { plan: WeeklyDiet; error?: string } = await response.json();
+      const data: { id: number; plan: WeeklyDiet; error?: string } = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not create your meal plan");
-      if (!controller.signal.aborted) setDiet(data.plan);
+      if (!controller.signal.aborted) {
+        setDiet(data.plan);
+        setPlanId(data.id);
+      }
     } catch (err) {
       if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Could not create your plan");
     } finally {
+      mutationInFlight.current = false;
       if (!controller.signal.aborted) setGenerating(false);
     }
   }
 
   const day = diet?.days.find((entry) => entry.day_name === selectedDay) ?? diet?.days[0];
+
+  async function refreshMeal(slotId: string) {
+    if (mutationInFlight.current || !day || planId === null) return;
+    mutationInFlight.current = true;
+    const controller = new AbortController();
+    generation.current = controller;
+    setRefreshing(slotId);
+    setError("");
+    setMealMessage("");
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/weeklyDietPlan/refreshMeal`, {
+        method: "POST", credentials: "include", signal: controller.signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan_id: planId, day_name: day.day_name, slot_id: slotId }),
+      });
+      if (response.status === 401) { navigate("/Login"); return; }
+      const data: { id: number; plan: WeeklyDiet; error?: string } = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not refresh this meal");
+      if (!controller.signal.aborted) {
+        setDiet(data.plan);
+        setPlanId(data.id);
+        setMealMessage(`Refreshed ${slotId.replaceAll("_", " ")} on ${day.day_name}.`);
+      }
+    } catch (err) {
+      if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Could not refresh this meal");
+    } finally {
+      mutationInFlight.current = false;
+      if (!controller.signal.aborted) setRefreshing(null);
+    }
+  }
+
   return (
     <main className="min-h-screen bg-[#080808] px-4 py-8 text-slate-100">
       <div className="mx-auto max-w-4xl">
         <h1 className="mb-4 text-3xl font-bold text-[#c8ff00]">Weekly Meal Plan</h1>
         {loading ? <p role="status">Loading your meal plan…</p> : <>
           <form onSubmit={generate} className="mb-6 rounded-sm border border-[#2a2a2e] bg-[#111] p-5">
-            <MealCountField value={mealsPerDay} onChange={setMealCountOverride} disabled={generating} />
+            <MealCountField value={mealsPerDay} onChange={setMealCountOverride} disabled={busy} />
             <h2 className="text-xl">Your daily nutrition targets</h2>
             {!useManualTargets && <>
               {targetsLoading ? <p role="status">Calculating from your saved body details…</p> : calculation ? <>
@@ -95,22 +136,23 @@ export default function DietPlan() {
               <Link to="/UserForm" className="mb-4 inline-block !text-[#c8ff00]">Update body details or goal</Link>
             </>}
             <label className="mb-4 flex items-center gap-2">
-              <input type="checkbox" checked={useManualTargets} disabled={generating}
+              <input type="checkbox" checked={useManualTargets} disabled={busy}
                 onChange={(event) => {
                   setUseManualTargets(event.target.checked);
                   if (event.target.checked && calculation) setTargets({ ...calculation.targets });
                 }} />
               Override with my own targets
             </label>
-            {useManualTargets && <NutritionTargetFields values={targets} onChange={setTargets} disabled={generating} />}
-            {diet && <button type="button" disabled={generating} className="mr-4 mb-3 underline"
+            {useManualTargets && <NutritionTargetFields values={targets} onChange={setTargets} disabled={busy} />}
+            {diet && <button type="button" disabled={busy} className="mr-4 mb-3 underline"
               onClick={() => { setTargets({ ...diet.targets }); setUseManualTargets(true); }}>Use saved plan targets manually</button>}
-            <button type="submit" disabled={generating || (!useManualTargets && (targetsLoading || !calculation))} className="rounded-sm bg-[#c8ff00] px-4 py-3 font-semibold text-black disabled:opacity-50">
+            <button type="submit" disabled={busy || (!useManualTargets && (targetsLoading || !calculation))} className="rounded-sm bg-[#c8ff00] px-4 py-3 font-semibold text-black disabled:opacity-50">
               {generating ? "Building your week…" : diet ? "Generate new week" : "Generate weekly plan"}
             </button>
             {generating && <p role="status" className="mt-3">Adjusting portions and combining your shopping list…</p>}
           </form>
           {error && <p role="alert" className="mb-4 text-red-300">{error}</p>}
+          {mealMessage && <p role="status" className="mb-4 text-[#c8ff00]">{mealMessage}</p>}
           {!diet && <p>No weekly plan yet. Generate a week using your calculated daily targets.</p>}
           {diet && day && <>
             <p className="mb-4 text-sm text-slate-300">{diet.notice}</p>
@@ -124,7 +166,7 @@ export default function DietPlan() {
               <Link to="/ShoppingList" className="mt-4 inline-block !text-[#c8ff00]">View weekly shopping list →</Link>
             </section>
             <div role="group" aria-label="Choose a day" className="mb-5 flex flex-wrap gap-2">
-              {diet.days.map((entry) => <button key={entry.day_name} type="button" aria-pressed={day.day_name === entry.day_name}
+              {diet.days.map((entry) => <button key={entry.day_name} type="button" disabled={busy} aria-pressed={day.day_name === entry.day_name}
                 onClick={() => setSelectedDay(entry.day_name)}
                 className={`rounded-sm border px-3 py-2 ${day.day_name === entry.day_name ? "border-[#c8ff00] bg-[#c8ff00] text-black" : "border-[#555] bg-[#111] text-white"}`}>
                 {entry.day_name}
@@ -134,9 +176,18 @@ export default function DietPlan() {
               <h2 className="text-2xl">{day.day_name}</h2>
               <NutritionSummary totals={day.totals} />
               {!day.within_target_tolerance && <p className="mt-2 text-amber-300">At least one daily total is more than 10% from your target. These meals and portion limits may not fit your targets.</p>}
+              {day.variety_notice && <p className="mt-2 text-amber-300">{day.variety_notice}</p>}
             </section>
             {day.meals.map((meal) => <section key={meal.slot_id ?? meal.meal_type} className="mb-4 rounded-sm border border-[#2a2a2e] bg-[#111] p-5">
-              <p className="mb-1 text-sm uppercase text-[#c8ff00]">{(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}</p>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+                <p className="mb-0 text-sm uppercase text-[#c8ff00]">{(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}</p>
+                <button type="button" disabled={busy || planId === null}
+                  aria-label={`Refresh ${(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}`}
+                  onClick={() => void refreshMeal(meal.slot_id ?? meal.meal_type)}
+                  className="rounded-sm border border-[#c8ff00] px-3 py-2 text-sm text-[#c8ff00] disabled:opacity-50">
+                  {refreshing === (meal.slot_id ?? meal.meal_type) ? "Refreshing…" : "Refresh meal"}
+                </button>
+              </div>
               <h3 className="text-xl">{meal.meal_name}</h3>
               <NutritionSummary totals={meal.totals} />
               <details className="mt-4" open>

@@ -69,15 +69,28 @@ eating occasions per day, including snacks. Two means lunch and dinner; three
 adds breakfast; four adds one snack; five includes two separately identified
 snack slots. Generation ranks combinations once for the entire week
 from two breakfasts (021, 035), two lunches (001, 031), two dinners (021, 022),
-and the two snacks. Combinations within the 10% tolerance are ranked first,
-followed by their relative-error score. The week uses only combinations that meet
-that tolerance when any are available. It favours the least-used daily menus,
+and the two snacks. Combinations within the 10% tolerance are ranked first.
+Within that group, prefer fewer shared main ingredients between consecutive
+eating occasions, then fewer repeated snack recipes, then fewer ingredient
+repeats across the day and a lower nutrition-error score. Main ingredients use
+the recipe's protein, carbohydrate, fat and fruit roles; oils, seasonings and
+vegetable garnishes do not count. Calculated ingredients snapshot their role and
+food group. For older saved meals, only missing classification metadata is looked
+up; stored quantities and nutrient snapshots are preserved.
+
+The week uses only combinations that meet the tolerance when any are available.
+Before weekly rotation, it keeps the combinations with the least adjacent
+ingredient overlap and repeated snacks, so unused but repetitive days do not
+re-enter the plan just to increase the menu count. It favours the least-used daily menus,
 then fewer same-slot repeats from the previous day, less-used recipes and a lower
 nutrition-error score. Swapping two snacks is not counted as a new daily menu.
 Selection is deterministic; the small preview pool can still require repetition.
 If only one suitable menu exists, it repeats. If none fit, the closest tested
 menu repeats and both the plan notice and day flags report the mismatch.
 Supplying explicit `meal_ids` keeps that chosen menu throughout the week.
+Per-day `variety_notice` text identifies unavoidable adjacent main-ingredient
+repeats or duplicate snacks. Both diet displays show these notices. Nutrition
+tolerance remains unchanged.
 All selected entries use source-checked
 nutrition and provisional test portion limits; they remain drafts, not approved
 for dietary/allergen exclusions. Other catalogue entries are not automatically
@@ -103,6 +116,26 @@ The weekly, compatibility diet, and combined generation routes accept an integer
 Old daily-plan records are kept.
 Diet generation makes no AI or USDA requests. Existing training generation still
 uses its original flow.
+
+## Refresh one meal
+
+Each meal on the weekly diet page has a refresh button. POST
+`/api/weeklyDietPlan/refreshMeal` accepts `plan_id`, `day_name` and `slot_id`.
+It uses the saved plan's targets and excludes every recipe already present on
+that day, including the current recipe. Only replacement portions are optimised;
+the other meal snapshots and all other days remain unchanged. The day and week
+totals, target comparison, variety feedback and shopping list are recalculated.
+Fitting replacements are preferred, followed by ingredient variety. If none
+fit, use the closest unused replacement and report the target mismatch through
+the usual day flag. A new latest plan snapshot is saved; historical rows remain.
+
+No unused recipe returns 409 without saving a new plan. With only two draft
+snacks, a five-occasion day already using both has no third snack to refresh to.
+Stale plan IDs also return 409 with reload guidance. A transaction checks the
+latest user-owned plan again while saving, preventing concurrent refreshes from
+overwriting each other. Bad day/slot/count inputs and other users' plans cannot
+be used to change a saved plan. The frontend serialises generation and refresh
+requests and replaces its saved plan ID after each success.
 
 An initial review of nine meals is recorded in `review/SAMPLE_REVIEW.md`: six have
 complete base-serving totals; three await suitable milk, peanuts-only peanut

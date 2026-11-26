@@ -11,6 +11,7 @@ export default function TodayDiet() {
       <h2 className="text-xl text-[#c8ff00]">Today's Diet · {weekday}</h2>
       {loading ? <p role="status">Loading meals…</p> : error ? <p role="alert">{error}</p> : !day ? <p>No weekly meal plan yet.</p> : <>
         <NutritionSummary totals={day.totals} />
+        {day.variety_notice && <p className="mt-2 text-sm text-amber-300">{day.variety_notice}</p>}
         <ul className="my-4 list-none p-0">
           {day.meals.map((meal) => <li key={meal.slot_id ?? meal.meal_type} className="border-b border-[#2a2a2e] py-3">
             <span className="mr-3 capitalize text-[#c8ff00]">{(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}</span>{meal.meal_name}

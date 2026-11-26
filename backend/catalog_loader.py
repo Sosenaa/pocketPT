@@ -6,6 +6,16 @@ from itertools import product
 from copy import deepcopy
 from collections import Counter
 CATALOGUE_DIR = Path(__file__).resolve().parent / "catalogue"
+SAMPLE_MEAL_POOLS = {
+    "breakfast": ("breakfast-021", "breakfast-035"),
+    "lunch": ("lunch-001", "lunch-031"),
+    "dinner": ("dinner-021", "dinner-022"),
+    "snack": ("snack-001", "snack-002"),
+}
+
+
+class NoAlternativeMealError(ValueError):
+    pass
 
 
 def load_catalogue():
@@ -108,6 +118,8 @@ def calculate_catalogue_meal(catalogue_id, portion_overrides=None):
             "food_key":food["food_key"],
             "name": food["name"],
             "measurement_state": food["measurement_state"],
+            "role": ingredient["role"],
+            "food_group": food["food_group"],
             "nutrition": nutrition,
             "portion": portion
         })
@@ -330,11 +342,6 @@ def _optimise_slot_portions(selections, targets, slot_id, portion_overrides=None
         if meal["slot_id"] == slot_id
     )
 
-    foods = {
-        ingredient["food_key"]: ingredient
-        for ingredient in selected_meal["ingredients"]
-    }
-
     # Other meals stay unchanged.
     fixed_totals = {
         nutrient: sum(
@@ -344,6 +351,12 @@ def _optimise_slot_portions(selections, targets, slot_id, portion_overrides=None
         )
         for nutrient in base_day["totals"]
     }
+    return _optimise_against_fixed_totals(template, selected_meal, fixed_totals, targets)
+
+
+def _optimise_against_fixed_totals(template, selected_meal, fixed_totals, targets):
+    """Adjust one recipe while preserving the other meals' nutrition snapshots."""
+    foods = {ingredient["food_key"]: ingredient for ingredient in selected_meal["ingredients"]}
 
     keys = []
     options = []
@@ -417,13 +430,7 @@ def get_meal_slots(meals_per_day):
 
 def get_sample_meal_combinations(meals_per_day=3):
     # Explicit preview pool: these remain drafts with provisional portion limits.
-    pool = {
-        "breakfast": ("breakfast-021", "breakfast-035"),
-        "lunch": ("lunch-001", "lunch-031"),
-        "dinner": ("dinner-021", "dinner-022"),
-        "snack": ("snack-001", "snack-002"),
-    }
-    return list(product(*(pool[slot["category"]] for slot in get_meal_slots(meals_per_day))))
+    return list(product(*(SAMPLE_MEAL_POOLS[slot["category"]] for slot in get_meal_slots(meals_per_day))))
 
 
 def _optimise_catalogue_day(targets, meal_ids, meals_per_day):
@@ -435,8 +442,6 @@ def _optimise_catalogue_day(targets, meal_ids, meals_per_day):
         {**slot, "catalogue_id": catalogue_id}
         for slot, catalogue_id in zip(slots, meal_ids)
     ]
-    nutrients = ("protein_g", "fat_g", "carbohydrates_g", "energy_kcal")
-
     day = _build_selected_day(selections)
     best_score = score_day(day, targets)
     overrides = {}
@@ -459,11 +464,61 @@ def _optimise_catalogue_day(targets, meal_ids, meals_per_day):
         if previous_score - best_score < 1e-10:
             break
 
+    return _finalise_day(day, targets)
+
+
+def _day_repetition_details(day):
+    # Older saved plans lack ingredient roles/groups. Resolve only that metadata;
+    # their recorded amounts and nutrient snapshots must remain unchanged.
+    foods_by_key, roles_by_meal = {}, {}
+    if any("role" not in ingredient or "food_group" not in ingredient
+           for meal in day["meals"] for ingredient in meal["ingredients"]):
+        foods, templates = load_catalogue()
+        foods_by_key = {food["food_key"]: food for food in foods}
+        roles_by_meal = {meal["catalogue_id"]: {i["food_key"]: i["role"] for i in meal["ingredients"]}
+                         for meal in templates}
+
+    main_foods = []
+    names = {}
+    for meal in day["meals"]:
+        keys = set()
+        for ingredient in meal["ingredients"]:
+            key = ingredient["food_key"]
+            role = ingredient.get("role", roles_by_meal.get(meal["catalogue_id"], {}).get(key))
+            group = ingredient.get("food_group", foods_by_key.get(key, {}).get("food_group"))
+            if role in {"protein", "carbohydrate", "fat", "fruit"} and group not in {"oils_fats", "sauces_seasonings"}:
+                keys.add(key)
+                names[key] = ingredient["name"]
+        main_foods.append(keys)
+    adjacent = [left & right for left, right in zip(main_foods, main_foods[1:])]
+    snacks = Counter(meal["catalogue_id"] for meal in day["meals"] if meal["meal_type"] == "snack")
+    repeats = Counter(key for keys in main_foods for key in keys)
+    return {
+        "penalty": (
+            sum(len(keys) for keys in adjacent),
+            sum(count - 1 for count in snacks.values()),
+            sum(count - 1 for count in repeats.values()),
+        ),
+        "adjacent_names": sorted({names[key] for keys in adjacent for key in keys}),
+    }
+
+
+def _finalise_day(day, targets):
+    day["totals"] = {key: sum(meal["totals"][key] for meal in day["meals"]) for key in targets}
     day["target_comparison"] = compare_day_to_targets(day, targets)
     day["within_target_tolerance"] = all(
         abs(day["totals"][key] - targets[key]) / targets[key] <= 0.10
-        for key in nutrients
+        for key in targets
     )
+    repetition = _day_repetition_details(day)
+    notices = []
+    if repetition["adjacent_names"]:
+        notices.append("Consecutive meals share main ingredients: " + ", ".join(repetition["adjacent_names"]) + ".")
+    if repetition["penalty"][1]:
+        notices.append("The same snack recipe appears more than once today.")
+    if notices:
+        notices.append("Available meal choices limit variety for this day.")
+    day["variety_notice"] = " ".join(notices)
     return day
 
 
@@ -479,8 +534,14 @@ def _select_varied_week(candidates):
     suitable = [candidate for candidate in candidates if candidate["within_target_tolerance"]]
     # Preserve target fit: when none fit, repeat the closest tested result.
     eligible = suitable or [min(candidates, key=lambda candidate: candidate["score"])]
+    eligible = [{**candidate, "variety_penalty": _day_repetition_details(candidate["day"])["penalty"]}
+                for candidate in eligible]
+    # Ingredient-level variety comes before rotating whole daily menus. Otherwise
+    # a poor day would eventually be chosen just because it has not been used yet.
+    best_repetition = min(candidate["variety_penalty"][:2] for candidate in eligible)
+    eligible = [candidate for candidate in eligible if candidate["variety_penalty"][:2] == best_repetition]
     menus = {}
-    for candidate in sorted(eligible, key=lambda candidate: candidate["score"]):
+    for candidate in sorted(eligible, key=lambda candidate: (candidate["variety_penalty"], candidate["score"])):
         menus.setdefault(_daily_menu_key(candidate["day"]), candidate)
 
     menu_uses = Counter()
@@ -495,6 +556,7 @@ def _select_varied_week(candidates):
             menu_uses[_daily_menu_key(candidate["day"])],
             sum(current == previous for current, previous in zip(candidate["meal_ids"], previous_ids)),
             sum(recipe_uses[recipe_id] for recipe_id in candidate["meal_ids"]),
+            candidate["variety_penalty"][2],
             candidate["score"],
             candidate["meal_ids"],
         ))
@@ -521,41 +583,106 @@ def generate_catalogue_week(targets, meal_ids=None, meals_per_day=3):
             "score": score_day(day, targets),
             "within_target_tolerance": day["within_target_tolerance"],
         }]
-    nutrients = ("protein_g", "fat_g", "carbohydrates_g", "energy_kcal")
     days = _select_varied_week(candidates)
-    menu_count = len({_daily_menu_key(day) for day in days})
-    variety_notice = (
-        f"{menu_count} different daily menus across the week. Some meals may repeat. "
-        if menu_count > 1 else "One daily menu repeats across the week because suitable choices are limited. "
-    )
-    if not any(candidate["within_target_tolerance"] for candidate in candidates):
-        variety_notice = (
-            "No tested combination meets every daily target within 10%. "
-            "The closest tested menu repeats across the week. "
-        )
+    no_fit_candidates = not any(candidate["within_target_tolerance"] for candidate in candidates)
 
     week = {
         "schema_version": 2,
         "plan_name": "Weekly Meal Plan",
         "status": "draft",
         "plan_kind": "catalogue_sample_week",
-        "notice": (
-            f"Preview with {meals_per_day} eating occasions per day, including snacks. "
-            f"{variety_notice}"
-            "Portion limits are provisional; dietary suitability and allergens "
-            "have not been approved. Targets may not be met within these limits."
-        ),
+        "notice": _week_notice(days, meals_per_day, no_fit_candidates),
         "meals_per_day": meals_per_day,
         "meal_slots": slots,
         "targets": dict(targets),
         "days": days,
-        "totals": {
-            key: sum(entry["totals"][key] for entry in days)
-            for key in nutrients
-        },
+    }
+    return _recalculate_week(week)
+
+
+def _week_notice(days, meals_per_day, no_fit_candidates=False):
+    menu_count = len({_daily_menu_key(day) for day in days})
+    variety_notice = (
+        f"{menu_count} different daily menus across the week. Some meals may repeat. "
+        if menu_count > 1 else "One daily menu repeats across the week because suitable choices are limited. "
+    )
+    if no_fit_candidates:
+        variety_notice = (
+            "No tested combination meets every daily target within 10%. "
+            "The closest tested menu repeats across the week. "
+        )
+    elif any(not day["within_target_tolerance"] for day in days):
+        variety_notice += "Some days are outside the 10% daily target tolerance; check their totals. "
+    return (
+        f"Preview with {meals_per_day} eating occasions per day, including snacks. "
+        f"{variety_notice}"
+        "Portion limits are provisional; dietary suitability and allergens "
+        "have not been approved. Targets may not be met within these limits."
+    )
+
+
+def _recalculate_week(week):
+    week["totals"] = {
+        key: sum(day["totals"][key] for day in week["days"])
+        for key in week["targets"]
     }
     week["shopping_list"] = build_shopping_list(week)
     return week
+
+
+def refresh_catalogue_meal(week, day_name, slot_id):
+    """Replace one slot with an unused recipe, preserving every other meal."""
+    if not isinstance(day_name, str) or not isinstance(slot_id, str):
+        raise ValueError("Choose a valid day and meal to refresh")
+    day_index = next((index for index, day in enumerate(week["days"])
+                      if day["day_name"] == day_name), None)
+    if day_index is None:
+        raise ValueError("Choose a day in your saved plan")
+    original = week["days"][day_index]
+    meal_index = next((index for index, meal in enumerate(original["meals"])
+                       if meal.get("slot_id", meal["meal_type"]) == slot_id), None)
+    if meal_index is None:
+        raise ValueError("Choose a meal in your saved day")
+
+    targets = week["targets"]
+    validate_targets(targets)
+    selected = original["meals"][meal_index]
+    category = selected.get("category", selected["meal_type"])
+    used = {meal["catalogue_id"] for meal in original["meals"]}
+    alternatives = [meal_id for meal_id in SAMPLE_MEAL_POOLS.get(category, ()) if meal_id not in used]
+    if not alternatives:
+        raise NoAlternativeMealError(
+            f"No unused {category} recipe is available for this day. Your meal has not changed."
+        )
+
+    _, templates = load_catalogue()
+    templates = {meal["catalogue_id"]: meal for meal in templates}
+    fixed_totals = {
+        key: sum(meal["totals"][key] for index, meal in enumerate(original["meals"]) if index != meal_index)
+        for key in targets
+    }
+    candidates = []
+    for meal_id in alternatives:
+        replacement = calculate_catalogue_meal(meal_id)
+        portions = _optimise_against_fixed_totals(templates[meal_id], replacement, fixed_totals, targets)
+        replacement = calculate_catalogue_meal(meal_id, portions)
+        replacement["slot_id"] = slot_id
+        replacement["meal_type"] = category
+        day = deepcopy(original)
+        day["meals"][meal_index] = replacement
+        _finalise_day(day, targets)
+        candidates.append((day, _day_repetition_details(day)["penalty"]))
+    chosen, _ = min(candidates, key=lambda candidate: (
+        not candidate[0]["within_target_tolerance"],
+        candidate[1] if candidate[0]["within_target_tolerance"] else (0, 0, 0),
+        score_day(candidate[0], targets),
+        candidate[1],
+    ))
+    refreshed = deepcopy(week)
+    refreshed["days"][day_index] = chosen
+    refreshed["notice"] = _week_notice(refreshed["days"], week.get("meals_per_day", len(original["meals"])))
+    return _recalculate_week(refreshed)
+
 
 def rank_sample_meal_combinations(targets, meals_per_day=3):
     validate_targets(targets)
@@ -569,11 +696,13 @@ def rank_sample_meal_combinations(targets, meals_per_day=3):
             "day": day,
             "score": score_day(day, targets),
             "within_target_tolerance": day["within_target_tolerance"],
+            "variety_penalty": _day_repetition_details(day)["penalty"],
         })
 
     candidates.sort(
         key=lambda candidate: (
             not candidate["within_target_tolerance"],
+            candidate["variety_penalty"] if candidate["within_target_tolerance"] else (0, 0, 0),
             candidate["score"],
         )
     )

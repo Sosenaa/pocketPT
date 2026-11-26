@@ -11,10 +11,71 @@ from unittest.mock import patch
 from catalog_loader import (
     generate_catalogue_week, get_meal_slots, load_catalogue, validate_portion, validate_targets,
     score_day,
+    _day_repetition_details, _select_varied_week, calculate_catalogue_meal,
 )
 from nutrition_targets import calculate_nutrition_targets
 
 TARGETS = {"energy_kcal": 2000, "protein_g": 130, "fat_g": 70, "carbohydrates_g": 210}
+
+
+class IngredientVarietyTests(unittest.TestCase):
+    def candidate(self, meal_ids, fits=True, score=0):
+        meals = []
+        snack_count = 0
+        for meal_id in meal_ids:
+            meal = calculate_catalogue_meal(meal_id)
+            meal["meal_type"] = meal["category"]
+            if meal["category"] == "snack":
+                snack_count += 1
+                meal["slot_id"] = f"snack_{snack_count}"
+            else:
+                meal["slot_id"] = meal["category"]
+            meals.append(meal)
+        return {"meal_ids": tuple(meal_ids), "day": {"meals": meals},
+                "within_target_tolerance": fits, "score": score}
+
+    def test_avocado_and_toast_are_detected_between_adjacent_meals(self):
+        candidate = self.candidate(("breakfast-035", "snack-002"))
+        details = _day_repetition_details(candidate["day"])
+        self.assertEqual(details["penalty"][0], 2)
+        self.assertEqual(len(details["adjacent_names"]), 2)
+
+    def test_shared_oil_seasoning_and_vegetable_do_not_penalise_main_food_variety(self):
+        day = self.candidate(("lunch-001", "dinner-021"))["day"]
+        for meal in day["meals"]:
+            meal["ingredients"].extend([
+                {"food_key": "olive_oil", "name": "Olive oil", "role": "fat", "food_group": "oils_fats"},
+                {"food_key": "lemon", "name": "Lemon", "role": "flavouring", "food_group": "sauces_seasonings"},
+            ])
+        self.assertEqual(_day_repetition_details(day)["penalty"], (0, 0, 0))
+
+    def test_clean_day_beats_back_to_back_toast_despite_better_nutrition_score(self):
+        repetitive = self.candidate(("breakfast-035", "snack-002", "lunch-001", "dinner-021"), score=0)
+        clean = self.candidate(("breakfast-035", "snack-001", "lunch-001", "dinner-021"), score=0.02)
+        week = _select_varied_week([repetitive, clean])
+        self.assertTrue(all(tuple(m["catalogue_id"] for m in day["meals"]) == clean["meal_ids"] for day in week))
+
+    def test_two_different_snacks_are_preferred_when_both_days_avoid_adjacent_overlap(self):
+        repeated = self.candidate(("breakfast-021", "snack-001", "lunch-001", "snack-001", "dinner-021"))
+        different = self.candidate(("breakfast-021", "snack-001", "lunch-001", "snack-002", "dinner-021"), score=0.02)
+        week = _select_varied_week([repeated, different])
+        self.assertTrue(all(tuple(m["catalogue_id"] for m in day["meals"]) == different["meal_ids"] for day in week))
+
+    def test_ingredient_preference_does_not_override_target_fit(self):
+        fitting = self.candidate(("breakfast-035", "snack-002", "lunch-001", "dinner-021"))
+        failing = self.candidate(("breakfast-035", "snack-001", "lunch-001", "dinner-021"), fits=False)
+        week = _select_varied_week([fitting, failing])
+        self.assertTrue(all(tuple(m["catalogue_id"] for m in day["meals"]) == fitting["meal_ids"] for day in week))
+
+    def test_legacy_metadata_lookup_does_not_rewrite_saved_meals(self):
+        day = self.candidate(("breakfast-035", "snack-002"))["day"]
+        for meal in day["meals"]:
+            for ingredient in meal["ingredients"]:
+                ingredient.pop("role")
+                ingredient.pop("food_group")
+        original = deepcopy(day)
+        self.assertEqual(_day_repetition_details(day)["penalty"][0], 2)
+        self.assertEqual(day, original)
 
 
 class WeekVarietyTests(unittest.TestCase):
@@ -118,6 +179,125 @@ class WeeklyCatalogueTests(unittest.TestCase):
         with client.session_transaction() as session:
             session["id"] = user_id
         return client
+
+    def saved_refresh_fixture(self, user_id, meals_per_day=3, meal_ids=None, legacy=False):
+        from diet_storage import save_weekly_plan
+        ids = meal_ids or ("breakfast-035", "lunch-001", "dinner-021")
+        plan = generate_catalogue_week(TARGETS, meal_ids=ids, meals_per_day=meals_per_day)
+        plan["target_calculation"] = {"mode": "manual", "targets": dict(TARGETS)}
+        if legacy:
+            plan.pop("meals_per_day")
+            plan.pop("meal_slots")
+            plan["schema_version"] = 1
+            for day in plan["days"]:
+                for meal in day["meals"]:
+                    meal.pop("slot_id")
+                    for ingredient in meal["ingredients"]:
+                        ingredient.pop("role")
+                        ingredient.pop("food_group")
+        return self.signed_in_client(user_id), save_weekly_plan(user_id, plan), plan
+
+    def test_single_meal_refresh_saves_only_one_changed_slot_and_correct_totals(self):
+        client, plan_id, original = self.saved_refresh_fixture(30)
+        response = client.post("/api/weeklyDietPlan/refreshMeal", json={
+            "plan_id": plan_id, "day_name": "Monday", "slot_id": "breakfast",
+            "targets": {key: 1 for key in TARGETS},
+        })
+        self.assertEqual(response.status_code, 200)
+        saved = response.get_json()
+        refreshed = saved["plan"]
+        self.assertNotEqual(saved["id"], plan_id)
+        self.assertEqual(client.get("/api/weeklyDietPlan").get_json()["plan"], refreshed)
+        self.assertEqual(refreshed["days"][1:], original["days"][1:])
+        self.assertEqual(refreshed["days"][0]["meals"][1:], original["days"][0]["meals"][1:])
+        self.assertNotIn(refreshed["days"][0]["meals"][0]["catalogue_id"],
+                         {m["catalogue_id"] for m in original["days"][0]["meals"]})
+        self.assertEqual(refreshed["targets"], original["targets"])
+        self.assertEqual(refreshed["target_calculation"], original["target_calculation"])
+        self.assertEqual(refreshed["meals_per_day"], original["meals_per_day"])
+        shopping = {}
+        for day in refreshed["days"]:
+            for meal in day["meals"]:
+                for ingredient in meal["ingredients"]:
+                    shopping[ingredient["food_key"]] = shopping.get(ingredient["food_key"], 0) + ingredient["portion"]["portion_grams"]
+            for nutrient in TARGETS:
+                self.assertAlmostEqual(day["totals"][nutrient], sum(m["totals"][nutrient] for m in day["meals"]))
+            self.assertEqual(day["within_target_tolerance"],
+                all(abs(day["totals"][key] - target) / target <= .10 for key, target in TARGETS.items()))
+        for nutrient in TARGETS:
+            self.assertAlmostEqual(refreshed["totals"][nutrient], sum(day["totals"][nutrient] for day in refreshed["days"]))
+        self.assertEqual(shopping, {i["food_key"]: i["grams"] for i in refreshed["shopping_list"]})
+        con = self.connection()
+        try:
+            import json
+            historical = json.loads(con.execute("SELECT plan_json FROM weekly_diet_plans WHERE id = ?", (plan_id,)).fetchone()[0])
+            self.assertEqual(historical, original)
+        finally:
+            con.close()
+
+    def test_refresh_rejects_recipe_already_in_other_snack_slot(self):
+        client, plan_id, original = self.saved_refresh_fixture(31, 5, (
+            "breakfast-021", "snack-001", "lunch-001", "snack-002", "dinner-021",
+        ))
+        response = client.post("/api/weeklyDietPlan/refreshMeal", json={
+            "plan_id": plan_id, "day_name": "Monday", "slot_id": "snack_1",
+        })
+        self.assertEqual(response.status_code, 409)
+        self.assertIn("No unused snack", response.get_json()["error"])
+        current = client.get("/api/weeklyDietPlan").get_json()
+        self.assertEqual(current["id"], plan_id)
+        self.assertEqual(current["plan"], original)
+
+    def test_refresh_changes_one_of_two_identical_snacks_independently(self):
+        client, plan_id, original = self.saved_refresh_fixture(32, 5, (
+            "breakfast-021", "snack-001", "lunch-001", "snack-001", "dinner-021",
+        ))
+        response = client.post("/api/weeklyDietPlan/refreshMeal", json={
+            "plan_id": plan_id, "day_name": "Monday", "slot_id": "snack_1",
+        })
+        self.assertEqual(response.status_code, 200)
+        refreshed = response.get_json()["plan"]
+        self.assertEqual(refreshed["days"][0]["meals"][1]["catalogue_id"], "snack-002")
+        self.assertEqual(refreshed["days"][0]["meals"][3], original["days"][0]["meals"][3])
+        self.assertTrue(refreshed["days"][0]["variety_notice"])
+
+    def test_refresh_is_authenticated_isolated_validated_and_rejects_stale_plan(self):
+        client, plan_id, original = self.saved_refresh_fixture(33)
+        payload = {"plan_id": plan_id, "day_name": "Monday", "slot_id": "breakfast"}
+        self.assertEqual(self.app.test_client().post("/api/weeklyDietPlan/refreshMeal", json=payload).status_code, 401)
+        self.assertEqual(self.signed_in_client(34).post("/api/weeklyDietPlan/refreshMeal", json=payload).status_code, 404)
+        self.assertEqual(client.post("/api/weeklyDietPlan/refreshMeal").status_code, 400)
+        for invalid in ({**payload, "plan_id": True}, {**payload, "plan_id": "1"},
+                        {**payload, "day_name": "Unknown"}, {**payload, "slot_id": "snack_9"},
+                        {**payload, "slot_id": None}):
+            self.assertEqual(client.post("/api/weeklyDietPlan/refreshMeal", json=invalid).status_code, 422)
+        self.assertEqual(client.post("/api/weeklyDietPlan/refreshMeal", json={**payload, "plan_id": plan_id + 1000}).status_code, 409)
+        self.assertEqual(client.get("/api/weeklyDietPlan").get_json()["plan"], original)
+
+    def test_refresh_save_detects_a_plan_changed_while_refresh_was_running(self):
+        from diet_storage import save_weekly_plan, save_weekly_plan_if_latest
+        client, plan_id, original = self.saved_refresh_fixture(35)
+        newer = deepcopy(original)
+        newer["plan_name"] = "Saved from another tab"
+        def competing_save(user_id, expected_id, plan):
+            save_weekly_plan(user_id, newer)
+            return save_weekly_plan_if_latest(user_id, expected_id, plan)
+        with patch.object(self.module, "save_weekly_plan_if_latest", side_effect=competing_save):
+            response = client.post("/api/weeklyDietPlan/refreshMeal", json={
+                "plan_id": plan_id, "day_name": "Monday", "slot_id": "breakfast",
+            })
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(client.get("/api/weeklyDietPlan").get_json()["plan"], newer)
+
+    def test_refresh_legacy_plan_preserves_other_meal_snapshots(self):
+        client, plan_id, original = self.saved_refresh_fixture(36, legacy=True)
+        response = client.post("/api/weeklyDietPlan/refreshMeal", json={
+            "plan_id": plan_id, "day_name": "Monday", "slot_id": "breakfast",
+        })
+        self.assertEqual(response.status_code, 200)
+        refreshed = response.get_json()["plan"]
+        self.assertEqual(refreshed["days"][1:], original["days"][1:])
+        self.assertEqual(refreshed["days"][0]["meals"][1:], original["days"][0]["meals"][1:])
 
     def test_save_reload_and_user_isolation(self):
         client = self.signed_in_client(1)

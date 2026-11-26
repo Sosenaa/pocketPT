@@ -1,6 +1,32 @@
 import json 
 from database import get_db_connection
 
+class StaleWeeklyPlanError(ValueError):
+    pass
+
+
+def save_weekly_plan_if_latest(user_id, expected_id, plan):
+    """Save a refreshed snapshot only if its source is still the user's latest."""
+    plan_json = json.dumps(plan, allow_nan=False)
+    con = get_db_connection()
+    try:
+        with con:
+            con.execute("BEGIN IMMEDIATE")
+            latest = con.execute(
+                "SELECT id FROM weekly_diet_plans WHERE user_id = ? ORDER BY id DESC LIMIT 1",
+                (user_id,),
+            ).fetchone()
+            if latest is None or latest["id"] != expected_id:
+                raise StaleWeeklyPlanError("Your plan changed. Reload the page before refreshing another meal.")
+            cursor = con.execute(
+                "INSERT INTO weekly_diet_plans (user_id, plan_json) VALUES (?, ?)",
+                (user_id, plan_json),
+            )
+        return cursor.lastrowid
+    finally:
+        con.close()
+
+
 def save_weekly_plan(user_id, plan):
     plan_json = json.dumps(plan, allow_nan=False)
     con = get_db_connection()

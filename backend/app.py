@@ -13,7 +13,11 @@ from nutrition import calculate_portion, extract_nutrition
 from usda import search_usda_foods, get_usda_food
 from diet_storage import get_latest_daily_plan
 from diet_storage import save_weekly_plan, get_latest_weekly_plan
-from catalog_loader import generate_catalogue_week, get_meal_slots, validate_targets
+from diet_storage import save_weekly_plan_if_latest, StaleWeeklyPlanError
+from catalog_loader import (
+    generate_catalogue_week, get_meal_slots, validate_targets,
+    refresh_catalogue_meal, NoAlternativeMealError,
+)
 from nutrition_targets import calculate_nutrition_targets
  
 load_dotenv()
@@ -217,6 +221,32 @@ def create_weekly_diet_plan():
         }), 422
     plan_id = save_weekly_plan(session["id"], week)
     return jsonify({"id": plan_id, "plan": week}), 201
+
+
+@app.route("/api/weeklyDietPlan/refreshMeal", methods=["POST"])
+@login_required
+def refresh_weekly_diet_meal():
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "Provide a saved plan, day and meal to refresh"}), 400
+    plan_id = payload.get("plan_id")
+    if (isinstance(plan_id, bool) or not isinstance(plan_id, int) or plan_id <= 0
+            or not isinstance(payload.get("day_name"), str)
+            or not isinstance(payload.get("slot_id"), str)):
+        return jsonify({"error": "Provide a valid saved plan, day and meal to refresh"}), 422
+    saved = get_latest_weekly_plan(session["id"])
+    if saved is None:
+        return jsonify({"error": "Create a weekly meal plan first"}), 404
+    if saved["id"] != plan_id:
+        return jsonify({"error": "Your plan changed. Reload the page before refreshing another meal."}), 409
+    try:
+        refreshed = refresh_catalogue_meal(saved["plan"], payload["day_name"], payload["slot_id"])
+        new_id = save_weekly_plan_if_latest(session["id"], plan_id, refreshed)
+    except (NoAlternativeMealError, StaleWeeklyPlanError) as error:
+        return jsonify({"error": str(error)}), 409
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 422
+    return jsonify({"id": new_id, "plan": refreshed}), 200
 
 
 def resolve_diet_targets(payload):
