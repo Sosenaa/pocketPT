@@ -8,6 +8,7 @@ import "./styles/shell.css";
 import "./styles/diet.css";
 import "./styles/training.css";
 import "./styles/shopping.css";
+import "./styles/tracking.css";
 import Nav from "./components/Nav";
 import Register from "./components/Register";
 import Login from "./components/Login";

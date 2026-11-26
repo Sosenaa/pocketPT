@@ -23,6 +23,9 @@ from shopping_storage import (
     get_shopping_list, add_custom_item, set_in_basket, delete_custom_item,
     ShoppingItemNotFound, ShoppingPlanChanged,
 )
+from food_diary import get_food_diary, log_planned_meal, log_manual_food, delete_food_entry
+from training_diary import get_training_diary, set_exercise_complete, undo_exercise_complete, complete_workout
+from tracking_dates import TrackingNotFound
  
 load_dotenv()
 
@@ -282,6 +285,52 @@ def refresh_weekly_diet_meal():
 @login_required
 def read_shopping_list():
     return jsonify(get_shopping_list(session["id"])), 200
+
+
+@app.route("/api/foodDiary", methods=["GET"])
+@app.route("/api/foodDiary/meal", methods=["POST"])
+@app.route("/api/foodDiary/manual", methods=["POST"])
+@app.route("/api/foodDiary/entries/<int:entry_id>", methods=["DELETE"])
+@login_required
+def food_diary_api(entry_id=None):
+    try:
+        if request.method == "GET":
+            result = get_food_diary(session["id"], request.args.get("date"))
+        elif request.method == "DELETE":
+            result = delete_food_entry(session["id"], entry_id)
+        else:
+            payload = request.get_json(silent=True)
+            if not isinstance(payload, dict):
+                return jsonify({"error": "Provide a dated food entry."}), 400
+            result = (log_planned_meal if request.path.endswith("/meal") else log_manual_food)(session["id"], payload)
+    except TrackingNotFound as error:
+        return jsonify({"error": str(error)}), 404
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 422
+    return jsonify(result), 200
+
+
+@app.route("/api/trainingDiary", methods=["GET"])
+@app.route("/api/trainingDiary/exercises/<int:exercise_id>", methods=["PUT", "DELETE"])
+@app.route("/api/trainingDiary/workouts/<int:workout_id>", methods=["PUT"])
+@login_required
+def training_diary_api(exercise_id=None, workout_id=None):
+    try:
+        if request.method == "GET":
+            value = request.args.get("workout_id")
+            result = get_training_diary(session["id"], request.args.get("date"), int(value) if value is not None else None)
+        elif request.method == "DELETE":
+            result = undo_exercise_complete(session["id"], exercise_id, request.args.get("date"))
+        else:
+            payload = request.get_json(silent=True)
+            if not isinstance(payload, dict):
+                return jsonify({"error": "Provide a dated exercise or workout."}), 400
+            result = complete_workout(session["id"], workout_id, payload.get("date")) if workout_id is not None else set_exercise_complete(session["id"], exercise_id, payload)
+    except TrackingNotFound as error:
+        return jsonify({"error": str(error)}), 404
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 422
+    return jsonify(result), 200
 
 
 @app.route("/api/shoppingList/items", methods=["POST"])
@@ -1016,7 +1065,7 @@ def getCompletedThisMonth():
     SELECT create_at 
     FROM completed_workouts 
     WHERE user_id = ?
-    AND strftime('%Y-%m', create_at) = strftime('%Y-%m', 'now')""", 
+    AND strftime('%Y-%m', COALESCE(completed_on, date(create_at))) = strftime('%Y-%m', 'now')""",
     (user_id,)).fetchall()
     
     workoutsNum = 0
@@ -1051,7 +1100,7 @@ def getWeeklyVolume():
         SELECT workout_id
         FROM completed_workouts
         WHERE user_id = ?
-        AND strftime('%Y-%W', create_at) = strftime('%Y-%W', 'now')
+        AND strftime('%Y-%W', COALESCE(completed_on, date(create_at))) = strftime('%Y-%W', 'now')
 
     )
     """, (user_id,)).fetchone()

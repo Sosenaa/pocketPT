@@ -1,0 +1,43 @@
+.pt-tracking-date { color-scheme: dark; color: #dce7d3; background: transparent; border: 0; font: inherit; width: 138px; min-width: 0; }
+.pt-meal-tracking-actions { display: flex; flex-direction: column; align-items: stretch; gap: 7px; flex-shrink: 0; }
+.pt-meal-eaten { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid #5f783c; border-radius: 6px; color: #b5d693; background: #c8ff0007; padding: 7px 9px; font: 500 10px/1.3 "Inter", sans-serif !important; cursor: pointer; }
+.pt-meal-eaten:hover { background: #c8ff0017; border-color: #a4cc48; }
+.pt-meal-eaten.is-eaten { color: #c8ff00; background: #c8ff0013; border-color: #8cac37; }
+.pt-meal-eaten:disabled { opacity: .45; cursor: default; }
+.pt-meal-tracking-actions .pt-meal-refresh { justify-content: center; }
+.pt-intake-total { color: #98aa88; font-size: 12px; margin-bottom: 12px !important; }
+.pt-intake-total strong { color: #e3f0d6; font-size: 20px; font-weight: 600; }
+.pt-intake-remaining { padding-top: 13px; border-top: 1px solid #34432b; margin-top: 14px; }
+.pt-intake-remaining > strong { color: #c8eb9f; font-size: 14px; font-weight: 600; }
+.pt-intake-remaining > strong.is-over { color: #e5be84; }
+.pt-intake-remaining > p { display: flex; gap: 6px 14px; flex-wrap: wrap; margin-top: 6px; color: #8d9f7d; font-size: 10px; }
+.pt-diet-page button.pt-panel-link { width: 100%; background: transparent; border: 0; text-align: left; }
+.pt-diet-page .pt-food-log-summary { max-width: 760px; margin-bottom: 18px; }
+.pt-food-log-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 18px; align-items: start; }
+.pt-food-entries { list-style: none; padding: 0; margin: 0; }
+.pt-food-entries li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 0; border-bottom: 1px solid #34412b; }
+.pt-food-entries li > div { min-width: 0; }
+.pt-food-entries strong { display: block; font-size: 13px; color: #ddecd1; font-weight: 600; overflow-wrap: anywhere; }
+.pt-food-entries small { display: block; font-size: 10px; color: #83976e; margin-top: 5px; }
+.pt-food-entries li span { display: block; font-size: 10px; color: #adc299; margin-top: 7px; line-height: 1.7; }
+.pt-manual-food-form { display: flex; flex-direction: column; gap: 15px; margin-top: 19px; }
+.pt-manual-food-form label { display: block; min-width: 0; color: #b5c6a5; font-size: 11px; }
+.pt-manual-food-form input { display: block; width: 100%; min-width: 0; margin-top: 6px; background: #0d1408; color: #e4f1da; border: 1px solid #3b4b2f; border-radius: 6px; padding: 9px 10px; font: inherit; }
+.pt-manual-food-form input::placeholder { color: #698154; }
+.pt-food-nutrient-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.pt-dashboard .pt-meal-list > li { flex-wrap: wrap; }
+.pt-dashboard .pt-meal-list li > div { min-width: 130px; }
+.pt-dashboard .pt-meal-list .pt-meal-eaten { margin-left: auto; }
+.pt-exercise-open { border: 0; background: transparent; color: inherit; padding: 0; font: inherit; width: 100%; cursor: pointer; }
+.pt-log-indicator { background: transparent; padding: 0; cursor: pointer; }
+.pt-exercise-log-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pt-exercise-log-form > button { grid-column: 1 / -1; }
+.pt-daily-workout .pt-training-progress { margin: 20px 0; }
+.pt-daily-workout .pt-session-stats { max-width: 420px; }
+.pt-daily-workout .pt-workout-sheet-header h2 { color: #c8ff00; font: 600 20px/1.4 "Inter", sans-serif; }
+.pt-daily-workout .pt-workout-sheet-header p { color: #94a784; font-size: 12px; margin-top: 5px; }
+.pt-daily-workout .pt-exercise-table-head { margin-top: 25px; }
+.pt-daily-workout .pt-primary-button { margin-top: 20px; }
+@media (max-width: 1050px) { .pt-food-log-layout { grid-template-columns: 1fr; } .pt-diet-aside > :last-child { grid-column: auto; } }
+@media (max-width: 760px) { .pt-training-aside { align-items: stretch; } }
+@media (max-width: 520px) { .pt-meal-eaten { font-size: 9px !important; padding: 6px; } .pt-meal-tracking-actions { max-width: 106px; } .pt-exercise-log-form { grid-template-columns: 1fr 1fr; } .pt-exercise-log-form > label:last-of-type { grid-column: 1 / -1; } .pt-daily-workout .pt-training-progress { flex-direction: column; align-items: stretch; } .pt-daily-workout .pt-energy-ring { align-self: center; } .pt-daily-workout .pt-session-stats { max-width: none; } }

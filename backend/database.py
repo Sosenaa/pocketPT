@@ -167,6 +167,44 @@ def create_tables():
                          FOREIGN KEY (plan_id) REFERENCES weekly_diet_plans(id) ON DELETE CASCADE
                          )
      ''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS food_diary_entries(
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          user_id INTEGER NOT NULL,
+          entry_date TEXT NOT NULL,
+          entry_key TEXT NOT NULL,
+          snapshot_json TEXT NOT NULL,
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          UNIQUE(user_id, entry_date, entry_key),
+          FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+     )''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS daily_nutrition_targets(
+          user_id INTEGER NOT NULL,
+          entry_date TEXT NOT NULL,
+          targets_json TEXT NOT NULL,
+          PRIMARY KEY(user_id, entry_date),
+          FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+     )''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS exercise_completions(
+          user_id INTEGER NOT NULL,
+          entry_date TEXT NOT NULL,
+          exercise_id INTEGER NOT NULL,
+          workout_id INTEGER NOT NULL,
+          snapshot_json TEXT NOT NULL,
+          PRIMARY KEY(user_id, entry_date, exercise_id),
+          FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+          FOREIGN KEY (exercise_id) REFERENCES exercises(id)
+     )''')
+     for table, columns in {
+          'exercise_logs': {'logged_on': 'TEXT', 'sets_completed': 'INTEGER'},
+          'completed_workouts': {'completed_on': 'TEXT'},
+     }.items():
+          existing = {row['name'] for row in cursor.execute(f'PRAGMA table_info({table})')}
+          for column, column_type in columns.items():
+               if column not in existing:
+                    cursor.execute(f'ALTER TABLE {table} ADD COLUMN {column} {column_type}')
      con.commit()
      con.close()
 

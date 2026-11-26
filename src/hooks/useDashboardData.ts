@@ -10,15 +10,16 @@ type TrainingPlan = { plan_name: string; workouts: DashboardWorkout[] };
 type Profile = { name: string; weight: number | null; goal: string | null };
 type DashboardData = {
   training: TrainingPlan | null; profile: Profile | null;
-  workoutsCompleted: number | null; weeklyVolume: number | null;
+  workoutsCompleted: number | null;
   loading: boolean; errors: string[];
 };
 class SessionExpired extends Error {}
 
 export function useDashboardData() {
   const navigate = useNavigate();
+  const [revision, setRevision] = useState(0);
   const [data, setData] = useState<DashboardData>({
-    training: null, profile: null, workoutsCompleted: null, weeklyVolume: null, loading: true, errors: [],
+    training: null, profile: null, workoutsCompleted: null, loading: true, errors: [],
   });
   useEffect(() => {
     const controller = new AbortController();
@@ -34,26 +35,25 @@ export function useDashboardData() {
     async function load() {
       const results = await Promise.allSettled([
         read<TrainingPlan>("getTrainingPlan"), read<Profile>("dashboardProfile"),
-        read<{ result: number }>("getCompletedThisMonth", "POST"), read<{ result: number }>("getWeeklyVolume"),
+        read<{ result: number }>("getCompletedThisMonth", "POST"),
       ]);
       if (controller.signal.aborted) return;
       if (results.some(result => result.status === "rejected" && result.reason instanceof SessionExpired)) {
         navigate("/Login");
         return;
       }
-      const [training, profile, completed, volume] = results;
-      const labels = ["training plan", "personal details", "completed workouts", "training volume"];
+      const [training, profile, completed] = results;
+      const labels = ["training plan", "personal details", "completed workouts"];
       setData({
         training: training.status === "fulfilled" ? training.value : null,
         profile: profile.status === "fulfilled" ? profile.value : null,
         workoutsCompleted: completed.status === "fulfilled" ? completed.value?.result ?? null : null,
-        weeklyVolume: volume.status === "fulfilled" ? volume.value?.result ?? null : null,
         loading: false,
         errors: results.flatMap((result, index) => result.status === "rejected" ? [labels[index]] : []),
       });
     }
     void load();
     return () => controller.abort();
-  }, [navigate]);
-  return data;
+  }, [navigate, revision]);
+  return { ...data, refresh: () => setRevision(value => value + 1) };
 }

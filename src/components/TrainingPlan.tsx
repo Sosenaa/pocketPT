@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../api";
 import UiIcon from "./UiIcon";
 import TrainingExerciseRow from "./TrainingExerciseRow";
-import type { ExerciseLog, TrainingExercise } from "./TrainingExerciseRow";
+import type { TrainingExercise } from "./TrainingExerciseRow";
+import { useTrainingDiary } from "../hooks/useDailyTracking";
+import { dateKey, parseDate, weekdayDate, moveDate, validDateKey } from "../utils/dates";
+import TrainingProgress from "./TrainingProgress";
 
 type Workout = {
   id: number; day_name: string; focus: string; exercise_duration: string;
@@ -17,18 +19,16 @@ const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Satur
 export default function TrainingPlan() {
   const navigate = useNavigate();
   const [plan, setPlan] = useState<TrainingPlanData | null>(null);
-  const [latestLogs, setLatestLogs] = useState<Record<number, ExerciseLog>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [logsError, setLogsError] = useState("");
   const [message, setMessage] = useState("");
   const [view, setView] = useState<View>("day");
   const today = new Date();
   const todayName = weekdays[(today.getDay() + 6) % 7];
-  const [selectedDay, setSelectedDay] = useState(todayName);
-  const [loggedIds, setLoggedIds] = useState<Set<number>>(new Set());
-  const [completedIds, setCompletedIds] = useState<Set<number>>(new Set());
-  const [busy, setBusy] = useState(false);
+  const [selectedDateKey, setSelectedDateKey] = useState(dateKey());
+  const selectedDate = parseDate(selectedDateKey);
+  const selectedDay = weekdays[(selectedDate.getDay() + 6) % 7];
+  const [generating, setGenerating] = useState(false);
   const mutation = useRef(false);
   const pending = useRef<AbortController | null>(null);
 
@@ -48,83 +48,40 @@ export default function TrainingPlan() {
         if (!controller.signal.aborted) setLoading(false);
       }
     }
-    async function loadLogs() {
-      try {
-        const response = await fetch(`${API_BASE_URL}/api/getLatestLogs`, { credentials: "include", signal: controller.signal });
-        if (response.status === 401) { navigate("/Login"); return; }
-        if (!response.ok) throw new Error("Could not load your previous exercise logs.");
-        const data: Record<number, ExerciseLog> = await response.json();
-        if (!controller.signal.aborted) setLatestLogs(previous => ({ ...data, ...previous }));
-      } catch (err) {
-        if (!controller.signal.aborted) setLogsError(err instanceof Error ? err.message : "Could not load your exercise logs.");
-      }
-    }
     void loadPlan();
-    void loadLogs();
     return () => { controller.abort(); pending.current?.abort(); };
   }, [navigate]);
 
   const workout = plan?.workouts.find(entry => entry.day_name === selectedDay);
+  const tracking = useTrainingDiary(selectedDateKey, workout?.id);
+  const busy = generating || Boolean(tracking.busy);
   const exercises = workout?.exercises ?? [];
-  const isToday = selectedDay === todayName;
-  const count = exercises.filter(exercise => loggedIds.has(exercise.exercise_id)).length;
-  const percent = exercises.length ? Math.round(count / exercises.length * 100) : 0;
-  const complete = Boolean(workout && completedIds.has(workout.id));
+  const isToday = selectedDateKey === dateKey();
+  const complete = Boolean(workout && tracking.data?.completed_workout_ids.includes(workout.id));
   const totalSets = exercises.reduce((sum, exercise) => sum + (Number.parseInt(exercise.sets, 10) || 0), 0);
   const trainingDays = plan?.workouts.filter(entry => entry.exercises.length > 0).length ?? 0;
   const nextWorkout = Array.from({ length: 7 }, (_, index) => weekdays[(weekdays.indexOf(selectedDay) + index + 1) % 7])
     .map(name => plan?.workouts.find(entry => entry.day_name === name)).find(entry => entry && entry.exercises.length > 0);
-  const selectedDate = new Date(today);
-  selectedDate.setDate(today.getDate() - ((today.getDay() + 6) % 7) + weekdays.indexOf(selectedDay));
 
   function selectDay(name: string) {
-    if (mutation.current) return;
-    setSelectedDay(name);
+    if (mutation.current || busy) return;
+    setSelectedDateKey(weekdayDate(name));
     setMessage("");
     setView("day");
   }
 
   function moveDay(direction: number) {
-    selectDay(weekdays[(weekdays.indexOf(selectedDay) + direction + 7) % 7]);
-  }
-
-  function onSaved(exerciseId: number, log: ExerciseLog) {
-    setLatestLogs(previous => ({ ...previous, [exerciseId]: log }));
-    setLoggedIds(previous => new Set(previous).add(exerciseId));
+    if (!busy) { setSelectedDateKey(moveDate(selectedDateKey, direction)); setMessage(""); }
   }
 
   async function markComplete() {
-    if (!workout || mutation.current) return;
-    mutation.current = true;
-    setBusy(true);
-    setError("");
-    setMessage("");
-    const controller = new AbortController();
-    pending.current = controller;
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/workoutComplete`, {
-        method: "POST", credentials: "include", signal: controller.signal,
-        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ workout_id: workout.id }),
-      });
-      if (response.status === 401) { navigate("/Login"); return; }
-      const data = await response.json();
-      if (!response.ok && response.status !== 409) throw new Error(data.message || "Could not complete your workout.");
-      if (!controller.signal.aborted) {
-        setCompletedIds(previous => new Set(previous).add(workout.id));
-        setMessage(response.status === 409 ? "This workout has already been marked complete today." : "Workout marked complete. Great work!");
-      }
-    } catch (err) {
-      if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Could not complete your workout.");
-    } finally {
-      mutation.current = false;
-      if (!controller.signal.aborted) setBusy(false);
-    }
+    if (workout && !busy && await tracking.completeWorkout(workout.id)) setMessage(`Workout completed for ${selectedDateKey}.`);
   }
 
   async function regenerate() {
-    if (mutation.current) return;
+    if (mutation.current || tracking.busy) return;
     mutation.current = true;
-    setBusy(true);
+    setGenerating(true);
     setError("");
     setMessage("");
     const controller = new AbortController();
@@ -141,8 +98,6 @@ export default function TrainingPlan() {
       const data: TrainingPlanData = await refreshed.json();
       if (!controller.signal.aborted) {
         setPlan(data);
-        setLoggedIds(new Set());
-        setCompletedIds(new Set());
         setView("day");
         setMessage("Your new training plan is ready.");
       }
@@ -150,7 +105,7 @@ export default function TrainingPlan() {
       if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Could not generate your plan.");
     } finally {
       mutation.current = false;
-      if (!controller.signal.aborted) setBusy(false);
+      if (!controller.signal.aborted) setGenerating(false);
     }
   }
 
@@ -159,7 +114,7 @@ export default function TrainingPlan() {
       <div className="pt-diet-title"><UiIcon name="dumbbell" size={35} /><div><h1>Training Plan</h1><p>Your personalised workout plan</p></div></div>
       <div className="pt-diet-date">
         {view === "day" && <button type="button" className="pt-date-control pt-date-arrow" aria-label="Previous day" disabled={busy} onClick={() => moveDay(-1)}><UiIcon name="chevron" size={17} className="pt-chevron-left" /></button>}
-        <span className="pt-date-control"><UiIcon name="calendar" size={18} />{view === "day" ? `${isToday ? "Today, " : ""}${new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" }).format(selectedDate)}` : view === "week" ? "Your saved week" : "Your training plan"}</span>
+        {view === "day" ? <label className="pt-date-control"><UiIcon name="calendar" size={18} /><span className="visually-hidden">Training date</span><input className="pt-tracking-date" type="date" value={selectedDateKey} disabled={busy} onChange={event => { if (validDateKey(event.target.value)) setSelectedDateKey(event.target.value); }} /></label> : <span className="pt-date-control">{view === "week" ? "Your saved week" : "Your training plan"}</span>}
         {view === "day" && <button type="button" className="pt-date-control pt-date-arrow" aria-label="Next day" disabled={busy} onClick={() => moveDay(1)}><UiIcon name="chevron" size={17} /></button>}
       </div>
     </header>
@@ -179,29 +134,27 @@ export default function TrainingPlan() {
               <div className="pt-workout-facts"><span><UiIcon name="clock" size={17} />{workout?.exercise_duration || "Rest & recover"}</span><span><UiIcon name="dumbbell" size={18} />{exercises.length} exercises</span></div>
             </div>
             <div className="pt-workout-hero-actions">
-              {exercises.length > 0 && <button type="button" className="pt-primary-button" disabled={busy || complete} onClick={() => void markComplete()}><span aria-hidden="true">✓</span>{complete ? "Completed today" : busy ? "Saving…" : "Mark as complete"}</button>}
+              {exercises.length > 0 && <button type="button" className="pt-primary-button" disabled={busy || complete || tracking.loading || !tracking.data} onClick={() => void markComplete()}><span aria-hidden="true">✓</span>{complete ? "Completed" : busy ? "Saving…" : "Mark as complete"}</button>}
               <button type="button" className="pt-training-outline" disabled={busy} onClick={() => setView("week")}><UiIcon name="calendar" size={15} />View week</button>
             </div>
           </section>
           <section className="pt-panel pt-training-exercises" aria-label={`${selectedDay} exercises`}>
             <div className="pt-panel-heading"><h2>Exercises</h2><span className="pt-count-badge">{totalSets} planned sets</span></div>
-            {logsError && <p className="pt-training-message is-error" role="alert">{logsError}</p>}
             {exercises.length ? <>
-              <div className="pt-exercise-table-head" aria-hidden="true"><span>Exercise</span><span>Sets</span><span>Reps / time</span><span>Last weight</span><span>Log</span></div>
-              <div>{exercises.map((exercise, index) => <TrainingExerciseRow key={exercise.exercise_id} exercise={exercise} index={index} latestLog={latestLogs[exercise.exercise_id]} logged={loggedIds.has(exercise.exercise_id)} disabled={busy}
-                onBusy={value => { mutation.current = value; setBusy(value); }} onSaved={onSaved} />)}</div>
-              <p className="pt-panel-footnote">Sets and reps are your saved prescription. Open an exercise to save a weight and rep entry or view a demo.</p>
+              <div className="pt-exercise-table-head" aria-hidden="true"><span>Exercise</span><span>Sets</span><span>Reps / time</span><span>Last weight</span><span>Done</span></div>
+              <div>{exercises.map((exercise, index) => {
+                const completed = Boolean(tracking.data?.completions.some(entry => entry.exercise_id === exercise.exercise_id));
+                return <TrainingExerciseRow key={`${selectedDateKey}:${exercise.exercise_id}`} exercise={exercise} index={index} latestLog={tracking.data?.latest_logs[exercise.exercise_id]} completed={completed} disabled={busy || tracking.loading || !tracking.data}
+                  onSave={performance => tracking.completeExercise(exercise.exercise_id, performance)} onToggle={() => void (completed ? tracking.undoExercise(exercise.exercise_id) : tracking.completeExercise(exercise.exercise_id))} />;
+              })}</div>
+              <p className="pt-panel-footnote">Tick Done to mark an exercise complete. Open it to record actual sets, reps and added weight for your daily volume.</p>
             </> : <div className="pt-training-empty"><UiIcon name="rest" size={42} /><h3>Make room for recovery.</h3><p>No exercises are scheduled for {selectedDay}. Explore your week to see what’s next.</p><button type="button" className="pt-training-outline" disabled={busy} onClick={() => setView("week")}>View weekly schedule<UiIcon name="arrow" size={16} /></button></div>}
           </section>
         </div>
         <aside className="pt-training-aside" aria-label="Workout overview">
           <section className="pt-panel">
             <div className="pt-panel-heading"><h2>Workout progress</h2></div>
-            <div className="pt-training-progress">
-              <div className="pt-energy-ring" style={{ "--pt-ring-progress": `${percent * 3.6}deg` } as CSSProperties} role="img" aria-label={`${count} of ${exercises.length} exercises logged during this visit`}><div><strong>{percent}<span>%</span></strong><span>{count} / {exercises.length} logged</span></div></div>
-              <dl className="pt-session-stats"><div><dt><UiIcon name="clock" size={18} />Planned time</dt><dd>{workout?.exercise_duration || "Rest day"}</dd></div><div><dt><UiIcon name="dumbbell" size={18} />Planned sets</dt><dd>{totalSets}</dd></div><div><dt><UiIcon name="edit" size={18} />Exercises logged</dt><dd>{count}</dd></div></dl>
-            </div>
-            <p className="pt-panel-footnote">Progress counts exercises you log during this visit. Previous entries remain available in each exercise.</p>
+            <TrainingProgress diary={tracking} exerciseCount={exercises.length} />
           </section>
           <section className="pt-panel">
             <div className="pt-panel-heading"><h2><UiIcon name="calendar" size={21} />Your week</h2></div>

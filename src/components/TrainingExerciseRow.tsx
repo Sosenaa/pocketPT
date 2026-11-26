@@ -1,63 +1,50 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { API_BASE_URL } from "../api";
+import type { ExercisePerformance, LatestExerciseLog } from "../types/tracking";
 import UiIcon from "./UiIcon";
 
 export type TrainingExercise = { exercise_id: number; name: string; sets: string; reps: string };
-export type ExerciseLog = { weight: number; reps: number; created_at: string };
+export type ExerciseLog = LatestExerciseLog;
 type Props = {
-  exercise: TrainingExercise; index: number; latestLog?: ExerciseLog; logged: boolean; disabled: boolean;
-  onBusy: (value: boolean) => void; onSaved: (exerciseId: number, log: ExerciseLog) => void;
+  exercise: TrainingExercise; index: number; latestLog?: ExerciseLog; completed: boolean; disabled: boolean;
+  onSave: (performance: ExercisePerformance) => Promise<boolean>; onToggle: () => void;
 };
 
-export default function TrainingExerciseRow({ exercise, index, latestLog, logged, disabled, onBusy, onSaved }: Props) {
-  const navigate = useNavigate();
+export default function TrainingExerciseRow({ exercise, index, latestLog, completed, disabled, onSave, onToggle }: Props) {
   const [open, setOpen] = useState(false);
   const [weight, setWeight] = useState("");
   const [reps, setReps] = useState("");
+  const [sets, setSets] = useState(String(Number.parseInt(exercise.sets, 10) || 1));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [video, setVideo] = useState("");
   const [videoLoading, setVideoLoading] = useState(false);
   const [videoError, setVideoError] = useState("");
-  const request = useRef<AbortController | null>(null);
   const videoRequest = useRef<AbortController | null>(null);
   const savingRef = useRef(false);
   const videoLoadingRef = useRef(false);
   const regionId = `pt-exercise-${exercise.exercise_id}`;
-  useEffect(() => () => { request.current?.abort(); videoRequest.current?.abort(); }, []);
+  const timed = /\b(sec(?:ond)?s?|min(?:ute)?s?)\b|\d\s*s\b/i.test(exercise.reps);
+  useEffect(() => () => { videoRequest.current?.abort(); }, []);
 
   async function saveLog(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (savingRef.current || disabled) return;
     savingRef.current = true;
     setSaving(true);
-    onBusy(true);
     setError("");
     setMessage("");
-    const controller = new AbortController();
-    request.current = controller;
     try {
-      const response = await fetch(`${API_BASE_URL}/api/createLog`, {
-        method: "POST", credentials: "include", signal: controller.signal,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ exerciseId: exercise.exercise_id, weight, reps }),
-      });
-      if (response.status === 401) { navigate("/Login"); return; }
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.message || "Could not save your exercise log.");
-      if (!controller.signal.aborted) {
-        onSaved(exercise.exercise_id, { weight: Number(weight), reps: Number(reps), created_at: new Date().toISOString() });
-        setMessage("Log saved.");
+      if (await onSave({ weight: Number(weight), reps: Number(reps), sets_completed: Number(sets) })) {
+        setMessage("Saved and marked complete for this date.");
         setWeight("");
         setReps("");
       }
     } catch (err) {
-      if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Could not save your exercise log.");
+      setError(err instanceof Error ? err.message : "Could not save your exercise log.");
     } finally {
       savingRef.current = false;
-      if (!controller.signal.aborted) { setSaving(false); onBusy(false); }
+      setSaving(false);
     }
   }
 
@@ -85,22 +72,23 @@ export default function TrainingExerciseRow({ exercise, index, latestLog, logged
     }
   }
 
-  return <article className={`pt-exercise-row${open ? " is-open" : ""}${logged ? " is-logged" : ""}`}>
-    <button type="button" className="pt-exercise-summary" disabled={disabled} aria-expanded={open} aria-controls={regionId} onClick={() => setOpen(value => !value)}>
-      <span className="pt-exercise-identity"><span className="pt-exercise-thumbnail" aria-hidden="true"><UiIcon name="dumbbell" size={26} /><small>{String(index + 1).padStart(2, "0")}</small></span><span><strong>{exercise.name}</strong><small>{open ? "Close exercise details" : "View details & log exercise"}</small></span></span>
+  return <article className={`pt-exercise-row${open ? " is-open" : ""}${completed ? " is-logged" : ""}`}>
+    <div className="pt-exercise-summary">
+      <button type="button" className="pt-exercise-identity pt-exercise-open" disabled={disabled} aria-expanded={open} aria-controls={regionId} onClick={() => setOpen(value => !value)}><span className="pt-exercise-thumbnail" aria-hidden="true"><UiIcon name="dumbbell" size={26} /><small>{String(index + 1).padStart(2, "0")}</small></span><span><strong>{exercise.name}</strong><small>{open ? "Close exercise details" : "View details & log exercise"}</small></span></button>
       <span className="pt-exercise-prescription"><small>Sets</small>{exercise.sets}</span><span className="pt-exercise-prescription"><small>Reps / time</small>{exercise.reps}</span>
       <span className="pt-exercise-weight"><small>Last weight</small>{latestLog ? `${latestLog.weight} kg` : "—"}</span>
-      <span className="pt-exercise-log-status"><span className={`pt-log-indicator${logged ? " is-saved" : ""}`} aria-hidden="true">{logged ? "✓" : "+"}</span><span className="visually-hidden">{logged ? "Logged during this visit" : "Open exercise log"}</span></span>
-    </button>
+      <span className="pt-exercise-log-status"><button type="button" role="checkbox" aria-checked={completed} aria-label={`${completed ? "Undo completion of" : "Mark complete:"} ${exercise.name}`} disabled={disabled} className={`pt-log-indicator${completed ? " is-saved" : ""}`} onClick={onToggle}>{completed ? "✓" : <span className="visually-hidden">Not completed</span>}</button></span>
+    </div>
     {open && <div className="pt-exercise-detail" id={regionId}>
-      <div className="pt-exercise-history"><span>Latest saved entry</span><strong>{latestLog ? `${latestLog.weight} kg · ${latestLog.reps} reps` : "No previous entry"}</strong><p>Log the weight and reps for this exercise. Saving an entry keeps your planned sets unchanged.</p></div>
-      <form className="pt-exercise-log-form" onSubmit={event => void saveLog(event)}>
+      <div className="pt-exercise-history"><span>Latest saved entry{latestLog?.logged_on ? ` · ${latestLog.logged_on}` : ""}</span><strong>{latestLog ? `${latestLog.weight} kg · ${latestLog.reps} reps${latestLog.sets_completed ? ` · ${latestLog.sets_completed} sets` : ""}` : "No previous entry"}</strong><p>Enter the sets and reps actually completed. Use 0 kg for exercises without added load.</p></div>
+      {timed ? <p className="pt-panel-footnote">This is a timed exercise. Tick Done to record completion; weight/rep volume is not calculated for timed work.</p> : <form className="pt-exercise-log-form" onSubmit={event => void saveLog(event)}>
         <label htmlFor={`${regionId}-weight`}>Weight (kg)<input id={`${regionId}-weight`} type="number" inputMode="decimal" min="0" step="any" required value={weight} disabled={disabled} placeholder="0" onChange={event => setWeight(event.target.value)} /></label>
-        <label htmlFor={`${regionId}-reps`}>Reps<input id={`${regionId}-reps`} type="number" inputMode="numeric" min="1" step="1" required value={reps} disabled={disabled} placeholder="0" onChange={event => setReps(event.target.value)} /></label>
-        <button type="submit" className="pt-primary-button" disabled={disabled}>{saving ? "Saving…" : "Save log"}<UiIcon name="edit" size={15} /></button>
-      </form>
+        <label htmlFor={`${regionId}-reps`}>Reps per set<input id={`${regionId}-reps`} type="number" inputMode="numeric" min="1" step="1" required value={reps} disabled={disabled} placeholder="0" onChange={event => setReps(event.target.value)} /></label>
+        <label htmlFor={`${regionId}-sets`}>Sets completed<input id={`${regionId}-sets`} type="number" inputMode="numeric" min="1" step="1" required value={sets} disabled={disabled} onChange={event => setSets(event.target.value)} /></label>
+        <button type="submit" className="pt-primary-button" disabled={disabled}>{saving ? "Saving…" : "Save & complete"}<UiIcon name="check" size={15} /></button>
+      </form>}
       {error && <p className="pt-training-message is-error" role="alert">{error}</p>}
-      {message && <p className="pt-training-message" role="status">{message}</p>}
+      {message && completed && <p className="pt-training-message" role="status">{message}</p>}
       <div className="pt-exercise-demo"><button type="button" className="pt-training-outline" disabled={videoLoading} onClick={() => void loadVideo()}><UiIcon name="play" size={15} />{videoLoading ? "Loading demo…" : video ? "Exercise demo" : "Watch exercise demo"}</button>
         {videoError && <p className="pt-panel-footnote" role="status">{videoError}</p>}
         {video && <iframe src={video} title={`${exercise.name} exercise demo`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { API_BASE_URL } from "../api";
 import { useWeeklyDiet } from "../hooks/useWeeklyDiet";
 import type { AutomaticNutritionTargets, Nutrition, WeeklyDiet } from "../types/diet";
@@ -9,9 +9,15 @@ import MealCountField from "./MealCountField";
 import UiIcon from "./UiIcon";
 import PlanNutrition from "./PlanNutrition";
 import MealThumbnail from "./MealThumbnail";
+import { useFoodDiary } from "../hooks/useDailyTracking";
+import FoodIntakeSummary from "./FoodIntakeSummary";
+import FoodDiaryPanel from "./FoodDiaryPanel";
+import MealEatenButton from "./MealEatenButton";
+import { dateKey, parseDate, validDateKey, weekdayDate, moveDate } from "../utils/dates";
 
 export default function DietPlan() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { diet, setDiet, planId, setPlanId, loading, error, setError } = useWeeklyDiet();
   const [targets, setTargets] = useState<Nutrition>({ energy_kcal: 0, protein_g: 0, carbohydrates_g: 0, fat_g: 0 });
   const [useManualTargets, setUseManualTargets] = useState(false);
@@ -21,11 +27,15 @@ export default function DietPlan() {
   const [generating, setGenerating] = useState(false);
   const [refreshing, setRefreshing] = useState<string | null>(null);
   const [mealMessage, setMealMessage] = useState("");
-  const busy = generating || refreshing !== null;
   const mutationInFlight = useRef(false);
   const todayName = new Intl.DateTimeFormat("en-GB", { weekday: "long" }).format(new Date());
-  const [selectedDay, setSelectedDay] = useState(todayName);
-  const [view, setView] = useState<"day" | "week" | "settings">("day");
+  const initialDate = searchParams.get("date");
+  const [selectedDateKey, setSelectedDateKey] = useState(validDateKey(initialDate) ? initialDate : dateKey());
+  const selectedDate = parseDate(selectedDateKey);
+  const selectedDay = new Intl.DateTimeFormat("en-GB", { weekday: "long" }).format(selectedDate);
+  const [view, setView] = useState<"day" | "week" | "settings" | "log">(searchParams.get("view") === "log" ? "log" : "day");
+  const diary = useFoodDiary(selectedDateKey, planId);
+  const busy = generating || refreshing !== null || Boolean(diary.busy);
   const [mealCountOverride, setMealCountOverride] = useState<number | null>(null);
   const mealsPerDay = mealCountOverride ?? diet?.meals_per_day ?? 3;
   const generation = useRef<AbortController | null>(null);
@@ -54,7 +64,7 @@ export default function DietPlan() {
 
   async function generate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (mutationInFlight.current) return;
+    if (mutationInFlight.current || diary.busy) return;
     mutationInFlight.current = true;
     const controller = new AbortController();
     generation.current = controller;
@@ -91,7 +101,7 @@ export default function DietPlan() {
   const day = diet?.days.find((entry) => entry.day_name === selectedDay) ?? diet?.days[0];
 
   async function refreshMeal(slotId: string) {
-    if (mutationInFlight.current || !day || planId === null) return;
+    if (mutationInFlight.current || diary.busy || !day || planId === null) return;
     mutationInFlight.current = true;
     const controller = new AbortController();
     generation.current = controller;
@@ -120,37 +130,31 @@ export default function DietPlan() {
     }
   }
 
-  const activeView = diet ? view : "settings";
+  const activeView = diet || view === "log" ? view : "settings";
   const format = (value: number) => new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 }).format(value);
-  const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-  const isToday = day?.day_name === todayName;
-  const selectedDate = new Date();
-  selectedDate.setDate(selectedDate.getDate() - ((selectedDate.getDay() + 6) % 7) + Math.max(0, weekdays.indexOf(day?.day_name ?? selectedDay)));
+  const isToday = selectedDateKey === dateKey();
   const menuCount = diet ? new Set(diet.days.map(entry => entry.meals.map(meal => `${meal.meal_type}:${meal.catalogue_id}`).sort().join("|"))).size : 0;
   const targetFields: [keyof Nutrition, string, string][] = [["energy_kcal", "Calories", "kcal"], ["protein_g", "Protein", "g"], ["carbohydrates_g", "Carbs", "g"], ["fat_g", "Fat", "g"]];
 
   function moveDay(direction: number) {
-    if (!diet || busy) return;
-    const index = diet.days.findIndex(entry => entry.day_name === day?.day_name);
-    setSelectedDay(diet.days[(index + direction + diet.days.length) % diet.days.length].day_name);
+    if (busy) return;
+    setSelectedDateKey(moveDate(selectedDateKey, direction));
   }
 
   return <main className="pt-diet-page">
     <header className="pt-diet-header">
       <div className="pt-diet-title"><UiIcon name="utensils" size={34} /><div><h1>Diet Plan</h1><p>Your personalised nutrition plan</p></div></div>
       <div className="pt-diet-date">
-        {diet && activeView === "day" && <button type="button" className="pt-date-control pt-date-arrow" disabled={busy} aria-label="Previous day" onClick={() => moveDay(-1)}><UiIcon name="chevron" size={17} className="pt-chevron-left" /></button>}
-        <span className="pt-date-control"><UiIcon name="calendar" size={18} />{activeView === "day" && day
-          ? `${isToday ? "Today, " : ""}${new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" }).format(selectedDate)}`
-          : activeView === "week" ? "Your saved week" : "Plan preferences"}</span>
-        {diet && activeView === "day" && <button type="button" className="pt-date-control pt-date-arrow" disabled={busy} aria-label="Next day" onClick={() => moveDay(1)}><UiIcon name="chevron" size={17} /></button>}
+        {(activeView === "day" || activeView === "log") && <button type="button" className="pt-date-control pt-date-arrow" disabled={busy} aria-label="Previous day" onClick={() => moveDay(-1)}><UiIcon name="chevron" size={17} className="pt-chevron-left" /></button>}
+        {activeView === "day" || activeView === "log" ? <label className="pt-date-control"><UiIcon name="calendar" size={18} /><span className="visually-hidden">Food log date</span><input className="pt-tracking-date" type="date" value={selectedDateKey} disabled={busy} onChange={event => { if (validDateKey(event.target.value)) setSelectedDateKey(event.target.value); }} /></label> : <span className="pt-date-control">{activeView === "week" ? "Your saved week" : "Plan preferences"}</span>}
+        {(activeView === "day" || activeView === "log") && <button type="button" className="pt-date-control pt-date-arrow" disabled={busy} aria-label="Next day" onClick={() => moveDay(1)}><UiIcon name="chevron" size={17} /></button>}
       </div>
     </header>
 
     <div className="pt-diet-tabs" role="group" aria-label="Diet plan views">
-      {(["day", "week", "settings"] as const).map(value => <button type="button" key={value} disabled={busy || (!diet && value !== "settings")}
+      {(["day", "week", "log", "settings"] as const).map(value => <button type="button" key={value} disabled={busy || (!diet && value !== "settings" && value !== "log")}
         aria-pressed={activeView === value} className={activeView === value ? "is-active" : ""}
-        onClick={() => setView(value)}>{value === "day" ? "Day" : value === "week" ? "Week" : "Plan settings"}</button>)}
+        onClick={() => setView(value)}>{value === "day" ? "Day" : value === "week" ? "Week" : value === "log" ? "Food log" : "Plan settings"}</button>)}
     </div>
 
     {error && <p role="alert" className="pt-diet-message is-error">{error}</p>}
@@ -177,12 +181,15 @@ export default function DietPlan() {
                     <span>F <strong>{format(meal.totals.fat_g)}</strong> g</span>
                   </div>
                 </div>
+                <div className="pt-meal-tracking-actions"><MealEatenButton meal={meal} entry={diary.data?.entries.find(entry => entry.slot_id === (meal.slot_id ?? meal.meal_type))} disabled={busy || diary.loading || !diary.data || planId === null}
+                  onLog={() => { if (planId !== null) void diary.logMeal(planId, day.day_name, meal.slot_id ?? meal.meal_type); }} onUndo={() => { const entry = diary.data?.entries.find(item => item.slot_id === (meal.slot_id ?? meal.meal_type)); if (entry) void diary.remove(entry.id); }} />
                 <button type="button" className="pt-meal-refresh" disabled={busy || planId === null}
                   aria-label={`Refresh ${(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}`}
                   title="Choose a different meal not already on this day"
                   onClick={() => void refreshMeal(meal.slot_id ?? meal.meal_type)}>
                   <UiIcon name="refresh" size={16} /><span>{refreshing === (meal.slot_id ?? meal.meal_type) ? "Refreshing…" : "Refresh"}</span>
                 </button>
+                </div>
               </div>
               <details className="pt-meal-ingredients">
                 <summary>Ingredients and quantities</summary>
@@ -197,10 +204,11 @@ export default function DietPlan() {
         </section>
 
         <aside className="pt-diet-aside" aria-label="Nutrition and plan tools">
+          <section className="pt-panel"><div className="pt-panel-heading"><h2>{isToday ? "Today's intake" : "Daily intake"}</h2></div><FoodIntakeSummary diary={diary} /><button type="button" className="pt-panel-link" disabled={busy} onClick={() => setView("log")}>View food log<UiIcon name="arrow" size={16} /></button></section>
           <section className="pt-panel">
-            <div className="pt-panel-heading"><h2>Daily target</h2><span className="pt-calorie-total"><strong>{format(day.totals.energy_kcal)}</strong> / {format(diet.targets.energy_kcal)} kcal</span></div>
+            <div className="pt-panel-heading"><h2>Planned nutrition</h2><span className="pt-calorie-total"><strong>{format(day.totals.energy_kcal)}</strong> / {format(diet.targets.energy_kcal)} kcal</span></div>
             <PlanNutrition totals={day.totals} targets={diet.targets} />
-            <p className="pt-panel-footnote">Planned meals against your saved targets. Food intake is not logged here.</p>
+            <p className="pt-panel-footnote">Your full meal plan. Mark meals as eaten to add them to daily intake.</p>
           </section>
           <section className="pt-panel">
             <div className="pt-panel-heading"><h2>Your plan tools</h2></div>
@@ -224,12 +232,14 @@ export default function DietPlan() {
       {diet && activeView === "week" && <section className="pt-panel">
         <div className="pt-panel-heading"><h2>Your week</h2><span className="pt-count-badge">{menuCount} daily menus · {diet.meals_per_day ?? diet.days[0]?.meals.length ?? 3} meals per day</span></div>
         <div className="pt-diet-week-grid">{diet.days.map(entry => <button type="button" className="pt-diet-day-card" key={entry.day_name} disabled={busy}
-          aria-label={`View ${entry.day_name} meals`} onClick={() => { setSelectedDay(entry.day_name); setView("day"); }}>
+          aria-label={`View ${entry.day_name} meals`} onClick={() => { setSelectedDateKey(weekdayDate(entry.day_name)); setView("day"); }}>
           <header><h3>{entry.day_name}{entry.day_name === todayName ? " · Today" : ""}</h3><UiIcon name="chevron" size={18} /></header>
           <ul>{entry.meals.map(meal => <li key={meal.slot_id ?? meal.meal_type}>{meal.meal_name}</li>)}</ul>
           <footer><span><strong>{format(entry.totals.energy_kcal)}</strong> kcal</span><span><strong>{format(entry.totals.protein_g)}</strong> g protein</span><span>{entry.within_target_tolerance ? "Within target range" : "Review target fit"}</span></footer>
         </button>)}</div>
       </section>}
+
+      {activeView === "log" && <><section className="pt-panel pt-food-log-summary"><div className="pt-panel-heading"><h2>Daily nutrition · {selectedDateKey}</h2></div><FoodIntakeSummary diary={diary} /></section><FoodDiaryPanel key={selectedDateKey} diary={diary} /></>}
 
       {activeView === "settings" && <form onSubmit={generate} className="pt-panel pt-diet-settings">
         <div className="pt-panel-heading"><h2>{diet ? "Plan settings" : "Create your meal plan"}</h2><UiIcon name="settings" size={22} /></div>

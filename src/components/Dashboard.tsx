@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import TodayWorkout from "./TodayWorkout";
 import UiIcon from "./UiIcon";
-import PlanNutrition from "./PlanNutrition";
+import FoodIntakeSummary from "./FoodIntakeSummary";
+import MealEatenButton from "./MealEatenButton";
+import { useFoodDiary, useTrainingDiary } from "../hooks/useDailyTracking";
+import { weekdayDate } from "../utils/dates";
 import { useDashboardData } from "../hooks/useDashboardData";
 import { useWeeklyDiet } from "../hooks/useWeeklyDiet";
 
@@ -15,10 +18,13 @@ const number = (value: number) => new Intl.NumberFormat("en-GB", { maximumFracti
 
 export default function Dashboard() {
   const data = useDashboardData();
-  const { diet, loading: dietLoading, error: dietError } = useWeeklyDiet();
+  const { diet, planId, loading: dietLoading, error: dietError } = useWeeklyDiet();
   const today = new Date();
   const todayName = new Intl.DateTimeFormat("en-GB", { weekday: "long" }).format(today);
   const [selectedDay, setSelectedDay] = useState(todayName);
+  const selectedDateKey = weekdayDate(selectedDay);
+  const diary = useFoodDiary(selectedDateKey);
+  const activity = useTrainingDiary(selectedDateKey);
   const [workoutOpen, setWorkoutOpen] = useState(false);
   const workoutSection = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -72,8 +78,8 @@ export default function Dashboard() {
       </article>
       <article className="pt-stat-card">
         <UiIcon name="chart" size={26} />
-        <div><h2>Weekly training volume</h2><p className="pt-stat-value">{data.weeklyVolume != null ? number(data.weeklyVolume) : "—"}<span>reps</span></p>
-          <p className="pt-stat-note">{data.loading ? "Loading activity…" : "Reps in completed workout plans"}</p>
+        <div><h2>{isToday ? "Today's logged volume" : "Daily logged volume"}</h2><p className="pt-stat-value">{activity.data && !(activity.data.day_totals.completed_exercises > 0 && activity.data.day_totals.completed_exercises === activity.data.day_totals.unmeasured_exercises) ? number(activity.data.day_totals.logged_volume_kg) : "—"}<span>kg</span></p>
+          <p className="pt-stat-note">{activity.data ? `${activity.data.day_totals.completed_exercises} exercises completed · ${activity.data.day_totals.completed_sets} sets logged` : activity.error ? "Activity unavailable" : "Loading activity…"}</p>
         </div>
       </article>
     </section>
@@ -100,15 +106,10 @@ export default function Dashboard() {
         <Link to="/Plan" className="pt-panel-link">View training plan<UiIcon name="arrow" size={17} /></Link>
       </section>
 
-      <section className="pt-panel pt-nutrition-panel" aria-label="Planned nutrition">
-        <div className="pt-panel-heading"><h2>Planned nutrition</h2>
-          {day && diet && <span className="pt-calorie-total"><strong>{number(day.totals.energy_kcal)}</strong> / {number(diet.targets.energy_kcal)} kcal</span>}
-        </div>
-        {dietError ? <p className="pt-empty" role="alert">{dietError}</p> : dietLoading ? <p className="pt-empty" role="status">Loading your meal plan…</p> : day && diet ? <>
-          <PlanNutrition totals={day.totals} targets={diet.targets} />
-          <p className="pt-panel-footnote">From your saved meal plan. This shows planned food, not logged intake.</p>
-          {!day.within_target_tolerance && <p className="pt-dashboard-notice">Some planned totals are more than 10% from your targets. <Link to="/DietPlan">Review your plan.</Link></p>}
-        </> : <div className="pt-empty"><UiIcon name="utensils" size={30} /><h3>Your nutrition starts with a plan.</h3><p>Generate a meal plan to see your daily calories and macros here.</p><Link to="/DietPlan" className="pt-primary-button">Create meal plan<UiIcon name="arrow" size={17} /></Link></div>}
+      <section className="pt-panel pt-nutrition-panel" aria-label="Daily nutrition">
+        <div className="pt-panel-heading"><h2>{isToday ? "Today's nutrition" : `${selectedDay}'s nutrition`}</h2></div>
+        <FoodIntakeSummary diary={diary} />
+        <Link className="pt-panel-link" to={`/DietPlan?view=log&date=${selectedDateKey}`}>Log food eaten<UiIcon name="arrow" size={17} /></Link>
       </section>
 
       <section className="pt-panel pt-week-panel">
@@ -120,7 +121,7 @@ export default function Dashboard() {
             const planned = data.training?.workouts.find(entry => entry.day_name === name);
             return <button key={name} type="button" className={`pt-week-day${selectedDay === name ? " is-selected" : ""}`}
               aria-label={`${name}, ${date.getDate()} ${new Intl.DateTimeFormat("en-GB", { month: "long" }).format(date)}${name === todayName ? ", today" : ""}`}
-              aria-pressed={selectedDay === name} onClick={() => selectDay(name)}>
+              aria-pressed={selectedDay === name} disabled={Boolean(diary.busy)} onClick={() => selectDay(name)}>
               <span>{name.slice(0, 3)}</span><strong>{date.getDate()}</strong>
               <UiIcon name={!data.training ? "calendar" : planned?.exercises.length ? "dumbbell" : "rest"} size={19} />
               <span className={`pt-today-dot${name === todayName ? " is-today" : ""}`} />
@@ -141,6 +142,8 @@ export default function Dashboard() {
           <ul className="pt-meal-list">{day.meals.map(meal => <li key={meal.slot_id ?? meal.meal_type}>
             <span className="pt-meal-dot" /><div><span className="pt-meal-category">{(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}</span><strong>{meal.meal_name}</strong></div>
             <span className="pt-meal-calories">{number(meal.totals.energy_kcal)}<small>kcal</small></span>
+            <MealEatenButton meal={meal} entry={diary.data?.entries.find(entry => entry.slot_id === (meal.slot_id ?? meal.meal_type))} disabled={Boolean(diary.busy) || diary.loading || !diary.data || dietLoading}
+              onLog={() => { if (planId !== null) void diary.logMeal(planId, selectedDay, meal.slot_id ?? meal.meal_type); }} onUndo={() => { const entry = diary.data?.entries.find(item => item.slot_id === (meal.slot_id ?? meal.meal_type)); if (entry) void diary.remove(entry.id); }} />
           </li>)}</ul>
           <Link to="/DietPlan" className="pt-panel-link">View meals and ingredients<UiIcon name="arrow" size={17} /></Link>
         </> : <div className="pt-empty"><p>{dietError ? "Your meals couldn't be loaded." : "No meals planned for this day yet."}</p><Link to="/DietPlan" className="pt-panel-link">Open meal planner<UiIcon name="arrow" size={17} /></Link></div>}
@@ -150,7 +153,7 @@ export default function Dashboard() {
     <section id="pt-dashboard-workout" ref={workoutSection} hidden={!workoutOpen || !hasExercises} className="pt-panel pt-workout-detail" aria-label={`${selectedDay} workout logging`}>
       {workoutOpen && hasExercises && <>
       <div className="pt-panel-heading"><span className="pt-eyebrow">{selectedDay.toUpperCase()} · WORKOUT LOG</span><button type="button" className="pt-small-action" onClick={() => setWorkoutOpen(false)}>Close<UiIcon name="close" size={16} /></button></div>
-      <TodayWorkout key={workout?.id ?? selectedDay} workout={workout} onNextWorkout={() => { setSelectedDay(weekdays[(weekdays.indexOf(selectedDay) + 1) % 7]); }} dayLabel={`${selectedDay}'s workout`} />
+      <TodayWorkout key={`${selectedDateKey}:${workout?.id}`} workout={workout} date={selectedDateKey} onChanged={() => { activity.refresh(); data.refresh(); }} onNextWorkout={() => { setSelectedDay(weekdays[(weekdays.indexOf(selectedDay) + 1) % 7]); }} dayLabel={`${selectedDay}'s workout`} />
       </>}
     </section>
     <footer className="pt-dashboard-footer"><span>Small steps. Stronger every day.</span><Link to="/UserForm">Update your plan<UiIcon name="arrow" size={15} /></Link></footer>

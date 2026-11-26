@@ -17,6 +17,7 @@ export default function Nav() {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
+  useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }, [pathname]);
   useEffect(() => {
     const controller = new AbortController();
     fetch(`${API_BASE_URL}/api/checkAuth`, { credentials: "include", signal: controller.signal })
