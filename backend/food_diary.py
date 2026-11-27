@@ -128,3 +128,43 @@ def delete_food_entry(user_id, entry_id):
             return _read(con, user_id, row["entry_date"])
     finally:
         con.close()
+
+
+def log_searched_food(user_id, payload):
+    from open_food_facts import read_selection
+    day = payload.get("date")
+    validate_date(day)
+    food = read_selection(payload.get("selection_token"), user_id)
+    if not food["can_log"]:
+        raise ValueError("This product has incomplete nutrition or units. Please enter it manually from the label.")
+    amount = number(payload.get("amount"), "amount eaten", minimum=0.001)
+    if amount > 1000000:
+        raise ValueError("Enter an amount no greater than 1,000,000.")
+    unit = payload.get("unit")
+    if unit == food["basis"]["unit"]:
+        measured = amount
+    elif unit == "serving" and food["serving"] and food["serving"]["unit"] == food["basis"]["unit"]:
+        measured = amount * food["serving"]["amount"]
+    else:
+        raise ValueError("Choose a supported portion unit for this food.")
+    totals = {key: number(value * measured / 100, key) for key, value in food["nutrition"].items()}
+    request_id = payload.get("request_id")
+    if not isinstance(request_id, str) or not 1 <= len(request_id) <= 80:
+        raise ValueError("Provide a food-entry request ID.")
+    quantity = f"{amount:g} {unit}" if unit != "serving" else f"{amount:g} × {food['serving']['label']}"
+    snapshot = {"kind": "searched_food", "name": food["name"], "brand": food["brand"], "quantity": quantity,
+                "source": food["source"], "source_food_id": food["id"], "source_url": food["source_url"], "licence": food["licence"],
+                "nutrition_basis": food["basis"], "nutrition_per_100": food["nutrition"],
+                "amount": amount, "unit": unit, "slot_id": None, "totals": totals, "ingredients": []}
+    if food["source"] == "cofid":
+        snapshot.update(source_food_code=food["source_food_code"], source_notes=food["notes"], trace_nutrients=food["trace_nutrients"])
+    con = database.get_db_connection()
+    try:
+        with con:
+            con.execute("BEGIN IMMEDIATE")
+            con.execute("INSERT OR IGNORE INTO food_diary_entries (user_id, entry_date, entry_key, snapshot_json) VALUES (?, ?, ?, ?)",
+                        (user_id, day, f"searched:{request_id}", json.dumps(snapshot, allow_nan=False)))
+            _freeze_targets(con, user_id, day)
+            return _read(con, user_id, day)
+    finally:
+        con.close()

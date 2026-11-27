@@ -12,6 +12,7 @@ separate. GET requests do not add food or mark exercise complete.
 | `GET /api/foodDiary?date=...` | Entries, consumed totals, daily targets and signed remaining amounts. |
 | `POST /api/foodDiary/meal` | Log a whole saved meal serving with `date`, `plan_id`, `day_name`, `slot_id`. |
 | `POST /api/foodDiary/manual` | Log `date`, `name`, optional `quantity`, four `totals` and a stable `request_id`. |
+| `POST /api/foodDiary/food` | Log a signed UK search selection with measured amount, unit, date and request ID. See [FOOD_SEARCH.md](FOOD_SEARCH.md). |
 | `DELETE /api/foodDiary/entries/<id>` | Undo an owned entry and return the updated date. |
 
 A planned entry copies the selected meal's recorded ingredient quantities and
@@ -25,7 +26,8 @@ kept intact. The UI labels a changed recipe/portion as "Earlier meal logged";
 the food log shows what was actually recorded. Undo that entry before logging a
 different serving for the same planned occasion. Extra food can be added as a
 manual entry. This first version logs whole planned servings; ingredient edits,
-food search and barcode entry remain future work.
+ingredient-level portion edits and camera barcode entry remain future work.
+UK product search with measured portions is documented in FOOD_SEARCH.md.
 
 Manual totals describe the **amount eaten**, not automatically per 100g. All
 four nonnegative finite values are required, so unknown macros are not silently

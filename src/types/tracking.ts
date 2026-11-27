@@ -1,7 +1,9 @@
 import type { Nutrition } from "./diet";
 
 export type FoodEntry = {
-  id: number; kind: "planned_meal" | "manual"; name: string; quantity: string;
+  id: number; kind: "planned_meal" | "manual" | "searched_food"; name: string; quantity: string;
+  brand?: string; source?: string; source_food_id?: string; source_url?: string; licence?: string;
+  source_notes?: string[];
   slot_id: string | null; catalogue_id?: string; source_plan_id?: number; totals: Nutrition;
 };
 export type FoodDiary = {

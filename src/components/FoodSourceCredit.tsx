@@ -1,0 +1,4 @@
+export default function FoodSourceCredit({ source, foodId }: { source: string; foodId?: string }) {
+  if (source === "cofid") return <small className="pt-food-source">Data: <a href="https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid" target="_blank" rel="noreferrer">Public Health England · CoFID 2021</a> · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noreferrer">OGL v3.0</a></small>;
+  return <small className="pt-food-source">Data: <a href={foodId ? `https://world.openfoodfacts.org/product/${encodeURIComponent(foodId)}` : "https://world.openfoodfacts.org/"} target="_blank" rel="noreferrer">Open Food Facts contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL</a></small>;
+}

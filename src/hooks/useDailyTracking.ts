@@ -60,6 +60,7 @@ export function useFoodDiary(day: string, planId: number | null = null) {
   return { ...resource,
     logMeal: (plan_id: number, day_name: string, slot_id: string) => resource.change("foodDiary/meal", "POST", slot_id, { date: day, plan_id, day_name, slot_id }),
     logManual: (name: string, quantity: string, totals: Nutrition, request_id: string) => resource.change("foodDiary/manual", "POST", "manual", { date: day, name, quantity, totals, request_id }),
+    logFood: (selection_token: string, amount: number, unit: string, request_id: string) => resource.change("foodDiary/food", "POST", "searched", { date: day, selection_token, amount, unit, request_id }),
     remove: (id: number) => resource.change(`foodDiary/entries/${id}`, "DELETE", `remove:${id}`),
   };
 }

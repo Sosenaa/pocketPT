@@ -23,7 +23,9 @@ from shopping_storage import (
     get_shopping_list, add_custom_item, set_in_basket, delete_custom_item,
     ShoppingItemNotFound, ShoppingPlanChanged,
 )
-from food_diary import get_food_diary, log_planned_meal, log_manual_food, delete_food_entry
+from food_diary import get_food_diary, log_planned_meal, log_manual_food, log_searched_food, delete_food_entry
+from open_food_facts import search_uk_foods, get_uk_food, sign_selection, FoodSearchUnavailable, FoodSearchBusy
+from uk_reference_foods import search_reference_foods, get_reference_food
 from training_diary import get_training_diary, set_exercise_complete, undo_exercise_complete, complete_workout
 from tracking_dates import TrackingNotFound
  
@@ -287,9 +289,36 @@ def read_shopping_list():
     return jsonify(get_shopping_list(session["id"])), 200
 
 
+@app.route("/api/foodSearch", methods=["GET"])
+@app.route("/api/foodSearch/<code>", methods=["GET"])
+@login_required
+def uk_food_search(code=None):
+    try:
+        source = request.args.get("source", "open_food_facts")
+        if source not in ("cofid", "open_food_facts"):
+            raise ValueError("Choose a supported food source.")
+        if code is not None:
+            food = get_reference_food(code) if source == "cofid" else get_uk_food(code)
+            result = {**food, "selection_token": sign_selection(food, session["id"])}
+        else:
+            raw_page = request.args.get("page", "1")
+            if not raw_page.isascii() or not raw_page.isdigit():
+                raise ValueError("Choose a valid search page.")
+            search = search_reference_foods if source == "cofid" else search_uk_foods
+            result = search(request.args.get("query", ""), int(raw_page), suggestions=request.args.get("suggest") == "1")
+    except FoodSearchBusy as error:
+        return jsonify({"error": str(error)}), 429, {"Retry-After": "60"}
+    except FoodSearchUnavailable as error:
+        return jsonify({"error": str(error)}), 503
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 422
+    return jsonify(result), 200, {"Cache-Control": "private, no-store"}
+
+
 @app.route("/api/foodDiary", methods=["GET"])
 @app.route("/api/foodDiary/meal", methods=["POST"])
 @app.route("/api/foodDiary/manual", methods=["POST"])
+@app.route("/api/foodDiary/food", methods=["POST"])
 @app.route("/api/foodDiary/entries/<int:entry_id>", methods=["DELETE"])
 @login_required
 def food_diary_api(entry_id=None):
@@ -302,7 +331,8 @@ def food_diary_api(entry_id=None):
             payload = request.get_json(silent=True)
             if not isinstance(payload, dict):
                 return jsonify({"error": "Provide a dated food entry."}), 400
-            result = (log_planned_meal if request.path.endswith("/meal") else log_manual_food)(session["id"], payload)
+            handler = {"meal": log_planned_meal, "manual": log_manual_food, "food": log_searched_food}[request.path.rsplit("/", 1)[-1]]
+            result = handler(session["id"], payload)
     except TrackingNotFound as error:
         return jsonify({"error": str(error)}), 404
     except ValueError as error:
