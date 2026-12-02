@@ -151,3 +151,9 @@
   .pt-exercise-detail { padding-inline: 8px; }
   .pt-training-week-grid { grid-template-columns: 1fr; }
 }
+
+.pt-applied-adjustment { margin-bottom: 20px; border-color: #687c43; }
+.pt-applied-adjustment h2 { font-size: 18px; color: #d6ecb7; margin: 0 0 9px; }
+.pt-applied-adjustment p { font-size: 12px; color: #b6c4a7; margin: 7px 0; }
+.pt-applied-adjustment a { display: inline-flex; gap: 9px; align-items: center; color: #c8ff00; font-size: 12px; margin-top: 8px; }
+.pt-exercise-adjustment { padding: 0 14px 12px; color: #c0d89d; font-size: 11px; margin: 0; }

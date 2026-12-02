@@ -19,8 +19,10 @@ export default function DietPlan() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { diet, setDiet, planId, setPlanId, loading, error, setError } = useWeeklyDiet();
-  const [targets, setTargets] = useState<Nutrition>({ energy_kcal: 0, protein_g: 0, carbohydrates_g: 0, fat_g: 0 });
-  const [useManualTargets, setUseManualTargets] = useState(false);
+  const [targetOverride, setTargets] = useState<Nutrition | null>(null);
+  const [manualOverride, setUseManualTargets] = useState<boolean | null>(null);
+  const useManualTargets = manualOverride ?? diet?.target_calculation?.mode === "manual";
+  const targets = targetOverride ?? (diet?.target_calculation?.mode === "manual" ? diet.targets : { energy_kcal: 0, protein_g: 0, carbohydrates_g: 0, fat_g: 0 });
   const [calculation, setCalculation] = useState<AutomaticNutritionTargets | null>(null);
   const [targetError, setTargetError] = useState("");
   const [targetsLoading, setTargetsLoading] = useState(true);
@@ -33,7 +35,7 @@ export default function DietPlan() {
   const [selectedDateKey, setSelectedDateKey] = useState(validDateKey(initialDate) ? initialDate : dateKey());
   const selectedDate = parseDate(selectedDateKey);
   const selectedDay = new Intl.DateTimeFormat("en-GB", { weekday: "long" }).format(selectedDate);
-  const [view, setView] = useState<"day" | "week" | "settings" | "log">(searchParams.get("view") === "log" ? "log" : "day");
+  const [view, setView] = useState<"day" | "week" | "settings" | "log">(searchParams.get("view") === "log" ? "log" : searchParams.get("view") === "settings" ? "settings" : "day");
   const diary = useFoodDiary(selectedDateKey, planId);
   const busy = generating || refreshing !== null || Boolean(diary.busy);
   const [mealCountOverride, setMealCountOverride] = useState<number | null>(null);
@@ -255,7 +257,7 @@ export default function DietPlan() {
           <Link to="/UserForm" className="pt-panel-link">Update body details or goal<UiIcon name="arrow" size={16} /></Link>
         </>}
         <label className="pt-settings-check"><input type="checkbox" checked={useManualTargets} disabled={busy}
-          onChange={event => { setUseManualTargets(event.target.checked); if (event.target.checked && calculation) setTargets({ ...calculation.targets }); }} />Override with my own targets</label>
+          onChange={event => { setUseManualTargets(event.target.checked); if (event.target.checked && targetOverride === null) setTargets({ ...(diet?.target_calculation?.mode === "manual" ? diet.targets : calculation?.targets ?? targets) }); }} />Override with my own targets</label>
         {useManualTargets && <NutritionTargetFields values={targets} onChange={setTargets} disabled={busy} />}
         <div className="pt-settings-buttons">
           <button type="submit" className="pt-primary-button" disabled={busy || (!useManualTargets && (targetsLoading || !calculation))}><UiIcon name="refresh" size={16} />{generating ? "Building your week…" : diet ? "Generate new week" : "Generate weekly plan"}</button>

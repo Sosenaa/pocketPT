@@ -16,6 +16,7 @@ import Dashboard from "./components/Dashboard";
 import Plan from "./components/Plan";
 import DietPlan from "./components/DietPlan";
 import ShoppingListPage from "./components/ShoppingListPage";
+import Progress from "./components/Progress";
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
           <Route path="/Plan" element={<Plan />} />
           <Route path="/DietPlan" element={<DietPlan />} />
           <Route path="/ShoppingList" element={<ShoppingListPage />} />
+          <Route path="/Progress" element={<Progress />} />
         </Routes>
         </div>
       </BrowserRouter>

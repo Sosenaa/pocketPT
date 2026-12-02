@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import type { ExercisePerformance, LatestExerciseLog } from "../types/tracking";
 import UiIcon from "./UiIcon";
 
-export type TrainingExercise = { exercise_id: number; name: string; sets: string; reps: string };
+export type TrainingExercise = { exercise_id: number; name: string; sets: string; reps: string; target_weight_kg?: number | null;
+  adjustment?: { id: number; reason: string; before: { sets: string; reps: string; weight_kg: number | null } } };
 export type ExerciseLog = LatestExerciseLog;
 type Props = {
   exercise: TrainingExercise; index: number; latestLog?: ExerciseLog; completed: boolean; disabled: boolean;
@@ -76,9 +77,10 @@ export default function TrainingExerciseRow({ exercise, index, latestLog, comple
     <div className="pt-exercise-summary">
       <button type="button" className="pt-exercise-identity pt-exercise-open" disabled={disabled} aria-expanded={open} aria-controls={regionId} onClick={() => setOpen(value => !value)}><span className="pt-exercise-thumbnail" aria-hidden="true"><UiIcon name="dumbbell" size={26} /><small>{String(index + 1).padStart(2, "0")}</small></span><span><strong>{exercise.name}</strong><small>{open ? "Close exercise details" : "View details & log exercise"}</small></span></button>
       <span className="pt-exercise-prescription"><small>Sets</small>{exercise.sets}</span><span className="pt-exercise-prescription"><small>Reps / time</small>{exercise.reps}</span>
-      <span className="pt-exercise-weight"><small>Last weight</small>{latestLog ? `${latestLog.weight} kg` : "—"}</span>
+      <span className="pt-exercise-weight"><small>{exercise.target_weight_kg != null ? "Suggested load" : "Last weight"}</small>{exercise.target_weight_kg != null ? `${exercise.target_weight_kg} kg` : latestLog ? `${latestLog.weight} kg` : "—"}</span>
       <span className="pt-exercise-log-status"><button type="button" role="checkbox" aria-checked={completed} aria-label={`${completed ? "Undo completion of" : "Mark complete:"} ${exercise.name}`} disabled={disabled} className={`pt-log-indicator${completed ? " is-saved" : ""}`} onClick={onToggle}>{completed ? "✓" : <span className="visually-hidden">Not completed</span>}</button></span>
     </div>
+    {exercise.adjustment && <p className="pt-exercise-adjustment">Adjusted for this session: {exercise.adjustment.before.sets} → {exercise.sets} sets · {exercise.adjustment.reason}</p>}
     {open && <div className="pt-exercise-detail" id={regionId}>
       <div className="pt-exercise-history"><span>Latest saved entry{latestLog?.logged_on ? ` · ${latestLog.logged_on}` : ""}</span><strong>{latestLog ? `${latestLog.weight} kg · ${latestLog.reps} reps${latestLog.sets_completed ? ` · ${latestLog.sets_completed} sets` : ""}` : "No previous entry"}</strong><p>Enter the sets and reps actually completed. Use 0 kg for exercises without added load.</p></div>
       {timed ? <p className="pt-panel-footnote">This is a timed exercise. Tick Done to record completion; weight/rep volume is not calculated for timed work.</p> : <form className="pt-exercise-log-form" onSubmit={event => void saveLog(event)}>

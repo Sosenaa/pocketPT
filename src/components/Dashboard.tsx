@@ -67,7 +67,7 @@ export default function Dashboard() {
         <UiIcon name="scale" size={26} />
         <div><h2>Current weight</h2>
           <p className="pt-stat-value">{data.profile?.weight != null ? <>{data.profile.weight.toFixed(1)}<span>kg</span></> : "—"}</p>
-          <Link to="/UserForm" className="pt-stat-note">{data.loading ? "Loading details…" : data.profile?.weight != null ? "From your saved body details" : "Add your body details"}</Link>
+          <Link to="/Progress" className="pt-stat-note">{data.loading ? "Loading details…" : "Log weight & view progress"}</Link>
         </div>
       </article>
       <article className="pt-stat-card">

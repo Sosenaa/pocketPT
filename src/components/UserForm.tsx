@@ -1,11 +1,34 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../api";
-import "../App.css";
 import NutritionTargetFields from "./NutritionTargetFields";
 import MealCountField from "./MealCountField";
+import UiIcon from "./UiIcon";
+import type { UiIconName } from "./UiIcon";
 import type { Nutrition } from "../types/diet";
-const UserForm = () => {
+import "../styles/user-form.css";
+
+const goals = [
+  ["lose_weight", "Lose weight"], ["maintain_weight", "Maintain weight"],
+  ["gain_muscle", "Gain muscle"], ["increase_strength", "Increase strength"],
+  ["improve_endurance", "Improve endurance"],
+] as const;
+const activities = [
+  ["low_activity", "Low activity", "Mostly sitting, little regular exercise"],
+  ["medium_activity", "Moderately active", "Regular exercise and some daily movement"],
+  ["high_activity", "Highly active", "Frequent training or a physically active day"],
+] as const;
+const environments = [
+  ["full_gym", "Full gym"], ["basic_gym", "Basic gym"], ["home_gym", "Home gym"],
+  ["home_bodyweight", "Home bodyweight"], ["mixed", "Mixed"],
+] as const;
+const planChoices: { value: string; title: string; description: string; icon: UiIconName; button: string }[] = [
+  { value: "generateFullPlan", title: "Training & diet", description: "Workouts and a weekly meal plan", icon: "calendar", button: "Create my full plan" },
+  { value: "generateTrainingPlan", title: "Training only", description: "Workouts for your goals and equipment", icon: "dumbbell", button: "Create training plan" },
+  { value: "generatedDietPlan", title: "Diet only", description: "A week of meals with tailored portions", icon: "utensils", button: "Create diet plan" },
+];
+
+export default function UserForm() {
   const navigate = useNavigate();
   const [age, setAge] = useState("");
   const [weight, setWeight] = useState("");
@@ -15,335 +38,119 @@ const UserForm = () => {
   const [activity, setActivity] = useState("");
   const [trainingEnvironment, setTrainingEnvironment] = useState("");
   const [loading, setLoading] = useState(false);
-  const [action, setAction] = useState("");
-  const [targets, setTargets] = useState<Nutrition>({
-    energy_kcal: 0, protein_g: 0, carbohydrates_g: 0, fat_g: 0,
-  });
+  const [error, setError] = useState("");
+  const [action, setAction] = useState("generateFullPlan");
+  const [targets, setTargets] = useState<Nutrition>({ energy_kcal: 0, protein_g: 0, carbohydrates_g: 0, fat_g: 0 });
   const [useManualTargets, setUseManualTargets] = useState(false);
   const [mealsPerDay, setMealsPerDay] = useState(3);
+  const inFlight = useRef<AbortController | null>(null);
+  const includesDiet = action !== "generateTrainingPlan";
+  const selectedPlan = planChoices.find(choice => choice.value === action)!;
 
-  useState(() => {
-    const CheckAuth = async () => {
-      const response = await fetch(`${API_BASE_URL}/api/checkAuth`, {
-        credentials: "include",
-        method: "GET",
-      });
-      if (response.status === 200) {
-        return;
-        console.log(response.status);
-      } else {
-        navigate("/Login");
-      }
-    };
-    CheckAuth();
-  });
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/api/checkAuth`, { credentials: "include", signal: controller.signal })
+      .then(response => { if (!controller.signal.aborted && response.status === 401) navigate("/Login"); })
+      .catch(() => { if (!controller.signal.aborted) setError("Could not check your session. Please refresh and try again."); });
+    return () => { controller.abort(); inFlight.current?.abort(); };
+  }, [navigate]);
 
-  const submitUserDetails = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
+  async function submitUserDetails(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (inFlight.current) return;
+    const controller = new AbortController();
+    inFlight.current = controller;
+    setLoading(true); setError("");
     try {
       const response = await fetch(`${API_BASE_URL}/api/userDetails`, {
-        credentials: "include",
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          age,
-          weight,
-          height,
-          gender,
-          goal,
-          trainingEnvironment,
-          activity,
-        }),
+        credentials: "include", method: "POST", signal: controller.signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ age, weight, height, gender, goal, trainingEnvironment, activity }),
       });
+      if (response.status === 401) { navigate("/Login"); return; }
       const data = await response.json();
-      console.log(data);
-      if (response.status === 401) {
-        navigate("/Login");
-        return;
-      }
-            if (response.ok) {
-        const endpoint =
-          action === "generatedDietPlan" ? "weeklyDietPlan" : action;
-
-        const actionResponse = await fetch(
-          `${API_BASE_URL}/api/${endpoint}`,
-          {
-            credentials: "include",
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              meals_per_day: mealsPerDay,
-              ...(useManualTargets
-                ? { target_mode: "manual", targets }
-                : { target_mode: "automatic" }),
-            }),
-          },
-        );
-
-        const actionData = await actionResponse.json();
-
-        if (actionResponse.status === 401) {
-          navigate("/Login");
-          return;
-        }
-
-        if (!actionResponse.ok) {
-          throw new Error(
-            actionData.error || "Could not generate your plan",
-          );
-        }
-
-        if (action === "generatedDietPlan") {
-          navigate("/DietPlan");
-        } else {
-          navigate("/Plan");
-        }
-      } else {
-        throw new Error(data.error || "Could not save your details");
-      }
-    } catch (error) {
-      console.error(error);
-
-      alert(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong while creating your plan",
-      );
-    }finally {
-      setLoading(false);
+      if (!response.ok) throw new Error(data.error || data.message || "Could not save your details.");
+      const endpoint = action === "generatedDietPlan" ? "weeklyDietPlan" : action;
+      const actionResponse = await fetch(`${API_BASE_URL}/api/${endpoint}`, {
+        credentials: "include", method: "POST", signal: controller.signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ meals_per_day: mealsPerDay,
+          ...(useManualTargets ? { target_mode: "manual", targets } : { target_mode: "automatic" }) }),
+      });
+      if (actionResponse.status === 401) { navigate("/Login"); return; }
+      const actionData = await actionResponse.json();
+      if (!actionResponse.ok) throw new Error(actionData.error || "Could not generate your plan. Please try again.");
+      if (!controller.signal.aborted) navigate(action === "generatedDietPlan" ? "/DietPlan" : "/Plan");
+    } catch (err) {
+      if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Something went wrong while creating your plan.");
+    } finally {
+      if (inFlight.current === controller) inFlight.current = null;
+      if (!controller.signal.aborted) setLoading(false);
     }
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen px-4 py-10 bg-[#080808]">
-        <div className="flex flex-col items-center justify-center py-12 text-center">
-          <p className="mb-4 text-sm text-slate-300">
-            Creating your plan…
-          </p>
-          <div className="spinner-border text-[#C8FF00]" role="status">
-            <span className="visually-hidden">Loading...</span>
-          </div>
-        </div>
-      </div>
-    );
   }
 
-  return (
-    <div className="min-h-screen px-1 py-10 bg-[#080808]">
-      <div className="mx-auto max-w-4xl">
-        <div className="rounded-sm border-2 border-[#2a2a2e] bg-[#111] p-6 shadow-xl md:p-8">
-          <div className="mb-8 text-center text-[#C8FF00]">
-            <h1 className="text-3xl font-bold tracking-tight ">User Details</h1>
-            <p className="mt-2 text-md text-[#555] ">
-              Fill in your information to generate your personalised training
-              plan
-            </p>
-          </div>
+  return <main className="pt-user-page">
+    <header className="pt-user-header">
+      <div className="pt-user-title"><span className="pt-user-title-icon"><UiIcon name="settings" size={27} /></span><div>
+        <p className="pt-eyebrow">YOUR PLAN, YOUR PACE</p><h1>Build your plan</h1>
+        <p className="pt-user-subtitle">A few details to make your training and nutrition fit you.</p>
+      </div></div>
+      <span className="pt-user-header-tag"><UiIcon name="user" size={16} /> Personal details</span>
+    </header>
 
-          <form
-            onSubmit={submitUserDetails}
-            method="POST"
-            className="space-y-6"
-          >
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {/* Name */}
-              <div className="md:col-span-2"></div>
-
-              {/* Age */}
-              <div>
-                <label
-                  htmlFor="age"
-                  className="mb-2 block text-sm font-medium text-[#555]"
-                >
-                  Age
-                </label>
-                <input
-                  type="number"
-                  id="age"
-                  placeholder="Your age"
-                  value={age}
-                  onChange={(e) => setAge(e.target.value)}
-                  className="w-full rounded-sm border-[#2a2a2a] border-2 bg-[#0E0E0E] px-4 py-3 text-slate-100 outline-none transition focus:ring-2 focus:ring-[#c8ff00]"
-                />
-              </div>
-
-              {/* Gender */}
-              <div>
-                <label
-                  htmlFor="gender"
-                  className="mb-2 block text-sm font-medium text-[#555]"
-                >
-                  Gender
-                </label>
-                <select
-                  id="gender"
-                  value={gender}
-                  onChange={(e) => setGender(e.target.value)}
-                  className="w-full rounded-sm border-[#2a2a2a] border-2 bg-[#0E0E0E] px-4 py-3 text-slate-100 outline-none transition focus:ring-2 focus:ring-[#c8ff00]"
-                >
-                  <option value="">Select your gender</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                </select>
-              </div>
-
-              {/* Weight */}
-              <div>
-                <label
-                  htmlFor="weight"
-                  className="mb-2 block text-sm font-medium text-[#555]"
-                >
-                  Weight (KG)
-                </label>
-                <input
-                  type="number"
-                  id="weight"
-                  placeholder="Your weight"
-                  value={weight}
-                  onChange={(e) => setWeight(e.target.value)}
-                  className="w-full rounded-sm border-[#2a2a2a] border-2 bg-[#0E0E0E] px-4 py-3 text-slate-100 outline-none transition focus:ring-2 focus:ring-[#c8ff00]"
-                />
-              </div>
-
-              {/* Height */}
-              <div>
-                <label
-                  htmlFor="height"
-                  className="mb-2 block text-sm font-medium text-[#555]"
-                >
-                  Height (CM)
-                </label>
-                <input
-                  type="number"
-                  id="height"
-                  placeholder="Your height"
-                  value={height}
-                  onChange={(e) => setHeight(e.target.value)}
-                  className="w-full rounded-sm border-[#2a2a2a] border-2 bg-[#0E0E0E] px-4 py-3 text-slate-100 outline-none transition focus:ring-2 focus:ring-[#c8ff00]"
-                />
-              </div>
-
-              {/* Goal */}
-              <div className="md:col-span-2">
-                <label
-                  htmlFor="goal"
-                  className="mb-2 block text-sm font-medium text-[#555]"
-                >
-                  Goal
-                </label>
-                <select
-                  id="goal"
-                  value={goal}
-                  onChange={(e) => setGoal(e.target.value)}
-                  className="w-full rounded-sm border-[#2a2a2a] border-2 bg-[#0E0E0E] px-4 py-3 text-slate-100 outline-none transition focus:ring-2 focus:ring-[#c8ff00]"
-                >
-                  <option value="">Select your goal</option>
-                  <option value="lose_weight">Lose Weight</option>
-                  <option value="maintain_weight">Maintain Weight</option>
-                  <option value="gain_muscle">Gain Muscle</option>
-                  <option value="increase_strength">Increase Strength</option>
-                  <option value="improve_endurance">Improve Endurance</option>
-                </select>
-              </div>
-
-              <div className="md:col-span-2">
-                <label
-                  htmlFor="training_enviroment"
-                  className="mb-2 block text-sm font-medium text-[#555]"
-                >
-                  Training Environment
-                </label>
-                <select
-                  id="training_enviroment"
-                  value={trainingEnvironment}
-                  onChange={(e) => setTrainingEnvironment(e.target.value)}
-                  className="w-full rounded-sm border-[#2a2a2a] border-2 bg-[#0E0E0E] px-4 py-3 text-slate-100 outline-none transition focus:ring-2 focus:ring-[#c8ff00]"
-                >
-                  <option value="">Select your environment</option>
-                  <option value="full_gym">Full gym</option>
-                  <option value="basic_gym">Basic gym</option>
-                  <option value="home_gym">Home gym</option>
-                  <option value="home_bodyweight">Home bodyweight</option>
-                  <option value="mixed">Mixed</option>
-                </select>
-              </div>
-
-              {/* Activity */}
-              <div className="md:col-span-2">
-                <label
-                  htmlFor="activity"
-                  className="mb-2 block text-sm font-medium text-[#555]"
-                >
-                  Activity Level
-                </label>
-                <select
-                  id="activity"
-                  value={activity}
-                  onChange={(e) => setActivity(e.target.value)}
-                  className="w-full rounded-sm border-[#2a2a2a] border-2 bg-[#0E0E0E] px-4 py-3 text-slate-100 outline-none transition focus:ring-2 focus:ring-[#c8ff00]"
-                >
-                  <option value="">Select activity level</option>
-                  <option value="low_activity">Sedentary (Low Activity)</option>
-                  <option value="medium_activity">
-                    Moderately Active (Medium Activity)
-                  </option>
-                  <option value="high_activity">
-                    Highly Active (High Activity)
-                  </option>
-                </select>
-              </div>
+    <form onSubmit={event => void submitUserDetails(event)} aria-busy={loading}>
+      <fieldset disabled={loading} className="pt-user-controls"><legend className="visually-hidden">Personal details and plan preferences</legend>
+        <div className="pt-user-layout"><div className="pt-user-sections">
+          <section className="pt-panel pt-user-section" aria-labelledby="body-heading">
+            <header className="pt-user-section-heading"><span>01</span><div><h2 id="body-heading">Your starting point</h2><p>The basics we use to personalise your plan.</p></div><UiIcon name="scale" size={22} /></header>
+            <div className="pt-user-fields">
+              <label htmlFor="age">Age<div className="pt-user-unit-input"><input id="age" type="number" min="18" max="120" step="1" required value={age} onChange={event => setAge(event.target.value)} placeholder="e.g. 28" inputMode="numeric" /><span>years</span></div></label>
+              <label htmlFor="gender">Sex for calorie calculation<select id="gender" required value={gender} onChange={event => setGender(event.target.value)}><option value="">Select an option</option><option value="male">Male</option><option value="female">Female</option></select></label>
+              <label htmlFor="weight">Current weight<div className="pt-user-unit-input"><input id="weight" type="number" min="20" max="400" step="any" required value={weight} onChange={event => setWeight(event.target.value)} placeholder="e.g. 80" inputMode="decimal" /><span>kg</span></div></label>
+              <label htmlFor="height">Height<div className="pt-user-unit-input"><input id="height" type="number" min="100" max="250" step="any" required value={height} onChange={event => setHeight(event.target.value)} placeholder="e.g. 178" inputMode="decimal" /><span>cm</span></div></label>
             </div>
-            <div className="text-slate-200 ">
-              <h2 className="text-center">Create</h2>
+          </section>
+
+          <section className="pt-panel pt-user-section" aria-labelledby="goals-heading">
+            <header className="pt-user-section-heading"><span>02</span><div><h2 id="goals-heading">Goals & lifestyle</h2><p>Tell us what you’re working towards.</p></div><UiIcon name="target" size={23} /></header>
+            <div className="pt-user-fields">
+              <label htmlFor="goal">Your main goal<select id="goal" required value={goal} onChange={event => setGoal(event.target.value)}><option value="">Choose your goal</option>{goals.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+              <label htmlFor="activity">Activity level<select id="activity" required value={activity} aria-describedby="activity-help" onChange={event => setActivity(event.target.value)}><option value="">Choose your activity level</option>{activities.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
             </div>
-            <MealCountField value={mealsPerDay} onChange={setMealsPerDay} disabled={loading} />
-            <p className="text-sm text-slate-300">Diet calories and macros are calculated from your body details, activity and goal. These are starting estimates for adults, not medical prescriptions; they are not intended for pregnancy or breastfeeding.</p>
-            <label className="mb-4 flex items-center gap-2 text-slate-100">
-              <input type="checkbox" checked={useManualTargets}
-                onChange={(event) => setUseManualTargets(event.target.checked)} />
-              Override with my own nutrition targets
-            </label>
-            {useManualTargets && <NutritionTargetFields values={targets} onChange={setTargets}
-              required={action !== "generateTrainingPlan"} />}
-            <p className="text-sm text-slate-300">Diet generation creates a preview week with your chosen number of meals and snacks. Meals vary across the week when suitable choices are available; some repetition is expected. Dietary restrictions and allergens are not supported yet.</p>
-            <div className="pt-2 overflow-auto sm:flex ">
-              <button
-                type="submit"
-                name="action"
-                value={action}
-                onClick={() => setAction("generateTrainingPlan")}
-                className="w-full rounded-sm bg-[#C8FF00] px-5 py-3 m-2 text-md font-medium text-[#080808] shadow-md transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-300 mx-2"
-              >
-                Just Training Plan
-              </button>
-              <button
-                type="submit"
-                name="action"
-                value={action}
-                onClick={() => setAction("generatedDietPlan")}
-                className="w-full rounded-sm bg-[#C8FF00] px-5 py-3 m-2  text-md font-medium text-[#080808] shadow-md transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-300 mx-2"
-              >
-                Just Diet Plan
-              </button>
-              <button
-                type="submit"
-                name="action"
-                value={action}
-                onClick={() => setAction("generateFullPlan")}
-                className="w-full rounded-sm bg-[#C8FF00] px-5 py-3 m-2  text-md font-medium text-[#080808] shadow-md transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-300 mx-2"
-              >
-                Diet & Workout
-              </button>
-            </div>
-          </form>
+            <p id="activity-help" className="pt-user-help">{activities.find(([value]) => value === activity)?.[2] || "Consider your usual movement and exercise across the week."}</p>
+            <div className="pt-user-training-field"><label htmlFor="training-environment"><UiIcon name="dumbbell" size={17} /> Where do you train?<select id="training-environment" required value={trainingEnvironment} onChange={event => setTrainingEnvironment(event.target.value)}><option value="">Choose your training environment</option>{environments.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label></div>
+          </section>
+
+          <section className={`pt-panel pt-user-section${includesDiet ? "" : " is-muted"}`} aria-labelledby="nutrition-heading">
+            <header className="pt-user-section-heading"><span>03</span><div><h2 id="nutrition-heading">Nutrition preferences</h2><p>{includesDiet ? "A daily rhythm that works for you." : "Included when you choose a plan with diet."}</p></div><UiIcon name="utensils" size={22} /></header>
+            {includesDiet ? <>
+              <div className="pt-user-meal-count"><MealCountField value={mealsPerDay} onChange={setMealsPerDay} disabled={loading} /></div>
+              <label className="pt-user-target-toggle"><input type="checkbox" checked={useManualTargets} onChange={event => setUseManualTargets(event.target.checked)} /><span><strong>Use my own calorie & macro targets</strong><small>{useManualTargets ? "Enter your daily targets below." : "Otherwise, we’ll estimate them from your details and goal."}</small></span></label>
+              {useManualTargets && <div className="pt-user-manual-targets"><NutritionTargetFields values={targets} onChange={setTargets} disabled={loading} /></div>}
+              <details className="pt-user-notes"><summary>About your nutrition plan</summary><p>Calculated targets are starting estimates for adults, not medical prescriptions. They are not intended for pregnancy or breastfeeding.</p><p>Your preview week includes your chosen meals and snacks. Meals vary where suitable choices are available; some repetition is expected. Dietary restrictions and allergens are not supported yet.</p></details>
+            </> : <p className="pt-user-help">Your training plan will use the body details, goal and equipment selected above.</p>}
+          </section>
         </div>
-      </div>
-    </div>
-  );
-};
 
-export default UserForm;
+        <aside className="pt-user-aside" aria-label="Plan selection and summary">
+          <section className="pt-panel pt-user-plan-panel">
+            <p className="pt-eyebrow">LET’S MAKE IT YOURS</p><h2>What’s your plan?</h2><p className="pt-user-help">Choose what you’d like to create.</p>
+            <fieldset className="pt-user-plan-choices"><legend className="visually-hidden">Choose a plan type</legend>{planChoices.map(choice => <label key={choice.value} className={`pt-user-plan-choice${action === choice.value ? " is-selected" : ""}`}>
+              <input type="radio" name="plan-type" value={choice.value} checked={action === choice.value} onChange={() => setAction(choice.value)} />
+              <span className="pt-user-plan-icon"><UiIcon name={choice.icon} size={22} /></span><span className="pt-user-choice-copy"><strong>{choice.title}</strong><small>{choice.description}</small></span><span className="pt-user-radio" aria-hidden="true">{action === choice.value && <UiIcon name="check" size={12} />}</span>
+            </label>)}</fieldset>
+            <div className="pt-user-plan-summary"><h3>Your preferences</h3><dl>
+              <div><dt>Goal</dt><dd>{goals.find(([value]) => value === goal)?.[1] || "Not selected"}</dd></div>
+              <div><dt>Training</dt><dd>{environments.find(([value]) => value === trainingEnvironment)?.[1] || "Not selected"}</dd></div>
+              {includesDiet && <><div><dt>Meals & snacks</dt><dd>{mealsPerDay} per day</dd></div><div><dt>Nutrition targets</dt><dd>{useManualTargets ? "Your own targets" : "Calculated for you"}</dd></div></>}
+            </dl></div>
+            {error && <div className="pt-user-error" role="alert"><strong>Something needs attention.</strong><p>{error}</p></div>}
+            <button type="submit" className="pt-user-create-button" disabled={loading}>{loading ? <><span className="pt-user-spinner" aria-hidden="true" /> Creating your plan…</> : <>{selectedPlan.button}<UiIcon name="arrow" size={18} /></>}</button>
+            <p className="pt-user-submit-help" role="status">{loading ? "This may take a little while. Keep this page open while we put your plan together." : "Your details are saved when you create your plan."}</p>
+          </section>
+          <div className="pt-user-aside-note"><UiIcon name="target" size={18} /><p>A starting point for your next step.<span>Build consistency, then adjust as you go.</span></p></div>
+        </aside></div>
+      </fieldset>
+    </form>
+  </main>;
+}

@@ -32,5 +32,6 @@ backend/__pycache__
 *.pyc
 /PROJECT_NOTES.md
 /backend/uk_foods/sources/*.xlsx
+/backend/.month-simulation/
 
 

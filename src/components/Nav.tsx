@@ -8,6 +8,7 @@ const links: { to: string; label: string; icon: UiIconName; aliases?: string[] }
   { to: "/Dashboard", label: "Dashboard", icon: "home" },
   { to: "/Plan", label: "Training", icon: "dumbbell", aliases: ["/trainingplan"] },
   { to: "/DietPlan", label: "Diet", icon: "utensils" },
+  { to: "/Progress", label: "Progress", icon: "chart" },
   { to: "/ShoppingList", label: "Shopping", icon: "bag" },
   { to: "/UserForm", label: "Create plan", icon: "calendar" },
 ];

@@ -1,33 +1,38 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { API_BASE_URL } from "../api";
 import UiIcon from "./UiIcon";
 import TrainingExerciseRow from "./TrainingExerciseRow";
 import type { TrainingExercise } from "./TrainingExerciseRow";
 import { useTrainingDiary } from "../hooks/useDailyTracking";
-import { dateKey, parseDate, weekdayDate, moveDate, validDateKey } from "../utils/dates";
+import { dateKey, parseDate, moveDate, validDateKey } from "../utils/dates";
 import TrainingProgress from "./TrainingProgress";
+import type { TrainingAdjustment } from "./AITrainingAdjustment";
 
 type Workout = {
   id: number; day_name: string; focus: string; exercise_duration: string;
   exercises: TrainingExercise[];
 };
-type TrainingPlanData = { plan_name: string; workouts: Workout[] };
+type TrainingPlanData = { plan_name: string; workouts: Workout[]; adjustment: TrainingAdjustment | null };
 type View = "day" | "week" | "plan";
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 export default function TrainingPlan() {
   const navigate = useNavigate();
-  const [plan, setPlan] = useState<TrainingPlanData | null>(null);
+  const [searchParams] = useSearchParams();
+  const [savedPlan, setPlan] = useState<TrainingPlanData | null>(null);
+  const [loadedDate, setLoadedDate] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [view, setView] = useState<View>("day");
   const today = new Date();
   const todayName = weekdays[(today.getDay() + 6) % 7];
-  const [selectedDateKey, setSelectedDateKey] = useState(dateKey());
+  const initialDate = searchParams.get("date");
+  const [selectedDateKey, setSelectedDateKey] = useState(validDateKey(initialDate) ? initialDate : dateKey());
   const selectedDate = parseDate(selectedDateKey);
   const selectedDay = weekdays[(selectedDate.getDay() + 6) % 7];
+  const plan = loadedDate === selectedDateKey ? savedPlan : null;
   const [generating, setGenerating] = useState(false);
   const mutation = useRef(false);
   const pending = useRef<AbortController | null>(null);
@@ -36,21 +41,21 @@ export default function TrainingPlan() {
     const controller = new AbortController();
     async function loadPlan() {
       try {
-        const response = await fetch(`${API_BASE_URL}/api/getTrainingPlan`, { credentials: "include", signal: controller.signal });
+        const response = await fetch(`${API_BASE_URL}/api/getTrainingPlan?date=${selectedDateKey}`, { credentials: "include", signal: controller.signal });
         if (response.status === 401) { navigate("/Login"); return; }
-        if (response.status === 404) return;
+        if (response.status === 404) { if (!controller.signal.aborted) setPlan(null); return; }
         if (!response.ok) throw new Error("Could not load your training plan. Refresh the page to try again.");
         const data: TrainingPlanData = await response.json();
-        if (!controller.signal.aborted) setPlan(data);
+        if (!controller.signal.aborted) { setPlan(data); setError(""); }
       } catch (err) {
         if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Could not load your training plan.");
       } finally {
-        if (!controller.signal.aborted) setLoading(false);
+        if (!controller.signal.aborted) { setLoading(false); setLoadedDate(selectedDateKey); }
       }
     }
     void loadPlan();
     return () => { controller.abort(); pending.current?.abort(); };
-  }, [navigate]);
+  }, [navigate, selectedDateKey]);
 
   const workout = plan?.workouts.find(entry => entry.day_name === selectedDay);
   const tracking = useTrainingDiary(selectedDateKey, workout?.id);
@@ -65,7 +70,7 @@ export default function TrainingPlan() {
 
   function selectDay(name: string) {
     if (mutation.current || busy) return;
-    setSelectedDateKey(weekdayDate(name));
+    setSelectedDateKey(moveDate(selectedDateKey, weekdays.indexOf(name) - weekdays.indexOf(selectedDay)));
     setMessage("");
     setView("day");
   }
@@ -92,12 +97,12 @@ export default function TrainingPlan() {
       });
       if (response.status === 401) { navigate("/Login"); return; }
       if (!response.ok) throw new Error("Could not generate a new training plan. Please try again.");
-      const refreshed = await fetch(`${API_BASE_URL}/api/getTrainingPlan`, { credentials: "include", signal: controller.signal });
+      const refreshed = await fetch(`${API_BASE_URL}/api/getTrainingPlan?date=${selectedDateKey}`, { credentials: "include", signal: controller.signal });
       if (refreshed.status === 401) { navigate("/Login"); return; }
       if (!refreshed.ok) throw new Error("Your new plan could not be loaded. Refresh the page to try again.");
       const data: TrainingPlanData = await refreshed.json();
       if (!controller.signal.aborted) {
-        setPlan(data);
+        setPlan(data); setLoadedDate(selectedDateKey);
         setView("day");
         setMessage("Your new training plan is ready.");
       }
@@ -123,9 +128,10 @@ export default function TrainingPlan() {
     </div>
     {error && <p className="pt-training-message is-error" role="alert">{error}</p>}
     {message && <p className="pt-training-message" role="status">{message}</p>}
-    {loading ? <section className="pt-panel pt-empty" role="status">Loading your training plan…</section> : !plan ? <section className="pt-panel pt-training-empty">
+    {loading || loadedDate !== selectedDateKey ? <section className="pt-panel pt-empty" role="status">Loading your training plan…</section> : !plan ? <section className="pt-panel pt-training-empty">
       <UiIcon name="dumbbell" size={48} /><h2>Your next chapter starts here.</h2><p>Create a training plan around your goals and available equipment.</p><Link className="pt-primary-button" to="/UserForm">Create training plan<UiIcon name="arrow" size={17} /></Link>
     </section> : <>
+      {plan.adjustment && <section className="pt-panel pt-applied-adjustment"><h2>{plan.adjustment.proposal.title}</h2><p>{plan.adjustment.start_date} – {plan.adjustment.end_date}{plan.adjustment.status === "stopped" ? ` · Ended after ${plan.adjustment.stopped_on}` : selectedDateKey > plan.adjustment.end_date ? " · Period ended — review before progressing" : " · Applied to the listed sessions"}</p><p>{plan.adjustment.proposal.follow_up}</p><Link to="/Progress">Review your progress<UiIcon name="arrow" size={16} /></Link></section>}
       {view === "day" && <div className="pt-training-layout">
         <div className="pt-training-main">
           <section className="pt-panel pt-workout-hero">
@@ -163,7 +169,7 @@ export default function TrainingPlan() {
           </section>
           <section className="pt-panel">
             <div className="pt-panel-heading"><h2><UiIcon name="dumbbell" size={21} />Next workout</h2></div>
-            {nextWorkout ? <button type="button" className="pt-next-workout" disabled={busy} onClick={() => selectDay(nextWorkout.day_name)}><span className="pt-next-workout-icon"><UiIcon name="dumbbell" size={30} /></span><span><strong>{nextWorkout.focus}</strong><small>{nextWorkout.day_name} · {nextWorkout.exercise_duration}</small></span><UiIcon name="chevron" size={18} /></button> : <p className="pt-panel-footnote">No upcoming workout in this plan.</p>}
+            {nextWorkout ? <button type="button" className="pt-next-workout" disabled={busy} onClick={() => moveDay((weekdays.indexOf(nextWorkout.day_name) - weekdays.indexOf(selectedDay) + 7) % 7 || 7)}><span className="pt-next-workout-icon"><UiIcon name="dumbbell" size={30} /></span><span><strong>{nextWorkout.focus}</strong><small>{nextWorkout.day_name} · {nextWorkout.exercise_duration}</small></span><UiIcon name="chevron" size={18} /></button> : <p className="pt-panel-footnote">No upcoming workout in this plan.</p>}
           </section>
         </aside>
       </div>}

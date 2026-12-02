@@ -197,6 +197,44 @@ def create_tables():
           FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
           FOREIGN KEY (exercise_id) REFERENCES exercises(id)
      )''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS weight_checkins(
+          user_id INTEGER NOT NULL,
+          entry_date TEXT NOT NULL,
+          weight_kg REAL NOT NULL CHECK(weight_kg >= 20 AND weight_kg <= 400),
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY(user_id, entry_date),
+          FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+     )''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS weekly_checkins(
+          user_id INTEGER NOT NULL,
+          week_end TEXT NOT NULL,
+          feedback_json TEXT NOT NULL,
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY(user_id, week_end),
+          FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+     )''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS training_adjustments(
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          user_id INTEGER NOT NULL,
+          plan_id INTEGER NOT NULL,
+          review_end TEXT NOT NULL,
+          start_date TEXT NOT NULL,
+          end_date TEXT NOT NULL,
+          context_hash TEXT NOT NULL,
+          context_json TEXT NOT NULL,
+          proposal_json TEXT NOT NULL,
+          status TEXT NOT NULL DEFAULT 'proposed',
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          applied_at TIMESTAMP,
+          stopped_on TEXT,
+          FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
+          FOREIGN KEY(plan_id) REFERENCES training_plans(id)
+     )''')
      for table, columns in {
           'exercise_logs': {'logged_on': 'TEXT', 'sets_completed': 'INTEGER'},
           'completed_workouts': {'completed_on': 'TEXT'},

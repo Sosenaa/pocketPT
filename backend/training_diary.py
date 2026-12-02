@@ -78,6 +78,8 @@ def get_training_diary(user_id, day, workout_id=None):
 
 
 def _completion_snapshot(con, user_id, day, exercise, performance=None):
+    from training_adjustments import effective_exercise
+    exercise = effective_exercise(con, user_id, day, exercise)
     if performance is None:
         log = con.execute("""SELECT weight, reps, sets_completed FROM exercise_logs
             WHERE user_id = ? AND exercise_id = ? AND COALESCE(logged_on, date(created_at)) = ?
