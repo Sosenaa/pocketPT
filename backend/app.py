@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request, session
+from flask import Flask, jsonify, request, session, g
 from flask_cors import CORS
 from database import get_db_connection, create_tables
 import os
@@ -22,6 +22,8 @@ from nutrition_targets import calculate_nutrition_targets
 from training_plan_validation import validate_training_plan
 from nutrition_updates import preview_update, apply_update, NutritionUpdateConflict
 from barcode_foods import validate_product_barcode, get_personal_food, save_personal_food
+from mobile_auth import login_mobile, mobile_identity, logout_mobile
+from nutrition_preferences import get_preferences, save_preferences
 from shopping_storage import (
     get_shopping_list, add_custom_item, set_in_basket, delete_custom_item,
     ShoppingItemNotFound, ShoppingPlanChanged,
@@ -65,10 +67,24 @@ create_tables()
 def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
+        if "Authorization" in request.headers:
+            identity = mobile_identity(request.headers.get("Authorization"))
+            if identity is None:
+                return jsonify({"error": "Your mobile session expired. Log in again."}), 401
+            session["id"], session["username"] = identity["id"], identity["username"]
+            g.mobile_authenticated = True
         if "id" not in session:
             return jsonify({"error": "Unauthorized"}), 401
         return f(*args, **kwargs)
     return decorated_function
+
+
+@app.after_request
+def mobile_sessions_do_not_issue_browser_cookies(response):
+    if getattr(g, "mobile_authenticated", False):
+        session.clear()
+        session.modified = False
+    return response
 
 @app.route("/api/checkAuth", methods=["GET"])
 @login_required
@@ -394,7 +410,7 @@ def create_weekly_diet_plan():
         return jsonify({
             "error": "Could not build the plan. Provide positive numbers for all four daily targets."
         }), 422
-    plan_id = save_weekly_plan(session["id"], week)
+    plan_id = save_weekly_plan(session["id"], week, activate=True)
     return jsonify({"id": plan_id, "plan": week}), 201
 
 
@@ -590,6 +606,29 @@ def resolve_diet_targets(payload):
     return calculate_nutrition_targets(dict(row) if row else None)
 
 
+@app.route("/api/nutritionPreferences", methods=["GET", "PUT"])
+@login_required
+def nutrition_preference_settings():
+    if request.method == "GET":
+        return jsonify(get_preferences(session["id"])), 200
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "Provide your nutrition preferences."}), 400
+    try:
+        return jsonify(save_preferences(session["id"], payload)), 200
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 422
+
+
+@app.route("/api/nutritionTargets/estimate", methods=["POST"])
+@login_required
+def draft_nutrition_estimate():
+    try:
+        return jsonify(calculate_nutrition_targets(request.get_json(silent=True))), 200
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 422
+
+
 @app.route("/api/nutritionTargets", methods=["GET"])
 @login_required
 def nutrition_target_preview():
@@ -679,6 +718,31 @@ def get_food(food_id):
 
 
 
+@app.route("/api/mobile/login", methods=["POST"])
+def mobile_login():
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "Enter your username and password."}), 400
+    try:
+        return jsonify(login_mobile(payload)), 200, {"Cache-Control": "private, no-store"}
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 401
+
+
+@app.route("/api/mobile/me", methods=["GET"])
+@login_required
+def mobile_me():
+    con = get_db_connection()
+    try:
+        user = con.execute("SELECT id,username,name FROM users WHERE id=?", (session["id"],)).fetchone()
+        if user is None:
+            return jsonify({"error": "Your account was not found."}), 401
+        has_profile = con.execute("SELECT 1 FROM user_details WHERE user_id=? LIMIT 1", (user["id"],)).fetchone() is not None
+        return jsonify({"user": dict(user), "has_profile": has_profile}), 200, {"Cache-Control": "private, no-store"}
+    finally:
+        con.close()
+
+
 @app.route("/api/login", methods=["POST"])
 def login():
     data = request.get_json()
@@ -711,6 +775,7 @@ def login():
 
 @app.route("/api/logout", methods=["POST"])
 def logout():
+    logout_mobile(request.headers.get("Authorization"))
     session.pop(session.get("user_id"), None)
     session.clear()
     return({"message": "Successfully logged out"}),200

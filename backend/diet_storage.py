@@ -27,7 +27,7 @@ def save_weekly_plan_if_latest(user_id, expected_id, plan):
         con.close()
 
 
-def save_weekly_plan(user_id, plan):
+def save_weekly_plan(user_id, plan, activate=False):
     plan_json = json.dumps(plan, allow_nan=False)
     con = get_db_connection()
     try:
@@ -36,6 +36,9 @@ def save_weekly_plan(user_id, plan):
                 "INSERT INTO weekly_diet_plans (user_id, plan_json) VALUES (?, ?)",
                 (user_id, plan_json),
             )
+            if activate:
+                from nutrition_preferences import activate_meal_preferences
+                activate_meal_preferences(con, user_id, plan)
         return cursor.lastrowid
     finally:
         con.close()

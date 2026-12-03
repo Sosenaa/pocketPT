@@ -1,0 +1,73 @@
+# PocketPT Android preview
+
+Native Expo SDK 54 / React Native app, connected to the existing PocketPT backend.
+
+## Screens and behaviour
+
+- Home, Food, Train, Progress and More bottom tabs.
+- Six short setup screens: goal, body details, activity, equipment, nutrition and review. New-account setup drafts are stored on the device; passwords are never stored.
+- Macros-only or suggested-meal mode, calculated or manual targets. Target changes are dated; earlier diary entries and frozen targets remain intact.
+- UK CoFID search, UK-listed Open Food Facts products, native barcode scanning, private reusable pack labels and measured portions. Food is counted only after logging it.
+- Dated exercise completion, measured external-load volume, workout completion and undo. Rest days have no completion button.
+- Weigh-ins, 7/30/90-day progress, weekly check-ins and reviewed temporary training adjustments.
+- Shopping basket checks and custom items.
+- Encrypted device token storage via SecureStore, server-side revocation on logout, foreground refresh and date rollover. An internet connection is required.
+
+## Run locally
+
+From this directory:
+
+```powershell
+npm ci
+npm start
+```
+
+The public API base defaults to `https://pocketpt.onrender.com`. To use a development server, set `EXPO_PUBLIC_API_BASE_URL` before starting Expo. That value is public and embedded in the app; never put secrets in an `EXPO_PUBLIC_` variable. Clear Metro's cache after changing the base URL (`npx expo start --clear`).
+
+```powershell
+npm run typecheck
+npx expo-doctor
+npx expo export --platform android --clear
+```
+
+## Android test APK
+
+`eas.json` uses the `preview` profile: internal distribution, release APK, no development server required. Android identity: `com.sosenaa.pocketpt`. Expo owns the signing credentials under the signed-in account.
+
+```powershell
+npx --yes eas-cli@28 login
+npx --yes eas-cli@28 init
+npm run build:android
+```
+
+The repository-root `.easignore` uploads only the native app's code, selected configuration and assets. It excludes backend code, local databases, environment files, test exports and credentials. Inspect the archive before the first upload:
+
+```powershell
+npx --yes eas-cli@28 build:inspect --platform android --profile preview --stage archive --output dist/archive-check
+```
+
+Install the resulting APK through the Expo download link on Android. Camera permission is requested when opening the scanner; microphone, media-library and storage permissions are blocked. Camera decoding and hardware-specific keyboard/back behaviour must be checked on the phone.
+
+## Isolated UI preview
+
+This uses a fresh disposable database and simulated AI output, without production accounts or paid model requests:
+
+```powershell
+$env:EXPO_PUBLIC_API_BASE_URL='http://127.0.0.1:5003'
+npx expo export --platform web --output-dir dist/qa --clear
+Remove-Item Env:EXPO_PUBLIC_API_BASE_URL
+```
+
+Then, from the repository root:
+
+```powershell
+.\backend\.venv\Scripts\python.exe -B backend/mobile_preview.py
+```
+
+Open `http://127.0.0.1:5003`. Disposable fixture login: `mobile_test` / `PocketPT-Mobile-Test1!`. This preview checks UI and API integration; it does not substitute for camera and native-device testing.
+
+## Branding and data
+
+The original logo remains at `assets/Logo_with_black_background.png`. `assets/pocketpt-icon.png` was adapted with the built-in image-generation tool, using this prompt: “Preserve the distinctive lime stylized P symbol; remove the wordmark; centre it on a black square within the central 60%, with safe margins for Android circular masking; no redesign, shadows or additional marks.”
+
+CoFID reference data is attributed under the Open Government Licence v3.0. Branded products are attributed to Open Food Facts contributors under ODbL. Attribution is shown in food details and About. Check product nutrition against the label; incomplete values are never treated as zero. Dietary restrictions/allergen filtering and calorie-burn estimates are not implemented.

@@ -96,6 +96,10 @@ def get_progress(user_id, end=None, days=30):
             profile = con.execute("SELECT * FROM user_details WHERE user_id = ? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
             saved = con.execute("SELECT plan_json FROM weekly_diet_plans WHERE user_id = ? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
             plan = json.loads(saved["plan_json"]) if saved else None
+            from nutrition_preferences import preferences_row
+            preference = preferences_row(con, user_id, end)
+            if preference:
+                plan = json.loads(preference["preferences_json"])
             suggestion, target_error = None, None
             mode = plan.get("target_calculation", {}).get("mode", "manual") if plan else "automatic"
             try:

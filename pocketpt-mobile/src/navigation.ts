@@ -1,0 +1,48 @@
+import type { NavigatorScreenParams } from "@react-navigation/native";
+import type {
+  NativeStackScreenProps,
+  NativeStackNavigationProp,
+} from "@react-navigation/native-stack";
+import { useNavigation } from "@react-navigation/native";
+export type Tabs = {
+  Home: undefined;
+  Food: { date?: string } | undefined;
+  Train: undefined;
+  Progress: undefined;
+  More: undefined;
+};
+export type RootStack = {
+  Login: undefined;
+  Register: undefined;
+  Main: NavigatorScreenParams<Tabs> | undefined;
+  Setup: { editing?: boolean } | undefined;
+  Search: { date: string };
+  Scan: { date: string };
+  FoodDetail: {
+    date: string;
+    barcode?: string;
+    foodId?: string;
+    source?: "cofid" | "open_food_facts";
+  };
+  ManualFood: { date: string };
+  MealPlan: { date: string };
+  Shopping: undefined;
+  LogExercise: {
+    date: string;
+    workoutId: number;
+    exerciseId: number;
+    name: string;
+    sets: string;
+    reps: string;
+    weight?: number | null;
+  };
+  Checkin: { end?: string } | undefined;
+  Adjustments: { end: string };
+  About: undefined;
+};
+export type ScreenProps<T extends keyof RootStack> = NativeStackScreenProps<
+  RootStack,
+  T
+>;
+export const useNav = () =>
+  useNavigation<NativeStackNavigationProp<RootStack>>();

@@ -244,6 +244,22 @@ def create_tables():
           PRIMARY KEY(user_id, barcode),
           FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
      )''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS mobile_sessions(
+          token_hash TEXT PRIMARY KEY,
+          user_id INTEGER NOT NULL,
+          expires_at INTEGER NOT NULL,
+          FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+     )''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS nutrition_preferences(
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          user_id INTEGER NOT NULL,
+          effective_from TEXT NOT NULL,
+          preferences_json TEXT NOT NULL,
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+     )''')
      for table, columns in {
           'exercise_logs': {'logged_on': 'TEXT', 'sets_completed': 'INTEGER'},
           'completed_workouts': {'completed_on': 'TEXT'},

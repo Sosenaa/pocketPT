@@ -29,6 +29,9 @@ def _context(con, user_id):
     effective = (progress_storage.current_day() + timedelta(days=1)).isoformat()
     context = {"user_id": user_id, "plan_id": source["id"], "plan": json.loads(source["plan_json"]),
                "profile": dict(profile) if profile else None, "effective_from": effective}
+    from nutrition_preferences import preferences_row
+    preference = preferences_row(con, user_id)
+    context["nutrition_preference_id"] = preference["id"] if preference else None
     fingerprint = hashlib.sha256(json.dumps(context, sort_keys=True, allow_nan=False).encode()).hexdigest()
     return context, fingerprint
 
@@ -87,6 +90,8 @@ def apply_update(user_id, payload):
             plan = reviewed["plan"]
             cursor = con.execute("INSERT INTO weekly_diet_plans(user_id,plan_json) VALUES(?,?)",
                                  (user_id, json.dumps(plan, allow_nan=False)))
+            from nutrition_preferences import activate_meal_preferences
+            activate_meal_preferences(con, user_id, plan)
             return {"id": cursor.lastrowid, "plan": plan}
     finally:
         con.close()

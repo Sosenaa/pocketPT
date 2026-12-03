@@ -5,6 +5,7 @@ import json
 import database
 from nutrition_targets import calculate_nutrition_targets
 from diet_storage import weekly_plan_row
+from nutrition_preferences import preferences_row
 from tracking_dates import TrackingNotFound, validate_date, positive_id, number
 
 NUTRIENTS = ("energy_kcal", "protein_g", "carbohydrates_g", "fat_g")
@@ -14,6 +15,9 @@ def _targets(con, user_id, day):
     row = con.execute("SELECT targets_json FROM daily_nutrition_targets WHERE user_id = ? AND entry_date = ?", (user_id, day)).fetchone()
     if row:
         return json.loads(row["targets_json"])
+    preference = preferences_row(con, user_id, day)
+    if preference:
+        return json.loads(preference["preferences_json"])["targets"]
     plan = weekly_plan_row(con, user_id, day)
     if plan:
         return json.loads(plan["plan_json"])["targets"]
