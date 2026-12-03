@@ -1,0 +1,13 @@
+# Vercel hosts the browser frontend; the Python backend is deployed on Render.
+backend/
+requirements.txt
+pocketpt-mobile/
+
+# Local configuration, test output and private workspace notes.
+.env
+.env.*
+.venv/
+.git/
+node_modules/
+dist/
+PROJECT_NOTES.md
