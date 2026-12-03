@@ -20,9 +20,9 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useState } from "react";
 export const c = {
-  bg: "#080c08",
-  card: "#141b12",
-  line: "#303c29",
+  bg: "#080b08",
+  card: "#141a12",
+  line: "#303a2c",
   text: "#f1f5eb",
   muted: "#a2b395",
   lime: "#c8ff00",
@@ -83,6 +83,7 @@ export function Screen({
   refreshing,
   onRefresh,
   footer,
+  headerRight,
 }: {
   children: ReactNode;
   title?: string;
@@ -91,6 +92,7 @@ export function Screen({
   refreshing?: boolean;
   onRefresh?: () => void;
   footer?: ReactNode;
+  headerRight?: ReactNode;
 }) {
   return (
     <SafeAreaView
@@ -113,11 +115,25 @@ export function Screen({
               <Icon name="arrow-back" color={c.text} />
             </Pressable>
           )}
-          <Image
-            source={require("../assets/Logo_with_black_background.png")}
-            style={s.logo}
+          <View
             accessibilityLabel="PocketPT"
-          />
+            style={{ flexDirection: "row", alignItems: "center", gap: 5 }}
+          >
+            <Image
+              source={require("../assets/pocketpt-icon.png")}
+              style={s.logo}
+              accessible={false}
+            />
+            <Txt bold size={22}>
+              Pocket
+              <Txt bold size={22} style={{ color: c.lime }}>
+                PT
+              </Txt>
+            </Txt>
+          </View>
+          {headerRight && (
+            <View style={{ marginLeft: "auto" }}>{headerRight}</View>
+          )}
         </View>
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -489,23 +505,24 @@ export function confirm(title: string, message: string, action: () => void) {
 }
 export const s = StyleSheet.create({
   content: {
-    padding: 20,
-    gap: 16,
+    padding: 16,
+    gap: 14,
     paddingBottom: 36,
     width: "100%",
     maxWidth: 680,
     alignSelf: "center",
   },
   header: {
-    paddingHorizontal: 16,
-    minHeight: 66,
+    paddingHorizontal: 12,
+    minHeight: 60,
+    backgroundColor: "#000000",
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
     borderBottomColor: c.line,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  logo: { width: 95, height: 60, resizeMode: "contain" },
+  logo: { width: 46, height: 46, resizeMode: "contain" },
   footer: {
     paddingHorizontal: 20,
     paddingTop: 12,
@@ -519,7 +536,7 @@ export const s = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1,
     borderColor: c.line,
-    padding: 18,
+    padding: 16,
     backgroundColor: c.card,
     gap: 12,
   },

@@ -16,6 +16,7 @@ import type { RootStack, Tabs } from "./src/navigation";
 import { Icon, Loader, Screen, Txt, c, font, type IconName } from "./src/ui";
 import { LoginScreen, RegisterScreen } from "./src/screens/AuthScreens";
 import SetupScreen from "./src/screens/SetupScreen";
+import { WeightScreen } from "./src/screens/WeightScreen";
 import { HomeScreen, DiaryScreen } from "./src/screens/DiaryScreens";
 import {
   SearchScreen,
@@ -60,13 +61,23 @@ function MainTabs() {
         tabBarStyle: {
           backgroundColor: c.bg,
           borderTopColor: c.line,
-          height: 62 + Math.max(insets.bottom, 8),
+          height: 64 + Math.max(insets.bottom, 8),
           paddingTop: 8,
           paddingBottom: Math.max(insets.bottom, 8),
         },
         tabBarLabelStyle: { fontFamily: font.medium, fontSize: 11 },
-        tabBarIcon: ({ color }) => (
-          <Icon name={icons[route.name]} color={color} size={23} />
+        tabBarIcon: ({ color, focused }) => (
+          <Icon
+            name={
+              route.name === "More"
+                ? "ellipsis-horizontal"
+                : focused && route.name === "Home"
+                  ? "home"
+                  : icons[route.name]
+            }
+            color={color}
+            size={25}
+          />
         ),
       })}
     >
@@ -78,7 +89,7 @@ function MainTabs() {
     </Tab.Navigator>
   );
 }
-function Navigator() {
+export function Navigator() {
   const session = useSession();
   if (session.loading || session.error)
     return (
@@ -106,50 +117,56 @@ function Navigator() {
       }}
     >
       <Stack.Navigator
-        key={
-          !session.member
-            ? "guest"
-            : session.needsSetup
-              ? "setup"
-              : `member-${session.member.id}`
-        }
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: c.bg },
           animation: "slide_from_right",
         }}
       >
-        {!session.member ? (
-          <>
-            <Stack.Screen name="Login" component={LoginScreen} />
-            <Stack.Screen name="Register" component={RegisterScreen} />
-          </>
-        ) : session.needsSetup ? (
-          <Stack.Screen
-            name="Setup"
-            component={SetupScreen}
-            options={{ gestureEnabled: false }}
-          />
-        ) : (
-          <>
-            <Stack.Screen name="Main" component={MainTabs} />
+        <Stack.Group
+          navigationKey={
+            !session.member
+              ? "guest"
+              : `${session.member.id}-${session.needsSetup ? "onboarding" : "app"}`
+          }
+        >
+          {!session.member ? (
+            <>
+              <Stack.Screen name="Login" component={LoginScreen} />
+              <Stack.Screen name="Register" component={RegisterScreen} />
+            </>
+          ) : session.needsSetup ? (
             <Stack.Screen
               name="Setup"
               component={SetupScreen}
               options={{ gestureEnabled: false }}
             />
-            <Stack.Screen name="Search" component={SearchScreen} />
-            <Stack.Screen name="Scan" component={ScanScreen} />
-            <Stack.Screen name="FoodDetail" component={FoodDetailScreen} />
-            <Stack.Screen name="ManualFood" component={ManualFoodScreen} />
-            <Stack.Screen name="MealPlan" component={MealPlanScreen} />
-            <Stack.Screen name="Shopping" component={ShoppingScreen} />
-            <Stack.Screen name="LogExercise" component={LogExerciseScreen} />
-            <Stack.Screen name="Checkin" component={CheckinScreen} />
-            <Stack.Screen name="Adjustments" component={AdjustmentsScreen} />
-            <Stack.Screen name="About" component={AboutScreen} />
-          </>
-        )}
+          ) : (
+            <>
+              <Stack.Screen name="Main" component={MainTabs} />
+              <Stack.Screen
+                name="Setup"
+                component={SetupScreen}
+                options={{ gestureEnabled: false }}
+              />
+              <Stack.Screen name="Search" component={SearchScreen} />
+              <Stack.Screen name="Scan" component={ScanScreen} />
+              <Stack.Screen name="FoodDetail" component={FoodDetailScreen} />
+              <Stack.Screen name="ManualFood" component={ManualFoodScreen} />
+              <Stack.Screen name="MealPlan" component={MealPlanScreen} />
+              <Stack.Screen name="Shopping" component={ShoppingScreen} />
+              <Stack.Screen name="LogExercise" component={LogExerciseScreen} />
+              <Stack.Screen name="Checkin" component={CheckinScreen} />
+              <Stack.Screen name="Adjustments" component={AdjustmentsScreen} />
+              <Stack.Screen name="About" component={AboutScreen} />
+              <Stack.Screen
+                name="LogWeight"
+                component={WeightScreen}
+                options={{ presentation: "modal" }}
+              />
+            </>
+          )}
+        </Stack.Group>
       </Stack.Navigator>
     </NavigationContainer>
   );

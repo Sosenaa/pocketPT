@@ -7,7 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 export type Tabs = {
   Home: undefined;
   Food: { date?: string } | undefined;
-  Train: undefined;
+  Train: { date?: string } | undefined;
   Progress: undefined;
   More: undefined;
 };
@@ -39,6 +39,7 @@ export type RootStack = {
   Checkin: { end?: string } | undefined;
   Adjustments: { end: string };
   About: undefined;
+  LogWeight: undefined;
 };
 export type ScreenProps<T extends keyof RootStack> = NativeStackScreenProps<
   RootStack,

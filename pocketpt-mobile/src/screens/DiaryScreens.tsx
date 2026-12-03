@@ -1,15 +1,31 @@
 import { useEffect, useState } from "react";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { Tabs } from "../navigation";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import { api } from "../api";
 import { useAction, useResource, useSelectedDate, useToday } from "../hooks";
 import { useNav } from "../navigation";
 import { useSession } from "../session";
-import type { FoodDiary, TrainingDiary, TrainingPlan } from "../types";
+import type {
+  FoodDiary,
+  ProgressData,
+  TrainingDiary,
+  TrainingPlan,
+} from "../types";
 import { NutritionCard, Macros } from "../components";
 import {
+  foodPhoto,
+  Thumbnail,
+  RoundAction,
+  QuickAction,
+  WorkoutHero,
+  WeekStrip,
+  NutritionTabs,
+} from "../visuals";
+import {
   Button,
+  Icon,
+  c,
   Card,
   DateSelector,
   Heading,
@@ -27,27 +43,42 @@ import {
 
 export function HomeScreen() {
   const nav = useNav(),
-    { member } = useSession();
-  const date = useToday();
+    { member } = useSession(),
+    date = useToday();
   const food = useResource<FoodDiary>(`foodDiary?date=${date}`),
     training = useResource<TrainingPlan>(`getTrainingPlan?date=${date}`, true),
-    totals = useResource<TrainingDiary>(`trainingDiary?date=${date}`);
+    totals = useResource<TrainingDiary>(`trainingDiary?date=${date}`),
+    progress = useResource<ProgressData>(`progress?days=7&end=${date}`);
   const workout = training.data?.workouts.find(
     (w) => w.day_name === weekDay(date) && w.exercises.length > 0,
   );
+  const hour = new Date().getHours(),
+    greeting =
+      hour < 12
+        ? "Good morning"
+        : hour < 18
+          ? "Good afternoon"
+          : "Good evening";
   function refresh() {
     void food.refresh();
     void training.refresh();
     void totals.refresh();
+    void progress.refresh();
   }
   return (
     <Screen
-      title={`Hi, ${member?.name?.split(" ")[0] || member?.username}`}
+      title={`${greeting}, ${member?.name?.split(" ")[0] || member?.username}`}
       subtitle={dayLabel(date)}
+      headerRight={
+        <RoundAction
+          icon="person-outline"
+          label="Your account"
+          onPress={() => nav.navigate("Main", { screen: "More" })}
+        />
+      }
       onRefresh={refresh}
       refreshing={food.loading}
     >
-      <Heading title="Your day, your pace" />
       <Loader
         loading={food.loading && !food.data}
         error={food.error}
@@ -55,67 +86,102 @@ export function HomeScreen() {
       />
       {food.data && <NutritionCard diary={food.data} />}
       <Row>
-        <View style={{ flex: 1 }}>
-          <Button
-            title="Scan food"
-            icon="barcode-outline"
-            onPress={() => nav.navigate("Scan", { date })}
-          />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Button
-            title="Search"
-            secondary
-            icon="search"
-            onPress={() => nav.navigate("Search", { date })}
-          />
-        </View>
-      </Row>
-      <Card>
-        <Heading title="Today’s training" />
-        <Loader
-          loading={training.loading && !training.data}
-          error={training.error}
-          retry={training.refresh}
+        <QuickAction
+          title="Log food"
+          icon="add-circle-outline"
+          onPress={() =>
+            nav.navigate("Main", { screen: "Food", params: { date } })
+          }
         />
-        <Txt bold size={23}>
-          {workout?.focus ||
-            (training.data ? "Rest and recover" : "Build your first plan")}
-        </Txt>
-        <Txt muted>
-          {workout
+        <QuickAction
+          title="Log weight"
+          icon="scale-outline"
+          onPress={() => nav.navigate("LogWeight")}
+        />
+      </Row>
+      <Loader
+        loading={training.loading && !training.data}
+        error={training.error || totals.error}
+        retry={() => {
+          void training.refresh();
+          void totals.refresh();
+        }}
+      />
+      <WorkoutHero
+        eyebrow="TODAY’S TRAINING"
+        title={
+          workout?.focus ||
+          (training.data
+            ? "Rest and recover"
+            : training.loading
+              ? "Loading your plan…"
+              : training.error
+                ? "Training unavailable"
+                : "Your next chapter")
+        }
+        subtitle={
+          workout
             ? `${workout.exercise_duration} · ${workout.exercises.length} exercises`
             : training.data
-              ? "A rest day is part of your programme."
-              : "Set up a personalised training week in More."}
-        </Txt>
-        {totals.data && (
-          <Txt muted size={13}>
-            {totals.data.day_totals.completed_exercises} exercises completed ·{" "}
+              ? "Recovery is part of your programme."
+              : "Your programme, built around you."
+        }
+      >
+        {totals.data && workout && (
+          <Txt muted size={12}>
+            {totals.data.day_totals.completed_exercises} complete ·{" "}
             {fmt(totals.data.day_totals.logged_volume_kg)} kg logged volume
           </Txt>
         )}
-        <Button
-          title={training.data ? "Open training" : "Set up training"}
-          secondary
-          icon="barbell-outline"
-          onPress={() =>
-            nav.navigate("Main", { screen: training.data ? "Train" : "More" })
-          }
-        />
-      </Card>
-      <Card>
-        <Heading title="Keep moving forward" />
-        <Txt muted>
-          Record your weight and check in each week to review your progress.
-        </Txt>
-        <Button
-          title="View progress"
-          secondary
-          icon="trending-up-outline"
-          onPress={() => nav.navigate("Main", { screen: "Progress" })}
-        />
-      </Card>
+        <View style={{ alignSelf: "flex-start" }}>
+          <Button
+            title={training.data ? "Open workout" : "Set up training"}
+            icon="barbell-outline"
+            onPress={() =>
+              training.data
+                ? nav.navigate("Main", { screen: "Train", params: { date } })
+                : nav.navigate("Main", { screen: "More" })
+            }
+          />
+        </View>
+      </WorkoutHero>
+      <Heading title="This week" />
+      <WeekStrip
+        date={date}
+        completedDates={progress.data?.daily
+          .filter((day) => day.completed_workouts > 0)
+          .map((day) => day.date)}
+        onChange={(selected) =>
+          nav.navigate("Main", { screen: "Train", params: { date: selected } })
+        }
+      />
+      <Loader loading={false} error={progress.error} retry={progress.refresh} />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="View your weight progress"
+        onPress={() => nav.navigate("Main", { screen: "Progress" })}
+      >
+        <Card>
+          <Row>
+            <Icon name="trending-up-outline" />
+            <View style={{ flex: 1 }}>
+              <Txt bold>Weight progress</Txt>
+              <Txt muted size={12}>
+                {progress.data?.weight.latest
+                  ? `Last logged ${progress.data.weight.latest.date}`
+                  : "Your recorded weigh-ins"}
+              </Txt>
+            </View>
+            <Txt bold size={22}>
+              {fmt(progress.data?.weight.latest?.weight_kg, 1)}{" "}
+              <Txt muted size={12}>
+                kg
+              </Txt>
+            </Txt>
+            <Icon name="chevron-forward" color={c.muted} size={18} />
+          </Row>
+        </Card>
+      </Pressable>
     </Screen>
   );
 }
@@ -123,7 +189,8 @@ export function DiaryScreen({ route }: BottomTabScreenProps<Tabs, "Food">) {
   const nav = useNav(),
     [date, setDate] = useSelectedDate(),
     diary = useResource<FoodDiary>(`foodDiary?date=${date}`),
-    action = useAction();
+    action = useAction(),
+    [expanded, setExpanded] = useState<number | null>(null);
   useEffect(() => {
     if (route.params?.date) setDate(route.params.date);
   }, [route.params?.date]);
@@ -145,7 +212,12 @@ export function DiaryScreen({ route }: BottomTabScreenProps<Tabs, "Food">) {
         error={diary.error}
         retry={diary.refresh}
       />
-      {diary.data && <NutritionCard diary={diary.data} />}
+      <NutritionTabs
+        active="diary"
+        onDiary={() => {}}
+        onPlan={() => nav.navigate("MealPlan", { date })}
+      />
+      {diary.data && <NutritionCard diary={diary.data} compact />}
       <Button
         title="Scan a barcode"
         icon="barcode-outline"
@@ -179,35 +251,69 @@ export function DiaryScreen({ route }: BottomTabScreenProps<Tabs, "Food">) {
         </Card>
       )}
       {diary.data?.entries.map((entry) => (
-        <Card key={entry.id}>
-          <Txt bold size={18}>
-            {entry.name}
-          </Txt>
-          <Txt muted size={13}>
-            {[entry.brand, entry.quantity].filter(Boolean).join(" · ")}
-          </Txt>
-          <Macros totals={entry.totals} />
-          <Button
-            title="Remove entry"
-            secondary
-            disabled={action.busy}
-            onPress={() =>
-              confirm(
-                "Remove food?",
-                `Remove ${entry.name} from ${dayLabel(date)}?`,
-                () =>
-                  void action.run(async () => {
-                    diary.setData(
-                      await api<FoodDiary>(`foodDiary/entries/${entry.id}`, {
-                        method: "DELETE",
-                      }),
-                    );
-                  }),
-              )
-            }
-          />
+        <Card key={entry.id} style={{ padding: 12 }}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${entry.name}, ${fmt(entry.totals.energy_kcal)} calories, show options`}
+            accessibilityState={{ expanded: expanded === entry.id }}
+            onPress={() => setExpanded(expanded === entry.id ? null : entry.id)}
+          >
+            <Row>
+              <Thumbnail source={foodPhoto(entry.name)} size={58} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Txt bold size={15}>
+                  {entry.name}
+                </Txt>
+                <Txt muted size={11}>
+                  {[entry.brand, entry.quantity].filter(Boolean).join(" · ")}
+                </Txt>
+                <Txt muted size={10}>
+                  P {fmt(entry.totals.protein_g)} · C{" "}
+                  {fmt(entry.totals.carbohydrates_g)} · F{" "}
+                  {fmt(entry.totals.fat_g)} g
+                </Txt>
+              </View>
+              <View style={{ alignItems: "flex-end" }}>
+                <Txt bold>{fmt(entry.totals.energy_kcal)}</Txt>
+                <Txt muted size={10}>
+                  kcal
+                </Txt>
+                <Icon
+                  name={expanded === entry.id ? "chevron-up" : "chevron-down"}
+                  color={c.muted}
+                  size={15}
+                />
+              </View>
+            </Row>
+          </Pressable>
+          {expanded === entry.id && (
+            <Button
+              title="Remove entry"
+              secondary
+              disabled={action.busy}
+              onPress={() =>
+                confirm(
+                  "Remove food?",
+                  `Remove ${entry.name} from ${dayLabel(date)}?`,
+                  () =>
+                    void action.run(async () => {
+                      diary.setData(
+                        await api<FoodDiary>(`foodDiary/entries/${entry.id}`, {
+                          method: "DELETE",
+                        }),
+                      );
+                    }),
+                )
+              }
+            />
+          )}
         </Card>
       ))}
+      {Boolean(diary.data?.entries.length) && (
+        <Txt muted size={10}>
+          Food photos are illustrative. Nutrition comes from your logged entry.
+        </Txt>
+      )}
       <Button
         title="View suggested meals"
         secondary

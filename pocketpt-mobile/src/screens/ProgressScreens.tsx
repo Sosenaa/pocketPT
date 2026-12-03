@@ -12,6 +12,7 @@ import type {
 } from "../types";
 import {
   Button,
+  c,
   Card,
   Choice,
   DateSelector,
@@ -32,8 +33,6 @@ export function ProgressScreen() {
   const nav = useNav(),
     [days, setDays] = useState(30),
     [end, setEnd] = useSelectedDate(),
-    [weight, setWeight] = useState(""),
-    [weightDate, setWeightDate] = useSelectedDate(),
     resource = useResource<ProgressData>(`progress?days=${days}&end=${end}`),
     action = useAction();
   const data = resource.data;
@@ -86,6 +85,30 @@ export function ProgressScreen() {
               {data.weight.previous_week.checkins} weigh-ins
             </Txt>
           </Card>
+          <Row>
+            <Card style={{ flex: 1 }}>
+              <Txt muted size={12}>
+                Workouts completed
+              </Txt>
+              <Txt bold size={30} style={{ color: c.lime }}>
+                {data.training.completed_workouts}
+              </Txt>
+              <Txt muted size={11}>
+                in the last {days} days
+              </Txt>
+            </Card>
+            <Card style={{ flex: 1 }}>
+              <Txt muted size={12}>
+                Food logging days
+              </Txt>
+              <Txt bold size={30} style={{ color: c.lime }}>
+                {data.nutrition.logged_days}
+              </Txt>
+              <Txt muted size={11}>
+                of {days} days
+              </Txt>
+            </Card>
+          </Row>
           <Card>
             <Heading title="Nutrition" />
             <Txt bold size={25}>
@@ -126,48 +149,12 @@ export function ProgressScreen() {
           </Card>
         </>
       )}
-      <Card>
-        <Heading title="Log your weight" />
-        <DateSelector
-          value={weightDate}
-          maxToday
-          disabled={action.busy}
-          onChange={setWeightDate}
-        />
-        <Input
-          label="Weight (kg)"
-          keyboardType="decimal-pad"
-          value={weight}
-          maxLength={8}
-          onChangeText={setWeight}
-        />
-        <Notice error text={action.error} />
-        <Notice text={action.message} />
-        <Button
-          title="Save weigh-in"
-          loading={action.busy}
-          onPress={() =>
-            void action.run(async () => {
-              if (
-                !weight.trim() ||
-                !Number.isFinite(num(weight)) ||
-                num(weight) < 20 ||
-                num(weight) > 400
-              )
-                throw new Error("Enter a weight between 20 and 400 kg.");
-              await api("progress/weight", {
-                method: "PUT",
-                body: { date: weightDate, weight_kg: num(weight) },
-              });
-              setWeight("");
-              action.setMessage(
-                "Weigh-in saved. Nutrition targets can be reviewed in More.",
-              );
-              await resource.refresh();
-            })
-          }
-        />
-      </Card>
+      <Button
+        title="Log weight"
+        icon="add-circle-outline"
+        secondary
+        onPress={() => nav.navigate("LogWeight")}
+      />
       <Button
         title="Weekly check-in"
         icon="chatbubble-ellipses-outline"

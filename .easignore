@@ -27,6 +27,8 @@
 /tsconfig.json
 /pocketpt-mobile/navigation/
 /pocketpt-mobile/screens/
+/pocketpt-mobile/__tests__/
+/pocketpt-mobile/jest.config.js
 **/.claude/
 **/AGENTS.md
 **/CLAUDE.md

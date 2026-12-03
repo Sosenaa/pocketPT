@@ -111,6 +111,7 @@ export default function SetupScreen({
   );
   const [estimateError, setEstimateError] = useState("");
   const action = useAction();
+  const needsEstimate = step >= 4;
   const draftKey = `pocketpt.setup.${session.member?.id}`;
   async function load() {
     setLoading(true);
@@ -194,7 +195,7 @@ export default function SetupScreen({
     return () => clearTimeout(timer);
   }, [draft, step, loading, loadError, editing, draftKey]);
   useEffect(() => {
-    if (loading || step < 4 || draft.target_mode !== "automatic") return;
+    if (loading || !needsEstimate || draft.target_mode !== "automatic") return;
     const controller = new AbortController();
     setEstimate(null);
     setEstimateError("");
@@ -210,7 +211,7 @@ export default function SetupScreen({
         if (!controller.signal.aborted) setEstimateError(error.message);
       });
     return () => controller.abort();
-  }, [draft.profile, draft.target_mode, loading, step]);
+  }, [draft.profile, draft.target_mode, loading, needsEstimate]);
   useFocusEffect(
     useCallback(() => {
       const handler = BackHandler.addEventListener("hardwareBackPress", () => {
@@ -337,18 +338,25 @@ export default function SetupScreen({
       }
       onBack={back}
       footer={
-        <Button
-          title={
-            editing && step === 5
-              ? "Save changes"
-              : step === 5
-                ? "Finish setup"
-                : "Continue"
-          }
-          loading={action.busy}
-          disabled={loading || Boolean(loadError)}
-          onPress={next}
-        />
+        <>
+          {step === 5 && <Notice error text={action.error} />}
+          <Button
+            title={
+              editing && step === 5
+                ? "Save changes"
+                : step === 5
+                  ? "Finish setup"
+                  : "Continue"
+            }
+            loading={action.busy}
+            disabled={
+              loading ||
+              Boolean(loadError) ||
+              (step === 5 && draft.target_mode === "automatic" && !estimate)
+            }
+            onPress={next}
+          />
+        </>
       }
     >
       <Row>
@@ -369,7 +377,7 @@ export default function SetupScreen({
       </Txt>
       <Loader loading={loading} error={loadError} retry={() => void load()} />
       <Notice text={draftNote} />
-      <Notice error text={action.error} />
+      {step !== 5 && <Notice error text={action.error} />}
       {!loading && !loadError && (
         <>
           {step === 0 && (

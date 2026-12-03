@@ -5,6 +5,8 @@ Native Expo SDK 54 / React Native app, connected to the existing PocketPT backen
 ## Screens and behaviour
 
 - Home, Food, Train, Progress and More bottom tabs.
+- Image-led training cards, compact food/exercise rows, nutrition rings and a functional week strip. Food and equipment photos are illustrative; displayed nutrition and training totals come from saved logs.
+- Home and Progress offer a dedicated Log weight screen.
 - Six short setup screens: goal, body details, activity, equipment, nutrition and review. New-account setup drafts are stored on the device; passwords are never stored.
 - Macros-only or suggested-meal mode, calculated or manual targets. Target changes are dated; earlier diary entries and frozen targets remain intact.
 - UK CoFID search, UK-listed Open Food Facts products, native barcode scanning, private reusable pack labels and measured portions. Food is counted only after logging it.
@@ -26,6 +28,7 @@ The public API base defaults to `https://pocketpt.onrender.com`. To use a develo
 
 ```powershell
 npm run typecheck
+npm test
 npx expo-doctor
 npx expo export --platform android --clear
 ```
@@ -69,5 +72,9 @@ Open `http://127.0.0.1:5003`. Disposable fixture login: `mobile_test` / `PocketP
 ## Branding and data
 
 The original logo remains at `assets/Logo_with_black_background.png`. `assets/pocketpt-icon.png` was adapted with the built-in image-generation tool, using this prompt: “Preserve the distinctive lime stylized P symbol; remove the wordmark; centre it on a black square within the central 60%, with safe margins for Android circular masking; no redesign, shadows or additional marks.”
+
+Six generated food/training photos and their original prompts are documented in [assets/visuals/README.md](assets/visuals/README.md).
+
+Preview 0.1.1 (Android version code 2) resets shared navigation screens after first-time setup, keeps automatic target estimates ready on the final review, and shows save failures beside Finish setup. Four navigation/form tests cover first setup, automatic estimates, save retry and returning-user edit/logout. UI integration was checked against an isolated local backend at 390×844 and 760×844; native navigation still needs confirmation on the installed Android update.
 
 CoFID reference data is attributed under the Open Government Licence v3.0. Branded products are attributed to Open Food Facts contributors under ODbL. Attribution is shown in food details and About. Check product nutrition against the label; incomplete values are never treated as zero. Dietary restrictions/allergen filtering and calorie-burn estimates are not implemented.

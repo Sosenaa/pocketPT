@@ -34,81 +34,101 @@ export function Bar({ fraction }: { fraction: number }) {
     </View>
   );
 }
-export function NutritionCard({ diary }: { diary: FoodDiary }) {
+export function NutritionCard({
+  diary,
+  compact = false,
+}: {
+  diary: FoodDiary;
+  compact?: boolean;
+}) {
   const fraction = diary.targets
     ? diary.totals.energy_kcal / diary.targets.energy_kcal
     : 0;
+  const size = compact ? 90 : 112,
+    stroke = compact ? 8 : 10,
+    centre = size / 2,
+    radius = centre - stroke,
+    circumference = 2 * Math.PI * radius;
   return (
     <Card>
+      {!compact && (
+        <Txt size={20} bold>
+          Today’s nutrition
+        </Txt>
+      )}
       <Row>
         <View
           style={{
-            width: 112,
-            height: 112,
+            width: size,
+            height: size,
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Svg width={112} height={112} style={{ position: "absolute" }}>
+          <Svg width={size} height={size} style={{ position: "absolute" }}>
             <Circle
-              cx={56}
-              cy={56}
-              r={49}
+              cx={centre}
+              cy={centre}
+              r={radius}
               stroke={c.line}
-              strokeWidth={9}
+              strokeWidth={stroke}
               fill="none"
             />
-            <Circle
-              cx={56}
-              cy={56}
-              r={49}
-              stroke={c.lime}
-              strokeWidth={9}
-              fill="none"
-              strokeDasharray={`${Math.min(1, fraction) * 308} 308`}
-              strokeLinecap="round"
-              rotation={-90}
-              origin="56,56"
-            />
+            {fraction > 0 && (
+              <Circle
+                cx={centre}
+                cy={centre}
+                r={radius}
+                stroke={c.lime}
+                strokeWidth={stroke}
+                fill="none"
+                strokeDasharray={`${Math.min(1, fraction) * circumference} ${circumference}`}
+                strokeLinecap="round"
+                rotation={-90}
+                origin={`${centre},${centre}`}
+              />
+            )}
           </Svg>
-          <Txt bold size={25}>
-            {fmt(diary.totals.energy_kcal)}
+          <Txt bold size={compact ? 23 : 28}>
+            {diary.targets ? `${fmt(fraction * 100)}%` : "—"}
           </Txt>
-          <Txt muted size={12}>
-            kcal eaten
+          <Txt muted size={10}>
+            of calorie target
           </Txt>
         </View>
-        <View style={{ flex: 1, gap: 9 }}>
-          <Txt muted size={12}>
-            Daily calorie target
-          </Txt>
-          <Txt bold size={24}>
-            {fmt(diary.targets?.energy_kcal)}
-          </Txt>
-          <Txt muted size={12}>
-            {diary.remaining
-              ? `${fmt(Math.abs(diary.remaining.energy_kcal))} kcal ${diary.remaining.energy_kcal < 0 ? "over target" : "remaining"}`
-              : "Set your targets in More"}
-          </Txt>
+        <View style={{ flex: 1, gap: 10 }}>
+          <View>
+            <Txt bold size={compact ? 17 : 18}>
+              {fmt(diary.totals.energy_kcal)}{" "}
+              <Txt muted size={12}>
+                / {fmt(diary.targets?.energy_kcal)} kcal
+              </Txt>
+            </Txt>
+            <Txt size={12} style={{ color: c.muted }}>
+              {diary.remaining
+                ? `${fmt(Math.abs(diary.remaining.energy_kcal))} kcal ${diary.remaining.energy_kcal < 0 ? "over target" : "remaining"}`
+                : "Set your targets in More"}
+            </Txt>
+          </View>
+          {nutrients.slice(1).map(([key, label]) => (
+            <View key={key} style={{ gap: 4 }}>
+              <Row>
+                <View style={{ flex: 1 }}>
+                  <Txt size={12}>{label}</Txt>
+                </View>
+                <Txt muted size={10}>
+                  {fmt(diary.totals[key])} / {fmt(diary.targets?.[key])} g
+                </Txt>
+              </Row>
+              <Bar
+                fraction={
+                  diary.targets ? diary.totals[key] / diary.targets[key] : 0
+                }
+              />
+            </View>
+          ))}
         </View>
       </Row>
-      {nutrients.slice(1).map(([key, label]) => (
-        <View key={key} style={{ gap: 6 }}>
-          <Row>
-            <View style={{ flex: 1 }}>
-              <Txt size={13}>{label}</Txt>
-            </View>
-            <Txt muted size={12}>
-              {fmt(diary.totals[key], 1)} / {fmt(diary.targets?.[key])} g
-            </Txt>
-          </Row>
-          <Bar
-            fraction={
-              diary.targets ? diary.totals[key] / diary.targets[key] : 0
-            }
-          />
-        </View>
-      ))}
     </Card>
   );
 }
