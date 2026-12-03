@@ -13,33 +13,37 @@ import { useFoodDiary } from "../hooks/useDailyTracking";
 import FoodIntakeSummary from "./FoodIntakeSummary";
 import FoodDiaryPanel from "./FoodDiaryPanel";
 import MealEatenButton from "./MealEatenButton";
+import NutritionTargetReview from "./NutritionTargetReview";
 import { dateKey, parseDate, validDateKey, weekdayDate, moveDate } from "../utils/dates";
 
 export default function DietPlan() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { diet, setDiet, planId, setPlanId, loading, error, setError } = useWeeklyDiet();
+  const initialDate = searchParams.get("date");
+  const [selectedDateKey, setSelectedDateKey] = useState(validDateKey(initialDate) ? initialDate : dateKey());
+  const { diet, acceptSavedPlan, planId, planSettings, scheduled, loading, error, setError } = useWeeklyDiet(selectedDateKey);
   const [targetOverride, setTargets] = useState<Nutrition | null>(null);
   const [manualOverride, setUseManualTargets] = useState<boolean | null>(null);
-  const useManualTargets = manualOverride ?? diet?.target_calculation?.mode === "manual";
-  const targets = targetOverride ?? (diet?.target_calculation?.mode === "manual" ? diet.targets : { energy_kcal: 0, protein_g: 0, carbohydrates_g: 0, fat_g: 0 });
+  const useManualTargets = manualOverride ?? planSettings?.target_calculation.mode === "manual";
+  const targets = targetOverride ?? (planSettings?.target_calculation.mode === "manual" ? planSettings.targets : { energy_kcal: 0, protein_g: 0, carbohydrates_g: 0, fat_g: 0 });
   const [calculation, setCalculation] = useState<AutomaticNutritionTargets | null>(null);
   const [targetError, setTargetError] = useState("");
   const [targetsLoading, setTargetsLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [refreshing, setRefreshing] = useState<string | null>(null);
+  const [reviewingTargets, setReviewingTargets] = useState(false);
   const [mealMessage, setMealMessage] = useState("");
   const mutationInFlight = useRef(false);
   const todayName = new Intl.DateTimeFormat("en-GB", { weekday: "long" }).format(new Date());
-  const initialDate = searchParams.get("date");
-  const [selectedDateKey, setSelectedDateKey] = useState(validDateKey(initialDate) ? initialDate : dateKey());
   const selectedDate = parseDate(selectedDateKey);
   const selectedDay = new Intl.DateTimeFormat("en-GB", { weekday: "long" }).format(selectedDate);
   const [view, setView] = useState<"day" | "week" | "settings" | "log">(searchParams.get("view") === "log" ? "log" : searchParams.get("view") === "settings" ? "settings" : "day");
   const diary = useFoodDiary(selectedDateKey, planId);
-  const busy = generating || refreshing !== null || Boolean(diary.busy);
+  const busy = loading || generating || refreshing !== null || reviewingTargets || Boolean(diary.busy);
   const [mealCountOverride, setMealCountOverride] = useState<number | null>(null);
-  const mealsPerDay = mealCountOverride ?? diet?.meals_per_day ?? 3;
+  const mealsPerDay = mealCountOverride ?? planSettings?.meals_per_day ?? 3;
+  const isPast = selectedDateKey < dateKey();
+  const canRefreshMeals = !isPast && planId !== null && planId === planSettings?.plan_id;
   const generation = useRef<AbortController | null>(null);
   useEffect(() => () => generation.current?.abort(), []);
 
@@ -66,7 +70,7 @@ export default function DietPlan() {
 
   async function generate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (mutationInFlight.current || diary.busy) return;
+    if (mutationInFlight.current || busy) return;
     mutationInFlight.current = true;
     const controller = new AbortController();
     generation.current = controller;
@@ -88,8 +92,9 @@ export default function DietPlan() {
       const data: { id: number; plan: WeeklyDiet; error?: string } = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not create your meal plan");
       if (!controller.signal.aborted) {
-        setDiet(data.plan);
-        setPlanId(data.id);
+        acceptSavedPlan(data, dateKey());
+        setTargets(null); setUseManualTargets(null); setMealCountOverride(null);
+        setSelectedDateKey(dateKey());
         setView("day");
       }
     } catch (err) {
@@ -103,7 +108,7 @@ export default function DietPlan() {
   const day = diet?.days.find((entry) => entry.day_name === selectedDay) ?? diet?.days[0];
 
   async function refreshMeal(slotId: string) {
-    if (mutationInFlight.current || diary.busy || !day || planId === null) return;
+    if (mutationInFlight.current || busy || !canRefreshMeals || !day || planId === null) return;
     mutationInFlight.current = true;
     const controller = new AbortController();
     generation.current = controller;
@@ -114,14 +119,13 @@ export default function DietPlan() {
       const response = await fetch(`${API_BASE_URL}/api/weeklyDietPlan/refreshMeal`, {
         method: "POST", credentials: "include", signal: controller.signal,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan_id: planId, day_name: day.day_name, slot_id: slotId }),
+        body: JSON.stringify({ plan_id: planId, date: selectedDateKey, day_name: day.day_name, slot_id: slotId }),
       });
       if (response.status === 401) { navigate("/Login"); return; }
       const data: { id: number; plan: WeeklyDiet; error?: string } = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not refresh this meal");
       if (!controller.signal.aborted) {
-        setDiet(data.plan);
-        setPlanId(data.id);
+        acceptSavedPlan(data);
         setMealMessage(`Refreshed ${slotId.replaceAll("_", " ")} on ${day.day_name}.`);
       }
     } catch (err) {
@@ -161,12 +165,14 @@ export default function DietPlan() {
 
     {error && <p role="alert" className="pt-diet-message is-error">{error}</p>}
     {mealMessage && <p role="status" className="pt-diet-message is-success">{mealMessage}</p>}
+    {scheduled && <div className="pt-diet-message is-success" role="status">Updated targets and portions start on {scheduled.effective_from}. This date keeps its saved plan. <button type="button" className="pt-settings-secondary" disabled={busy} onClick={() => setSelectedDateKey(scheduled.effective_from)}>View upcoming meals</button></div>}
     {loading ? <p role="status" className="pt-empty">Loading your meal plan…</p> : <>
       {diet && day && activeView === "day" && <div className="pt-diet-layout">
         <section className="pt-panel pt-diet-meals" aria-label={`${day.day_name} meals`}>
           <div className="pt-panel-heading"><div className="pt-diet-meal-heading"><h2>{isToday ? "Today's meals" : `${day.day_name}'s meals`}</h2><span>{day.meals.length} meals</span></div>
             <button type="button" className="pt-primary-button" disabled={busy} onClick={() => setView("settings")}><UiIcon name="edit" size={15} />Edit plan</button>
           </div>
+          {isPast && <p className="pt-panel-footnote">Past meal plans are shown for reference. You can still update your food log.</p>}
           {!day.within_target_tolerance && <p className="pt-diet-warning">Some planned totals are more than 10% from your daily targets. Check the nutrition summary before using this day.</p>}
           {day.variety_notice && <p className="pt-diet-warning">{day.variety_notice}</p>}
           <div className="pt-meal-cards">
@@ -185,12 +191,12 @@ export default function DietPlan() {
                 </div>
                 <div className="pt-meal-tracking-actions"><MealEatenButton meal={meal} entry={diary.data?.entries.find(entry => entry.slot_id === (meal.slot_id ?? meal.meal_type))} disabled={busy || diary.loading || !diary.data || planId === null}
                   onLog={() => { if (planId !== null) void diary.logMeal(planId, day.day_name, meal.slot_id ?? meal.meal_type); }} onUndo={() => { const entry = diary.data?.entries.find(item => item.slot_id === (meal.slot_id ?? meal.meal_type)); if (entry) void diary.remove(entry.id); }} />
-                <button type="button" className="pt-meal-refresh" disabled={busy || planId === null}
+                {canRefreshMeals && <button type="button" className="pt-meal-refresh" disabled={busy}
                   aria-label={`Refresh ${(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}`}
                   title="Choose a different meal not already on this day"
                   onClick={() => void refreshMeal(meal.slot_id ?? meal.meal_type)}>
                   <UiIcon name="refresh" size={16} /><span>{refreshing === (meal.slot_id ?? meal.meal_type) ? "Refreshing…" : "Refresh"}</span>
-                </button>
+                </button>}
                 </div>
               </div>
               <details className="pt-meal-ingredients">
@@ -246,6 +252,7 @@ export default function DietPlan() {
       {activeView === "settings" && <form onSubmit={generate} className="pt-panel pt-diet-settings">
         <div className="pt-panel-heading"><h2>{diet ? "Plan settings" : "Create your meal plan"}</h2><UiIcon name="settings" size={22} /></div>
         <p className="pt-settings-help">Choose how many meals and snacks you want each day. Changes apply when you generate a new week.</p>
+        {planSettings && <p className="pt-settings-help">Settings use your latest saved plan{planSettings.effective_from ? `, starting ${planSettings.effective_from}` : ""}. Viewing an earlier day keeps these preferences unchanged.</p>}
         <MealCountField value={mealsPerDay} onChange={setMealCountOverride} disabled={busy} />
         <h3>Your daily nutrition targets</h3>
         {!useManualTargets && <>
@@ -257,11 +264,19 @@ export default function DietPlan() {
           <Link to="/UserForm" className="pt-panel-link">Update body details or goal<UiIcon name="arrow" size={16} /></Link>
         </>}
         <label className="pt-settings-check"><input type="checkbox" checked={useManualTargets} disabled={busy}
-          onChange={event => { setUseManualTargets(event.target.checked); if (event.target.checked && targetOverride === null) setTargets({ ...(diet?.target_calculation?.mode === "manual" ? diet.targets : calculation?.targets ?? targets) }); }} />Override with my own targets</label>
+          onChange={event => { setUseManualTargets(event.target.checked); if (event.target.checked && targetOverride === null) setTargets({ ...(planSettings?.target_calculation.mode === "manual" ? planSettings.targets : calculation?.targets ?? targets) }); }} />Override with my own targets</label>
         {useManualTargets && <NutritionTargetFields values={targets} onChange={setTargets} disabled={busy} />}
+        {planSettings && <NutritionTargetReview key={planSettings.plan_id} sourcePlanId={planSettings.plan_id} manual={useManualTargets} targets={targets}
+          blocked={generating || refreshing !== null || Boolean(diary.busy) || (!useManualTargets && (targetsLoading || !calculation))}
+          onBusy={setReviewingTargets} onApplied={saved => {
+            acceptSavedPlan(saved, saved.plan.effective_from!); setSelectedDateKey(saved.plan.effective_from!);
+            setTargets(null); setUseManualTargets(null); setMealCountOverride(null);
+            setMealMessage(`Updated targets and portions start on ${saved.plan.effective_from}. Today’s plan and earlier food logs stay saved.`);
+            setView("day");
+          }} />}
         <div className="pt-settings-buttons">
           <button type="submit" className="pt-primary-button" disabled={busy || (!useManualTargets && (targetsLoading || !calculation))}><UiIcon name="refresh" size={16} />{generating ? "Building your week…" : diet ? "Generate new week" : "Generate weekly plan"}</button>
-          {diet && <button type="button" disabled={busy} className="pt-settings-secondary" onClick={() => { setTargets({ ...diet.targets }); setUseManualTargets(true); }}>Use saved plan targets</button>}
+          {planSettings && <button type="button" disabled={busy} className="pt-settings-secondary" onClick={() => { setTargets({ ...planSettings.targets }); setUseManualTargets(true); }}>Use saved plan targets</button>}
         </div>
         {generating && <p role="status" className="pt-settings-calculation">Comparing meal combinations, adjusting portions and combining your shopping list…</p>}
         <p className="pt-panel-footnote">Preview plans do not yet support dietary restrictions or allergen exclusions.</p>

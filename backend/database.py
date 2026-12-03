@@ -235,6 +235,15 @@ def create_tables():
           FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
           FOREIGN KEY(plan_id) REFERENCES training_plans(id)
      )''')
+     cursor.execute('''
+     CREATE TABLE IF NOT EXISTS personal_barcode_foods(
+          user_id INTEGER NOT NULL,
+          barcode TEXT NOT NULL,
+          food_json TEXT NOT NULL,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY(user_id, barcode),
+          FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+     )''')
      for table, columns in {
           'exercise_logs': {'logged_on': 'TEXT', 'sets_completed': 'INTEGER'},
           'completed_workouts': {'completed_on': 'TEXT'},

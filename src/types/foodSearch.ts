@@ -5,7 +5,7 @@ export type FoodSearchItem = { id: string; name: string; brand: string; quantity
 export type FoodSearchResults = { foods: FoodSearchItem[]; page: number; total_pages: number; region: "GB" };
 export type SearchedFood = {
   id: string; name: string; brand: string; source_url: string;
-  source: FoodSearchSource; notes?: string[];
+  source: FoodSearchSource | "user_label"; notes?: string[]; barcode?: string;
   basis: { amount: number; unit: "g" | "ml" | null };
   nutrition: { [K in keyof Nutrition]: number | null };
   serving: { amount: number; unit: "g" | "ml"; label: string } | null;

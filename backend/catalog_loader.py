@@ -639,6 +639,22 @@ def generate_catalogue_week(targets, meal_ids=None, meals_per_day=3):
     return _recalculate_week(week)
 
 
+@_catalogue_session
+def refit_catalogue_week(week, targets):
+    """Retain recipe choices and re-fit portions within the catalogue bounds."""
+    from copy import deepcopy
+    validate_targets(targets)
+    result = deepcopy(week)
+    count = week.get("meals_per_day", 3)
+    days = []
+    for original in week["days"]:
+        fitted = _optimise_catalogue_day(targets, [meal["catalogue_id"] for meal in original["meals"]], count)
+        fitted["day_name"] = original["day_name"]
+        days.append(fitted)
+    result.update(targets=dict(targets), days=days, notice=_week_notice(days, count))
+    return _recalculate_week(result)
+
+
 def _week_notice(days, meals_per_day, no_fit_candidates=False):
     menu_count = len({_daily_menu_key(day) for day in days})
     variety_notice = (

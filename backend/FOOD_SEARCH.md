@@ -1,5 +1,30 @@
 # UK food search
 
+## Barcode logging in the browser
+
+Food log → Scan barcode opens a rear-camera scanner or accepts a typed GTIN.
+The scanner decodes EAN-13, EAN-8, UPC-A and ITF product barcodes locally using
+ZXing. Camera access requires HTTPS (or localhost) and browser permission. It
+stops after a detection, cancellation, page hide, unmount or a one-minute scan
+timeout. Images are not uploaded. Test with a real phone after deployment.
+
+`GET /api/foodBarcode/<code>` first checks the signed-in user's private label
+foods, then looks up new products using the existing UK Open Food Facts adapter.
+GTIN length and checksum are checked; UPC/EAN representations share a canonical
+14-digit private key. Provider misses, missing UK metadata, incomplete nutrition,
+rate limits and downtime offer label entry rather than invented macro values.
+
+`PUT /api/foodBarcode/<code>` saves name, brand, nutrition per 100 g or 100 ml,
+and an optional measured serving. This only saves a private reusable food, without
+adding intake or editing provider data. All four label values are required;
+unknowns are not converted to zero. These user-entered values are not verified.
+Signed selections use the existing dated food-log endpoint for measured portions
+and servings. Correcting a saved label never rewrites previous food snapshots.
+
+Run `npm run test:barcode` for generated-image checks against the actual decoder
+and the backend barcode tests for lookup, private storage and portion handling.
+Camera decoding/permissions still need physical-device testing.
+
 ## Everyday foods (default)
 
 The default browser search is now a bundled UK CoFID 2021 reference index:

@@ -19,6 +19,9 @@ from catalog_loader import (
     refresh_catalogue_meal, NoAlternativeMealError,
 )
 from nutrition_targets import calculate_nutrition_targets
+from training_plan_validation import validate_training_plan
+from nutrition_updates import preview_update, apply_update, NutritionUpdateConflict
+from barcode_foods import validate_product_barcode, get_personal_food, save_personal_food
 from shopping_storage import (
     get_shopping_list, add_custom_item, set_in_basket, delete_custom_item,
     ShoppingItemNotFound, ShoppingPlanChanged,
@@ -27,7 +30,7 @@ from food_diary import get_food_diary, log_planned_meal, log_manual_food, log_se
 from open_food_facts import search_uk_foods, get_uk_food, sign_selection, FoodSearchUnavailable, FoodSearchBusy
 from uk_reference_foods import search_reference_foods, get_reference_food
 from training_diary import get_training_diary, set_exercise_complete, undo_exercise_complete, complete_workout
-from tracking_dates import TrackingNotFound, positive_id, number
+from tracking_dates import TrackingNotFound, positive_id, number, validate_date
 from progress_storage import get_progress, save_weight, record_weight, current_day
 from weekly_review import get_weekly_review, save_weekly_checkin
 from training_adjustments import (
@@ -338,12 +341,34 @@ def create_daily_diet_plan():
     return create_weekly_diet_plan()
 
 
+def _diet_plan_settings(saved):
+    if saved is None:
+        return None
+    return {
+        "plan_id": saved["id"],
+        "meals_per_day": saved["plan"].get("meals_per_day", 3),
+        "targets": saved["plan"]["targets"],
+        "target_calculation": {"mode": saved["plan"].get("target_calculation", {}).get("mode", "manual")},
+        "effective_from": saved["plan"].get("effective_from"),
+    }
+
+
 @app.route("/api/weeklyDietPlan", methods=["GET"])
 @login_required
 def get_weekly_diet_plan():
-    saved_plan = get_latest_weekly_plan(session["id"])
+    day = request.args.get("date")
+    if day is not None:
+        try:
+            validate_date(day)
+        except ValueError as error:
+            return jsonify({"error": str(error)}), 422
+    saved_plan = get_latest_weekly_plan(session["id"], day)
+    latest = get_latest_weekly_plan(session["id"])
     if saved_plan is None:
-        return jsonify({"error": "No weekly meal plan has been created yet"}), 404
+        return jsonify({"error": "No meal plan was saved for this date.", "plan_settings": _diet_plan_settings(latest)}), 404
+    saved_plan["plan_settings"] = _diet_plan_settings(latest)
+    if latest and latest["id"] != saved_plan["id"] and latest["plan"].get("effective_from", "") > current_day().isoformat():
+        saved_plan["scheduled"] = {"id": latest["id"], "effective_from": latest["plan"]["effective_from"]}
     return jsonify(saved_plan), 200
 
 
@@ -361,6 +386,7 @@ def create_weekly_diet_plan():
         calculation = resolve_diet_targets(payload)
         week = generate_catalogue_week(calculation["targets"], meals_per_day=meals_per_day)
         week["target_calculation"] = calculation
+        week["effective_from"] = current_day().isoformat()
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
     except RuntimeError:
@@ -383,6 +409,15 @@ def refresh_weekly_diet_meal():
             or not isinstance(payload.get("day_name"), str)
             or not isinstance(payload.get("slot_id"), str)):
         return jsonify({"error": "Provide a valid saved plan, day and meal to refresh"}), 422
+    if "date" in payload:
+        try:
+            selected_date = validate_date(payload["date"])
+            if selected_date < current_day():
+                raise ValueError("Past meal plans are kept for your history. Choose today or an upcoming day to refresh a meal.")
+            if payload["day_name"] != ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")[selected_date.weekday()]:
+                raise ValueError("Choose the meal day matching the selected date.")
+        except ValueError as error:
+            return jsonify({"error": str(error)}), 422
     saved = get_latest_weekly_plan(session["id"])
     if saved is None:
         return jsonify({"error": "Create a weekly meal plan first"}), 404
@@ -428,6 +463,31 @@ def uk_food_search(code=None):
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
     return jsonify(result), 200, {"Cache-Control": "private, no-store"}
+
+
+@app.route("/api/foodBarcode/<code>", methods=["GET", "PUT"])
+@login_required
+def barcode_food(code):
+    try:
+        validate_product_barcode(code)
+        if request.method == "PUT":
+            payload = request.get_json(silent=True)
+            if not isinstance(payload, dict):
+                return jsonify({"error": "Provide the nutrition printed on your label."}), 400
+            food = save_personal_food(session["id"], code, payload)
+        else:
+            food = get_personal_food(session["id"], code)
+            if food is None:
+                food = get_uk_food(code)
+                if food["id"].zfill(14) != code.zfill(14):
+                    raise ValueError("The product lookup did not match your barcode. Enter your label instead.")
+        return jsonify({**food, "selection_token": sign_selection(food, session["id"])}), 200, {"Cache-Control": "private, no-store"}
+    except FoodSearchBusy as error:
+        return jsonify({"error": str(error)}), 429, {"Retry-After": "60"}
+    except FoodSearchUnavailable as error:
+        return jsonify({"error": str(error)}), 503
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 422
 
 
 @app.route("/api/foodDiary", methods=["GET"])
@@ -539,6 +599,25 @@ def nutrition_target_preview():
         return jsonify({"error": str(error)}), 422
 
 
+@app.route("/api/nutritionTargets/review", methods=["POST"])
+@app.route("/api/nutritionTargets/apply", methods=["POST"])
+@login_required
+def nutrition_target_update():
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "Provide nutrition review settings."}), 400
+    try:
+        if request.path.endswith("/apply"):
+            return jsonify(apply_update(session["id"], payload)), 201
+        return jsonify(preview_update(session["id"], payload)), 200
+    except NutritionUpdateConflict as error:
+        return jsonify({"error": str(error)}), 409
+    except TrackingNotFound as error:
+        return jsonify({"error": str(error)}), 404
+    except (ValueError, RuntimeError) as error:
+        return jsonify({"error": str(error)}), 422
+
+
 @app.route("/api/foods/<int:food_id>", methods=["GET"])
 @login_required
 def get_food(food_id):
@@ -615,6 +694,7 @@ def login():
     
         
     user = con.execute("SELECT id, username, password FROM users WHERE username = ?",  (username,)).fetchone()
+    has_profile = bool(user and con.execute("SELECT 1 FROM user_details WHERE user_id = ? LIMIT 1", (user["id"],)).fetchone())
     con.close()
 
     #Check if the user exists ?
@@ -627,7 +707,7 @@ def login():
     #Create a flask session
     session["username"] = user["username"]
     session["id"] = user["id"]
-    return jsonify({"message": "Successfully logged in."}), 200
+    return jsonify({"message": "Successfully logged in.", "has_profile": has_profile}), 200
 
 @app.route("/api/logout", methods=["POST"])
 def logout():
@@ -637,13 +717,21 @@ def logout():
     
 
 
-@app.route("/api/userDetails", methods=["POST"])
+@app.route("/api/userDetails", methods=["GET", "POST"])
 @login_required
 def userDetails():
-    data = request.get_json()
+    if request.method == "GET":
+        saved = get_latest_weekly_plan(session["id"])
+        plan = saved["plan"] if saved else {}
+        return jsonify({"profile": getUserData(), "diet_settings": {
+            "meals_per_day": plan.get("meals_per_day", 3),
+            "target_mode": plan.get("target_calculation", {}).get("mode", "manual" if plan else "automatic"),
+            "targets": plan.get("targets"),
+        }}), 200
+    data = request.get_json(silent=True)
     user_id = session.get("id")
 
-    if not data:
+    if not isinstance(data, dict) or not data:
         return jsonify({"message": "Data missing"}), 400
     
     #Fetching data from the form
@@ -661,6 +749,19 @@ def userDetails():
     #Ensure all fields are completed
     if any(field is None or field == "" for field in required_fields):
         return jsonify({"message": "All fields are required."}), 400
+    try:
+        for key, low, high in (("age", 18, 120), ("weight", 20, 400), ("height", 100, 250)):
+            value = data[key]
+            if isinstance(value, bool) or not math.isfinite(float(value)) or not low <= float(value) <= high:
+                raise ValueError(f"Check your {key}: supported range is {low}–{high}.")
+        if float(age) != int(float(age)):
+            raise ValueError("Enter your age in whole years.")
+        if (gender not in ("male", "female") or goal not in ("lose_weight", "maintain_weight", "gain_muscle", "increase_strength", "improve_endurance")
+                or activity not in ("low_activity", "medium_activity", "high_activity")
+                or trainingEnvironment not in ("full_gym", "basic_gym", "home_gym", "home_bodyweight", "mixed")):
+            raise ValueError("Choose valid goal, activity and training settings.")
+    except (ValueError, TypeError, OverflowError):
+        return jsonify({"error": "Check your personal details and select valid options."}), 422
     
     #Writing form data into the database
     con = get_db_connection()
@@ -720,10 +821,7 @@ def generateDietPlan():
 @app.route("/api/generateTrainingPlan", methods=["POST"])
 @login_required
 def generateTrainingPlan():
-
-    print("Workout on training plan")
-    trainingPlanGen()
-    return jsonify({"message": "Diet plan has been created"}), 201  
+    return trainingPlanGen()
 
     
 
@@ -761,12 +859,21 @@ def getUserData():
         
     
 
-@app.route("/trainingPlanGen", methods=["POST"])
 def trainingPlanGen():
-    client = OpenAI()
-    print("Working on the training plan")
-    
     user_details = getUserData()
+    if user_details is None:
+        return jsonify({"error": "Save your personal details before generating a training plan."}), 422
+    try:
+        return _generate_training_plan(user_details)
+    except OpenAIError:
+        return jsonify({"error": "Could not generate the training plan. Please try again."}), 502
+    except (ValueError, TypeError):
+        app.logger.warning("Rejected invalid generated training plan")
+        return jsonify({"error": "The generated workout did not pass validation. Your existing plan is unchanged. Please try again."}), 502
+
+
+def _generate_training_plan(user_details):
+    client = OpenAI(timeout=45.0, max_retries=0)
     
     #get chat gpt reponse
     response = client.responses.create(
@@ -778,7 +885,11 @@ def trainingPlanGen():
     input=f'''
     Create a professional, science-based gym training plan.
     Ensure the program is balanced across all major muscle groups, 
-    while considering general training preferences often observed in males and females.
+    Choose exercises appropriate to the user's available equipment and activity level.
+    Use distinct full English weekday names. Include explicit rest days (zero minutes,
+    no exercises). Active days need a positive duration in minutes, 1–12 exercises,
+    integer sets from 1–10 and positive reps (e.g. "8–12") or time (e.g. "30 seconds").
+    Do not infer exercise preferences from sex. Do not invent starting weights.
     
     Age: {user_details["age"]}
     Weight:{user_details["weight"]}
@@ -827,15 +938,7 @@ def trainingPlanGen():
     '''
     )
 
-    try:
-        plan = json.loads(response.output_text)
-        print("Valid Json")
-        print(type(plan))
-        return updateTrainingPlan(plan)  
-    
-    except json.decoder.JSONDecodeError:
-        print("Invalid Json")
-        return jsonify({"error": "failed to generate JSON format"}), 500
+    return updateTrainingPlan(json.loads(response.output_text))
     
 def dietPlanGen():
     client = OpenAI()
@@ -957,9 +1060,11 @@ def updateDietPlan(diet):
         
         
 def updateTrainingPlan(plan):
-    if plan:
-            user_id = session.get("id")
-            con = get_db_connection()
+    plan = validate_training_plan(plan)
+    user_id = session["id"]
+    con = get_db_connection()
+    try:
+        with con:
             cursor = con.cursor()
             cursor.execute("INSERT INTO training_plans (user_id, plan_name) VALUES (?,?)", (user_id, plan["plan_name"]))
 
@@ -975,10 +1080,9 @@ def updateTrainingPlan(plan):
                     cursor.execute("INSERT INTO exercises (workout_id, exercise_name, sets, reps) VALUES (?,?,?,?)",
                                 (workout_id, exercise["name"], exercise["sets"], exercise["reps"]))
 
-            con.commit()
-            con.close()
-
-            return jsonify({"message": "Training plan generated successfully"}), 200
+        return jsonify({"message": "Training plan generated successfully", "id": plan_id}), 201
+    finally:
+        con.close()
 
 
 @app.route("/api/getDietPlan", methods=["GET"])
@@ -1035,37 +1139,7 @@ def getDietPlan():
 @app.route("/api/regenerateWorkout", methods=["POST"])
 @login_required
 def regenerateWorkout():
-    con = get_db_connection()
-    cursor = con.cursor()
-    user_id = session.get("id")
-    
-    user_details = cursor.execute("""
-        SELECT 
-            ud.age, 
-            ud.weight, 
-            ud.height, 
-            ud.gender, 
-            ud.goal, 
-            ud.trainingEnvironment, 
-            ud.activity
-        FROM user_details ud
-        WHERE user_id = ? ORDER BY ud.id DESC LIMIT 1""", (user_id,)).fetchone()
-    con.close()
-    
-    age = user_details["age"]
-    weight = user_details["weight"]
-    height = user_details["height"]
-    gender = user_details["gender"]
-    goal = user_details["goal"]
-    trainingEnvironment = user_details["trainingEnvironment"]
-    activity = user_details["activity"]
-  
-    #Re-generate training plan. 
-    print(age, weight, height, gender, goal, trainingEnvironment, activity)
-    #Get latest plan
-    trainingPlanGen()
-    
-    return jsonify({"message": "success"}), 201
+    return trainingPlanGen()
 
 
 @app.route("/api/getTrainingPlan", methods=["GET"])

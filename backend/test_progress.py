@@ -142,7 +142,9 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(self.client.post('/api/userDetails',json=payload).status_code,200)
         self.assertEqual(self.progress()['weight']['latest'],{'date':'2026-12-01','weight_kg':83})
         with patch('app.OpenAI') as model:
-            model.return_value.responses.create.return_value=SimpleNamespace(output_text=json.dumps({'plan_name':'Updated','workouts':[]}))
+            model.return_value.responses.create.return_value=SimpleNamespace(output_text=json.dumps({'plan_name':'Updated','workouts':[{
+                'day_name':'Monday','focus':'Full body','exercise_duration':'45 Min',
+                'exercises':[{'name':'Squat','sets':'3','reps':'8–12'}]}]}))
             self.assertEqual(self.client.post('/api/regenerateWorkout',json={}).status_code,201)
             prompt=model.return_value.responses.create.call_args.kwargs['input']
             self.assertIn('Weight:83',prompt)

@@ -65,9 +65,29 @@ from their intended use. Special populations need a separately designed workflow
 - Diet-only, legacy generation aliases and combined workout/diet routes all
   resolve diet targets this way. The workout generator itself is unchanged.
 
-The sample catalogue remains limited to three repeated draft meals. A valid
+The sample catalogue uses a limited pool of draft meals. A valid
 target estimate does not imply the available meals can meet it: daily totals
 outside the existing 10% tolerance remain visibly flagged.
+
+## Reviewing changes after a weight or profile update
+
+Saving body details or a weigh-in updates the current estimate, without changing
+the saved meal targets. In Diet → Plan settings, preview the chosen automatic or
+manual targets, inspect the before/after values and proposed portions, then apply
+the reviewed update from tomorrow. Recipe choices stay the same; the existing
+bounded portion optimiser re-fits each day. This uses the existing calculation
+policy above, rather than an AI-generated calorie prescription.
+
+`POST /api/nutritionTargets/review` returns a signed, one-hour preview.
+`POST /api/nutritionTargets/apply` verifies its ownership and current profile,
+source plan and start date before saving an immutable snapshot. Changed context,
+expired reviews and already-logged future food block application. Manual targets
+are preserved unless the user explicitly chooses automatic targets.
+
+Weekly snapshots carry `effective_from`; `GET /api/weeklyDietPlan?date=YYYY-MM-DD`
+and food diary targets resolve the snapshot effective on that date. Legacy plans
+without a cutoff remain the baseline. Existing eaten-food snapshots and frozen
+daily targets are never rewritten. Generating a separate new week starts today.
 
 ## Sources
 

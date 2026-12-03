@@ -4,6 +4,7 @@ import json
 
 import database
 from nutrition_targets import calculate_nutrition_targets
+from diet_storage import weekly_plan_row
 from tracking_dates import TrackingNotFound, validate_date, positive_id, number
 
 NUTRIENTS = ("energy_kcal", "protein_g", "carbohydrates_g", "fat_g")
@@ -13,7 +14,7 @@ def _targets(con, user_id, day):
     row = con.execute("SELECT targets_json FROM daily_nutrition_targets WHERE user_id = ? AND entry_date = ?", (user_id, day)).fetchone()
     if row:
         return json.loads(row["targets_json"])
-    plan = con.execute("SELECT plan_json FROM weekly_diet_plans WHERE user_id = ? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
+    plan = weekly_plan_row(con, user_id, day)
     if plan:
         return json.loads(plan["plan_json"])["targets"]
     profile = con.execute("SELECT age, weight, height, gender, activity, goal FROM user_details WHERE user_id = ? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
@@ -69,6 +70,14 @@ def log_planned_meal(user_id, payload):
             if not saved:
                 raise TrackingNotFound("This meal plan was not found.")
             plan = json.loads(saved["plan_json"])
+            if plan.get("effective_from", "") > day:
+                raise ValueError("This meal plan has not started on the selected date.")
+            active = weekly_plan_row(con, user_id, day)
+            already_logged = con.execute("SELECT 1 FROM food_diary_entries WHERE user_id=? AND entry_date=? AND entry_key=?",
+                                         (user_id, day, f"planned:{slot_id}")).fetchone()
+            if (active and active["id"] != plan_id and json.loads(active["plan_json"]).get("effective_from")
+                    and not already_logged):
+                raise ValueError("This date's meal plan changed. Reload before logging another meal.")
             selected_day = next((entry for entry in plan["days"] if entry["day_name"] == day_name), None)
             meal = next((entry for entry in selected_day["meals"] if entry.get("slot_id", entry["meal_type"]) == slot_id), None) if selected_day else None
             if meal is None:

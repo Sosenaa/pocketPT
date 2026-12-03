@@ -88,6 +88,12 @@
 .pt-settings-check { display: flex; align-items: center; gap: 10px; margin: 20px 0; color: #d3e0c7; font-size: 12px; }
 .pt-settings-check input { accent-color: #c8ff00; width: 16px; height: 16px; }
 .pt-settings-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 23px; }
+.pt-nutrition-review { border-block: 1px solid #30382a; padding: 0 0 22px; margin: 24px 0; }
+.pt-nutrition-review-table { overflow-x: auto; margin-block: 16px; }
+.pt-nutrition-review table { width: 100%; border-collapse: collapse; }
+.pt-nutrition-review th, .pt-nutrition-review td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #30382a; }
+.pt-nutrition-review td:last-child { color: #ccff00; }
+.pt-nutrition-review h4 { color: #e1edd5; margin-top: 20px; }
 .pt-settings-secondary { border: 1px solid #4a6136; background: transparent; color: #b1cb99; border-radius: 6px; padding: 9px 13px; font-size: 11px !important; }
 .pt-settings-targets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .pt-settings-targets > div { padding: 13px 12px; border: 1px solid #324428; border-radius: 7px; background: #15200e; }

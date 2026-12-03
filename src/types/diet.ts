@@ -30,6 +30,7 @@ export type DietDay = {
 };
 
 export type WeeklyDiet = {
+  effective_from?: string;
   meals_per_day?: number;
   plan_name: string;
   status: string;
@@ -44,6 +45,21 @@ export type WeeklyDiet = {
     measurement_state: string;
     grams: number;
   }[];
+};
+
+export type DietPlanSettings = {
+  plan_id: number;
+  meals_per_day: number;
+  targets: Nutrition;
+  target_calculation: { mode: "automatic" | "manual" };
+  effective_from?: string | null;
+};
+
+export type SavedWeeklyDiet = {
+  id: number;
+  plan: WeeklyDiet;
+  plan_settings?: DietPlanSettings;
+  scheduled?: { id: number; effective_from: string };
 };
 
 export type AutomaticNutritionTargets = {

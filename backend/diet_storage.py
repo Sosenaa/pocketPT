@@ -41,14 +41,21 @@ def save_weekly_plan(user_id, plan):
         con.close()
 
 
-def get_latest_weekly_plan(user_id):
+def weekly_plan_row(con, user_id, day=None):
+    """Resolve immutable snapshots by effective date; legacy plans have no cutoff."""
+    for row in con.execute(
+        "SELECT id, plan_json, created_at FROM weekly_diet_plans WHERE user_id = ? ORDER BY id DESC",
+        (user_id,),
+    ):
+        if day is None or json.loads(row["plan_json"]).get("effective_from", "") <= day:
+            return row
+    return None
+
+
+def get_latest_weekly_plan(user_id, day=None):
     con = get_db_connection()
     try:
-        row = con.execute(
-            """SELECT id, plan_json, created_at FROM weekly_diet_plans
-               WHERE user_id = ? ORDER BY id DESC LIMIT 1""",
-            (user_id,),
-        ).fetchone()
+        row = weekly_plan_row(con, user_id, day)
     finally:
         con.close()
     if row is None:
