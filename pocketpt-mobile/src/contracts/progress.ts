@@ -19,6 +19,31 @@ type Performance = {
   sets: number;
 };
 export type ProgressData = {
+  tracking: import("../types").TrackingPreferences;
+  insights: {
+    macro_tolerance: number;
+    macro_days: {
+      date: string;
+      logged: boolean;
+      confirmed: boolean;
+      on_target: boolean;
+    }[];
+    macro_on_target_days: number;
+    macro_streak: number;
+    food_logging_streak: number;
+    workout_streak: {
+      current: number;
+      unit: string;
+      tracked_from: string | null;
+    };
+    strength: {
+      name: string;
+      reps: number;
+      first: { date: string; weight_kg: number; reps: number };
+      latest: { date: string; weight_kg: number; reps: number };
+      change_kg: number;
+    }[];
+  };
   start: string;
   end: string;
   days: number;

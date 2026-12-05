@@ -26,6 +26,7 @@ import {
 export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
   const resource = useResource<Shopping>("shoppingList"),
     action = useAction(),
+    [basketView, setBasketView] = useState(false),
     [name, setName] = useState(""),
     [quantity, setQuantity] = useState("");
   const data = resource.data;
@@ -47,86 +48,134 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
         retry={resource.refresh}
       />
       <Notice error text={action.error} />
+      <Row>
+        <View style={{ flex: 1 }}>
+          <Button
+            title={`To buy (${data?.items.filter((item) => !item.in_basket).length || 0})`}
+            secondary={basketView}
+            onPress={() => setBasketView(false)}
+          />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Button
+            title={`In basket (${data?.items.filter((item) => item.in_basket).length || 0})`}
+            secondary={!basketView}
+            onPress={() => setBasketView(true)}
+          />
+        </View>
+      </Row>
+      {data &&
+        data.items.length > 0 &&
+        !data.items.some((item) => item.in_basket === basketView) && (
+          <Card>
+            <Txt bold>
+              {basketView
+                ? "Your basket is empty"
+                : "Everything is in your basket"}
+            </Txt>
+            <Txt muted>
+              {basketView
+                ? "Tick an item in To buy to move it here."
+                : "Uncheck an item in In basket to return it to To buy."}
+            </Txt>
+          </Card>
+        )}
       {data?.items.length === 0 && (
         <Notice text="Your list is empty. Add your own items below, or create a meal plan for an ingredient list." />
       )}
-      {data?.items.map((item) => (
-        <Card key={item.id}>
-          <Pressable
-            accessibilityRole="checkbox"
-            accessibilityLabel={`${item.name}, ${item.quantity || `${fmt(item.grams)} g`}`}
-            accessibilityState={{
-              checked: item.in_basket,
-              disabled: action.busy,
-            }}
-            disabled={action.busy}
-            style={{ minHeight: 52, justifyContent: "center" }}
-            onPress={() =>
-              void action.run(async () => {
-                resource.setData(
-                  await api<Shopping>(
-                    `shoppingList/items/${encodeURIComponent(item.id)}`,
-                    {
-                      method: "PATCH",
-                      body: {
-                        in_basket: !item.in_basket,
-                        plan_id: data.plan_id,
-                      },
-                    },
-                  ),
-                );
-              })
-            }
-          >
-            <Row>
-              <Icon
-                name={item.in_basket ? "checkbox" : "square-outline"}
-                color={item.in_basket ? c.lime : c.muted}
-              />
-              <View style={{ flex: 1 }}>
-                <Txt
-                  bold
-                  style={{
-                    textDecorationLine: item.in_basket
-                      ? "line-through"
-                      : "none",
-                    opacity: item.in_basket ? 0.6 : 1,
-                  }}
-                >
-                  {item.name}
-                </Txt>
-                <Txt muted size={12}>
-                  {item.source === "custom"
-                    ? item.quantity
-                    : `${fmt(item.grams)} g · ${item.measurement_state}`}
-                </Txt>
-              </View>
-            </Row>
-          </Pressable>
-          {item.source === "custom" && (
-            <Button
-              title="Remove item"
-              secondary
+      {data?.items
+        .filter((item) => item.in_basket === basketView)
+        .map((item) => (
+          <Card key={item.id}>
+            <Pressable
+              accessibilityRole="checkbox"
+              accessibilityLabel={`${item.name}, ${item.quantity || `${fmt(item.grams)} g`}`}
+              accessibilityState={{
+                checked: item.in_basket,
+                disabled: action.busy,
+              }}
               disabled={action.busy}
+              style={{ minHeight: 52, justifyContent: "center" }}
               onPress={() =>
-                confirm(
-                  "Remove item?",
-                  item.name,
-                  () =>
-                    void action.run(async () => {
-                      resource.setData(
-                        await api<Shopping>(
-                          `shoppingList/items/${encodeURIComponent(item.id)}`,
-                          { method: "DELETE" },
-                        ),
-                      );
-                    }),
-                )
+                void action.run(async () => {
+                  const previous = data;
+                  resource.setData({
+                    ...data,
+                    items: data.items.map((value) =>
+                      value.id === item.id
+                        ? { ...value, in_basket: !item.in_basket }
+                        : value,
+                    ),
+                  });
+                  try {
+                    resource.setData(
+                      await api<Shopping>(
+                        `shoppingList/items/${encodeURIComponent(item.id)}`,
+                        {
+                          method: "PATCH",
+                          body: {
+                            in_basket: !item.in_basket,
+                            plan_id: data.plan_id,
+                          },
+                        },
+                      ),
+                    );
+                  } catch (error) {
+                    resource.setData(previous);
+                    throw error;
+                  }
+                })
               }
-            />
-          )}
-        </Card>
-      ))}
+            >
+              <Row>
+                <Icon
+                  name={item.in_basket ? "checkbox" : "square-outline"}
+                  color={item.in_basket ? c.lime : c.muted}
+                />
+                <View style={{ flex: 1 }}>
+                  <Txt
+                    bold
+                    style={{
+                      textDecorationLine: item.in_basket
+                        ? "line-through"
+                        : "none",
+                      opacity: item.in_basket ? 0.6 : 1,
+                    }}
+                  >
+                    {item.name}
+                  </Txt>
+                  <Txt muted size={12}>
+                    {item.source === "custom"
+                      ? item.quantity
+                      : `${fmt(item.grams)} g · ${item.measurement_state}`}
+                  </Txt>
+                </View>
+              </Row>
+            </Pressable>
+            {item.source === "custom" && (
+              <Button
+                title="Remove item"
+                secondary
+                disabled={action.busy}
+                onPress={() =>
+                  confirm(
+                    "Remove item?",
+                    item.name,
+                    () =>
+                      void action.run(async () => {
+                        resource.setData(
+                          await api<Shopping>(
+                            `shoppingList/items/${encodeURIComponent(item.id)}`,
+                            { method: "DELETE" },
+                          ),
+                        );
+                      }),
+                  )
+                }
+              />
+            )}
+          </Card>
+        ))}
       <Card>
         <Heading title="Add your own item" />
         <Input
@@ -156,6 +205,7 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
               );
               setName("");
               setQuantity("");
+              setBasketView(false);
             })
           }
         />
@@ -215,6 +265,12 @@ export function MoreScreen() {
         secondary
         icon="basket-outline"
         onPress={() => nav.navigate("Shopping")}
+      />
+      <Button
+        title="Weigh-in schedule"
+        icon="calendar-outline"
+        secondary
+        onPress={() => nav.navigate("WeighInSettings")}
       />
       <Button
         title="Suggested meal plan"

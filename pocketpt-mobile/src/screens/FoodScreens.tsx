@@ -11,7 +11,9 @@ import type {
   FoodSearchSource,
   Nutrition,
   SearchedFood,
+  MealOccasion,
 } from "../types";
+import { OccasionPicker } from "../foodOccasions";
 import { nutrients, Macros } from "../components";
 import {
   Button,
@@ -27,6 +29,7 @@ import {
   dayLabel,
   fmt,
   num,
+  today,
 } from "../ui";
 
 function Credit({ source }: { source: string }) {
@@ -137,6 +140,7 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
               date: route.params.date,
               foodId: food.id,
               source,
+              occasion: route.params.occasion,
             })
           }
         >
@@ -179,7 +183,10 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
         title="Enter food manually"
         secondary
         onPress={() =>
-          navigation.navigate("ManualFood", { date: route.params.date })
+          navigation.navigate("ManualFood", {
+            date: route.params.date,
+            occasion: route.params.occasion,
+          })
         }
       />
       <Credit source={source} />
@@ -222,6 +229,7 @@ export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
     navigation.replace("FoodDetail", {
       date: route.params.date,
       barcode: value,
+      occasion: route.params.occasion,
     });
   }
   return (
@@ -343,6 +351,9 @@ export function FoodDetailScreen({
   navigation,
 }: ScreenProps<"FoodDetail">) {
   const { date, barcode, foodId, source } = route.params;
+  const [occasion, setOccasion] = useState<MealOccasion | undefined>(
+    route.params.occasion,
+  );
   const resource = useResource<SearchedFood>(
       barcode
         ? `foodBarcode/${barcode}`
@@ -388,31 +399,43 @@ export function FoodDetailScreen({
       onBack={navigation.goBack}
       footer={
         !labelForm && food?.can_log ? (
-          <Button
-            title="Add to diary"
-            loading={action.busy}
-            onPress={() =>
-              void action.run(async () => {
-                if (
-                  !amount.trim() ||
-                  !Number.isFinite(num(amount)) ||
-                  num(amount) <= 0
-                )
-                  throw new Error("Enter the amount you ate.");
-                await api("foodDiary/food", {
-                  method: "POST",
-                  body: {
-                    date,
-                    amount: num(amount),
-                    unit: servings ? "serving" : food.basis.unit,
-                    selection_token: food.selection_token,
-                    request_id: request.current,
-                  },
-                });
-                navigation.popTo("Main", { screen: "Food", params: { date } });
-              })
-            }
-          />
+          <>
+            <Notice error text={action.error} />
+            <Button
+              title="Add to diary"
+              loading={action.busy}
+              disabled={date > today()}
+              onPress={() =>
+                void action.run(async () => {
+                  if (!occasion)
+                    throw new Error(
+                      "Choose Breakfast, Lunch, Dinner or Snacks.",
+                    );
+                  if (
+                    !amount.trim() ||
+                    !Number.isFinite(num(amount)) ||
+                    num(amount) <= 0
+                  )
+                    throw new Error("Enter the amount you ate.");
+                  await api("foodDiary/food", {
+                    method: "POST",
+                    body: {
+                      date,
+                      occasion,
+                      amount: num(amount),
+                      unit: servings ? "serving" : food.basis.unit,
+                      selection_token: food.selection_token,
+                      request_id: request.current,
+                    },
+                  });
+                  navigation.popTo("Main", {
+                    screen: "Food",
+                    params: { date },
+                  });
+                })
+              }
+            />
+          </>
         ) : undefined
       }
     >
@@ -535,63 +558,73 @@ export function FoodDetailScreen({
               <Notice key={i} text={note} />
             ))}
             {food.can_log ? (
-              <Card>
-                <Txt bold size={21}>
-                  Your portion
-                </Txt>
-                <Input
-                  label={
-                    servings
-                      ? "Number of servings"
-                      : `Amount eaten (${food.basis.unit})`
-                  }
-                  keyboardType="decimal-pad"
-                  maxLength={10}
-                  value={amount}
-                  onChangeText={(value) => {
-                    setAmount(value);
+              <>
+                <OccasionPicker
+                  value={occasion}
+                  disabled={action.busy}
+                  onChange={(value) => {
+                    setOccasion(value);
                     request.current = randomUUID();
                   }}
                 />
-                {food.serving?.unit === food.basis.unit && (
-                  <Row>
-                    <View style={{ flex: 1 }}>
-                      <Button
-                        title={food.basis.unit!}
-                        secondary={servings}
-                        onPress={() => {
-                          setServings(false);
-                          setAmount("100");
-                          request.current = randomUUID();
-                        }}
-                      />
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <Button
-                        title={`Serving (${food.serving.label})`}
-                        secondary={!servings}
-                        onPress={() => {
-                          setServings(true);
-                          setAmount("1");
-                          request.current = randomUUID();
-                        }}
-                      />
-                    </View>
-                  </Row>
-                )}
-                {Number.isFinite(multiplier) && multiplier > 0 && (
-                  <Macros
-                    totals={
-                      Object.fromEntries(
-                        nutrients.map(([key]) => [
-                          key,
-                          food.nutrition[key]! * multiplier,
-                        ]),
-                      ) as Nutrition
+                <Card>
+                  <Txt bold size={21}>
+                    Your portion
+                  </Txt>
+                  <Input
+                    label={
+                      servings
+                        ? "Number of servings"
+                        : `Amount eaten (${food.basis.unit})`
                     }
+                    keyboardType="decimal-pad"
+                    maxLength={10}
+                    value={amount}
+                    onChangeText={(value) => {
+                      setAmount(value);
+                      request.current = randomUUID();
+                    }}
                   />
-                )}
-              </Card>
+                  {food.serving?.unit === food.basis.unit && (
+                    <Row>
+                      <View style={{ flex: 1 }}>
+                        <Button
+                          title={food.basis.unit!}
+                          secondary={servings}
+                          onPress={() => {
+                            setServings(false);
+                            setAmount("100");
+                            request.current = randomUUID();
+                          }}
+                        />
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <Button
+                          title={`Serving (${food.serving.label})`}
+                          secondary={!servings}
+                          onPress={() => {
+                            setServings(true);
+                            setAmount("1");
+                            request.current = randomUUID();
+                          }}
+                        />
+                      </View>
+                    </Row>
+                  )}
+                  {Number.isFinite(multiplier) && multiplier > 0 && (
+                    <Macros
+                      totals={
+                        Object.fromEntries(
+                          nutrients.map(([key]) => [
+                            key,
+                            food.nutrition[key]! * multiplier,
+                          ]),
+                        ) as Nutrition
+                      }
+                    />
+                  )}
+                </Card>
+              </>
             ) : (
               <Notice text="Nutrition or units are missing. Enter the values from your pack to log this product." />
             )}
@@ -610,7 +643,9 @@ export function FoodDetailScreen({
               <Button
                 title="Enter manually"
                 secondary
-                onPress={() => navigation.navigate("ManualFood", { date })}
+                onPress={() =>
+                  navigation.navigate("ManualFood", { date, occasion })
+                }
               />
             )}
             {food.source_url.startsWith("https://") && (
@@ -631,6 +666,9 @@ export function ManualFoodScreen({
   route,
   navigation,
 }: ScreenProps<"ManualFood">) {
+  const [occasion, setOccasion] = useState<MealOccasion | undefined>(
+    route.params.occasion,
+  );
   const [name, setName] = useState(""),
     [quantity, setQuantity] = useState(""),
     [values, setValues] = useState(blank),
@@ -645,33 +683,48 @@ export function ManualFoodScreen({
       subtitle={dayLabel(route.params.date)}
       onBack={navigation.goBack}
       footer={
-        <Button
-          title="Add to diary"
-          loading={action.busy}
-          onPress={() =>
-            void action.run(async () => {
-              const totals = numeric(values);
-              if (!name.trim()) throw new Error("Give your food a name.");
-              await api("foodDiary/manual", {
-                method: "POST",
-                body: {
-                  date: route.params.date,
-                  name,
-                  quantity,
-                  totals,
-                  request_id: request.current,
-                },
-              });
-              navigation.popTo("Main", {
-                screen: "Food",
-                params: { date: route.params.date },
-              });
-            })
-          }
-        />
+        <>
+          <Notice error text={action.error} />
+          <Button
+            title="Add to diary"
+            loading={action.busy}
+            disabled={route.params.date > today()}
+            onPress={() =>
+              void action.run(async () => {
+                if (!occasion)
+                  throw new Error("Choose Breakfast, Lunch, Dinner or Snacks.");
+                const totals = numeric(values);
+                if (!name.trim()) throw new Error("Give your food a name.");
+                await api("foodDiary/manual", {
+                  method: "POST",
+                  body: {
+                    date: route.params.date,
+                    occasion,
+                    name,
+                    quantity,
+                    totals,
+                    request_id: request.current,
+                  },
+                });
+                navigation.popTo("Main", {
+                  screen: "Food",
+                  params: { date: route.params.date },
+                });
+              })
+            }
+          />
+        </>
       }
     >
       <Notice text="Enter nutrition for the amount you ate. For a reusable pack label, use Scan food instead." />
+      <OccasionPicker
+        value={occasion}
+        disabled={action.busy}
+        onChange={(value) => {
+          setOccasion(value);
+          change();
+        }}
+      />
       <Input
         label="Food name"
         autoFocus

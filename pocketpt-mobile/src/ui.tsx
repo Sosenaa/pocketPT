@@ -415,7 +415,7 @@ export function DateSelector({
         >
           <Icon name="calendar-outline" size={18} />
           <Txt bold size={14}>
-            {dayLabel(value)}
+            {value === today() ? `Today, ${dayLabel(value)}` : dayLabel(value)}
           </Txt>
         </Pressable>
         <Pressable

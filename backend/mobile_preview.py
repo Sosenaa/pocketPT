@@ -5,7 +5,10 @@ Export mobile web with EXPO_PUBLIC_API_BASE_URL=http://127.0.0.1:5003
 and --output-dir dist/qa before running this script.
 """
 from contextlib import ExitStack
-from datetime import datetime
+from datetime import datetime, timedelta
+from contextlib import closing
+from unittest.mock import patch
+import argparse
 from pathlib import Path
 from flask import send_from_directory
 from month_simulation import MonthSimulation, PROFILE
@@ -14,6 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--port', type=int, default=5003)
+    args = parser.parse_args()
     output = ROOT / "backend" / ".month-simulation" / f"mobile-preview-{datetime.now():%Y%m%d-%H%M%S}"
     simulation = MonthSimulation(output)
     with ExitStack() as stack:
@@ -35,8 +41,25 @@ def main():
         assert client.post("/api/userDetails", json=PROFILE).status_code == 200
         assert client.put("/api/nutritionPreferences", json={"mode": "macros", "target_mode": "automatic"}).status_code == 200
         assert client.post("/api/generateTrainingPlan", json={}).status_code == 201
-        print("Isolated native QA: http://127.0.0.1:5003 · fixture account mobile_test", flush=True)
-        simulation.app.run(host="127.0.0.1", port=5003, threaded=True, use_reloader=False)
+        # Seed actual API records; all fixture writes stay in this temporary database.
+        start = (simulation.today - timedelta(days=28)).isoformat()
+        with closing(simulation.connect()) as con, con:
+            con.execute('UPDATE training_plans SET effective_from=?', (start,))
+        targets = {'energy_kcal': 2000, 'protein_g': 130, 'carbohydrates_g': 210, 'fat_g': 70}
+        assert client.post('/api/weeklyDietPlan', json={'meals_per_day': 4, 'target_mode': 'manual', 'targets': targets}).status_code == 201
+        for offset, weight in ((28, 86), (21, 85.6), (14, 85.2), (7, 85), (0, 84.8)):
+            day = (simulation.today - timedelta(days=offset)).isoformat()
+            assert client.put('/api/progress/weight', json={'date': day, 'weight_kg': weight}).status_code == 200
+        for offset in (3, 2, 1):
+            day = (simulation.today - timedelta(days=offset)).isoformat()
+            assert client.post('/api/foodDiary/manual', json={'date': day, 'name': 'Fixture full day', 'quantity': 'Test data', 'totals': targets, 'occasion': 'dinner', 'request_id': f'fixture-{offset}'}).status_code == 200
+            assert client.put('/api/foodDiary/status', json={'date': day, 'completed': True}).status_code == 200
+        # Product lookup is deterministic in QA and cannot contact a real provider.
+        from open_food_facts import normalise_product
+        from test_food_search import PRODUCT
+        stack.enter_context(patch.object(simulation.module, 'get_uk_food', return_value=normalise_product(PRODUCT)))
+        print(f"Isolated native QA: http://127.0.0.1:{args.port} · fixture account mobile_test", flush=True)
+        simulation.app.run(host="127.0.0.1", port=args.port, threaded=True, use_reloader=False)
 
 
 if __name__ == "__main__":

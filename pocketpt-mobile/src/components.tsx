@@ -1,7 +1,7 @@
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import Svg, { Circle, Polyline } from "react-native-svg";
 import type { FoodDiary, Nutrition } from "./types";
-import { Card, Row, Txt, c, fmt } from "./ui";
+import { Card, Icon, Row, Txt, c, fmt } from "./ui";
 export const nutrients: [keyof Nutrition, string, string][] = [
   ["energy_kcal", "Calories", "kcal"],
   ["protein_g", "Protein", "g"],
@@ -37,9 +37,11 @@ export function Bar({ fraction }: { fraction: number }) {
 export function NutritionCard({
   diary,
   compact = false,
+  onScan,
 }: {
   diary: FoodDiary;
   compact?: boolean;
+  onScan?: () => void;
 }) {
   const fraction = diary.targets
     ? diary.totals.energy_kcal / diary.targets.energy_kcal
@@ -51,10 +53,32 @@ export function NutritionCard({
     circumference = 2 * Math.PI * radius;
   return (
     <Card>
-      {!compact && (
-        <Txt size={20} bold>
-          Today’s nutrition
-        </Txt>
+      {(!compact || onScan) && (
+        <Row>
+          <View style={{ flex: 1 }}>
+            <Txt size={compact ? 18 : 20} bold>
+              Today’s nutrition
+            </Txt>
+          </View>
+          {onScan && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Scan food barcode"
+              onPress={onScan}
+              style={({ pressed }) => ({
+                minWidth: 48,
+                minHeight: 48,
+                borderRadius: 13,
+                backgroundColor: c.lime,
+                alignItems: "center",
+                justifyContent: "center",
+                opacity: pressed ? 0.65 : 1,
+              })}
+            >
+              <Icon name="scan-outline" color={c.bg} size={26} />
+            </Pressable>
+          )}
+        </Row>
       )}
       <Row>
         <View

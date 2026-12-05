@@ -24,6 +24,16 @@ export type Preferences = {
   meals_per_day: number;
   effective_from: string | null;
 };
+export type TrackingPreferences = {
+  weigh_in: {
+    frequency: "off" | "weekly" | "monthly";
+    weekday: number;
+    month_day: number;
+    starts_on: string | null;
+  };
+  next_weigh_in: string | null;
+  weigh_in_due: boolean;
+};
 export type Exercise = {
   exercise_id: number;
   name: string;

@@ -260,7 +260,17 @@ def create_tables():
           created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
           FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
      )''')
+     cursor.execute('''CREATE TABLE IF NOT EXISTS food_day_status(
+          user_id INTEGER NOT NULL, entry_date TEXT NOT NULL,
+          completed INTEGER NOT NULL DEFAULT 0,
+          PRIMARY KEY(user_id, entry_date), FOREIGN KEY(user_id) REFERENCES users(id)
+     )''')
+     cursor.execute('''CREATE TABLE IF NOT EXISTS tracking_preferences(
+          user_id INTEGER PRIMARY KEY, preferences_json TEXT NOT NULL,
+          FOREIGN KEY(user_id) REFERENCES users(id)
+     )''')
      for table, columns in {
+          'training_plans': {'effective_from': 'TEXT'},
           'exercise_logs': {'logged_on': 'TEXT', 'sets_completed': 'INTEGER'},
           'completed_workouts': {'completed_on': 'TEXT'},
      }.items():

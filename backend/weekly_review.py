@@ -188,7 +188,7 @@ def get_weekly_review(user_id, end=None):
                 AND p.id=(SELECT MAX(id) FROM training_plans WHERE user_id=c.user_id)
                 AND c.entry_date BETWEEN ? AND ? ORDER BY c.entry_date""", (user_id, user_id, (end_date-timedelta(days=27)).isoformat(), end_date.isoformat())):
                 snapshot = json.loads(row["snapshot_json"])
-                if snapshot.get("sets_completed") is not None:
+                if snapshot.get("sets_completed") is not None and snapshot.get('is_complete', True):
                     measurements.setdefault(row["exercise_id"], []).append({"date": row["entry_date"], **snapshot})
             guidance = build_guidance(progress, end_date, profile, feedback, history, measurements)
             return {"start": (end_date-timedelta(days=6)).isoformat(), "end": end_date.isoformat(),

@@ -12,7 +12,10 @@ export function useResource<T>(path: string, optional = false) {
     loading: boolean;
   }>({ path, data: null, error: "", loading: true });
   const pending = useRef<AbortController | null>(null);
+  const currentPath = useRef(path);
+  currentPath.current = path;
   const refresh = useCallback(async () => {
+    if (currentPath.current !== path) return;
     pending.current?.abort();
     const current = new AbortController();
     pending.current = current;
@@ -58,7 +61,11 @@ export function useResource<T>(path: string, optional = false) {
     error: state.path === path ? state.error : "",
     loading: state.path !== path || state.loading,
     refresh,
-    setData: (data: T) => setState({ path, data, error: "", loading: false }),
+    setData: (data: T) => {
+      if (currentPath.current !== path) return;
+      pending.current?.abort();
+      setState({ path, data, error: "", loading: false });
+    },
   };
 }
 

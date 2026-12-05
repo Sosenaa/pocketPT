@@ -4,6 +4,7 @@ import type {
   NativeStackNavigationProp,
 } from "@react-navigation/native-stack";
 import { useNavigation } from "@react-navigation/native";
+import type { FoodEntry, MealOccasion } from "./types";
 export type Tabs = {
   Home: undefined;
   Food: { date?: string } | undefined;
@@ -16,15 +17,19 @@ export type RootStack = {
   Register: undefined;
   Main: NavigatorScreenParams<Tabs> | undefined;
   Setup: { editing?: boolean } | undefined;
-  Search: { date: string };
-  Scan: { date: string };
+  AddFood: { date: string; occasion?: MealOccasion };
+  EditFood: { date: string; entry: FoodEntry };
+  WeighInSettings: undefined;
+  Search: { date: string; occasion?: MealOccasion };
+  Scan: { date: string; occasion?: MealOccasion };
   FoodDetail: {
+    occasion?: MealOccasion;
     date: string;
     barcode?: string;
     foodId?: string;
     source?: "cofid" | "open_food_facts";
   };
-  ManualFood: { date: string };
+  ManualFood: { date: string; occasion?: MealOccasion };
   MealPlan: { date: string };
   Shopping: undefined;
   LogExercise: {

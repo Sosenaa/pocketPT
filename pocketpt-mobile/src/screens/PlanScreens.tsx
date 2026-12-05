@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { MuscleMap } from "../MuscleMap";
+import { ExerciseSets } from "../ExerciseSets";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { Tabs } from "../navigation";
 import {
@@ -15,6 +17,7 @@ import { useAction, useResource, useSelectedDate } from "../hooks";
 import { useNav, type ScreenProps } from "../navigation";
 import type {
   FoodDiary,
+  ExerciseCompletion,
   Preferences,
   SavedWeeklyDiet,
   TrainingDiary,
@@ -259,37 +262,54 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
     [date, setDate] = useSelectedDate(),
     plan = useResource<TrainingPlan>(`getTrainingPlan?date=${date}`, true),
     action = useAction();
-  const [expanded, setExpanded] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState<Set<number>>(new Set()),
+    [errorFor, setErrorFor] = useState<number | null>(null);
   useEffect(() => {
     if (route.params?.date) setDate(route.params.date);
   }, [route.params?.date]);
-  useEffect(() => setExpanded(null), [date]);
   const workout = plan.data?.workouts.find(
     (w) => w.day_name === weekDay(date) && w.exercises.length > 0,
   );
   const diary = useResource<TrainingDiary>(
     `trainingDiary?date=${date}${workout ? `&workout_id=${workout.id}` : ""}`,
   );
+  useEffect(() => {
+    setExpanded(
+      new Set(
+        workout?.exercises
+          .slice(0, 2)
+          .map((exercise) => exercise.exercise_id) || [],
+      ),
+    );
+    setErrorFor(null);
+    action.setError("");
+  }, [date, workout?.id]);
+  const totalSets =
+    workout?.exercises.reduce(
+      (sum, exercise) =>
+        sum +
+        Math.max(
+          Number(exercise.sets) || 1,
+          diary.data?.completions.find(
+            (e) => e.exercise_id === exercise.exercise_id,
+          )?.sets?.length || 0,
+        ),
+      0,
+    ) || 0;
+  const complete =
+    !!workout && !!diary.data?.completed_workout_ids.includes(workout.id);
+  function refresh() {
+    void plan.refresh();
+    void diary.refresh();
+  }
   return (
-    <Screen
-      title="Training"
-      subtitle="One session at a time."
-      refreshing={plan.loading || diary.loading}
-      onRefresh={() => {
-        void plan.refresh();
-        void diary.refresh();
-      }}
-    >
+    <Screen refreshing={plan.loading || diary.loading} onRefresh={refresh}>
       <DateSelector value={date} onChange={setDate} disabled={action.busy} />
       <Loader
         loading={plan.loading && !plan.data}
         error={plan.error || diary.error}
-        retry={() => {
-          void plan.refresh();
-          void diary.refresh();
-        }}
+        retry={refresh}
       />
-      <Notice error text={action.error} />
       {!plan.loading && !plan.data && !plan.error && (
         <Card>
           <Txt bold size={23}>
@@ -306,180 +326,125 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
       )}
       {plan.data && (
         <>
-          <Txt muted size={13}>
-            {plan.data.plan_name}
-          </Txt>
+          {plan.data.adjustment && (
+            <Notice text={plan.data.adjustment.reason} />
+          )}
           {workout ? (
             <>
-              <WorkoutHero
-                eyebrow={`${weekDay(date).toUpperCase()}’S WORKOUT`}
-                title={workout.focus}
-                subtitle={`${workout.exercise_duration} · ${workout.exercises.length} exercises`}
-              >
+              <Card>
+                <Row>
+                  <View style={{ flex: 1, gap: 7 }}>
+                    <Txt muted size={11}>
+                      {date === today() ? "TODAY’S WORKOUT" : "YOUR WORKOUT"}
+                    </Txt>
+                    <Txt bold size={25}>
+                      {workout.focus}
+                    </Txt>
+                    <Txt muted size={13}>
+                      {workout.exercise_duration} · {workout.exercises.length}{" "}
+                      exercises
+                    </Txt>
+                  </View>
+                  <MuscleMap exercises={workout.exercises} />
+                </Row>
+                <Row>
+                  <View style={{ flex: 1 }}>
+                    <Txt bold size={13}>
+                      {diary.data?.workout_totals.completed_sets || 0} /{" "}
+                      {totalSets} sets logged
+                    </Txt>
+                  </View>
+                  <Txt muted size={12}>
+                    {fmt(diary.data?.workout_totals.logged_volume_kg)} kg volume
+                  </Txt>
+                </Row>
                 <Bar
                   fraction={
-                    (diary.data?.workout_totals.completed_exercises || 0) /
-                    Math.max(workout.exercises.length, 1)
+                    (diary.data?.workout_totals.completed_sets || 0) /
+                    Math.max(totalSets, 1)
                   }
                 />
-                <Txt size={12}>
-                  {diary.data?.workout_totals.completed_exercises || 0} /{" "}
-                  {workout.exercises.length} complete ·{" "}
-                  {fmt(diary.data?.day_totals.logged_volume_kg)} kg daily volume
-                </Txt>
-              </WorkoutHero>
+                {complete && (
+                  <Txt bold size={13} style={{ color: c.lime }}>
+                    Workout completed ✓
+                  </Txt>
+                )}
+              </Card>
               <Heading title="Your exercises" />
-              {workout.exercises.map((exercise) => {
-                const done = diary.data?.completions.find(
-                    (entry) => entry.exercise_id === exercise.exercise_id,
-                  ),
-                  latest = diary.data?.latest_logs[exercise.exercise_id];
-                return (
-                  <Card key={exercise.exercise_id}>
-                    <Pressable
-                      accessibilityRole="button"
-                      accessibilityLabel={`${exercise.name}, ${done ? "completed" : "not completed"}, show results`}
-                      accessibilityState={{
-                        expanded: expanded === exercise.exercise_id,
-                      }}
-                      onPress={() =>
-                        setExpanded(
-                          expanded === exercise.exercise_id
-                            ? null
-                            : exercise.exercise_id,
-                        )
-                      }
-                    >
-                      <Row>
-                        <Thumbnail source={photos.equipment} size={58} />
-                        <View style={{ flex: 1, gap: 3 }}>
-                          <Txt bold size={16}>
-                            {exercise.name}
-                          </Txt>
-                          <Txt muted size={12}>
-                            {exercise.sets} sets · {exercise.reps}
-                            {/\b(sec(?:ond)?s?|min(?:ute)?s?)\b|\d\s*s\b/i.test(
-                              exercise.reps,
-                            )
-                              ? ""
-                              : " reps"}
-                            {exercise.target_weight_kg != null
-                              ? ` · ${exercise.target_weight_kg} kg target`
-                              : ""}
-                          </Txt>
-                        </View>
-                        <Icon
-                          name={
-                            done
-                              ? "checkmark-circle"
-                              : expanded === exercise.exercise_id
-                                ? "chevron-up"
-                                : "chevron-down"
-                          }
-                          color={done ? c.lime : c.muted}
-                          size={23}
-                        />
-                      </Row>
-                    </Pressable>
-                    {expanded === exercise.exercise_id && (
-                      <>
-                        {exercise.adjustment && (
-                          <Notice text={exercise.adjustment.reason} />
-                        )}
-                        {done?.sets_completed != null ? (
-                          <Txt size={13}>
-                            {done.sets_completed} × {done.reps} ×{" "}
-                            {fmt(done.weight)} kg recorded
-                          </Txt>
-                        ) : (
-                          latest && (
-                            <Txt muted size={12}>
-                              Last log {latest.logged_on}:{" "}
-                              {latest.sets_completed ?? "—"} × {latest.reps} ×{" "}
-                              {fmt(latest.weight)} kg
-                            </Txt>
-                          )
-                        )}
-                        {date <= today() && (
-                          <>
-                            <Button
-                              title={done ? "Update results" : "Log exercise"}
-                              secondary={Boolean(done)}
-                              disabled={
-                                action.busy || diary.loading || !!diary.error
-                              }
-                              onPress={() =>
-                                nav.navigate("LogExercise", {
-                                  date,
-                                  workoutId: workout.id,
-                                  exerciseId: exercise.exercise_id,
-                                  name: exercise.name,
-                                  sets: exercise.sets,
-                                  reps: exercise.reps,
-                                  weight: exercise.target_weight_kg,
-                                })
-                              }
-                            />
-                            {done && (
-                              <Button
-                                title="Undo completion"
-                                secondary
-                                disabled={action.busy}
-                                onPress={() =>
-                                  confirm(
-                                    "Undo exercise?",
-                                    "This removes its completion from the daily total.",
-                                    () =>
-                                      void action.run(async () => {
-                                        diary.setData(
-                                          await api<TrainingDiary>(
-                                            `trainingDiary/exercises/${exercise.exercise_id}?date=${date}`,
-                                            { method: "DELETE" },
-                                          ),
-                                        );
-                                      }),
-                                  )
-                                }
-                              />
-                            )}
-                          </>
-                        )}
-                      </>
-                    )}
-                  </Card>
-                );
-              })}
-              <Txt muted size={10}>
-                Equipment photos are illustrative. Open an exercise to record
-                results.
+              {workout.exercises.map((exercise) => (
+                <ExerciseSets
+                  key={`${date}-${exercise.exercise_id}`}
+                  exercise={exercise}
+                  saved={diary.data?.completions.find(
+                    (e) => e.exercise_id === exercise.exercise_id,
+                  )}
+                  previous={diary.data?.previous_sets?.[exercise.exercise_id]}
+                  open={expanded.has(exercise.exercise_id)}
+                  onToggle={() =>
+                    setExpanded((previous) => {
+                      const next = new Set(previous);
+                      if (next.has(exercise.exercise_id))
+                        next.delete(exercise.exercise_id);
+                      else next.add(exercise.exercise_id);
+                      return next;
+                    })
+                  }
+                  disabled={
+                    action.busy ||
+                    diary.loading ||
+                    !!diary.error ||
+                    date > today()
+                  }
+                  error={errorFor === exercise.exercise_id ? action.error : ""}
+                  onReload={() => {
+                    action.setError("");
+                    void diary.refresh();
+                  }}
+                  onSave={async (rows, revision) => {
+                    setErrorFor(exercise.exercise_id);
+                    let saved: ExerciseCompletion | undefined;
+                    await action.run(async () => {
+                      const updated = await api<TrainingDiary>(
+                        `trainingDiary/exercises/${exercise.exercise_id}`,
+                        {
+                          method: "PUT",
+                          body: {
+                            date,
+                            sets: rows,
+                            expected_revision: revision,
+                          },
+                        },
+                      );
+                      saved = updated.completions.find(
+                        (e) => e.exercise_id === exercise.exercise_id,
+                      );
+                      diary.setData(updated);
+                    });
+                    return saved;
+                  }}
+                />
+              ))}
+              <Txt muted size={11}>
+                Only completed sets add volume. Load is added weight per
+                repetition; bodyweight and timed work aren’t converted to
+                kilograms.
               </Txt>
               {date <= today() && (
                 <Button
                   title={
-                    diary.data?.completed_workout_ids.includes(workout.id)
-                      ? "Workout completed ✓"
-                      : "Mark workout complete"
+                    complete
+                      ? "Workout complete · Back to Home"
+                      : "Finish workout"
                   }
-                  disabled={
-                    diary.loading ||
-                    !!diary.error ||
-                    diary.data?.completed_workout_ids.includes(workout.id)
-                  }
-                  loading={action.busy}
+                  disabled={action.busy || diary.loading || !!diary.error}
                   onPress={() =>
-                    confirm(
-                      "Complete workout?",
-                      "Any unlogged exercises will be marked complete without measured volume. Log your exercise results first if you want volume tracked.",
-                      () =>
-                        void action.run(async () => {
-                          diary.setData(
-                            await api<TrainingDiary>(
-                              `trainingDiary/workouts/${workout.id}`,
-                              { method: "PUT", body: { date } },
-                            ),
-                          );
-                        }),
-                    )
+                    complete
+                      ? nav.navigate("Main", { screen: "Home" })
+                      : confirm(
+                          "Finish this session?",
+                          "Your checked sets are saved. Unchecked sets stay incomplete and unsaved edits are discarded. The workout streak advances when all sets are complete.",
+                          () => nav.navigate("Main", { screen: "Home" }),
+                        )
                   }
                 />
               )}
@@ -496,14 +461,13 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
             </Card>
           )}
           <Heading title="Your week" />
-          {plan.data.workouts.map((workout) => (
-            <Card key={workout.id}>
+          {plan.data.workouts.map((item) => (
+            <Card key={item.id}>
               <Txt bold>
-                {workout.day_name} · {workout.focus}
+                {item.day_name} · {item.focus}
               </Txt>
               <Txt muted size={13}>
-                {workout.exercises.length} exercises ·{" "}
-                {workout.exercise_duration}
+                {item.exercises.length} exercises · {item.exercise_duration}
               </Txt>
             </Card>
           ))}

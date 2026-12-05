@@ -17,6 +17,8 @@ import { Icon, Loader, Screen, Txt, c, font, type IconName } from "./src/ui";
 import { LoginScreen, RegisterScreen } from "./src/screens/AuthScreens";
 import SetupScreen from "./src/screens/SetupScreen";
 import { WeightScreen } from "./src/screens/WeightScreen";
+import { WeighInSettings } from "./src/screens/WeighInSettings";
+import { AddFoodScreen, EditFoodScreen } from "./src/screens/FoodEntryScreens";
 import { HomeScreen, DiaryScreen } from "./src/screens/DiaryScreens";
 import {
   SearchScreen,
@@ -150,6 +152,12 @@ export function Navigator() {
                 options={{ gestureEnabled: false }}
               />
               <Stack.Screen name="Search" component={SearchScreen} />
+              <Stack.Screen name="AddFood" component={AddFoodScreen} />
+              <Stack.Screen name="EditFood" component={EditFoodScreen} />
+              <Stack.Screen
+                name="WeighInSettings"
+                component={WeighInSettings}
+              />
               <Stack.Screen name="Scan" component={ScanScreen} />
               <Stack.Screen name="FoodDetail" component={FoodDetailScreen} />
               <Stack.Screen name="ManualFood" component={ManualFoodScreen} />

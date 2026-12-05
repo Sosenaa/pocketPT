@@ -11,6 +11,7 @@ export type FoodDiary = {
 };
 export type ExercisePerformance = { weight: number; reps: number; sets_completed: number };
 export type ExerciseCompletion = {
+  is_complete?: boolean;
   exercise_id: number; workout_id: number; name: string;
   weight: number | null; reps: number | null; sets_completed: number | null;
 };

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import { api } from "../api";
 import { Trend } from "../components";
-import { useAction, useResource, useSelectedDate } from "../hooks";
+import { useAction, useResource, useSelectedDate, useToday } from "../hooks";
 import { useNav, type ScreenProps } from "../navigation";
 import type {
   Adjustment,
@@ -12,6 +12,8 @@ import type {
 } from "../types";
 import {
   Button,
+  Icon,
+  dayLabel,
   c,
   Card,
   Choice,
@@ -32,29 +34,58 @@ import {
 export function ProgressScreen() {
   const nav = useNav(),
     [days, setDays] = useState(30),
-    [end, setEnd] = useSelectedDate(),
-    resource = useResource<ProgressData>(`progress?days=${days}&end=${end}`),
-    action = useAction();
-  const data = resource.data;
-  return (
-    <Screen
-      title="Your progress"
-      subtitle="Small steps add up."
-      refreshing={resource.loading}
-      onRefresh={resource.refresh}
-    >
-      <DateSelector value={end} maxToday onChange={setEnd} />
+    [periodOpen, setPeriodOpen] = useState(false),
+    end = useToday(),
+    resource = useResource<ProgressData>(`progress?days=${days}&end=${end}`);
+  const data = resource.data,
+    insights = data?.insights;
+  function milestones(current: number, unit: string) {
+    return (
       <Row>
-        {[7, 30, 90].map((count) => (
-          <View key={count} style={{ flex: 1 }}>
-            <Button
-              title={`${count} days`}
-              secondary={count !== days}
-              onPress={() => setDays(count)}
+        {[3, 7, 30].map((count) => (
+          <View
+            key={count}
+            style={{ flex: 1, alignItems: "center", gap: 6 }}
+            accessibilityLabel={`${count} ${unit}: ${current >= count ? "achieved" : "not yet achieved"}`}
+          >
+            <Icon
+              name={current >= count ? "checkmark-circle" : "ellipse-outline"}
+              color={current >= count ? c.lime : c.muted}
             />
+            <Txt size={12} muted={current < count}>
+              {count} {unit}
+            </Txt>
           </View>
         ))}
       </Row>
+    );
+  }
+  return (
+    <Screen refreshing={resource.loading} onRefresh={resource.refresh}>
+      <View style={{ alignSelf: "flex-end" }}>
+        <Button
+          title={`Last ${days} days`}
+          secondary
+          icon={periodOpen ? "chevron-up" : "chevron-down"}
+          onPress={() => setPeriodOpen(!periodOpen)}
+        />
+      </View>
+      {periodOpen && (
+        <Row>
+          {[7, 30, 90].map((value) => (
+            <View key={value} style={{ flex: 1 }}>
+              <Button
+                title={`${value} days`}
+                secondary={value !== days}
+                onPress={() => {
+                  setDays(value);
+                  setPeriodOpen(false);
+                }}
+              />
+            </View>
+          ))}
+        </Row>
+      )}
       <Loader
         loading={resource.loading && !data}
         error={resource.error}
@@ -63,98 +94,203 @@ export function ProgressScreen() {
       {data && (
         <>
           <Card>
-            <Txt muted>Latest recorded weight</Txt>
-            <Txt bold size={36}>
-              {fmt(data.weight.latest?.weight_kg, 1)} <Txt muted>kg</Txt>
-            </Txt>
-            <Txt muted size={12}>
-              {data.weight.latest?.date || "No weigh-ins yet"}
-            </Txt>
+            <Heading
+              title="Weight"
+              action="Record weigh-in"
+              onPress={() => nav.navigate("LogWeight")}
+            />
+            <Row>
+              <View style={{ flex: 1 }}>
+                <Txt bold size={34}>
+                  {fmt(data.weight.latest?.weight_kg, 1)}{" "}
+                  <Txt muted size={15}>
+                    kg
+                  </Txt>
+                </Txt>
+                <Txt muted size={12}>
+                  {data.weight.latest
+                    ? `Last logged ${dayLabel(data.weight.latest.date)}`
+                    : "No weigh-ins recorded"}
+                </Txt>
+              </View>
+            </Row>
+            {data.weight.change_kg != null ? (
+              <>
+                <Txt bold size={18} style={{ color: c.lime }}>
+                  {data.weight.change_kg === 0
+                    ? "No recorded weight change"
+                    : `${fmt(Math.abs(data.weight.change_kg), 1)} kg ${data.weight.change_kg < 0 ? "down" : "up"}`}{" "}
+                  over {days} days
+                </Txt>
+                <Txt muted size={12}>
+                  {fmt(data.weight.first?.weight_kg, 1)} →{" "}
+                  {fmt(
+                    data.weight.entries[data.weight.entries.length - 1]
+                      ?.weight_kg,
+                    1,
+                  )}{" "}
+                  kg
+                </Txt>
+              </>
+            ) : (
+              <Txt muted size={12}>
+                Record two weigh-ins within this period to compare the change.
+              </Txt>
+            )}
             <Trend
               values={data.weight.entries.map((entry) => ({
                 date: entry.date,
                 value: entry.weight_kg,
               }))}
             />
-            <Txt muted size={13}>
-              7-day average: {fmt(data.weight.recent_week.average_kg, 1)} kg ·{" "}
-              {data.weight.recent_week.checkins} weigh-ins
-            </Txt>
-            <Txt muted size={13}>
-              Previous week: {fmt(data.weight.previous_week.average_kg, 1)} kg ·{" "}
-              {data.weight.previous_week.checkins} weigh-ins
-            </Txt>
-          </Card>
-          <Row>
-            <Card style={{ flex: 1 }}>
-              <Txt muted size={12}>
-                Workouts completed
-              </Txt>
-              <Txt bold size={30} style={{ color: c.lime }}>
-                {data.training.completed_workouts}
-              </Txt>
-              <Txt muted size={11}>
-                in the last {days} days
-              </Txt>
-            </Card>
-            <Card style={{ flex: 1 }}>
-              <Txt muted size={12}>
-                Food logging days
-              </Txt>
-              <Txt bold size={30} style={{ color: c.lime }}>
-                {data.nutrition.logged_days}
-              </Txt>
-              <Txt muted size={11}>
-                of {days} days
-              </Txt>
-            </Card>
-          </Row>
-          <Card>
-            <Heading title="Nutrition" />
-            <Txt bold size={25}>
-              {fmt(data.nutrition.average_calories)} kcal{" "}
-              <Txt size={13} muted>
-                average on logged days
-              </Txt>
-            </Txt>
-            <Txt muted>
-              {data.nutrition.logged_days} / {days} days logged ·{" "}
-              {fmt(data.nutrition.average_protein_g)} g average protein
-            </Txt>
-            <Txt muted size={12}>
-              Missing days are excluded. A partially logged day can lower the
-              average.
-            </Txt>
-          </Card>
-          <Card>
-            <Heading title="Training" />
-            <Txt bold size={28}>
-              {data.training.completed_workouts} workouts
-            </Txt>
-            <Txt muted>
-              {data.training.completed_exercises} exercises completed ·{" "}
-              {fmt(data.training.volume_kg)} kg recorded volume
-            </Txt>
-            {data.training.exercises.slice(0, 6).map((exercise) => (
-              <View key={exercise.exercise_id} style={{ gap: 4 }}>
-                <Txt bold size={14}>
-                  {exercise.name}
-                </Txt>
+            <Row>
+              <View style={{ flex: 1 }}>
                 <Txt muted size={12}>
-                  {exercise.sessions} sessions · latest {exercise.latest.sets} ×{" "}
-                  {exercise.latest.reps} × {fmt(exercise.latest.weight_kg)} kg
+                  {data.tracking?.next_weigh_in
+                    ? `${data.tracking.weigh_in_due ? "Weigh-in due" : "Next weigh-in"}: ${dayLabel(data.tracking.next_weigh_in)}`
+                    : "No weigh-in reminder set"}
                 </Txt>
               </View>
-            ))}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Change weigh-in schedule"
+                style={{ minHeight: 44, justifyContent: "center" }}
+                onPress={() => nav.navigate("WeighInSettings")}
+              >
+                <Txt size={12} style={{ color: c.lime }}>
+                  Schedule
+                </Txt>
+              </Pressable>
+            </Row>
+          </Card>
+          <Card>
+            <Heading title="Strength progress" />
+            {insights?.strength.length ? (
+              insights.strength.slice(0, 3).map((item) => (
+                <View
+                  key={item.name}
+                  style={{
+                    gap: 8,
+                    borderTopWidth: 1,
+                    borderColor: c.line,
+                    paddingTop: 10,
+                  }}
+                >
+                  <Row>
+                    <Icon name="barbell-outline" />
+                    <View style={{ flex: 1 }}>
+                      <Txt bold size={17}>
+                        {item.name}
+                      </Txt>
+                    </View>
+                    <Txt
+                      bold
+                      size={21}
+                      style={{ color: item.change_kg > 0 ? c.lime : c.text }}
+                    >
+                      {item.change_kg > 0 ? "+" : ""}
+                      {fmt(item.change_kg, 1)} kg
+                    </Txt>
+                  </Row>
+                  <Txt size={13}>
+                    Before {fmt(item.first.weight_kg, 1)} kg × {item.reps} ·
+                    Latest {fmt(item.latest.weight_kg, 1)} kg × {item.reps}
+                  </Txt>
+                  <Txt muted size={11}>
+                    {dayLabel(item.first.date)} → {dayLabel(item.latest.date)} ·
+                    Compared at the same reps
+                  </Txt>
+                </View>
+              ))
+            ) : (
+              <Txt muted>
+                Log sets for the same exercise and reps on two separate days to
+                see a comparison.
+              </Txt>
+            )}
+            <Txt muted size={12}>
+              {data.training.completed_workouts} workouts ·{" "}
+              {fmt(data.training.volume_kg)} kg logged volume in this period
+            </Txt>
+          </Card>
+          <Card>
+            <Heading title="Macro consistency" />
+            <Txt bold size={26}>
+              {insights?.macro_on_target_days || 0} / {days} days on target
+            </Txt>
+            <Txt muted size={12}>
+              Calories, protein, carbs and fat within{" "}
+              {fmt((insights?.macro_tolerance || 0.1) * 100)}%. Fully logged
+              days only.
+            </Txt>
+            <Txt muted size={11}>
+              Latest seven days
+            </Txt>
+            <Row>
+              {insights?.macro_days.slice(-7).map((day) => (
+                <View
+                  key={day.date}
+                  style={{ flex: 1, alignItems: "center", gap: 6 }}
+                  accessibilityLabel={`${dayLabel(day.date)}: ${day.on_target ? "all targets met" : day.confirmed ? "outside targets" : "logging not confirmed"}`}
+                >
+                  <Txt muted size={11}>
+                    {new Date(`${day.date}T12:00:00`).toLocaleDateString(
+                      "en-GB",
+                      { weekday: "narrow" },
+                    )}
+                  </Txt>
+                  <Icon
+                    name={
+                      day.on_target
+                        ? "checkmark-circle"
+                        : day.confirmed
+                          ? "close-circle-outline"
+                          : "ellipse-outline"
+                    }
+                    color={day.on_target ? c.lime : c.muted}
+                    size={23}
+                  />
+                </View>
+              ))}
+            </Row>
+            <Txt muted size={11}>
+              Confirm the full day in Food. Missing or partial diaries don’t
+              count as a macro success.
+            </Txt>
+          </Card>
+          <Card>
+            <Heading title="Workout streak" />
+            <Row>
+              <Icon name="flame-outline" size={36} />
+              <View style={{ flex: 1 }}>
+                <Txt bold size={29}>
+                  {insights?.workout_streak.current || 0} workouts
+                </Txt>
+                <Txt muted size={12}>
+                  Consecutive scheduled sessions completed
+                </Txt>
+              </View>
+            </Row>
+            {milestones(insights?.workout_streak.current || 0, "workouts")}
+            <Txt muted size={11}>
+              Rest days don’t break your streak. Today’s session remains open
+              until the day ends.
+            </Txt>
+            <Row>
+              <View style={{ flex: 1 }}>
+                <Txt size={13}>Macro streak</Txt>
+              </View>
+              <Txt bold>{insights?.macro_streak || 0} days</Txt>
+            </Row>
+            <Row>
+              <View style={{ flex: 1 }}>
+                <Txt size={13}>Food logging streak</Txt>
+              </View>
+              <Txt bold>{insights?.food_logging_streak || 0} days</Txt>
+            </Row>
           </Card>
         </>
       )}
-      <Button
-        title="Log weight"
-        icon="add-circle-outline"
-        secondary
-        onPress={() => nav.navigate("LogWeight")}
-      />
       <Button
         title="Weekly check-in"
         icon="chatbubble-ellipses-outline"

@@ -1,6 +1,8 @@
 import type { Nutrition } from "./diet";
 
 export type FoodEntry = {
+  revision?: number;
+  occasion: MealOccasion | null;
   id: number;
   kind: "planned_meal" | "manual" | "searched_food";
   name: string;
@@ -17,6 +19,7 @@ export type FoodEntry = {
   totals: Nutrition;
 };
 export type FoodDiary = {
+  logging_complete: boolean;
   date: string;
   entries: FoodEntry[];
   totals: Nutrition;
@@ -29,6 +32,11 @@ export type ExercisePerformance = {
   sets_completed: number;
 };
 export type ExerciseCompletion = {
+  sets?: (LoggedSet & { id: string })[];
+  revision?: number;
+  is_complete?: boolean;
+  planned_sets?: string;
+  planned_reps?: string;
   exercise_id: number;
   workout_id: number;
   name: string;
@@ -50,6 +58,7 @@ export type TrainingTotals = {
   unmeasured_exercises: number;
 };
 export type TrainingDiary = {
+  previous_sets: Record<number, LoggedSet[]>;
   date: string;
   workout_id: number | null;
   completions: ExerciseCompletion[];
@@ -57,4 +66,13 @@ export type TrainingDiary = {
   day_totals: TrainingTotals;
   completed_workout_ids: number[];
   latest_logs: Record<number, LatestExerciseLog>;
+};
+
+export type MealOccasion = "breakfast" | "lunch" | "dinner" | "snacks";
+export type LoggedSet = {
+  id?: string;
+  weight: number | null;
+  reps: number | null;
+  seconds: number | null;
+  completed: boolean;
 };

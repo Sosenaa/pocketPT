@@ -18,7 +18,7 @@ export default function TodayWorkout({ workout, onNextWorkout, dayLabel = "Today
     <TrainingProgress diary={diary} exerciseCount={workout?.exercises.length ?? 0} />
     <div className="pt-exercise-table-head" aria-hidden="true"><span>Exercise</span><span>Sets</span><span>Reps / time</span><span>Last weight</span><span>Done</span></div>
     {workout?.exercises.map((exercise, index) => {
-      const completed = Boolean(diary.data?.completions.some(entry => entry.exercise_id === exercise.exercise_id));
+      const completed = Boolean(diary.data?.completions.some(entry => entry.exercise_id === exercise.exercise_id && entry.is_complete !== false));
       return <TrainingExerciseRow key={`${date}:${exercise.exercise_id}`} exercise={exercise} index={index} latestLog={diary.data?.latest_logs[exercise.exercise_id]} completed={completed} disabled={disabled}
         onSave={performance => changed(diary.completeExercise(exercise.exercise_id, performance))} onToggle={() => void changed(completed ? diary.undoExercise(exercise.exercise_id) : diary.completeExercise(exercise.exercise_id))} />;
     })}

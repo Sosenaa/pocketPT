@@ -83,12 +83,15 @@ def get_progress(user_id, end=None, days=30):
                 ORDER BY c.entry_date, c.exercise_id""", (user_id, user_id, start, end)):
                 snapshot = json.loads(row["snapshot_json"])
                 day = daily[row["entry_date"]]
+                from training_diary import recorded_volume, recorded_sets
+                day['volume_kg'] += recorded_volume(snapshot)
+                if not snapshot.get('is_complete', True):
+                    continue
                 day["completed_exercises"] += 1
                 if snapshot.get("sets_completed") is None:
-                    day["unmeasured_exercises"] += 1
+                    if not recorded_sets(snapshot):
+                        day["unmeasured_exercises"] += 1
                     continue
-                volume = snapshot["weight"] * snapshot["reps"] * snapshot["sets_completed"]
-                day["volume_kg"] += volume
                 point = {"date": row["entry_date"], "weight_kg": snapshot["weight"], "reps": snapshot["reps"], "sets": snapshot["sets_completed"]}
                 item = exercises.setdefault(row["exercise_id"], {"exercise_id": row["exercise_id"], "name": snapshot["name"], "first": point, "latest": point, "sessions": 0})
                 item["latest"] = point
@@ -115,10 +118,15 @@ def get_progress(user_id, end=None, days=30):
             values = list(daily.values())
             logged = [day for day in values if day["food_entries"]]
             comparable = [day for day in logged if day["calorie_target"] is not None]
+            from progress_insights import get_insights
+            from tracking_preferences import weigh_in_status
+            selected_weights = [w for w in weights if w['date'] >= start]
             return {"start": start, "end": end, "days": days, "daily": values,
-                    "weight": {"entries": [w for w in weights if w["date"] >= start], "first": weights[0] if weights else None,
+                    'insights': get_insights(con, user_id, end_date, days, current_day()),
+                    'tracking': weigh_in_status(con, user_id, current_day()),
+                    "weight": {"entries": selected_weights, "first": selected_weights[0] if selected_weights else None,
                                "latest": weights[-1] if weights else None,
-                               "change_kg": round(weights[-1]["weight_kg"] - weights[0]["weight_kg"], 2) if len(weights) >= 2 else None,
+                               "change_kg": round(selected_weights[-1]["weight_kg"] - selected_weights[0]["weight_kg"], 2) if len(selected_weights) >= 2 else None,
                                "recent_week": recent, "previous_week": previous},
                     "nutrition": {"logged_days": len(logged), "average_calories": sum(d["calories"] for d in logged) / len(logged) if logged else None,
                                   "average_protein_g": sum(d["protein_g"] for d in logged) / len(logged) if logged else None,

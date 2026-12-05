@@ -28,10 +28,11 @@ from shopping_storage import (
     get_shopping_list, add_custom_item, set_in_basket, delete_custom_item,
     ShoppingItemNotFound, ShoppingPlanChanged,
 )
-from food_diary import get_food_diary, log_planned_meal, log_manual_food, log_searched_food, delete_food_entry
+from food_diary import get_food_diary, log_planned_meal, log_manual_food, log_searched_food, delete_food_entry, update_food_entry, set_food_day_complete, FoodEditConflict
+from tracking_preferences import get_tracking_preferences, save_tracking_preferences
 from open_food_facts import search_uk_foods, get_uk_food, sign_selection, FoodSearchUnavailable, FoodSearchBusy
 from uk_reference_foods import search_reference_foods, get_reference_food
-from training_diary import get_training_diary, set_exercise_complete, undo_exercise_complete, complete_workout
+from training_diary import get_training_diary, set_exercise_complete, undo_exercise_complete, complete_workout, SetConflict
 from tracking_dates import TrackingNotFound, positive_id, number, validate_date
 from progress_storage import get_progress, save_weight, record_weight, current_day
 from weekly_review import get_weekly_review, save_weekly_checkin
@@ -60,7 +61,7 @@ CORS(app ,supports_credentials=True,
 
 @app.route("/api/health")
 def health():
-    return {"status": "ok"}, 200
+    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks"]}, 200
 
 create_tables()
 
@@ -112,6 +113,20 @@ def weight_checkin():
         return jsonify(save_weight(session["id"], payload)), 200
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
+
+
+@app.route('/api/trackingPreferences', methods=['GET', 'PUT'])
+@login_required
+def tracking_preference_settings():
+    try:
+        if request.method == 'GET':
+            return jsonify(get_tracking_preferences(session['id'])), 200
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({'error': 'Provide your tracking preferences.'}), 400
+        return jsonify(save_tracking_preferences(session['id'], payload)), 200
+    except ValueError as error:
+        return jsonify({'error': str(error)}), 422
 
 
 @app.route("/api/progress/review", methods=["GET"])
@@ -510,7 +525,8 @@ def barcode_food(code):
 @app.route("/api/foodDiary/meal", methods=["POST"])
 @app.route("/api/foodDiary/manual", methods=["POST"])
 @app.route("/api/foodDiary/food", methods=["POST"])
-@app.route("/api/foodDiary/entries/<int:entry_id>", methods=["DELETE"])
+@app.route("/api/foodDiary/entries/<int:entry_id>", methods=["DELETE", "PUT"])
+@app.route('/api/foodDiary/status', methods=['PUT'])
 @login_required
 def food_diary_api(entry_id=None):
     try:
@@ -522,10 +538,15 @@ def food_diary_api(entry_id=None):
             payload = request.get_json(silent=True)
             if not isinstance(payload, dict):
                 return jsonify({"error": "Provide a dated food entry."}), 400
-            handler = {"meal": log_planned_meal, "manual": log_manual_food, "food": log_searched_food}[request.path.rsplit("/", 1)[-1]]
-            result = handler(session["id"], payload)
+            if entry_id is not None:
+                result = update_food_entry(session['id'], entry_id, payload)
+            else:
+                handler = {"meal": log_planned_meal, "manual": log_manual_food, "food": log_searched_food, 'status': set_food_day_complete}[request.path.rsplit("/", 1)[-1]]
+                result = handler(session["id"], payload)
     except TrackingNotFound as error:
         return jsonify({"error": str(error)}), 404
+    except FoodEditConflict as error:
+        return jsonify({'error': str(error)}), 409
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
     return jsonify(result), 200
@@ -549,6 +570,8 @@ def training_diary_api(exercise_id=None, workout_id=None):
             result = complete_workout(session["id"], workout_id, payload.get("date")) if workout_id is not None else set_exercise_complete(session["id"], exercise_id, payload)
     except TrackingNotFound as error:
         return jsonify({"error": str(error)}), 404
+    except SetConflict as error:
+        return jsonify({'error': str(error)}), 409
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
     return jsonify(result), 200
@@ -1131,7 +1154,7 @@ def updateTrainingPlan(plan):
     try:
         with con:
             cursor = con.cursor()
-            cursor.execute("INSERT INTO training_plans (user_id, plan_name) VALUES (?,?)", (user_id, plan["plan_name"]))
+            cursor.execute("INSERT INTO training_plans (user_id, plan_name, effective_from) VALUES (?,?,?)", (user_id, plan["plan_name"], current_day().isoformat()))
 
             plan_id = cursor.lastrowid
 
@@ -1223,7 +1246,7 @@ def getTrainingPlan():
     cursor = con.cursor()
 
     #Get plan
-    plan = cursor.execute("SELECT * FROM training_plans WHERE user_id = ? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
+    plan = cursor.execute("SELECT * FROM training_plans WHERE user_id = ? AND (effective_from IS NULL OR effective_from<=?) ORDER BY id DESC LIMIT 1", (user_id, selected_date or current_day().isoformat())).fetchone()
 
     if not plan:
         con.close()

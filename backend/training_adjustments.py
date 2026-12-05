@@ -82,7 +82,7 @@ def build_context(user_id, end, clarification="", clarification_for=None):
                 (user_id, plan["id"], (reviewed-timedelta(days=27)).isoformat(), reviewed.isoformat()))]
             loads = {}
             for row in records:
-                if row.get("sets_completed") is not None:
+                if row.get("sets_completed") is not None and row.get('is_complete', True):
                     loads[row["exercise_id"]] = row["weight"]
             workouts = []
             for workout in con.execute("SELECT * FROM workouts WHERE plan_id=? ORDER BY id", (plan["id"],)).fetchall():

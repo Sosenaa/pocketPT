@@ -149,7 +149,7 @@ export default function TrainingPlan() {
             {exercises.length ? <>
               <div className="pt-exercise-table-head" aria-hidden="true"><span>Exercise</span><span>Sets</span><span>Reps / time</span><span>Last weight</span><span>Done</span></div>
               <div>{exercises.map((exercise, index) => {
-                const completed = Boolean(tracking.data?.completions.some(entry => entry.exercise_id === exercise.exercise_id));
+                const completed = Boolean(tracking.data?.completions.some(entry => entry.exercise_id === exercise.exercise_id && entry.is_complete !== false));
                 return <TrainingExerciseRow key={`${selectedDateKey}:${exercise.exercise_id}`} exercise={exercise} index={index} latestLog={tracking.data?.latest_logs[exercise.exercise_id]} completed={completed} disabled={busy || tracking.loading || !tracking.data}
                   onSave={performance => tracking.completeExercise(exercise.exercise_id, performance)} onToggle={() => void (completed ? tracking.undoExercise(exercise.exercise_id) : tracking.completeExercise(exercise.exercise_id))} />;
               })}</div>
