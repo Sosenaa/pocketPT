@@ -1,31 +1,17 @@
+import { FoodDayScreen } from "./DiaryScreens";
 import { useEffect, useState } from "react";
 import { MuscleMap } from "../MuscleMap";
 import { ExerciseSets } from "../ExerciseSets";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { Tabs } from "../navigation";
-import {
-  WorkoutHero,
-  Thumbnail,
-  photos,
-  foodPhoto,
-  NutritionTabs,
-} from "../visuals";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { api } from "../api";
-import { Bar, Macros } from "../components";
+import { Bar } from "../components";
 import { useAction, useResource, useSelectedDate } from "../hooks";
 import { useNav, type ScreenProps } from "../navigation";
-import type {
-  FoodDiary,
-  ExerciseCompletion,
-  Preferences,
-  SavedWeeklyDiet,
-  TrainingDiary,
-  TrainingPlan,
-} from "../types";
+import type { ExerciseCompletion, TrainingDiary, TrainingPlan } from "../types";
 import {
   Button,
-  Icon,
   c,
   Card,
   DateSelector,
@@ -44,217 +30,12 @@ import {
 } from "../ui";
 
 export function MealPlanScreen({ route, navigation }: ScreenProps<"MealPlan">) {
-  const [date, setDate] = useState(route.params.date),
-    [expanded, setExpanded] = useState<string | null>(null);
-  const saved = useResource<SavedWeeklyDiet>(
-      `weeklyDietPlan?date=${date}`,
-      true,
-    ),
-    diary = useResource<FoodDiary>(`foodDiary?date=${date}`),
-    prefs = useResource<Preferences>("nutritionPreferences"),
-    action = useAction();
-  const day = saved.data?.plan.days.find(
-    (day) => day.day_name === weekDay(date),
-  );
-  function generate() {
-    confirm(
-      "Create suggested meals?",
-      "This creates a new meal plan using your saved targets and meals per day. Saved food entries stay in your diary. Dietary restrictions and allergies are not supported yet.",
-      () =>
-        void action.run(async () => {
-          const p = prefs.data;
-          if (!p?.targets)
-            throw new Error("Set your nutrition targets in More first.");
-          await api("weeklyDietPlan", {
-            method: "POST",
-            body: {
-              target_mode: p.target_calculation.mode,
-              ...(p.target_calculation.mode === "manual"
-                ? { targets: p.targets }
-                : {}),
-              meals_per_day: p.meals_per_day,
-            },
-          });
-          setDate(today());
-          await saved.refresh();
-          await prefs.refresh();
-        }),
-    );
-  }
   return (
-    <Screen
-      title="Suggested meals"
-      subtitle="A plan you can adapt to your day."
+    <FoodDayScreen
+      initialDate={route.params.date}
       onBack={navigation.goBack}
-      refreshing={saved.loading}
-      onRefresh={() => {
-        void saved.refresh();
-        void diary.refresh();
-      }}
-    >
-      <NutritionTabs
-        active="plan"
-        onDiary={() =>
-          navigation.popTo("Main", { screen: "Food", params: { date } })
-        }
-        onPlan={() => {}}
-      />
-      <DateSelector value={date} onChange={setDate} disabled={action.busy} />
-      <Loader
-        loading={saved.loading && !saved.data}
-        error={saved.error || prefs.error || diary.error}
-        retry={() => {
-          void saved.refresh();
-          void prefs.refresh();
-          void diary.refresh();
-        }}
-      />
-      <Notice error text={action.error} />
-      {!saved.loading && !saved.data && !saved.error && (
-        <Card>
-          <Txt bold size={22}>
-            Choose your own food or use a plan
-          </Txt>
-          <Txt muted>
-            Suggested meals are optional. Create a week of ideas with portions
-            matched to your targets.
-          </Txt>
-          <Button
-            title="Create meal plan"
-            disabled={prefs.loading || action.busy}
-            loading={action.busy}
-            onPress={generate}
-          />
-        </Card>
-      )}
-      {saved.data?.scheduled && (
-        <Notice
-          text={`Updated meals start ${saved.data.scheduled.effective_from}.`}
-        />
-      )}
-      {day?.variety_notice && <Notice text={day.variety_notice} />}
-      {day && !day.within_target_tolerance && (
-        <Notice text="This day falls outside the plan’s target tolerance. Check its totals before following it." />
-      )}
-      {day?.meals.map((meal) => {
-        const slot = meal.slot_id || meal.meal_type,
-          logged = diary.data?.entries.some((entry) => entry.slot_id === slot);
-        return (
-          <Card key={slot}>
-            <Txt muted size={12}>
-              {meal.meal_type.replaceAll("_", " ").toUpperCase()}
-            </Txt>
-            <Row>
-              <Thumbnail source={foodPhoto(meal.meal_name)} size={72} />
-              <View style={{ flex: 1 }}>
-                <Txt bold size={20}>
-                  {meal.meal_name}
-                </Txt>
-                <Txt muted size={11}>
-                  Suggested meal · illustrative photo
-                </Txt>
-              </View>
-            </Row>
-            <Macros totals={meal.totals} />
-            <Button
-              title={logged ? "Logged as eaten ✓" : "Log as eaten"}
-              disabled={
-                logged ||
-                action.busy ||
-                diary.loading ||
-                Boolean(diary.error) ||
-                date > today()
-              }
-              onPress={() =>
-                void action.run(async () => {
-                  diary.setData(
-                    await api<FoodDiary>("foodDiary/meal", {
-                      method: "POST",
-                      body: {
-                        date,
-                        plan_id: saved.data!.id,
-                        day_name: weekDay(date),
-                        slot_id: slot,
-                      },
-                    }),
-                  );
-                })
-              }
-            />
-            <Button
-              title={
-                expanded === slot
-                  ? "Hide ingredients"
-                  : "Ingredients & portions"
-              }
-              secondary
-              onPress={() => setExpanded(expanded === slot ? null : slot)}
-            />
-            {expanded === slot &&
-              meal.ingredients.map((ingredient, index) => (
-                <Row key={index}>
-                  <View style={{ flex: 1 }}>
-                    <Txt size={13}>{ingredient.name}</Txt>
-                    <Txt muted size={11}>
-                      {ingredient.measurement_state}
-                    </Txt>
-                  </View>
-                  <Txt>{fmt(ingredient.portion.portion_grams)} g</Txt>
-                </Row>
-              ))}
-            {date >= today() &&
-              (!saved.data!.plan_settings ||
-                saved.data!.id === saved.data!.plan_settings.plan_id) && (
-                <Button
-                  title="Swap this meal"
-                  secondary
-                  loading={action.busy}
-                  onPress={() =>
-                    void action.run(async () => {
-                      const next = await api<SavedWeeklyDiet>(
-                        "weeklyDietPlan/refreshMeal",
-                        {
-                          method: "POST",
-                          body: {
-                            plan_id: saved.data!.id,
-                            day_name: weekDay(date),
-                            slot_id: slot,
-                            date,
-                          },
-                        },
-                      );
-                      saved.setData(next);
-                    })
-                  }
-                />
-              )}
-          </Card>
-        );
-      })}
-      {day && (
-        <Card>
-          <Heading title="Planned totals" />
-          <Macros totals={day.totals} />
-          <Txt muted size={12}>
-            Meals only count towards food eaten when you log them.
-          </Txt>
-        </Card>
-      )}
-      <Button
-        title="Shopping list"
-        secondary
-        icon="basket-outline"
-        onPress={() => navigation.navigate("Shopping")}
-      />
-      {saved.data && (
-        <Button
-          title="Create a new meal plan"
-          secondary
-          disabled={prefs.loading || action.busy}
-          onPress={generate}
-        />
-      )}
-    </Screen>
+      planTools
+    />
   );
 }
 export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {

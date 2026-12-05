@@ -106,6 +106,7 @@ export default function SetupScreen({
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [draftNote, setDraftNote] = useState("");
+  const [preparing, setPreparing] = useState(false);
   const [estimate, setEstimate] = useState<AutomaticNutritionTargets | null>(
     null,
   );
@@ -299,6 +300,11 @@ export default function SetupScreen({
       }
     }
     void action.run(async () => {
+      if (!editing)
+        await api("mobile/setup", {
+          method: "POST",
+          body: { mode: draft.mode },
+        });
       await api("userDetails", { method: "POST", body: draft.profile });
       await api<Preferences>("nutritionPreferences", {
         method: "PUT",
@@ -309,6 +315,18 @@ export default function SetupScreen({
           ...(draft.target_mode === "manual" ? { targets } : {}),
         },
       });
+      if (!editing) {
+        setPreparing(true);
+        try {
+          await api("mobile/setup/complete", {
+            method: "POST",
+            body: {},
+            timeout: 110000,
+          });
+        } finally {
+          setPreparing(false);
+        }
+      }
       if (Platform.OS === "web") sessionStorage.removeItem(draftKey);
       else await SecureStore.deleteItemAsync(draftKey).catch(() => {});
       if (editing) navigation.goBack();
@@ -340,6 +358,15 @@ export default function SetupScreen({
       footer={
         <>
           {step === 5 && <Notice error text={action.error} />}
+          {preparing && (
+            <Txt muted>
+              {draft.mode === "meal_plan"
+                ? "Preparing your training and meal plans…"
+                : "Preparing your training plan…"}{" "}
+              Keep this screen open. Your saved plans are kept if you need to
+              retry.
+            </Txt>
+          )}
           <Button
             title={
               editing && step === 5
@@ -658,8 +685,11 @@ export default function SetupScreen({
                 />
               </Card>
               <Txt muted size={13}>
-                You can create your training plan and optional meal plan after
-                setup.
+                {editing
+                  ? "Saving your details keeps your existing plans."
+                  : draft.mode === "meal_plan"
+                    ? "Finish setup creates your training and meal plans automatically."
+                    : "Finish setup creates your training plan. Your nutrition targets are ready for logging your own food."}
               </Txt>
             </>
           )}

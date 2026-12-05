@@ -11,11 +11,11 @@ import type {
   TrainingDiary,
   TrainingPlan,
   SavedWeeklyDiet,
-  Nutrition,
+  Preferences,
 } from "../types";
-import { NutritionCard, zero } from "../components";
+import { NutritionCard } from "../components";
 import { RoundAction, WorkoutHero, WeekStrip } from "../visuals";
-import { occasions, occasionForSlot, OccasionTotals } from "../foodOccasions";
+import { FoodRows } from "../FoodRows";
 import {
   Button,
   Icon,
@@ -177,34 +177,65 @@ export function HomeScreen() {
 }
 
 export function DiaryScreen({ route }: BottomTabScreenProps<Tabs, "Food">) {
+  return <FoodDayScreen initialDate={route.params?.date} />;
+}
+
+export function FoodDayScreen({
+  initialDate,
+  onBack,
+  planTools = false,
+}: {
+  initialDate?: string;
+  onBack?: () => void;
+  planTools?: boolean;
+}) {
   const nav = useNav(),
-    [date, setDate] = useSelectedDate(),
-    diary = useResource<FoodDiary>(`foodDiary?date=${date}`),
-    saved = useResource<SavedWeeklyDiet>(`weeklyDietPlan?date=${date}`, true),
-    action = useAction(),
-    [expanded, setExpanded] = useState<number | null>(null),
-    [plannedExpanded, setPlannedExpanded] = useState<string | null>(null);
+    [date, setDate] = useSelectedDate();
+  const diary = useResource<FoodDiary>(`foodDiary/ingredients?date=${date}`);
+  const saved = useResource<SavedWeeklyDiet>(
+    `weeklyDietPlan?date=${date}`,
+    true,
+  );
+  const prefs = useResource<Preferences>("nutritionPreferences");
+  const action = useAction();
   useEffect(() => {
-    if (route.params?.date) setDate(route.params.date);
-  }, [route.params?.date]);
-  useEffect(() => {
-    setExpanded(null);
-    setPlannedExpanded(null);
-  }, [date]);
+    if (initialDate) setDate(initialDate);
+  }, [initialDate]);
   const day = saved.data?.plan.days.find(
     (day) => day.day_name === weekDay(date),
   );
-  const unassigned = diary.data?.entries.some((entry) => !entry.occasion);
-  const groups: [(typeof occasions)[number][0] | null, string][] = [
-    ...occasions,
-    ...(unassigned ? [[null, "Unassigned food"] as [null, string]] : []),
-  ];
+  const rows = diary.data?.rows || [];
   function refresh() {
     void diary.refresh();
     void saved.refresh();
+    void prefs.refresh();
+  }
+  function generate() {
+    confirm(
+      "Create suggested meals?",
+      "Create meals using your saved targets and meals per day? Existing food logs are kept.",
+      () =>
+        void action.run(async () => {
+          const settings = prefs.data;
+          if (!settings?.targets)
+            throw new Error("Save your nutrition targets in More first.");
+          await api("weeklyDietPlan", {
+            method: "POST",
+            body: {
+              target_mode: settings.target_calculation.mode,
+              ...(settings.target_calculation.mode === "manual"
+                ? { targets: settings.targets }
+                : {}),
+              meals_per_day: settings.meals_per_day,
+            },
+          });
+          setDate(today());
+          refresh();
+        }),
+    );
   }
   return (
-    <Screen onRefresh={refresh} refreshing={diary.loading}>
+    <Screen onBack={onBack} onRefresh={refresh} refreshing={diary.loading}>
       <DateSelector value={date} disabled={action.busy} onChange={setDate} />
       <Loader
         loading={diary.loading && !diary.data}
@@ -221,206 +252,31 @@ export function DiaryScreen({ route }: BottomTabScreenProps<Tabs, "Food">) {
       <Notice error text={action.error} />
       {day?.variety_notice && <Notice text={day.variety_notice} />}
       {day && !day.within_target_tolerance && (
-        <Notice text="Your planned meals are outside the target range for this day. Review your plan or adjust portions as needed." />
+        <Notice text="Your proposed food is outside the target range for this day. You can adjust individual portions." />
       )}
-      {groups.map(([occasion, label]) => {
-        const entries =
-          diary.data?.entries.filter((entry) => entry.occasion === occasion) ||
-          [];
-        const totals = entries.reduce(
-          (sum, entry) =>
-            Object.fromEntries(
-              Object.keys(zero).map((key) => [
-                key,
-                sum[key as keyof Nutrition] +
-                  entry.totals[key as keyof Nutrition],
-              ]),
-            ) as Nutrition,
-          { ...zero },
-        );
-        const planned =
-          day?.meals.filter(
-            (meal) =>
-              occasionForSlot(meal.slot_id || meal.meal_type) === occasion &&
-              !diary.data?.entries.some(
-                (entry) => entry.slot_id === (meal.slot_id || meal.meal_type),
-              ),
-          ) || [];
-        return (
-          <Card key={occasion || "unassigned"} style={{ gap: 10 }}>
-            <Heading
-              title={label}
-              action={occasion && date <= today() ? "+ Add food" : undefined}
-              onPress={() =>
-                occasion && nav.navigate("AddFood", { date, occasion })
-              }
-            />
-            <OccasionTotals totals={totals} />
-            {!occasion && (
-              <Txt muted size={12}>
-                Older entries have no meal occasion. Tap an entry to choose one.
-              </Txt>
-            )}
-            {entries.map((entry) => (
-              <View
-                key={entry.id}
-                style={{
-                  borderTopWidth: 1,
-                  borderColor: c.line,
-                  paddingTop: 8,
-                  gap: 8,
-                }}
-              >
-                <Row>
-                  <Icon name="checkmark-circle" size={20} />
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={`Edit ${entry.name}`}
-                    onPress={() => nav.navigate("EditFood", { date, entry })}
-                    style={{
-                      flex: 1,
-                      minHeight: 52,
-                      justifyContent: "center",
-                      gap: 3,
-                    }}
-                  >
-                    <Txt bold size={15}>
-                      {entry.name}
-                    </Txt>
-                    <Txt muted size={12}>
-                      {[entry.brand, entry.quantity]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </Txt>
-                  </Pressable>
-                  <View style={{ alignItems: "flex-end" }}>
-                    <Txt bold>{fmt(entry.totals.energy_kcal)}</Txt>
-                    <Txt muted size={11}>
-                      kcal
-                    </Txt>
-                  </View>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={`Options for ${entry.name}`}
-                    accessibilityState={{ expanded: expanded === entry.id }}
-                    style={{
-                      minWidth: 44,
-                      minHeight: 44,
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                    onPress={() =>
-                      setExpanded(expanded === entry.id ? null : entry.id)
-                    }
-                  >
-                    <Icon name="ellipsis-vertical" size={19} color={c.muted} />
-                  </Pressable>
-                </Row>
-                {expanded === entry.id && (
-                  <Button
-                    title="Remove entry"
-                    secondary
-                    disabled={action.busy}
-                    onPress={() =>
-                      confirm(
-                        "Remove food?",
-                        `Remove ${entry.name} from ${dayLabel(date)}?`,
-                        () =>
-                          void action.run(async () =>
-                            diary.setData(
-                              await api<FoodDiary>(
-                                `foodDiary/entries/${entry.id}`,
-                                { method: "DELETE" },
-                              ),
-                            ),
-                          ),
-                      )
-                    }
-                  />
-                )}
-              </View>
-            ))}
-            {planned.map((meal) => {
-              const slot = meal.slot_id || meal.meal_type;
-              return (
-                <View
-                  key={slot}
-                  style={{
-                    borderTopWidth: 1,
-                    borderColor: c.line,
-                    paddingTop: 10,
-                    gap: 9,
-                  }}
-                >
-                  <Txt size={11} style={{ color: c.muted }}>
-                    PLANNED
-                  </Txt>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={`Ingredients for ${meal.meal_name}`}
-                    accessibilityState={{ expanded: plannedExpanded === slot }}
-                    onPress={() =>
-                      setPlannedExpanded(plannedExpanded === slot ? null : slot)
-                    }
-                  >
-                    <Txt bold size={16}>
-                      {meal.meal_name}
-                    </Txt>
-                  </Pressable>
-                  <OccasionTotals totals={meal.totals} planned />
-                  {plannedExpanded === slot &&
-                    meal.ingredients.map((ingredient, index) => (
-                      <Row key={index}>
-                        <View style={{ flex: 1 }}>
-                          <Txt size={13}>{ingredient.name}</Txt>
-                          <Txt muted size={11}>
-                            {ingredient.measurement_state}
-                          </Txt>
-                        </View>
-                        <Txt size={13}>
-                          {fmt(ingredient.portion.portion_grams)} g
-                        </Txt>
-                      </Row>
-                    ))}
-                  <Button
-                    title={
-                      date > today() ? "Planned for this day" : "Log as eaten"
-                    }
-                    secondary
-                    disabled={
-                      date > today() ||
-                      action.busy ||
-                      diary.loading ||
-                      !!diary.error
-                    }
-                    onPress={() =>
-                      void action.run(async () =>
-                        diary.setData(
-                          await api<FoodDiary>("foodDiary/meal", {
-                            method: "POST",
-                            body: {
-                              date,
-                              occasion,
-                              plan_id: saved.data!.id,
-                              day_name: weekDay(date),
-                              slot_id: slot,
-                            },
-                          }),
-                        ),
-                      )
-                    }
-                  />
-                </View>
-              );
-            })}
-            {!entries.length && !planned.length && (
-              <Txt muted size={13}>
-                {diary.loading ? "Loading…" : "No food logged yet"}
-              </Txt>
-            )}
-          </Card>
-        );
-      })}
+      <FoodRows
+        rows={rows}
+        busy={action.busy || diary.loading || !!diary.error}
+        loading={diary.loading}
+        canLog={date <= today()}
+        onAdd={(occasion) => nav.navigate("AddFood", { date, occasion })}
+        onEdit={(entry) => nav.navigate("EditFood", { date, entry })}
+        onToggle={(row) =>
+          void action.run(async () =>
+            diary.setData(
+              await api<FoodDiary>("foodDiary/ingredients", {
+                method: "PUT",
+                body: {
+                  date,
+                  reference: row.reference,
+                  expected_revision: row.revision || 0,
+                  eaten: row.eaten === false,
+                },
+              }),
+            ),
+          )
+        }
+      />
       {!!diary.data?.entries.length && date <= today() && (
         <Card>
           <Txt bold>
@@ -429,8 +285,8 @@ export function DiaryScreen({ route }: BottomTabScreenProps<Tabs, "Food">) {
               : "Finished logging your food?"}
           </Txt>
           <Txt muted size={12}>
-            Confirm the full day so it can be checked against all four nutrition
-            targets. Adding, editing or removing food reopens the day.
+            Confirm the full day to check all four targets. Changing food
+            reopens the day.
           </Txt>
           <Button
             title={
@@ -441,20 +297,74 @@ export function DiaryScreen({ route }: BottomTabScreenProps<Tabs, "Food">) {
             secondary={diary.data.logging_complete}
             loading={action.busy}
             onPress={() =>
-              void action.run(async () =>
-                diary.setData(
-                  await api<FoodDiary>("foodDiary/status", {
-                    method: "PUT",
-                    body: { date, completed: !diary.data!.logging_complete },
-                  }),
-                ),
-              )
+              void action.run(async () => {
+                await api("foodDiary/status", {
+                  method: "PUT",
+                  body: { date, completed: !diary.data!.logging_complete },
+                });
+                await diary.refresh();
+              })
             }
           />
         </Card>
       )}
       {date > today() && (
-        <Notice text="Future meals are shown as planned. Log them as eaten on the day itself." />
+        <Notice text="Proposed ingredients are shown unticked. Tick them once eaten on the day itself." />
+      )}
+      {planTools && (
+        <>
+          <Heading title="Meal plan options" />
+          {!saved.data && (
+            <Txt muted>
+              Create suggested ingredients, or add your own food to each
+              occasion.
+            </Txt>
+          )}
+          <Button
+            title={saved.data ? "Create a new meal plan" : "Create meal plan"}
+            disabled={prefs.loading || action.busy}
+            loading={action.busy}
+            onPress={generate}
+          />
+          {day?.meals.map((meal) => (
+            <Button
+              key={meal.slot_id || meal.meal_type}
+              secondary
+              title={`Swap ${meal.meal_type === "snack" ? "snack" : meal.meal_type}`}
+              disabled={
+                date < today() ||
+                action.busy ||
+                (saved.data?.plan_settings != null &&
+                  saved.data.id !== saved.data.plan_settings.plan_id) ||
+                rows.some(
+                  (row) =>
+                    row.slot_id === (meal.slot_id || meal.meal_type) &&
+                    row.id > 0,
+                )
+              }
+              onPress={() =>
+                void action.run(async () => {
+                  await api("weeklyDietPlan/refreshMeal", {
+                    method: "POST",
+                    body: {
+                      plan_id: saved.data!.id,
+                      day_name: weekDay(date),
+                      slot_id: meal.slot_id || meal.meal_type,
+                      date,
+                    },
+                  });
+                  refresh();
+                })
+              }
+            />
+          ))}
+          <Button
+            title="Shopping list"
+            secondary
+            icon="basket-outline"
+            onPress={() => nav.navigate("Shopping")}
+          />
+        </>
       )}
     </Screen>
   );

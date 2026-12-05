@@ -53,9 +53,12 @@ def get_insights(con, user_id, end, days, today):
     # Streak history is independent of the selected chart window.
     food = defaultdict(lambda: {'entries': 0, 'totals': {key: 0 for key in NUTRIENTS}})
     for row in con.execute('SELECT entry_date,snapshot_json FROM food_diary_entries WHERE user_id=? AND entry_date<=?', (user_id, end.isoformat())):
+        snapshot = json.loads(row['snapshot_json'])
+        if not snapshot.get('eaten', True) or snapshot.get('removed'):
+            continue
         value = food[row['entry_date']]
         value['entries'] += 1
-        totals = json.loads(row['snapshot_json'])['totals']
+        totals = snapshot['totals']
         for key in NUTRIENTS:
             value['totals'][key] += totals[key]
     confirmed = {row['entry_date'] for row in con.execute('SELECT entry_date FROM food_day_status WHERE user_id=? AND completed=1 AND entry_date<=?', (user_id, end.isoformat()))}

@@ -189,7 +189,7 @@ export default function DietPlan() {
                     <span>F <strong>{format(meal.totals.fat_g)}</strong> g</span>
                   </div>
                 </div>
-                <div className="pt-meal-tracking-actions"><MealEatenButton meal={meal} entry={diary.data?.entries.find(entry => entry.slot_id === (meal.slot_id ?? meal.meal_type))} disabled={busy || diary.loading || !diary.data || planId === null}
+                <div className="pt-meal-tracking-actions"><MealEatenButton meal={meal} individual={diary.data?.ingredient_slots?.includes(meal.slot_id ?? meal.meal_type)} entry={diary.data?.entries.find(entry => entry.slot_id === (meal.slot_id ?? meal.meal_type))} disabled={busy || diary.loading || !diary.data || planId === null}
                   onLog={() => { if (planId !== null) void diary.logMeal(planId, day.day_name, meal.slot_id ?? meal.meal_type); }} onUndo={() => { const entry = diary.data?.entries.find(item => item.slot_id === (meal.slot_id ?? meal.meal_type)); if (entry) void diary.remove(entry.id); }} />
                 {canRefreshMeals && <button type="button" className="pt-meal-refresh" disabled={busy}
                   aria-label={`Refresh ${(meal.slot_id ?? meal.meal_type).replaceAll("_", " ")}`}

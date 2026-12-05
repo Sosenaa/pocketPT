@@ -1,6 +1,7 @@
 # Vercel hosts the browser frontend; the Python backend is deployed on Render.
 backend/
 requirements.txt
+gunicorn.conf.py
 pocketpt-mobile/
 
 # Local configuration, test output and private workspace notes.

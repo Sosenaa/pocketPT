@@ -144,6 +144,8 @@ beforeEach(() => {
   jest.mocked(SecureStore.setItemAsync).mockResolvedValue();
   jest.mocked(SecureStore.deleteItemAsync).mockResolvedValue();
   mockAPI.mockImplementation(async (path) => {
+    if (path === "mobile/setup" || path === "mobile/setup/complete")
+      return { status: "complete" } as never;
     if (path === "userDetails") return { profile } as never;
     if (path === "nutritionPreferences")
       return {
@@ -172,6 +174,10 @@ test("a new user finishing the real setup form reaches the dashboard without res
   );
   expect(await screen.findByText("Dashboard fixture")).toBeTruthy();
   expect(screen.queryByText("Ready when you are")).toBeNull();
+  expect(mockAPI).toHaveBeenCalledWith(
+    "mobile/setup/complete",
+    expect.objectContaining({ method: "POST" }),
+  );
 });
 
 test("failed saving keeps setup open and displays a retryable error", async () => {
@@ -190,21 +196,22 @@ test("failed saving keeps setup open and displays a retryable error", async () =
     ).toBeGreaterThan(0),
   );
   expect(screen.queryByText("Dashboard fixture")).toBeNull();
+  expect(
+    mockAPI.mock.calls.some(([path]) => path === "mobile/setup/complete"),
+  ).toBe(false);
   mockAPI.mockImplementation(normal);
   fireEvent.press(screen.getByText("Finish setup"));
   expect(await screen.findByText("Dashboard fixture")).toBeTruthy();
 });
 
 test("automatic targets stay ready when moving from nutrition to the final review", async () => {
-  jest
-    .mocked(SecureStore.getItemAsync)
-    .mockResolvedValue(
-      JSON.stringify({
-        ...savedDraft,
-        step: 4,
-        draft: { ...savedDraft.draft, target_mode: "automatic" },
-      }),
-    );
+  jest.mocked(SecureStore.getItemAsync).mockResolvedValue(
+    JSON.stringify({
+      ...savedDraft,
+      step: 4,
+      draft: { ...savedDraft.draft, target_mode: "automatic" },
+    }),
+  );
   const normal = mockAPI.getMockImplementation()!;
   mockAPI.mockImplementation(async (path, options) => {
     if (path === "nutritionTargets/estimate")
@@ -247,4 +254,41 @@ test("editing a returning user's profile returns to the app and logging out clea
   fireEvent.press(await screen.findByText("Log out fixture"));
   expect(await screen.findByText("Sign in fixture")).toBeTruthy();
   expect(screen.queryByText("Dashboard fixture")).toBeNull();
+  expect(
+    mockAPI.mock.calls.some(([path]) => path.startsWith("mobile/setup")),
+  ).toBe(false);
+});
+
+test("setup waits for plan creation before opening the dashboard", async () => {
+  const normal = mockAPI.getMockImplementation()!;
+  let finish: ((value: unknown) => void) | undefined;
+  mockAPI.mockImplementation(async (path, options) => {
+    if (path === "mobile/setup/complete")
+      return new Promise((resolve) => {
+        finish = resolve;
+      }) as never;
+    return normal(path, options);
+  });
+  render(<Harness />);
+  fireEvent.press(await screen.findByText("Finish setup"));
+  await screen.findByText(/Preparing your training plan/);
+  expect(screen.queryByText("Dashboard fixture")).toBeNull();
+  await waitFor(() => expect(finish).toBeDefined());
+  finish!({ status: "complete" });
+  expect(await screen.findByText("Dashboard fixture")).toBeTruthy();
+});
+
+test('generation failure stays on setup and succeeds after retry', async () => {
+  const normal = mockAPI.getMockImplementation()!;
+  mockAPI.mockImplementation(async (path, options) => {
+    if (path === 'mobile/setup/complete') throw new Error('Could not finish your plans. Try again.');
+    return normal(path, options);
+  });
+  render(<Harness />);
+  fireEvent.press(await screen.findByText('Finish setup'));
+  expect(await screen.findByText('Could not finish your plans. Try again.')).toBeTruthy();
+  expect(screen.queryByText('Dashboard fixture')).toBeNull();
+  mockAPI.mockImplementation(normal);
+  fireEvent.press(screen.getByText('Finish setup'));
+  expect(await screen.findByText('Dashboard fixture')).toBeTruthy();
 });

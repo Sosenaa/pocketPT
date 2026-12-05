@@ -1,10 +1,12 @@
 import type { Nutrition } from "./diet";
 
 export type FoodEntry = {
+  reference?: string;
+  eaten?: boolean;
   revision?: number;
   occasion: MealOccasion | null;
   id: number;
-  kind: "planned_meal" | "manual" | "searched_food";
+  kind: "planned_meal" | "planned_ingredient" | "manual" | "searched_food";
   name: string;
   quantity: string;
   brand?: string;
@@ -19,6 +21,7 @@ export type FoodEntry = {
   totals: Nutrition;
 };
 export type FoodDiary = {
+  rows?: FoodEntry[];
   logging_complete: boolean;
   date: string;
   entries: FoodEntry[];

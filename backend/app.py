@@ -30,6 +30,8 @@ from shopping_storage import (
 )
 from food_diary import get_food_diary, log_planned_meal, log_manual_food, log_searched_food, delete_food_entry, update_food_entry, set_food_day_complete, FoodEditConflict
 from tracking_preferences import get_tracking_preferences, save_tracking_preferences
+from ingredient_diary import get_ingredient_diary, change_ingredient_row
+import mobile_setup
 from open_food_facts import search_uk_foods, get_uk_food, sign_selection, FoodSearchUnavailable, FoodSearchBusy
 from uk_reference_foods import search_reference_foods, get_reference_food
 from training_diary import get_training_diary, set_exercise_complete, undo_exercise_complete, complete_workout, SetConflict
@@ -61,7 +63,7 @@ CORS(app ,supports_credentials=True,
 
 @app.route("/api/health")
 def health():
-    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks"]}, 200
+    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks", "ingredient_food_diary", "automatic_setup"]}, 200
 
 create_tables()
 
@@ -521,6 +523,24 @@ def barcode_food(code):
         return jsonify({"error": str(error)}), 422
 
 
+@app.route('/api/foodDiary/ingredients', methods=['GET', 'PUT'])
+@login_required
+def ingredient_diary_api():
+    try:
+        if request.method == 'GET':
+            return jsonify(get_ingredient_diary(session['id'], request.args.get('date'))), 200
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({'error': 'Choose a dated food row.'}), 400
+        return jsonify(change_ingredient_row(session['id'], payload)), 200
+    except TrackingNotFound as error:
+        return jsonify({'error': str(error)}), 404
+    except FoodEditConflict as error:
+        return jsonify({'error': str(error)}), 409
+    except ValueError as error:
+        return jsonify({'error': str(error)}), 422
+
+
 @app.route("/api/foodDiary", methods=["GET"])
 @app.route("/api/foodDiary/meal", methods=["POST"])
 @app.route("/api/foodDiary/manual", methods=["POST"])
@@ -761,9 +781,57 @@ def mobile_me():
         if user is None:
             return jsonify({"error": "Your account was not found."}), 401
         has_profile = con.execute("SELECT 1 FROM user_details WHERE user_id=? LIMIT 1", (user["id"],)).fetchone() is not None
-        return jsonify({"user": dict(user), "has_profile": has_profile}), 200, {"Cache-Control": "private, no-store"}
+        return jsonify({"user": dict(user), "has_profile": has_profile, 'setup_pending': mobile_setup.pending(con, user['id'])}), 200, {"Cache-Control": "private, no-store"}
     finally:
         con.close()
+
+
+@app.route('/api/mobile/setup', methods=['GET', 'POST'])
+@login_required
+def mobile_setup_begin():
+    try:
+        if request.method == 'GET':
+            return jsonify(mobile_setup.state(session['id'])), 200
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            raise ValueError('Provide your setup preferences.')
+        return jsonify(mobile_setup.begin(session['id'], payload.get('mode'))), 200
+    except mobile_setup.SetupBusy as error:
+        return jsonify({'error': str(error)}), 409
+    except ValueError as error:
+        return jsonify({'error': str(error)}), 422
+
+
+@app.route('/api/mobile/setup/complete', methods=['POST'])
+@login_required
+def mobile_setup_complete():
+    claimed = False
+    success = False
+    try:
+        claimed = mobile_setup.claim(session['id'])
+        if not claimed:
+            return jsonify(mobile_setup.state(session['id'])), 200
+        status = mobile_setup.state(session['id'])
+        if not status['training_ready']:
+            response = app.make_response(trainingPlanGen())
+            if response.status_code >= 400:
+                return response
+        if status['needs_meals'] and not status['meals_ready']:
+            prefs = get_preferences(session['id'])
+            week = generate_catalogue_week(prefs['targets'], meals_per_day=prefs['meals_per_day'])
+            week['target_calculation'] = prefs['target_calculation']
+            week['effective_from'] = current_day().isoformat()
+            save_weekly_plan(session['id'], week, activate=True)
+        success = True
+    except mobile_setup.SetupBusy as error:
+        return jsonify({'error': str(error)}), 409
+    except (ValueError, RuntimeError, OpenAIError) as error:
+        app.logger.warning('Initial plan preparation failed (%s)', type(error).__name__)
+        return jsonify({'error': 'Your details are saved, but your plans could not be finished. Try again; any plan already created will be kept.'}), 502
+    finally:
+        if claimed:
+            mobile_setup.finish(session['id'], success)
+    return jsonify(mobile_setup.state(session['id'])), 200
 
 
 @app.route("/api/login", methods=["POST"])

@@ -6,10 +6,12 @@ import {
   waitFor,
 } from "@testing-library/react-native";
 import { ExerciseSets } from "../src/ExerciseSets";
+import { FoodRows } from "../src/FoodRows";
 import { AddFoodScreen } from "../src/screens/FoodEntryScreens";
 import { ShoppingScreen } from "../src/screens/MoreScreens";
 import { api } from "../src/api";
 import type { Exercise, ExerciseCompletion, Shopping } from "../src/types";
+import type { FoodEntry } from "../src/types";
 import type { ScreenProps } from "../src/navigation";
 
 jest.mock("../src/api", () => ({
@@ -58,6 +60,67 @@ function mockUseResource(path: string) {
   return { data, setData, loading: false, error: "", refresh: jest.fn() };
 }
 beforeEach(() => jest.clearAllMocks());
+
+test("food table keeps ingredient rows separate, starts proposals unticked and self-added food ticked", () => {
+  const rows: FoodEntry[] = [
+    {
+      id: 0,
+      reference: "plan:1:breakfast:0",
+      kind: "planned_ingredient",
+      name: "Banana",
+      quantity: "100 g",
+      occasion: "breakfast",
+      slot_id: "breakfast",
+      eaten: false,
+      totals: {
+        energy_kcal: 90,
+        protein_g: 1,
+        carbohydrates_g: 23,
+        fat_g: 0.3,
+      },
+    },
+    {
+      id: 12,
+      reference: "entry:12",
+      kind: "searched_food",
+      name: "Yoghurt",
+      quantity: "150 g",
+      occasion: "breakfast",
+      slot_id: null,
+      eaten: true,
+      totals: {
+        energy_kcal: 110,
+        protein_g: 15,
+        carbohydrates_g: 6,
+        fat_g: 0.6,
+      },
+    },
+  ];
+  const toggle = jest.fn();
+  render(
+    <FoodRows
+      rows={rows}
+      busy={false}
+      loading={false}
+      canLog
+      onAdd={() => {}}
+      onEdit={() => {}}
+      onToggle={toggle}
+    />,
+  );
+  expect(
+    screen.getByRole("checkbox", { name: "Banana, eaten" }).props
+      .accessibilityState.checked,
+  ).toBe(false);
+  expect(
+    screen.getByRole("checkbox", { name: "Yoghurt, eaten" }).props
+      .accessibilityState.checked,
+  ).toBe(true);
+  expect(screen.getByText("110 kcal eaten")).toBeTruthy();
+  expect(screen.queryByText("Log as eaten")).toBeNull();
+  fireEvent.press(screen.getByRole("checkbox", { name: "Banana, eaten" }));
+  expect(toggle).toHaveBeenCalledWith(rows[0]);
+});
 
 test("individual sets preserve different loads/reps and only complete the checked row", async () => {
   const save = jest.fn(async () => undefined);

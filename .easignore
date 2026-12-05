@@ -13,6 +13,7 @@
 /.venv/
 /PROJECT_NOTES.md
 /requirements.txt
+/gunicorn.conf.py
 /render.yaml
 /vercel.json
 /.vercelignore

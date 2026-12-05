@@ -52,7 +52,7 @@ export function NutritionCard({
     radius = centre - stroke,
     circumference = 2 * Math.PI * radius;
   return (
-    <Card>
+    <Card style={compact ? { padding: 12, gap: 8 } : undefined}>
       {(!compact || onScan) && (
         <Row>
           <View style={{ flex: 1 }}>
@@ -75,7 +75,7 @@ export function NutritionCard({
                 opacity: pressed ? 0.65 : 1,
               })}
             >
-              <Icon name="scan-outline" color={c.bg} size={26} />
+              <Icon name="barcode-outline" color={c.bg} size={26} />
             </Pressable>
           )}
         </Row>
@@ -120,7 +120,7 @@ export function NutritionCard({
             of calorie target
           </Txt>
         </View>
-        <View style={{ flex: 1, gap: 10 }}>
+        <View style={{ flex: 1, gap: compact ? 5 : 10 }}>
           <View>
             <Txt bold size={compact ? 17 : 18}>
               {fmt(diary.totals.energy_kcal)}{" "}

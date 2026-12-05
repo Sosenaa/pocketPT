@@ -265,6 +265,11 @@ def create_tables():
           completed INTEGER NOT NULL DEFAULT 0,
           PRIMARY KEY(user_id, entry_date), FOREIGN KEY(user_id) REFERENCES users(id)
      )''')
+     cursor.execute('''CREATE TABLE IF NOT EXISTS mobile_setup(
+          user_id INTEGER PRIMARY KEY, status TEXT NOT NULL,
+          needs_meals INTEGER NOT NULL DEFAULT 0, lease_until REAL NOT NULL DEFAULT 0,
+          FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+     )''')
      cursor.execute('''CREATE TABLE IF NOT EXISTS tracking_preferences(
           user_id INTEGER PRIMARY KEY, preferences_json TEXT NOT NULL,
           FOREIGN KEY(user_id) REFERENCES users(id)

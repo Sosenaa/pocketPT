@@ -64,7 +64,10 @@ def get_progress(user_id, end=None, days=30):
                      "completed_workouts": 0, "completed_exercises": 0, "volume_kg": 0, "unmeasured_exercises": 0} for i in range(days)}
             for row in con.execute("SELECT entry_date, snapshot_json FROM food_diary_entries WHERE user_id = ? AND entry_date BETWEEN ? AND ?", (user_id, start, end)):
                 day = daily[row["entry_date"]]
-                totals = json.loads(row["snapshot_json"])["totals"]
+                snapshot = json.loads(row["snapshot_json"])
+                if not snapshot.get('eaten', True) or snapshot.get('removed'):
+                    continue
+                totals = snapshot["totals"]
                 day["food_entries"] += 1
                 day["calories"] = (day["calories"] or 0) + totals["energy_kcal"]
                 day["protein_g"] = (day["protein_g"] or 0) + totals["protein_g"]

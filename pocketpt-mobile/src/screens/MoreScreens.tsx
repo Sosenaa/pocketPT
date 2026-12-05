@@ -353,6 +353,26 @@ export function AboutScreen({ navigation }: ScreenProps<"About">) {
         </Txt>
       </Card>
       <Card>
+        <Heading title="Scanning food" />
+        <Txt muted>
+          Tap the barcode icon to open the camera. Allow camera access on first
+          use, then hold the barcode in view.
+        </Txt>
+        <Txt muted>
+          After 10 seconds without a scan, choose Scan again or Enter barcode.
+          If the camera is unavailable, barcode entry is available immediately.
+        </Txt>
+        <Txt muted>
+          Check the product, portion and meal occasion before adding it. Food
+          you add is ticked automatically. Generated ingredients stay unticked
+          until you eat them.
+        </Txt>
+        <Txt muted>
+          If a product is missing, you can save the values on your pack for next
+          time. Camera pictures are not uploaded.
+        </Txt>
+      </Card>
+      <Card>
         <Heading title="Food data" />
         <Txt muted>
           UK CoFID reference foods: public sector information under the Open

@@ -32,17 +32,6 @@ import {
   today,
 } from "../ui";
 
-function Credit({ source }: { source: string }) {
-  return (
-    <Txt muted size={11}>
-      {source === "cofid"
-        ? "UK CoFID reference data. Contains public sector information licensed under the Open Government Licence v3.0. Adapted for food search and portion tracking."
-        : source === "user_label"
-          ? "Your private label. Check the nutrition and portion against your pack."
-          : "Data: Open Food Facts contributors · Open Database Licence (ODbL). Community data may be incomplete; check your pack."}
-    </Txt>
-  );
-}
 export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
   const [query, setQuery] = useState(""),
     [source, setSource] = useState<FoodSearchSource>("cofid"),
@@ -147,8 +136,7 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
           <Card>
             <Txt bold>{food.name}</Txt>
             <Txt muted size={12}>
-              {[food.brand, food.quantity].filter(Boolean).join(" · ") ||
-                "UK reference food"}
+              {[food.brand, food.quantity].filter(Boolean).join(" · ") || ""}
             </Txt>
             <Txt size={12} style={{ color: c.lime }}>
               View nutrition →
@@ -189,7 +177,6 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
           })
         }
       />
-      <Credit source={source} />
     </Screen>
   );
 }
@@ -203,29 +190,97 @@ export function validBarcode(code: string) {
   return (sum + Number(code.at(-1))) % 10 === 0;
 }
 export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
-  const [permission, requestPermission] = useCameraPermissions(),
-    focused = useIsFocused(),
-    [active, setActive] = useState(AppState.currentState === "active"),
-    [started, setStarted] = useState(false),
-    [torch, setTorch] = useState(false),
-    [code, setCode] = useState(""),
-    [error, setError] = useState("");
-  const locked = useRef(false);
+  const [permission, requestPermission] = useCameraPermissions();
+  const focused = useIsFocused();
+  const [active, setActive] = useState(AppState.currentState === "active");
+  const [mode, setMode] = useState<"camera" | "fallback" | "manual">("camera");
+  const [ready, setReady] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [torch, setTorch] = useState(false);
+  const [code, setCode] = useState("");
+  const [error, setError] = useState("");
+  const requested = useRef(false),
+    locked = useRef(false),
+    mounted = useRef(true);
+  const available = useRef(focused && active);
+  available.current = focused && active;
+  const live = useRef(false);
+  live.current =
+    mode === "camera" &&
+    !!permission?.granted &&
+    focused &&
+    active &&
+    !locked.current;
+
   useEffect(() => {
+    mounted.current = true;
     const sub = AppState.addEventListener("change", (state) =>
       setActive(state === "active"),
     );
-    return () => sub.remove();
+    return () => {
+      mounted.current = false;
+      live.current = false;
+      sub.remove();
+    };
   }, []);
-  function select(raw: string) {
+  async function startCamera() {
+    setReady(false);
+    setTorch(false);
+    setError("");
+    try {
+      const result = permission?.granted
+        ? permission
+        : await requestPermission();
+      if (!mounted.current || !available.current) return;
+      if (result.granted) {
+        setMode("camera");
+        setAttempt((v) => v + 1);
+      } else {
+        setMode("manual");
+        setError(
+          "Camera access was declined. You can enter the barcode instead.",
+        );
+      }
+    } catch {
+      if (mounted.current && available.current) {
+        setMode("manual");
+        setError("The camera could not open. Enter the barcode instead.");
+      }
+    }
+  }
+  useEffect(() => {
+    if (!permission || !focused || !active || requested.current) return;
+    requested.current = true;
+    void startCamera();
+  }, [permission, focused, active]);
+  useEffect(() => {
+    if (!focused || !active) {
+      setReady(false);
+      setTorch(false);
+    }
+  }, [focused, active]);
+  useEffect(() => {
+    if (!ready || !live.current) return;
+    const timer = setTimeout(() => {
+      live.current = false;
+      setReady(false);
+      setTorch(false);
+      setMode("fallback");
+    }, 10000);
+    return () => clearTimeout(timer);
+  }, [ready, mode, focused, active, attempt]);
+  function select(raw: string, camera = false) {
+    if (!available.current || (camera && !live.current) || locked.current)
+      return;
     const value = raw.trim();
     if (!validBarcode(value)) {
       setError("Check the barcode digits and try again.");
       return;
     }
-    if (locked.current) return;
     locked.current = true;
-    setStarted(false);
+    live.current = false;
+    setReady(false);
+    setMode("fallback");
     navigation.replace("FoodDetail", {
       date: route.params.date,
       barcode: value,
@@ -233,97 +288,103 @@ export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
     });
   }
   return (
-    <Screen title="Scan your food" onBack={navigation.goBack}>
-      <Txt muted>
-        Centre the barcode in the frame. Check the product and nutrition before
-        adding it.
-      </Txt>
-      {started && permission?.granted && focused && active ? (
-        <View
-          style={{
-            height: 310,
-            borderRadius: 20,
-            overflow: "hidden",
-            borderWidth: 1,
-            borderColor: c.lime,
-          }}
-        >
-          <CameraView
-            style={{ flex: 1 }}
-            facing="back"
-            enableTorch={torch}
-            barcodeScannerSettings={{
-              barcodeTypes: ["ean13", "ean8", "upc_a", "upc_e", "itf14"],
-            }}
-            onBarcodeScanned={({ data }) => {
-              if (validBarcode(data)) select(data);
-            }}
-            onMountError={() => {
-              setStarted(false);
-              setError("Camera unavailable. You can type the barcode below.");
-            }}
-          />
-        </View>
-      ) : (
-        <Card>
-          <Txt bold size={21}>
-            Find the label in seconds
-          </Txt>
-          <Txt muted>
-            Camera access is used to read the barcode. Pictures aren’t uploaded.
-          </Txt>
-          <Button
-            title={permission?.granted ? "Open camera" : "Allow camera"}
-            icon="camera-outline"
-            onPress={() => {
-              void (async () => {
-                try {
-                  const result = permission?.granted
-                    ? permission
-                    : await requestPermission();
-                  if (result.granted) setStarted(true);
-                  else
-                    setError(
-                      "Camera access was declined. Enable it in settings or type the barcode.",
-                    );
-                } catch {
-                  setError(
-                    "Could not open the camera. Type the barcode below.",
-                  );
-                }
-              })();
-            }}
-          />
-          {permission && !permission.granted && !permission.canAskAgain && (
+    <Screen
+      title={mode === "camera" ? undefined : "Scan your food"}
+      onBack={navigation.goBack}
+    >
+      {mode === "camera" ? (
+        <>
+          {live.current ? (
+            <View
+              style={{
+                height: 420,
+                borderRadius: 18,
+                overflow: "hidden",
+                borderWidth: 1,
+                borderColor: c.lime,
+              }}
+            >
+              <CameraView
+                key={attempt}
+                testID="barcode-camera"
+                style={{ flex: 1 }}
+                facing="back"
+                enableTorch={torch}
+                barcodeScannerSettings={{
+                  barcodeTypes: ["ean13", "ean8", "upc_a", "upc_e", "itf14"],
+                }}
+                onCameraReady={() => {
+                  if (live.current) setReady(true);
+                }}
+                onBarcodeScanned={({ data }) => {
+                  if (validBarcode(data)) select(data, true);
+                }}
+                onMountError={() => {
+                  live.current = false;
+                  setReady(false);
+                  setMode("manual");
+                  setError("Camera unavailable. Enter the barcode instead.");
+                }}
+              />
+            </View>
+          ) : (
+            <Loader loading error="" retry={() => {}} />
+          )}
+          <Txt muted>Hold the barcode inside the camera view.</Txt>
+          {live.current && (
             <Button
-              title="Open app settings"
+              title={torch ? "Torch off" : "Torch on"}
               secondary
-              onPress={() => void Linking.openSettings()}
+              icon="flashlight-outline"
+              onPress={() => setTorch((v) => !v)}
             />
           )}
-        </Card>
+        </>
+      ) : (
+        <>
+          <Txt muted>
+            {mode === "fallback"
+              ? "No barcode found yet. Try scanning again or enter the digits on the pack."
+              : "Enter the digits printed below the barcode on your pack."}
+          </Txt>
+          <Notice error text={error} />
+          <Button
+            title="Scan again"
+            icon="camera-outline"
+            onPress={() => void startCamera()}
+          />
+          {mode === "fallback" && (
+            <Button
+              title="Enter barcode"
+              secondary
+              onPress={() => setMode("manual")}
+            />
+          )}
+          {mode === "manual" && (
+            <>
+              {permission && !permission.granted && !permission.canAskAgain && (
+                <Button
+                  title="Open app settings"
+                  secondary
+                  onPress={() => void Linking.openSettings()}
+                />
+              )}
+              <Input
+                label="Barcode digits"
+                keyboardType="number-pad"
+                value={code}
+                maxLength={14}
+                onChangeText={setCode}
+              />
+              <Button
+                title="Find product"
+                disabled={!code.trim()}
+                onPress={() => select(code)}
+              />
+            </>
+          )}
+        </>
       )}
-      {started && (
-        <Button
-          title={torch ? "Torch off" : "Torch on"}
-          secondary
-          icon="flashlight-outline"
-          onPress={() => setTorch((value) => !value)}
-        />
-      )}
-      <Notice error text={error} />
-      <Input
-        label="Or enter the barcode digits"
-        keyboardType="number-pad"
-        value={code}
-        maxLength={14}
-        onChangeText={setCode}
-      />
-      <Button
-        title="Find product"
-        disabled={!code.trim()}
-        onPress={() => select(code)}
-      />
     </Screen>
   );
 }
@@ -655,7 +716,6 @@ export function FoodDetailScreen({
                 onPress={() => void Linking.openURL(food.source_url)}
               />
             )}
-            <Credit source={food.source} />
           </>
         )
       )}

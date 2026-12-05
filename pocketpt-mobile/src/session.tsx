@@ -40,11 +40,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setError("");
     try {
       if (await restoreToken()) {
-        const result = await api<{ user: Member; has_profile: boolean }>(
-          "mobile/me",
-        );
+        const result = await api<{
+          user: Member;
+          has_profile: boolean;
+          setup_pending?: boolean;
+        }>("mobile/me");
         setMember(result.user);
-        setNeedsSetup(!result.has_profile);
+        setNeedsSetup(!result.has_profile || !!result.setup_pending);
       }
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) await clear();
@@ -69,13 +71,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       token: string;
       user: Member;
       has_profile: boolean;
+      setup_pending?: boolean;
     }>("mobile/login", {
       method: "POST",
       anonymous: true,
       body: { username, password },
     });
     await storeToken(result.token);
-    setNeedsSetup(!result.has_profile);
+    setNeedsSetup(!result.has_profile || !!result.setup_pending);
     setMember(result.user);
     setError("");
   }

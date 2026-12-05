@@ -42,6 +42,8 @@ def _targets(con, user_id, day):
 def _read(con, user_id, day):
     entries = [{"id": row["id"], **json.loads(row["snapshot_json"])} for row in con.execute(
         "SELECT id, snapshot_json FROM food_diary_entries WHERE user_id = ? AND entry_date = ? ORDER BY id", (user_id, day))]
+    ingredient_slots = sorted({entry['slot_id'] for entry in entries if entry['kind'] == 'planned_ingredient' and entry.get('slot_id')})
+    entries = [entry for entry in entries if entry.get('eaten', True) and not entry.get('removed')]
     for entry in entries:
         if not entry.get('occasion'):
             slot = entry.get('slot_id') or ''
@@ -51,7 +53,7 @@ def _read(con, user_id, day):
         number(value, key)
     targets = _targets(con, user_id, day)
     status = con.execute('SELECT completed FROM food_day_status WHERE user_id=? AND entry_date=?', (user_id, day)).fetchone()
-    return {"date": day, "entries": entries, "totals": totals, "targets": targets, 'logging_complete': bool(status and status['completed']),
+    return {"date": day, "entries": entries, "ingredient_slots": ingredient_slots, "totals": totals, "targets": targets, 'logging_complete': bool(status and status['completed']),
             "remaining": {key: targets[key] - totals[key] for key in NUTRIENTS} if targets else None}
 
 
@@ -103,6 +105,9 @@ def log_planned_meal(user_id, payload):
             if meal is None:
                 raise TrackingNotFound("This meal was not found in your plan.")
             category = meal.get('meal_type', slot_id)
+            if any((value := json.loads(row['snapshot_json'])).get('slot_id') == slot_id and value['kind'] == 'planned_ingredient'
+                   for row in con.execute('SELECT snapshot_json FROM food_diary_entries WHERE user_id=? AND entry_date=?', (user_id, day))):
+                return _read(con, user_id, day)
             occasion = meal_occasion(payload.get('occasion', 'snacks' if category == 'snack' else category))
             snapshot = {"kind": "planned_meal", "name": meal["meal_name"], "quantity": "1 planned serving", 'occasion': occasion,
                         "source_plan_id": plan_id, "source_day_name": day_name, "slot_id": slot_id,

@@ -19,6 +19,14 @@ Native Expo SDK 54 / React Native app, connected to the existing PocketPT backen
 
 ## Run locally
 
+Preview 0.2.1 (Android version code 4): generated meals are individual ingredient rows with right-aligned occasion totals and tick-only eaten controls. Generated rows start unticked; scanned, searched and manually added food starts ticked. Unticking keeps the row while removing its nutrition from eaten totals. Each portion can be edited independently; older combined meal snapshots retain their saved totals when split. Food and Suggested meals share this layout. Technical data-source explanations are removed from search/logging; acknowledgements remain in About.
+
+The scanner opens the camera directly after normal OS permission. Its 10-second scan timer starts when the camera is ready, runs only while focused/active, and offers Scan again or Enter barcode on timeout. Camera/permission failures offer manual entry immediately; scanning stops on detection, blur or background. Product confirmation retains the selected date/occasion and requires a portion before adding. Help is available in About.
+
+New-account Finish setup now saves details/targets and prepares training plus optional meals before opening Home. Macros-only mode creates training without a diet. Server-side setup state survives login/restart; retries reuse successful plans and reject simultaneous preparation. Returning profile edits preserve existing plans. The matching backend must be deployed before a future APK update; health includes `ingredient_food_diary` and `automatic_setup`. Google sign-in is deferred.
+
+The repository-root `gunicorn.conf.py` allows 120 seconds per worker request so the existing 45-second AI deadline and starter-meal preparation can finish. It is excluded from frontend and native uploads.
+
 From this directory:
 
 ```powershell

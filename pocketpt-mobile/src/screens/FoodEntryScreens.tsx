@@ -16,6 +16,7 @@ import {
   dayLabel,
   num,
   today,
+  confirm,
 } from "../ui";
 
 export function AddFoodScreen({ route, navigation }: ScreenProps<"AddFood">) {
@@ -80,7 +81,7 @@ export function EditFoodScreen({ route, navigation }: ScreenProps<"EditFood">) {
         : null;
   return (
     <Screen
-      title="Edit logged food"
+      title="Edit food"
       subtitle={dayLabel(date)}
       onBack={navigation.goBack}
       footer={
@@ -94,17 +95,55 @@ export function EditFoodScreen({ route, navigation }: ScreenProps<"EditFood">) {
                 if (!occasion) throw new Error("Choose a meal occasion.");
                 if (!multiplier.trim() || !Number.isFinite(scale) || scale <= 0)
                   throw new Error("Enter a positive portion multiplier.");
-                await api<FoodDiary>(`foodDiary/entries/${entry.id}`, {
-                  method: "PUT",
-                  body: {
-                    occasion,
-                    portion_multiplier: scale,
-                    request_id: request.current,
-                    expected_revision: entry.revision || 0,
+                await api<FoodDiary>(
+                  entry.reference
+                    ? "foodDiary/ingredients"
+                    : `foodDiary/entries/${entry.id}`,
+                  {
+                    method: "PUT",
+                    body: {
+                      ...(entry.reference
+                        ? { date, reference: entry.reference }
+                        : {}),
+                      occasion,
+                      portion_multiplier: scale,
+                      request_id: request.current,
+                      expected_revision: entry.revision || 0,
+                    },
                   },
-                });
+                );
                 navigation.goBack();
               })
+            }
+          />
+          <Button
+            title="Remove food"
+            secondary
+            disabled={action.busy}
+            onPress={() =>
+              confirm(
+                "Remove food?",
+                `Remove ${entry.name} from this day?`,
+                () =>
+                  void action.run(async () => {
+                    if (entry.reference)
+                      await api("foodDiary/ingredients", {
+                        method: "PUT",
+                        body: {
+                          date,
+                          reference: entry.reference,
+                          expected_revision: entry.revision || 0,
+                          remove: true,
+                          request_id: randomUUID(),
+                        },
+                      });
+                    else
+                      await api(`foodDiary/entries/${entry.id}`, {
+                        method: "DELETE",
+                      });
+                    navigation.goBack();
+                  }),
+              )
             }
           />
         </>
@@ -116,7 +155,7 @@ export function EditFoodScreen({ route, navigation }: ScreenProps<"EditFood">) {
         </Txt>
         <Txt muted>{entry.quantity || "Logged portion"}</Txt>
         <Input
-          label="Multiply this logged portion by"
+          label="Multiply this portion by"
           keyboardType="decimal-pad"
           value={multiplier}
           maxLength={8}

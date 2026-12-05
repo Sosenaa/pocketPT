@@ -30,7 +30,9 @@ def login_mobile(payload):
             con.execute("DELETE FROM mobile_sessions WHERE expires_at<=?", (now,))
             con.execute("INSERT INTO mobile_sessions(token_hash,user_id,expires_at) VALUES(?,?,?)", (token_hash, user["id"], now + LIFETIME_SECONDS))
         has_profile = con.execute("SELECT 1 FROM user_details WHERE user_id=? LIMIT 1", (user["id"],)).fetchone() is not None
+        from mobile_setup import pending
         return {"token": token, "expires_at": now + LIFETIME_SECONDS, "has_profile": has_profile,
+                'setup_pending': pending(con, user['id']),
                 "user": {"id": user["id"], "username": user["username"], "name": user["name"]}}
     finally:
         con.close()
