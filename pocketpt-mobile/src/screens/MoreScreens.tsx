@@ -287,7 +287,7 @@ export function MoreScreen() {
       <Card>
         <Heading title="Your training programme" />
         <Txt muted>
-          Create a new week from your saved goal and equipment. This replaces
+          Create a four-week block from your training goal and starting point. This replaces
           your active programme; earlier logs remain saved.
         </Txt>
         <Notice error text={action.error} />
@@ -304,6 +304,7 @@ export function MoreScreen() {
                   await api("generateTrainingPlan", {
                     method: "POST",
                     body: {},
+                    timeout: 140000,
                   });
                   nav.navigate("Main", { screen: "Train" });
                 }),

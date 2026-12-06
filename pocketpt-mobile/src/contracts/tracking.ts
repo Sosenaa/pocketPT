@@ -55,6 +55,8 @@ export type LatestExerciseLog = {
   created_at: string;
 };
 export type TrainingTotals = {
+  logged_seconds?: number;
+  logged_distance_m?: number;
   completed_exercises: number;
   completed_sets: number;
   logged_volume_kg: number;
@@ -73,6 +75,8 @@ export type TrainingDiary = {
 
 export type MealOccasion = "breakfast" | "lunch" | "dinner" | "snacks";
 export type LoggedSet = {
+  distance_m?: number | null;
+  rpe?: number | null;
   id?: string;
   weight: number | null;
   reps: number | null;

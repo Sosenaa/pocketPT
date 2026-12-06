@@ -16,6 +16,7 @@ import {
   Card,
   DateSelector,
   Heading,
+  Icon,
   Input,
   Loader,
   Notice,
@@ -45,6 +46,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
     action = useAction();
   const [expanded, setExpanded] = useState<Set<number>>(new Set()),
     [errorFor, setErrorFor] = useState<number | null>(null);
+  const [showProgramme, setShowProgramme] = useState(false);
   useEffect(() => {
     if (route.params?.date) setDate(route.params.date);
   }, [route.params?.date]);
@@ -86,6 +88,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
   return (
     <Screen refreshing={plan.loading || diary.loading} onRefresh={refresh}>
       <DateSelector value={date} onChange={setDate} disabled={action.busy} />
+      <Button title="Review my programme" secondary icon="chatbubble-ellipses-outline" onPress={() => nav.navigate('Coach')} />
       <Loader
         loading={plan.loading && !plan.data}
         error={plan.error || diary.error}
@@ -120,13 +123,16 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
                     </Txt>
                     <Txt bold size={25}>
                       {workout.focus}
+                      {workout.optional ? ' · Optional' : ''}
                     </Txt>
                     <Txt muted size={13}>
                       {workout.exercise_duration} · {workout.exercises.length}{" "}
                       exercises
                     </Txt>
                   </View>
-                  <MuscleMap exercises={workout.exercises} />
+                  {workout.exercises.some(e => e.prescription && e.prescription.kind !== 'resistance') && !workout.exercises.some(e => e.prescription?.kind === 'resistance')
+                    ? <Icon name={workout.exercises.some(e => e.prescription?.kind === 'cycling') ? 'bicycle-outline' : workout.exercises.some(e => e.prescription?.kind === 'swimming') ? 'water-outline' : 'walk-outline'} size={60} color={c.lime} />
+                    : <MuscleMap exercises={workout.exercises} />}
                 </Row>
                 <Row>
                   <View style={{ flex: 1 }}>
@@ -136,7 +142,9 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
                     </Txt>
                   </View>
                   <Txt muted size={12}>
-                    {fmt(diary.data?.workout_totals.logged_volume_kg)} kg volume
+                    {workout.exercises.some(e => e.prescription && e.prescription.kind !== 'resistance')
+                      ? `${fmt((diary.data?.workout_totals.logged_seconds || 0) / 60)} min · ${fmt((diary.data?.workout_totals.logged_distance_m || 0) / 1000, 2)} km`
+                      : `${fmt(diary.data?.workout_totals.logged_volume_kg)} kg volume`}
                   </Txt>
                 </Row>
                 <Bar
@@ -152,6 +160,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
                 )}
               </Card>
               <Heading title="Your exercises" />
+              {!!plan.data.coaching && plan.data.coaching.week > 1 && <Notice text="These targets are provisional. Review your completed training and recovery with your coach before increasing the work." />}
               {workout.exercises.map((exercise) => (
                 <ExerciseSets
                   key={`${date}-${exercise.exercise_id}`}
@@ -241,11 +250,20 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
               </Txt>
             </Card>
           )}
+          {plan.data.coaching && <Card>
+            <Txt bold>{plan.data.coaching.review_due ? 'Time to review your next block' : `Week ${plan.data.coaching.week} of 4`}</Txt>
+            <Button title={showProgramme ? 'Hide programme details' : 'About this block'} secondary onPress={() => setShowProgramme(!showProgramme)} />
+            {showProgramme && <>
+              <Txt muted>{plan.data.coaching.assessment}</Txt>
+              <Txt>{plan.data.coaching.roadmap.find(w => w.week === plan.data?.coaching?.week)?.intent || 'Review your actual results and recovery with your coach before starting another block.'}</Txt>
+            </>}
+          </Card>}
           <Heading title="Your week" />
-          {plan.data.workouts.map((item) => (
+          {[...plan.data.workouts].sort((a, b) => (a.date || '').localeCompare(b.date || '')).map((item) => (
             <Card key={item.id}>
               <Txt bold>
                 {item.day_name} · {item.focus}
+                {item.optional ? ' · Optional' : ''}
               </Txt>
               <Txt muted size={13}>
                 {item.exercises.length} exercises · {item.exercise_duration}

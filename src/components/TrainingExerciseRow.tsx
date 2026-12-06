@@ -1,16 +1,23 @@
 import { useEffect, useRef, useState } from "react";
-import type { ExercisePerformance, LatestExerciseLog } from "../types/tracking";
+import type { ExerciseCompletion, ExercisePerformance, LatestExerciseLog } from "../types/tracking";
+import CoachedExerciseRow from './CoachedExerciseRow';
 import UiIcon from "./UiIcon";
 
 export type TrainingExercise = { exercise_id: number; name: string; sets: string; reps: string; target_weight_kg?: number | null;
+  prescription?: { kind: string; instructions: string; optional?: boolean; targets: { reps_min: number | null; reps_max: number | null; load_kg: number | null; seconds: number | null; distance_m: number | null; rest_seconds: number; effort: string }[] };
   adjustment?: { id: number; reason: string; before: { sets: string; reps: string; weight_kg: number | null } } };
 export type ExerciseLog = LatestExerciseLog;
 type Props = {
+  saved?: ExerciseCompletion;
   exercise: TrainingExercise; index: number; latestLog?: ExerciseLog; completed: boolean; disabled: boolean;
   onSave: (performance: ExercisePerformance) => Promise<boolean>; onToggle: () => void;
 };
 
-export default function TrainingExerciseRow({ exercise, index, latestLog, completed, disabled, onSave, onToggle }: Props) {
+export default function TrainingExerciseRow(props: Props) {
+  if (props.exercise.prescription) return <CoachedExerciseRow {...props} />;
+  return <LegacyExerciseRow {...props} />;
+}
+function LegacyExerciseRow({ exercise, index, latestLog, completed, disabled, onSave, onToggle }: Props) {
   const [open, setOpen] = useState(false);
   const [weight, setWeight] = useState("");
   const [reps, setReps] = useState("");

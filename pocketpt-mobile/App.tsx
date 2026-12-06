@@ -16,6 +16,7 @@ import type { RootStack, Tabs } from "./src/navigation";
 import { Icon, Loader, Screen, Txt, c, font, type IconName } from "./src/ui";
 import { LoginScreen, RegisterScreen } from "./src/screens/AuthScreens";
 import SetupScreen from "./src/screens/SetupScreen";
+import CoachScreen from "./src/screens/CoachScreen";
 import { WeightScreen } from "./src/screens/WeightScreen";
 import { WeighInSettings } from "./src/screens/WeighInSettings";
 import { AddFoodScreen, EditFoodScreen } from "./src/screens/FoodEntryScreens";
@@ -166,6 +167,7 @@ export function Navigator() {
               <Stack.Screen name="LogExercise" component={LogExerciseScreen} />
               <Stack.Screen name="Checkin" component={CheckinScreen} />
               <Stack.Screen name="Adjustments" component={AdjustmentsScreen} />
+              <Stack.Screen name="Coach" component={CoachScreen} />
               <Stack.Screen name="About" component={AboutScreen} />
               <Stack.Screen
                 name="LogWeight"

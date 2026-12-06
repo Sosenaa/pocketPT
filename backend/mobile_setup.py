@@ -57,7 +57,7 @@ def claim(user_id):
                 raise ValueError('Save your personal details first.')
             if not con.execute('SELECT 1 FROM nutrition_preferences WHERE user_id=?', (user_id,)).fetchone():
                 raise ValueError('Save your nutrition preferences first.')
-            con.execute("UPDATE mobile_setup SET status='running',lease_until=? WHERE user_id=?", (time.time() + 120, user_id))
+            con.execute("UPDATE mobile_setup SET status='running',lease_until=? WHERE user_id=?", (time.time() + 180, user_id))
             return True
     finally:
         con.close()

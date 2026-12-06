@@ -69,9 +69,11 @@ def build_context(user_id, end, clarification="", clarification_for=None):
                 if previous_question["decision"] != "needs_information":
                     raise ValueError("Choose a proposal that asked for more information.")
                 questions = previous_question["questions"]
-            plan = con.execute("SELECT id,plan_name FROM training_plans WHERE user_id=? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
+            plan = con.execute("SELECT id,plan_name,coaching_json FROM training_plans WHERE user_id=? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
             if plan is None:
                 raise AdjustmentConflict("Create a training plan before requesting an adjustment.")
+            if plan['coaching_json']:
+                raise AdjustmentConflict('Use Review my programme in the Training tab for goal-aware coaching across all sports.')
             profile = con.execute("SELECT age,weight,height,gender,goal,trainingEnvironment,activity FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
             if profile is None:
                 raise AdjustmentConflict("Save your body details and training preferences first.")
@@ -297,6 +299,11 @@ def effective_exercise(con, user_id, day, exercise):
 def project_plan(user_id, plan, day=None):
     selected = validate_date(day) if day is not None else progress_storage.current_day()
     monday = selected - timedelta(days=selected.weekday())
+    if plan.get('coaching'):
+        start = validate_date(plan['coaching']['effective_from']) + timedelta(days=(plan['coaching']['week']-1)*7)
+        for workout in plan['workouts']:
+            workout['date'] = (start+timedelta(days=(WEEKDAYS.index(workout['day_name'])-start.weekday()) % 7)).isoformat()
+        return plan
     con = database.get_db_connection()
     try:
         for workout in plan["workouts"]:

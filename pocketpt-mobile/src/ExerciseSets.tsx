@@ -4,12 +4,15 @@ import { randomUUID } from "expo-crypto";
 import type { Exercise, ExerciseCompletion, LoggedSet } from "./types";
 import { Button, Card, Icon, Notice, Row, Txt, c, font, num } from "./ui";
 import { Thumbnail, photos } from "./visuals";
+import { targetLabel } from "./CoachingProfileForm";
 
 type DraftSet = {
   id: string;
   weight: string;
   reps: string;
   seconds: string;
+  distance_m: string;
+  rpe: string;
   completed: boolean;
 };
 const text = (value: number | null | undefined) =>
@@ -25,6 +28,8 @@ export function initialSets(
       weight: text(item.weight),
       reps: text(item.reps),
       seconds: text(item.seconds),
+      distance_m: text(item.distance_m),
+      rpe: text(item.rpe),
     }));
   const count = Math.max(
     Number(exercise.sets) || 1,
@@ -35,6 +40,8 @@ export function initialSets(
     weight: text(saved?.sets_completed ? saved.weight : previous?.[i]?.weight),
     reps: text(saved?.sets_completed ? saved.reps : previous?.[i]?.reps),
     seconds: text(previous?.[i]?.seconds),
+    distance_m: text(previous?.[i]?.distance_m),
+    rpe: "",
     completed: !!saved?.sets_completed && i < saved.sets_completed,
   }));
 }
@@ -46,6 +53,8 @@ export function serializeSets(
     weight: row.weight.trim() ? num(row.weight) : null,
     reps: row.reps.trim() ? num(row.reps) : null,
     seconds: row.seconds.trim() ? num(row.seconds) : null,
+    distance_m: row.distance_m.trim() ? num(row.distance_m) : null,
+    rpe: row.rpe.trim() ? num(row.rpe) : null,
   }));
 }
 
@@ -93,7 +102,8 @@ export function ExerciseSets({
     saved?.reps,
     previousKey,
   ]);
-  const timed = /\b(sec(?:ond)?s?|min(?:ute)?s?)\b|\d\s*s\b/i.test(
+  const endurance = !!exercise.prescription && exercise.prescription.kind !== 'resistance' && exercise.prescription.kind !== 'timed';
+  const timed = (!!exercise.prescription && exercise.prescription.kind !== 'resistance') || /\b(sec(?:ond)?s?|min(?:ute)?s?)\b|\d\s*s\b/i.test(
       exercise.reps,
     ),
     done = saved?.sets
@@ -102,7 +112,7 @@ export function ExerciseSets({
   const planned = Number(saved?.planned_sets || exercise.sets) || 1;
   function edit(
     index: number,
-    key: "weight" | "reps" | "seconds",
+    key: "weight" | "reps" | "seconds" | "distance_m" | "rpe",
     value: string,
   ) {
     setRows((old) =>
@@ -132,10 +142,11 @@ export function ExerciseSets({
           <View style={{ flex: 1, gap: 3 }}>
             <Txt bold size={16}>
               {exercise.name}
+              {exercise.prescription?.optional ? ' · Optional' : ''}
             </Txt>
             <Txt muted size={12}>
-              Target: {exercise.reps}
-              {timed ? "" : " reps per set"}
+              {exercise.prescription ? `${exercise.prescription.targets.length} ${timed ? 'intervals' : 'sets'} · view targets below` : `Target: ${exercise.reps}`}
+              {timed || exercise.prescription ? "" : " reps per set"}
             </Txt>
           </View>
           <Txt muted size={12}>
@@ -151,6 +162,8 @@ export function ExerciseSets({
       {open && (
         <>
           {exercise.adjustment && <Notice text={exercise.adjustment.reason} />}
+          {exercise.prescription && <Txt muted size={13}>{exercise.prescription.instructions}</Txt>}
+          {exercise.prescription && <Txt muted size={11}>Targets are suggestions. Enter your actual results. RIR means reps left in reserve; RPE is effort out of 10 (optional).</Txt>}
           {saved && !saved.sets && saved.sets_completed == null && (
             <Notice text="Previously completed without set details. Recording sets will replace that earlier completion." />
           )}
@@ -172,13 +185,16 @@ export function ExerciseSets({
             <Txt muted size={12} style={{ flex: 1, textAlign: "center" }}>
               {timed ? "Seconds" : "Reps"}
             </Txt>
+            {endurance && <><Txt muted size={12} style={{ flex: 1, textAlign: 'center' }}>Metres</Txt><Txt muted size={12} style={{ flex: 1, textAlign: 'center' }}>RPE / 10</Txt></>}
+            {exercise.prescription && !timed && <Txt muted size={12} style={{ flex: 1, textAlign: 'center' }}>RPE / 10</Txt>}
             <Txt muted size={12} style={{ width: 48, textAlign: "center" }}>
               Done
             </Txt>
           </View>
           {rows.map((row, index) => (
+            <View key={row.id}>
+            {exercise.prescription?.targets[index] && <Txt muted size={11} style={{ paddingVertical: 8 }}>Target {index + 1}: {targetLabel(exercise.prescription.targets[index])}</Txt>}
             <View
-              key={row.id}
               style={{
                 flexDirection: "row",
                 alignItems: "center",
@@ -190,21 +206,21 @@ export function ExerciseSets({
               <Txt size={15} style={{ width: 36 }}>
                 {index + 1}
               </Txt>
-              {(!timed ? ["weight", "reps"] : ["seconds"]).map((field) => (
+              {(!timed ? exercise.prescription ? ["weight", "reps", "rpe"] : ["weight", "reps"] : endurance ? ["seconds", "distance_m", "rpe"] : ["seconds"]).map((field) => (
                 <TextInput
                   key={field}
-                  accessibilityLabel={`${exercise.name}, set ${index + 1}, ${field === "weight" ? "weight in kilograms" : field}`}
+                  accessibilityLabel={`${exercise.name}, set ${index + 1}, ${field === "weight" ? "weight in kilograms" : field === 'distance_m' ? 'distance in metres' : field === 'rpe' ? 'effort out of ten' : field}`}
                   editable={!disabled}
-                  value={row[field as "weight" | "reps" | "seconds"]}
+                  value={row[field as "weight" | "reps" | "seconds" | "distance_m" | "rpe"]}
                   onChangeText={(value) =>
-                    edit(index, field as "weight" | "reps" | "seconds", value)
+                    edit(index, field as "weight" | "reps" | "seconds" | "distance_m" | "rpe", value)
                   }
                   keyboardType={
-                    field === "weight" ? "decimal-pad" : "number-pad"
+                    field === "weight" || field === "distance_m" || field === "rpe" ? "decimal-pad" : "number-pad"
                   }
                   selectTextOnFocus
-                  maxLength={field === "weight" ? 8 : 5}
-                  placeholder={field === "weight" ? "kg" : field}
+                  maxLength={field === "weight" || field === 'distance_m' ? 8 : 5}
+                  placeholder={field === "weight" ? "kg" : field === 'distance_m' ? 'm' : field === 'rpe' ? '1–10' : field === 'seconds' ? 's' : field}
                   placeholderTextColor={c.muted}
                   underlineColorAndroid="transparent"
                   style={{
@@ -249,6 +265,7 @@ export function ExerciseSets({
                 />
               </Pressable>
             </View>
+            </View>
           ))}
           <Notice error text={error} />
           {(!!error || (dirty && baseRevision !== revision)) && (
@@ -283,6 +300,8 @@ export function ExerciseSets({
                     weight: "",
                     reps: "",
                     seconds: "",
+                    distance_m: "",
+                    rpe: "",
                     completed: false,
                   },
                 ]);

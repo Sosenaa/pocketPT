@@ -124,6 +124,7 @@ export default function TrainingPlan() {
       </div>
     </header>
     <div className="pt-diet-tabs" role="group" aria-label="Training plan views">
+      <Link to="/TrainingCoach" className="pt-training-outline">Review my programme</Link>
       {(["day", "week", "plan"] as const).map(value => <button type="button" key={value} disabled={busy} aria-pressed={view === value} className={view === value ? "is-active" : ""} onClick={() => setView(value)}>{value === "day" ? isToday ? "Today" : selectedDay : value === "week" ? "Week" : "Plan"}</button>)}
     </div>
     {error && <p className="pt-training-message is-error" role="alert">{error}</p>}
@@ -140,7 +141,7 @@ export default function TrainingPlan() {
               <div className="pt-workout-facts"><span><UiIcon name="clock" size={17} />{workout?.exercise_duration || "Rest & recover"}</span><span><UiIcon name="dumbbell" size={18} />{exercises.length} exercises</span></div>
             </div>
             <div className="pt-workout-hero-actions">
-              {exercises.length > 0 && <button type="button" className="pt-primary-button" disabled={busy || complete || tracking.loading || !tracking.data} onClick={() => void markComplete()}><span aria-hidden="true">✓</span>{complete ? "Completed" : busy ? "Saving…" : "Mark as complete"}</button>}
+              {exercises.length > 0 && !exercises.some(e => e.prescription) && <button type="button" className="pt-primary-button" disabled={busy || complete || tracking.loading || !tracking.data} onClick={() => void markComplete()}><span aria-hidden="true">✓</span>{complete ? "Completed" : busy ? "Saving…" : "Mark as complete"}</button>}
               <button type="button" className="pt-training-outline" disabled={busy} onClick={() => setView("week")}><UiIcon name="calendar" size={15} />View week</button>
             </div>
           </section>
@@ -151,6 +152,7 @@ export default function TrainingPlan() {
               <div>{exercises.map((exercise, index) => {
                 const completed = Boolean(tracking.data?.completions.some(entry => entry.exercise_id === exercise.exercise_id && entry.is_complete !== false));
                 return <TrainingExerciseRow key={`${selectedDateKey}:${exercise.exercise_id}`} exercise={exercise} index={index} latestLog={tracking.data?.latest_logs[exercise.exercise_id]} completed={completed} disabled={busy || tracking.loading || !tracking.data}
+                  saved={tracking.data?.completions.find(e => e.exercise_id === exercise.exercise_id)}
                   onSave={performance => tracking.completeExercise(exercise.exercise_id, performance)} onToggle={() => void (completed ? tracking.undoExercise(exercise.exercise_id) : tracking.completeExercise(exercise.exercise_id))} />;
               })}</div>
               <p className="pt-panel-footnote">Tick Done to mark an exercise complete. Open it to record actual sets, reps and added weight for your daily volume.</p>

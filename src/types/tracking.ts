@@ -10,14 +10,17 @@ export type FoodDiary = {
   ingredient_slots?: string[];
   date: string; entries: FoodEntry[]; totals: Nutrition; targets: Nutrition | null; remaining: Nutrition | null;
 };
-export type ExercisePerformance = { weight: number; reps: number; sets_completed: number };
+export type LoggedSet = { id: string; weight: number | null; reps: number | null; seconds: number | null; distance_m?: number | null; rpe?: number | null; completed: boolean };
+export type ExercisePerformance = { weight: number; reps: number; sets_completed: number } | { sets: LoggedSet[]; expected_revision: number };
 export type ExerciseCompletion = {
+  sets?: LoggedSet[]; revision?: number;
   is_complete?: boolean;
   exercise_id: number; workout_id: number; name: string;
   weight: number | null; reps: number | null; sets_completed: number | null;
 };
 export type LatestExerciseLog = { weight: number; reps: number; sets_completed: number | null; logged_on: string; created_at: string };
 export type TrainingTotals = {
+  logged_seconds?: number; logged_distance_m?: number;
   completed_exercises: number; completed_sets: number; logged_volume_kg: number; unmeasured_exercises: number;
 };
 export type TrainingDiary = {

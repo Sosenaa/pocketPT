@@ -130,6 +130,7 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
               foodId: food.id,
               source,
               occasion: route.params.occasion,
+              replacement: route.params.replacement,
             })
           }
         >
@@ -174,6 +175,7 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
           navigation.navigate("ManualFood", {
             date: route.params.date,
             occasion: route.params.occasion,
+            replacement: route.params.replacement,
           })
         }
       />
@@ -285,6 +287,7 @@ export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
       date: route.params.date,
       barcode: value,
       occasion: route.params.occasion,
+      replacement: route.params.replacement,
     });
   }
   return (
@@ -463,9 +466,9 @@ export function FoodDetailScreen({
           <>
             <Notice error text={action.error} />
             <Button
-              title="Add to diary"
+              title={route.params.replacement ? 'Save replacement' : "Add to diary"}
               loading={action.busy}
-              disabled={date > today()}
+              disabled={date > today() && !route.params.replacement}
               onPress={() =>
                 void action.run(async () => {
                   if (!occasion)
@@ -478,7 +481,7 @@ export function FoodDetailScreen({
                     num(amount) <= 0
                   )
                     throw new Error("Enter the amount you ate.");
-                  await api("foodDiary/food", {
+                  await api(route.params.replacement ? 'foodDiary/ingredients/replace' : "foodDiary/food", {
                     method: "POST",
                     body: {
                       date,
@@ -487,6 +490,7 @@ export function FoodDetailScreen({
                       unit: servings ? "serving" : food.basis.unit,
                       selection_token: food.selection_token,
                       request_id: request.current,
+                      ...(route.params.replacement ? { replacement: route.params.replacement } : {}),
                     },
                   });
                   navigation.popTo("Main", {
@@ -505,6 +509,7 @@ export function FoodDetailScreen({
         error={resource.error}
         retry={resource.refresh}
       />
+      {route.params.replacement && <Notice text={`Replacing ${route.params.replacement.name}. ${date > today() ? 'This stays planned and unticked until the day itself.' : 'Saving replaces the original and marks this food as eaten.'}`} />}
       <Notice error text={action.error} />
       {labelForm ? (
         <>
@@ -705,7 +710,7 @@ export function FoodDetailScreen({
                 title="Enter manually"
                 secondary
                 onPress={() =>
-                  navigation.navigate("ManualFood", { date, occasion })
+                  navigation.navigate("ManualFood", { date, occasion, replacement: route.params.replacement })
                 }
               />
             )}
@@ -746,16 +751,16 @@ export function ManualFoodScreen({
         <>
           <Notice error text={action.error} />
           <Button
-            title="Add to diary"
+            title={route.params.replacement ? 'Save replacement' : "Add to diary"}
             loading={action.busy}
-            disabled={route.params.date > today()}
+            disabled={route.params.date > today() && !route.params.replacement}
             onPress={() =>
               void action.run(async () => {
                 if (!occasion)
                   throw new Error("Choose Breakfast, Lunch, Dinner or Snacks.");
                 const totals = numeric(values);
                 if (!name.trim()) throw new Error("Give your food a name.");
-                await api("foodDiary/manual", {
+                await api(route.params.replacement ? 'foodDiary/ingredients/replace' : "foodDiary/manual", {
                   method: "POST",
                   body: {
                     date: route.params.date,
@@ -764,6 +769,7 @@ export function ManualFoodScreen({
                     quantity,
                     totals,
                     request_id: request.current,
+                    ...(route.params.replacement ? { replacement: route.params.replacement } : {}),
                   },
                 });
                 navigation.popTo("Main", {
@@ -777,6 +783,7 @@ export function ManualFoodScreen({
       }
     >
       <Notice text="Enter nutrition for the amount you ate. For a reusable pack label, use Scan food instead." />
+      {route.params.replacement && <Notice text={`Replacing ${route.params.replacement.name}. ${route.params.date > today() ? 'This stays planned and unticked until the day itself.' : 'Saving replaces the original and marks this food as eaten.'}`} />}
       <OccasionPicker
         value={occasion}
         disabled={action.busy}

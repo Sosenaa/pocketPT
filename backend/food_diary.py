@@ -105,7 +105,7 @@ def log_planned_meal(user_id, payload):
             if meal is None:
                 raise TrackingNotFound("This meal was not found in your plan.")
             category = meal.get('meal_type', slot_id)
-            if any((value := json.loads(row['snapshot_json'])).get('slot_id') == slot_id and value['kind'] == 'planned_ingredient'
+            if any((value := json.loads(row['snapshot_json'])).get('slot_id') == slot_id and (value['kind'] == 'planned_ingredient' or 'ingredient_index' in value)
                    for row in con.execute('SELECT snapshot_json FROM food_diary_entries WHERE user_id=? AND entry_date=?', (user_id, day))):
                 return _read(con, user_id, day)
             occasion = meal_occasion(payload.get('occasion', 'snacks' if category == 'snack' else category))
@@ -125,7 +125,7 @@ def log_planned_meal(user_id, payload):
         con.close()
 
 
-def log_manual_food(user_id, payload):
+def manual_food_data(user_id, payload):
     day = payload.get("date")
     validate_date(day)
     name, quantity = payload.get("name"), payload.get("quantity", "")
@@ -142,6 +142,11 @@ def log_manual_food(user_id, payload):
         raise ValueError("Provide a food-entry request ID.")
     snapshot = {"kind": "manual", "name": name.strip(), "quantity": quantity.strip(), "source": "user_entered", 'occasion': meal_occasion(payload.get('occasion')),
                 "source_food_id": None, "slot_id": None, "totals": totals, "ingredients": []}
+    return day, request_id, snapshot
+
+
+def log_manual_food(user_id, payload):
+    day, request_id, snapshot = manual_food_data(user_id, payload)
     con = database.get_db_connection()
     try:
         with con:
@@ -171,7 +176,7 @@ def delete_food_entry(user_id, entry_id):
         con.close()
 
 
-def log_searched_food(user_id, payload):
+def searched_food_data(user_id, payload):
     from open_food_facts import read_selection
     day = payload.get("date")
     validate_date(day)
@@ -199,6 +204,11 @@ def log_searched_food(user_id, payload):
                 "amount": amount, "unit": unit, "slot_id": None, "totals": totals, "ingredients": [], 'occasion': meal_occasion(payload.get('occasion'))}
     if food["source"] == "cofid":
         snapshot.update(source_food_code=food["source_food_code"], source_notes=food["notes"], trace_nutrients=food["trace_nutrients"])
+    return day, request_id, snapshot
+
+
+def log_searched_food(user_id, payload):
+    day, request_id, snapshot = searched_food_data(user_id, payload)
     con = database.get_db_connection()
     try:
         with con:

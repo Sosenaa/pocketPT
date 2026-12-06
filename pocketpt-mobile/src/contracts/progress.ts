@@ -65,6 +65,8 @@ export type ProgressData = {
     average_calorie_target: number | null;
   };
   training: {
+    logged_seconds?: number;
+    logged_distance_m?: number;
     completed_workouts: number;
     completed_exercises: number;
     volume_kg: number;

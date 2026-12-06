@@ -46,3 +46,4 @@
 **/*.key
 **/*.pem
 **/credentials.json
+.training-evaluation/

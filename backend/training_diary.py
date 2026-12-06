@@ -41,6 +41,8 @@ def _totals(entries):
     volume = sum(recorded_volume(entry) for entry in entries)
     number(volume, "daily training volume")
     return {"completed_exercises": len(completed), "completed_sets": sum(len(recorded_sets(entry)) for entry in entries),
+            "logged_seconds": sum(s.get('seconds') or 0 for e in entries for s in recorded_sets(e)),
+            "logged_distance_m": sum(s.get('distance_m') or 0 for e in entries for s in recorded_sets(e)),
             "logged_volume_kg": volume,
             "unmeasured_exercises": sum(not recorded_sets(entry) for entry in completed)}
 
@@ -61,6 +63,8 @@ def _read(con, user_id, day, workout_id=None):
         owned = con.execute("SELECT 1 FROM workouts w JOIN training_plans p ON p.id = w.plan_id WHERE w.id = ? AND p.user_id = ?", (completed_id, user_id)).fetchone()
         if owned:
             for exercise in con.execute("SELECT * FROM exercises WHERE workout_id = ?", (completed_id,)).fetchall():
+                if exercise['prescription_json']:
+                    continue
                 if exercise["id"] not in recorded_ids:
                     entries.append({"exercise_id": exercise["id"], "workout_id": completed_id,
                                     **_completion_snapshot(con, user_id, day, exercise)})
@@ -77,6 +81,15 @@ def _read(con, user_id, day, workout_id=None):
     if workout_id is not None:
         for row in con.execute('SELECT exercise_id,snapshot_json FROM exercise_completions WHERE user_id=? AND workout_id=? AND entry_date<? ORDER BY entry_date', (user_id, workout_id, day)):
             previous_sets[row['exercise_id']] = recorded_sets(json.loads(row['snapshot_json']))
+        by_name = {}
+        for row in con.execute('SELECT snapshot_json FROM exercise_completions WHERE user_id=? AND entry_date<? ORDER BY entry_date,exercise_id', (user_id, day)):
+            snapshot = json.loads(row['snapshot_json'])
+            measured = recorded_sets(snapshot)
+            if measured:
+                by_name[snapshot['name'].casefold()] = measured
+        for exercise in con.execute('SELECT id,exercise_name,prescription_json FROM exercises WHERE workout_id=?', (workout_id,)):
+            if exercise['prescription_json'] and not previous_sets.get(exercise['id']) and exercise['exercise_name'].casefold() in by_name:
+                previous_sets[exercise['id']] = by_name[exercise['exercise_name'].casefold()]
     return {"date": day, "workout_id": workout_id, "completions": selected, 'previous_sets': previous_sets,
             "workout_totals": _totals(selected), "day_totals": _totals(entries),
             "completed_workout_ids": completed, "latest_logs": latest_logs}
@@ -131,6 +144,8 @@ def set_exercise_complete(user_id, exercise_id, payload):
         with con:
             con.execute("BEGIN IMMEDIATE")
             exercise = _exercise(con, user_id, exercise_id)
+            if exercise['prescription_json']:
+                raise ValueError('Record the actual sets or intervals in the Training tab before completing this exercise.')
             if performance is not None and re.search(r"\b(sec(?:ond)?s?|min(?:ute)?s?)\b|\d\s*s\b", exercise["reps"], re.I):
                 raise ValueError("Mark timed exercises complete without weight/rep volume.")
             existing = con.execute("SELECT snapshot_json FROM exercise_completions WHERE user_id = ? AND entry_date = ? AND exercise_id = ?", (user_id, day, exercise_id)).fetchone()
@@ -172,6 +187,8 @@ def complete_workout(user_id, workout_id, day):
             con.execute("BEGIN IMMEDIATE")
             _workout(con, user_id, workout_id)
             exercises = con.execute("SELECT * FROM exercises WHERE workout_id = ?", (workout_id,)).fetchall()
+            if any(e['prescription_json'] for e in exercises):
+                raise ValueError('Complete your actual sets or intervals in the Training tab.')
             if not exercises:
                 raise ValueError("There are no exercises to complete on this day.")
             if any('sets' in json.loads(row['snapshot_json']) and not json.loads(row['snapshot_json']).get('is_complete', True)
@@ -206,6 +223,13 @@ def set_exercise_sets(user_id, exercise_id, payload):
         with con:
             con.execute('BEGIN IMMEDIATE')
             exercise = _exercise(con, user_id, exercise_id)
+            prescription = json.loads(exercise['prescription_json']) if exercise['prescription_json'] else None
+            if prescription:
+                from training_coach import week_index, WEEKDAYS
+                scheduled = con.execute('SELECT p.*,w.week_index,w.day_name FROM training_plans p JOIN workouts w ON w.plan_id=p.id WHERE w.id=?', (exercise['workout_id'],)).fetchone()
+                active = con.execute('SELECT id FROM training_plans WHERE user_id=? AND (effective_from IS NULL OR effective_from<=?) ORDER BY id DESC LIMIT 1', (user_id, day)).fetchone()
+                if active is None or active['id'] != scheduled['id'] or week_index(scheduled, day) != scheduled['week_index'] or WEEKDAYS[validate_date(day).weekday()] != scheduled['day_name']:
+                    raise ValueError('This session is not scheduled for that date. Reload your Training tab.')
             old = con.execute('SELECT snapshot_json FROM exercise_completions WHERE user_id=? AND exercise_id=? AND entry_date=?', (user_id, exercise_id, day)).fetchone()
             previous = json.loads(old['snapshot_json']) if old else {}
             effective = effective_exercise(con, user_id, day, exercise)
@@ -214,6 +238,8 @@ def set_exercise_sets(user_id, exercise_id, payload):
             if len(raw) < count:
                 raise ValueError('Keep the prescribed sets. Unfinished sets can remain unchecked.')
             timed = bool(re.search(r'\b(sec(?:ond)?s?|min(?:ute)?s?)\b|\d\s*s\b', effective['reps'], re.I))
+            endurance = prescription is not None and prescription['kind'] != 'resistance'
+            timed = endurance if prescription else timed
             sets, identifiers = [], set()
             for item in raw:
                 if not isinstance(item, dict) or not isinstance(item.get('completed'), bool):
@@ -227,11 +253,20 @@ def set_exercise_sets(user_id, exercise_id, payload):
                 for field in ('weight', 'reps', 'seconds'):
                     value = item.get(field)
                     values[field] = None if value is None else number(value, field, minimum=0 if field == 'weight' else 1, integer=field != 'weight')
+                if endurance:
+                    values['distance_m'] = None if item.get('distance_m') is None else number(item['distance_m'], 'distance in metres', minimum=0.1)
+                    values['rpe'] = None if item.get('rpe') is None else number(item['rpe'], 'effort out of ten', minimum=1)
+                    if (values['distance_m'] or 0) > 250000 or (values['rpe'] or 0) > 10:
+                        raise ValueError('Check distance or effort.')
+                elif item.get('rpe') is not None:
+                    values['rpe'] = number(item['rpe'], 'effort out of ten', minimum=1)
+                    if values['rpe'] > 10:
+                        raise ValueError('Rate effort between 1 and 10.')
                 if ((values['weight'] is not None and values['weight'] > 2000)
                         or (values['reps'] is not None and values['reps'] > 1000)
                         or (values['seconds'] is not None and values['seconds'] > 86400)):
                     raise ValueError('Check the entered load, reps or duration.')
-                if completed and (values['seconds'] is None if timed else values['weight'] is None or values['reps'] is None):
+                if completed and (values['seconds'] is None and values.get('distance_m') is None if endurance else values['seconds'] is None if timed else values['weight'] is None or values['reps'] is None):
                     raise ValueError('Enter seconds for timed work, or load and reps, before completing a set.')
                 if timed:
                     values.update(weight=None, reps=None)
@@ -252,10 +287,14 @@ def set_exercise_sets(user_id, exercise_id, payload):
                         'revision': previous.get('revision', 0) + 1, 'is_complete': all(item['completed'] for item in sets),
                         'weight': done[0]['weight'] if uniform else None, 'reps': done[0]['reps'] if uniform else None,
                         'sets_completed': len(done) if uniform else None}
+            if prescription:
+                snapshot['prescription'] = previous.get('prescription', prescription)
             _save_completion(con, user_id, day, exercise, snapshot)
             con.execute('DELETE FROM completed_workouts WHERE user_id=? AND workout_id=? AND COALESCE(completed_on,date(create_at))=?', (user_id, exercise['workout_id'], day))
             remaining = []
-            for planned_exercise in con.execute('SELECT id FROM exercises WHERE workout_id=?', (exercise['workout_id'],)):
+            for planned_exercise in con.execute('SELECT id,prescription_json FROM exercises WHERE workout_id=?', (exercise['workout_id'],)):
+                if planned_exercise['prescription_json'] and json.loads(planned_exercise['prescription_json']).get('optional'):
+                    continue
                 saved = con.execute('SELECT snapshot_json FROM exercise_completions WHERE user_id=? AND exercise_id=? AND entry_date=?', (user_id, planned_exercise['id'], day)).fetchone()
                 remaining.append(saved is None or not json.loads(saved['snapshot_json']).get('is_complete', True))
             if not any(remaining):
@@ -272,6 +311,8 @@ def undo_exercise_complete(user_id, exercise_id, day):
         with con:
             con.execute("BEGIN IMMEDIATE")
             exercise = _exercise(con, user_id, exercise_id)
+            if exercise['prescription_json']:
+                raise ValueError('Edit the actual sets or intervals in the Training tab to change completion.')
             # Materialise other exercises from an older whole-workout record
             # before undoing a single exercise, preserving their completion.
             old = con.execute("SELECT 1 FROM completed_workouts WHERE user_id = ? AND workout_id = ? AND COALESCE(completed_on, date(create_at)) = ?", (user_id, exercise["workout_id"], day)).fetchone()

@@ -274,8 +274,15 @@ def create_tables():
           user_id INTEGER PRIMARY KEY, preferences_json TEXT NOT NULL,
           FOREIGN KEY(user_id) REFERENCES users(id)
      )''')
+     cursor.execute('CREATE TABLE IF NOT EXISTS coaching_profiles(user_id INTEGER PRIMARY KEY, profile_json TEXT NOT NULL)')
+     cursor.execute('''CREATE TABLE IF NOT EXISTS coaching_reviews(
+          id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, programme_json TEXT NOT NULL,
+          effective_from TEXT NOT NULL, state_token TEXT NOT NULL, applied_plan_id INTEGER,
+          created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)''')
      for table, columns in {
-          'training_plans': {'effective_from': 'TEXT'},
+          'training_plans': {'effective_from': 'TEXT', 'coaching_json': 'TEXT'},
+          'workouts': {'week_index': 'INTEGER NOT NULL DEFAULT 1', 'optional': 'INTEGER NOT NULL DEFAULT 0', 'session_type': "TEXT NOT NULL DEFAULT 'training'"},
+          'exercises': {'prescription_json': 'TEXT'},
           'exercise_logs': {'logged_on': 'TEXT', 'sets_completed': 'INTEGER'},
           'completed_workouts': {'completed_on': 'TEXT'},
      }.items():

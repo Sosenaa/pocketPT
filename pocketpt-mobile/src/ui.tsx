@@ -347,9 +347,9 @@ export function Loader({
     </>
   );
 }
-export function Row({ children }: { children: ReactNode }) {
+export function Row({ children, style }: { children: ReactNode; style?: ViewStyle }) {
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+    <View style={[{ flexDirection: "row", alignItems: "center", gap: 10 }, style]}>
       {children}
     </View>
   );

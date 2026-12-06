@@ -61,6 +61,29 @@ function mockUseResource(path: string) {
 }
 beforeEach(() => jest.clearAllMocks());
 
+test('endurance targets stay separate from actual time, distance and effort', async () => {
+  const save = jest.fn().mockResolvedValue(undefined);
+  const run: Exercise = { exercise_id: 22, name: 'Easy run', sets: '1', reps: '1200 seconds', prescription: {
+    kind: 'running', instructions: 'Run at a conversational effort.', targets: [{ repeat: 1, reps_min: null, reps_max: null, load_kg: null, seconds: 1200, distance_m: null, rest_seconds: 0, effort: 'Easy' }],
+  } };
+  render(<ExerciseSets exercise={run} open onToggle={() => {}} disabled={false} error="" onSave={save} onReload={() => {}} />);
+  expect(screen.getByLabelText('Easy run, set 1, seconds').props.value).toBe('');
+  fireEvent.changeText(screen.getByLabelText('Easy run, set 1, seconds'), '1300');
+  fireEvent.changeText(screen.getByLabelText('Easy run, set 1, distance in metres'), '3100');
+  fireEvent.changeText(screen.getByLabelText('Easy run, set 1, effort out of ten'), '4');
+  fireEvent.press(screen.getByLabelText('Easy run, set 1 complete'));
+  await waitFor(() => expect(save).toHaveBeenCalledWith([expect.objectContaining({ seconds: 1300, distance_m: 3100, rpe: 4, weight: null, reps: null, completed: true })], 0));
+});
+
+test('different target reps are displayed per set without filling actual results', () => {
+  const lift: Exercise = { ...exercise, prescription: { kind: 'resistance', instructions: 'Leave two reps in reserve.', targets: [12, 10, 8].map(n => ({repeat: 1, reps_min: n, reps_max: n, load_kg: null, seconds: null, distance_m: null, rest_seconds: 120, effort: '2 RIR'})) } };
+  render(<ExerciseSets exercise={lift} open onToggle={() => {}} disabled={false} error="" onSave={jest.fn()} onReload={() => {}} />);
+  expect(screen.getByText(/Target 1: 12 reps/)).toBeTruthy();
+  expect(screen.getByText(/Target 2: 10 reps/)).toBeTruthy();
+  expect(screen.getByText(/Target 3: 8 reps/)).toBeTruthy();
+  expect(screen.getByLabelText('Barbell squat, set 1, reps').props.value).toBe('');
+});
+
 test("food table keeps ingredient rows separate, starts proposals unticked and self-added food ticked", () => {
   const rows: FoodEntry[] = [
     {
@@ -97,6 +120,7 @@ test("food table keeps ingredient rows separate, starts proposals unticked and s
     },
   ];
   const toggle = jest.fn();
+  const replace = jest.fn(), remove = jest.fn();
   render(
     <FoodRows
       rows={rows}
@@ -106,6 +130,8 @@ test("food table keeps ingredient rows separate, starts proposals unticked and s
       onAdd={() => {}}
       onEdit={() => {}}
       onToggle={toggle}
+      onReplace={replace}
+      onRemove={remove}
     />,
   );
   expect(
@@ -120,6 +146,22 @@ test("food table keeps ingredient rows separate, starts proposals unticked and s
   expect(screen.queryByText("Log as eaten")).toBeNull();
   fireEvent.press(screen.getByRole("checkbox", { name: "Banana, eaten" }));
   expect(toggle).toHaveBeenCalledWith(rows[0]);
+  fireEvent.press(screen.getByRole('button', { name: 'Replace Banana' }));
+  expect(replace).toHaveBeenCalledWith(rows[0]);
+  fireEvent.press(screen.getByRole('button', { name: 'Remove Yoghurt' }));
+  expect(remove).toHaveBeenCalledWith(rows[1]);
+});
+
+test('replacement can choose search, scan or manual food while keeping the original untouched', () => {
+  const replacement = { reference: 'plan:7:breakfast:0', expected_revision: 0, name: 'Banana' };
+  render(<AddFoodScreen {...({ route: { params: {date: '2099-01-01', occasion: 'breakfast', replacement} }, navigation: mockNav } as unknown as ScreenProps<'AddFood'>)} />);
+  fireEvent.press(screen.getByText('Search foods'));
+  expect(mockNav.navigate).toHaveBeenCalledWith('Search', {date: '2099-01-01', occasion: 'breakfast', replacement});
+  fireEvent.press(screen.getByText('Scan a barcode'));
+  expect(mockNav.navigate).toHaveBeenCalledWith('Scan', {date: '2099-01-01', occasion: 'breakfast', replacement});
+  fireEvent.press(screen.getByText('Enter manually'));
+  expect(mockNav.navigate).toHaveBeenCalledWith('ManualFood', {date: '2099-01-01', occasion: 'breakfast', replacement});
+  expect(api).not.toHaveBeenCalled();
 });
 
 test("individual sets preserve different loads/reps and only complete the checked row", async () => {

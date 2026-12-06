@@ -212,6 +212,7 @@ export function ProgressScreen() {
               {data.training.completed_workouts} workouts ·{" "}
               {fmt(data.training.volume_kg)} kg logged volume in this period
             </Txt>
+            {!!data.training.logged_seconds && <Txt muted size={12}>{fmt(data.training.logged_seconds / 60)} minutes of timed work · {fmt((data.training.logged_distance_m || 0) / 1000, 2)} km recorded</Txt>}
           </Card>
           <Card>
             <Heading title="Macro consistency" />
@@ -462,7 +463,7 @@ export function CheckinScreen({ route, navigation }: ScreenProps<"Checkin">) {
           <Button
             title="Review training adjustments"
             icon="options-outline"
-            onPress={() => navigation.navigate("Adjustments", { end })}
+            onPress={() => navigation.navigate("Coach")}
           />
           <Button
             title="Edit my answers"

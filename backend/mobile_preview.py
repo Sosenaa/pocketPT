@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from contextlib import closing
 from unittest.mock import patch
 import argparse
+import json
 from pathlib import Path
 from flask import send_from_directory
 from month_simulation import MonthSimulation, PROFILE
@@ -19,13 +20,15 @@ ROOT = Path(__file__).resolve().parent.parent
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=5003)
+    parser.add_argument('--programme-file', help='Optional saved synthetic coaching evaluation to preview')
+    parser.add_argument('--dist', help='Optional exported native-web directory')
     args = parser.parse_args()
     output = ROOT / "backend" / ".month-simulation" / f"mobile-preview-{datetime.now():%Y%m%d-%H%M%S}"
     simulation = MonthSimulation(output)
     with ExitStack() as stack:
         simulation.setup(stack)
         simulation.today = datetime.now().date()
-        dist = ROOT / "pocketpt-mobile" / "dist" / "qa"
+        dist = Path(args.dist).resolve() if args.dist else ROOT / "pocketpt-mobile" / "dist" / "qa"
         if not (dist / "index.html").is_file():
             raise RuntimeError("Export the isolated native web preview first.")
 
@@ -54,6 +57,14 @@ def main():
             day = (simulation.today - timedelta(days=offset)).isoformat()
             assert client.post('/api/foodDiary/manual', json={'date': day, 'name': 'Fixture full day', 'quantity': 'Test data', 'totals': targets, 'occasion': 'dinner', 'request_id': f'fixture-{offset}'}).status_code == 200
             assert client.put('/api/foodDiary/status', json={'date': day, 'completed': True}).status_code == 200
+        if args.programme_file:
+            import training_coach as coach
+            fixture = json.loads(Path(args.programme_file).read_text(encoding='utf-8'))
+            programme = fixture['programme']
+            coach.save_profile(1, fixture['context']['profile'])
+            with closing(simulation.connect()) as con, con:
+                coach.save_programme(con, 1, programme, (simulation.today-timedelta(days=simulation.today.weekday())).isoformat())
+            stack.enter_context(patch('training_coach.generate_validated', return_value=programme))
         # Product lookup is deterministic in QA and cannot contact a real provider.
         from open_food_facts import normalise_product
         from test_food_search import PRODUCT

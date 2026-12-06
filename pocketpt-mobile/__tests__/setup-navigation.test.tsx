@@ -11,6 +11,7 @@ import { Navigator } from "../App";
 import { api } from "../src/api";
 import * as SecureStore from "expo-secure-store";
 import type { Member } from "../src/types";
+import { coachingDefault } from "../src/CoachingProfileForm";
 
 jest.mock("../src/api", () => ({ api: jest.fn() }));
 jest.mock("expo-font", () => ({ useFonts: () => [true, null] }));
@@ -144,6 +145,7 @@ beforeEach(() => {
   jest.mocked(SecureStore.setItemAsync).mockResolvedValue();
   jest.mocked(SecureStore.deleteItemAsync).mockResolvedValue();
   mockAPI.mockImplementation(async (path) => {
+    if (path === "trainingCoach/profile") return coachingDefault as never;
     if (path === "mobile/setup" || path === "mobile/setup/complete")
       return { status: "complete" } as never;
     if (path === "userDetails") return { profile } as never;

@@ -12,3 +12,4 @@ pocketpt-mobile/
 node_modules/
 dist/
 PROJECT_NOTES.md
+.training-evaluation/

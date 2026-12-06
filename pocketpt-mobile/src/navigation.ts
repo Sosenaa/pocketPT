@@ -17,19 +17,20 @@ export type RootStack = {
   Register: undefined;
   Main: NavigatorScreenParams<Tabs> | undefined;
   Setup: { editing?: boolean } | undefined;
-  AddFood: { date: string; occasion?: MealOccasion };
+  AddFood: { date: string; occasion?: MealOccasion; replacement?: FoodReplacement };
   EditFood: { date: string; entry: FoodEntry };
   WeighInSettings: undefined;
-  Search: { date: string; occasion?: MealOccasion };
-  Scan: { date: string; occasion?: MealOccasion };
+  Search: { date: string; occasion?: MealOccasion; replacement?: FoodReplacement };
+  Scan: { date: string; occasion?: MealOccasion; replacement?: FoodReplacement };
   FoodDetail: {
+    replacement?: FoodReplacement;
     occasion?: MealOccasion;
     date: string;
     barcode?: string;
     foodId?: string;
     source?: "cofid" | "open_food_facts";
   };
-  ManualFood: { date: string; occasion?: MealOccasion };
+  ManualFood: { date: string; occasion?: MealOccasion; replacement?: FoodReplacement };
   MealPlan: { date: string };
   Shopping: undefined;
   LogExercise: {
@@ -43,9 +44,11 @@ export type RootStack = {
   };
   Checkin: { end?: string } | undefined;
   Adjustments: { end: string };
+  Coach: undefined;
   About: undefined;
   LogWeight: undefined;
 };
+export type FoodReplacement = { reference: string; expected_revision: number; name: string };
 export type ScreenProps<T extends keyof RootStack> = NativeStackScreenProps<
   RootStack,
   T

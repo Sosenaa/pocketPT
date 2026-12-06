@@ -41,8 +41,27 @@ export type Exercise = {
   reps: string;
   target_weight_kg?: number | null;
   adjustment?: { reason: string };
+  prescription?: { kind: string; instructions: string; optional?: boolean; targets: TrainingTarget[] };
+};
+export type TrainingTarget = {
+  repeat: number; reps_min: number | null; reps_max: number | null; load_kg: number | null;
+  seconds: number | null; distance_m: number | null; rest_seconds: number; effort: string;
+};
+export type CoachingProfile = {
+  primary_goal: string; sport: string; experience: string; available_days: string[];
+  session_minutes: number; weekly_minutes: number; specific_focus: string; secondary_goal: string;
+  baseline: string; equipment: string; limitations: string; event_type: string; event_date: string | null;
+};
+export type CoachingProgramme = {
+  decision: "programme" | "needs_information"; assessment: string; questions: string[]; plan_name: string;
+  weeks: { week: number; intent: string; workouts: {
+    day_name: string; focus: string; duration_minutes: number;
+    exercises: {name: string; kind: string; instructions: string; optional?: boolean; targets: TrainingTarget[]}[];
+  }[] }[];
 };
 export type Workout = {
+  date?: string;
+  optional?: boolean;
   id: number;
   day_name: string;
   focus: string;
@@ -54,6 +73,8 @@ export type TrainingPlan = {
   plan_name: string;
   workouts: Workout[];
   adjustment?: { title: string; reason: string; end_date: string };
+  coaching?: { assessment: string; week: number; effective_from: string; review_due: boolean;
+    roadmap: {week: number; intent: string}[] };
 };
 export type ShoppingItem = {
   id: string;

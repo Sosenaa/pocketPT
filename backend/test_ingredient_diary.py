@@ -111,6 +111,72 @@ class IngredientDiaryTests(unittest.TestCase):
         self.assertEqual(self.view(), removed)
         self.assertEqual(removed['totals']['energy_kcal'], 117.5)
 
+    def replace(self, row, **changes):
+        return self.client.post('/api/foodDiary/ingredients/replace', json={
+            'date': DAY, 'replacement': {'reference': row['reference'], 'expected_revision': row['revision']},
+            'name': 'My toast', 'quantity': '2 slices', 'totals': FOOD, 'occasion': 'breakfast',
+            'request_id': 'replace-one', **changes})
+
+    def test_replacement_is_atomic_preserves_neighbours_and_retries_without_duplicates(self):
+        plan_id = self.plan()
+        original = self.view()['rows'][0]
+        replaced = self.replace(original)
+        self.assertEqual(replaced.status_code, 200, replaced.get_json())
+        data = replaced.get_json()
+        self.assertEqual([r['name'] for r in data['rows']], ['My toast', 'Oats'])
+        self.assertTrue(data['rows'][0]['eaten'])
+        self.assertFalse(data['rows'][1]['eaten'])
+        self.assertEqual(data['totals']['energy_kcal'], FOOD['energy_kcal'])
+        self.assertEqual(self.replace(original).get_json(), data)
+        self.assertEqual(self.view(), data)
+        legacy = self.client.post('/api/foodDiary/meal', json=self.meal_payload(plan_id)).get_json()
+        self.assertEqual(legacy['totals']['energy_kcal'], FOOD['energy_kcal'])
+        self.assertEqual(self.replace(original, request_id='different').status_code, 409)
+        self.assertEqual(self.view(), data)
+
+    def test_invalid_replacement_does_not_capture_or_remove_proposed_food(self):
+        self.plan()
+        before = self.view()
+        self.assertEqual(self.replace(before['rows'][0], totals={'energy_kcal': -10}).status_code, 422)
+        self.assertEqual(self.view(), before)
+        with closing(self.connection()) as con:
+            self.assertEqual(con.execute('SELECT count(*) FROM food_diary_entries').fetchone()[0], 0)
+
+    def test_scanned_replacement_has_new_nutrition_and_removal_stays_removed(self):
+        from test_food_search import PRODUCT
+        from open_food_facts import normalise_product
+        self.plan()
+        original = self.change(self.view()['rows'][0], eaten=True).get_json()['rows'][0]
+        with patch('app.get_uk_food', return_value=normalise_product(PRODUCT)):
+            product = self.client.get(f"/api/foodBarcode/{PRODUCT['code']}").get_json()
+        result = self.replace(original, selection_token=product['selection_token'], amount=250, unit='ml')
+        self.assertEqual(result.status_code, 200, result.get_json())
+        row = result.get_json()['rows'][0]
+        self.assertEqual(row['kind'], 'searched_food')
+        self.assertEqual(row['totals']['energy_kcal'], 117.5)
+        self.assertEqual(result.get_json()['totals']['energy_kcal'], 117.5)
+        self.assertEqual(self.client_for(2).post('/api/foodDiary/ingredients/replace', json={
+            'date': DAY, 'replacement': {'reference': row['reference'], 'expected_revision': row['revision']},
+            'name': 'Other', 'quantity': '', 'totals': FOOD, 'occasion': 'lunch', 'request_id': 'other'}).status_code, 404)
+        self.change(row, remove=True)
+        self.assertEqual([r['name'] for r in self.view()['rows']], ['Oats'])
+        self.assertEqual(self.view()['totals']['energy_kcal'], 0)
+
+    def test_future_suggestion_can_be_replaced_or_removed_without_logging_future_intake(self):
+        self.plan()
+        future = DAY
+        self.patches.enter_context(patch('progress_storage.current_day', return_value=date(2026, 11, 25)))
+        row = self.client.get(f'/api/foodDiary/ingredients?date={future}').get_json()['rows'][0]
+        result = self.replace(row, date=future)
+        self.assertEqual(result.status_code, 200, result.get_json())
+        data = result.get_json()
+        self.assertFalse(data['rows'][0]['eaten'])
+        self.assertEqual(data['totals']['energy_kcal'], 0)
+        response = self.client.put('/api/foodDiary/ingredients', json={
+            'date': future, 'reference': data['rows'][0]['reference'], 'expected_revision': data['rows'][0]['revision'], 'remove': True})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([r['name'] for r in response.get_json()['rows']], ['Oats'])
+
 
 if __name__ == '__main__':
     unittest.main()

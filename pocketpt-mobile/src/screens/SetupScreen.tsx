@@ -6,6 +6,7 @@ import * as SecureStore from "expo-secure-store";
 import { api } from "../api";
 import { useSession } from "../session";
 import { useAction } from "../hooks";
+import { CoachingProfileForm, coachingDefault, goalNames } from "../CoachingProfileForm";
 import {
   Button,
   Card,
@@ -29,6 +30,7 @@ import type {
   Nutrition,
   Preferences,
   Profile,
+  CoachingProfile,
 } from "../types";
 
 const goals = [
@@ -65,6 +67,7 @@ const targetFields = [
   ["fat_g", "Fat (g)"],
 ] as const;
 type Draft = {
+  coaching: CoachingProfile;
   profile: Profile;
   mode: "macros" | "meal_plan";
   target_mode: "manual" | "automatic";
@@ -72,6 +75,7 @@ type Draft = {
   meals_per_day: number;
 };
 const initial: Draft = {
+  coaching: coachingDefault,
   profile: {
     age: "",
     weight: "",
@@ -103,6 +107,7 @@ export default function SetupScreen({
   const editing = Boolean(route.params?.editing);
   const [draft, setDraft] = useState<Draft>(initial);
   const [step, setStep] = useState(0);
+  const [showTraining, setShowTraining] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [draftNote, setDraftNote] = useState("");
@@ -118,9 +123,10 @@ export default function SetupScreen({
     setLoading(true);
     setLoadError("");
     try {
-      const [data, prefs] = await Promise.all([
+      const [data, prefs, coaching] = await Promise.all([
         api<{ profile: Profile | null }>("userDetails"),
         api<Preferences>("nutritionPreferences"),
+        api<CoachingProfile>("trainingCoach/profile"),
       ]);
       const profile = data.profile
         ? (Object.fromEntries(
@@ -131,6 +137,7 @@ export default function SetupScreen({
           ) as Profile)
         : initial.profile;
       let next: Draft = {
+        coaching,
         profile,
         mode: prefs.mode,
         meals_per_day: prefs.meals_per_day,
@@ -160,7 +167,7 @@ export default function SetupScreen({
                 ([key]) => typeof parsed.draft.targets?.[key] === "string",
               )
             ) {
-              next = parsed.draft;
+              next = { ...parsed.draft, coaching: parsed.draft.coaching || coaching };
               setStep(Math.min(5, Math.max(0, Number(parsed.step) || 0)));
               setDraftNote("Your saved setup has been restored.");
             }
@@ -230,6 +237,9 @@ export default function SetupScreen({
     setDraft((previous) => ({
       ...previous,
       profile: { ...previous.profile, [key]: value },
+      ...(key === 'goal' ? { coaching: { ...previous.coaching,
+        primary_goal: ({ increase_strength: 'strength', gain_muscle: 'hypertrophy', improve_endurance: 'endurance' } as Record<string, string>)[value] || 'maintenance',
+        sport: value === 'improve_endurance' ? 'running' : 'resistance' } } : {}),
     }));
   }
   function validation(index: number) {
@@ -253,6 +263,7 @@ export default function SetupScreen({
     )
       return "Enter age 18–120, weight 20–400 kg, height 100–250 cm and the sex input for the calorie equation.";
     if (index === 2 && !p.activity) return "Choose your usual activity level.";
+    if (index === 2 && (!draft.coaching.available_days.length || draft.coaching.session_minutes < 10 || draft.coaching.session_minutes > 360 || draft.coaching.weekly_minutes < 20 || draft.coaching.weekly_minutes > 2400)) return "Choose training days and a realistic session and weekly time budget.";
     if (index === 3 && !p.trainingEnvironment)
       return "Choose your training environment.";
     if (
@@ -306,6 +317,7 @@ export default function SetupScreen({
           body: { mode: draft.mode },
         });
       await api("userDetails", { method: "POST", body: draft.profile });
+      await api("trainingCoach/profile", { method: "PUT", body: draft.coaching });
       await api<Preferences>("nutritionPreferences", {
         method: "PUT",
         body: {
@@ -321,7 +333,7 @@ export default function SetupScreen({
           await api("mobile/setup/complete", {
             method: "POST",
             body: {},
-            timeout: 110000,
+            timeout: 150000,
           });
         } finally {
           setPreparing(false);
@@ -482,6 +494,12 @@ export default function SetupScreen({
                   onPress={() => updateProfile("activity", value)}
                 />
               ))}
+              <Card>
+                <Txt bold>{goalNames[draft.coaching.primary_goal]} · {draft.coaching.sport}</Txt>
+                <Txt muted>{draft.coaching.available_days.map(d => d.slice(0, 3)).join(', ')} · {draft.coaching.session_minutes} min/session · {draft.coaching.experience}</Txt>
+                <Button title={showTraining ? 'Hide training preferences' : 'Change training preferences or add a focus'} secondary onPress={() => setShowTraining(!showTraining)} />
+                {showTraining && <CoachingProfileForm value={draft.coaching} onChange={coaching => setDraft(previous => ({ ...previous, coaching }))} />}
+              </Card>
             </>
           )}
           {step === 3 && (
@@ -627,6 +645,13 @@ export default function SetupScreen({
           )}
           {step === 5 && (
             <>
+              <Card>
+                <Txt muted>Training focus</Txt>
+                <Txt bold>{goalNames[draft.coaching.primary_goal]} · {draft.coaching.sport}</Txt>
+                <Txt>{draft.coaching.available_days.map(d => d.slice(0, 3)).join(', ')} · up to {draft.coaching.weekly_minutes} min/week</Txt>
+                {!!draft.coaching.specific_focus && <Txt>{draft.coaching.specific_focus}</Txt>}
+                <Button title="Edit training focus" secondary onPress={() => { setShowTraining(true); setStep(2); }} />
+              </Card>
               <Card>
                 <Txt muted>Your goal</Txt>
                 <Txt bold size={23}>

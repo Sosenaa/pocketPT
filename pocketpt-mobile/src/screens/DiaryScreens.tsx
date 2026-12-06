@@ -246,6 +246,7 @@ export function FoodDayScreen({
         <NutritionCard
           diary={diary.data}
           compact
+          borderless
           onScan={() => nav.navigate("Scan", { date })}
         />
       )}
@@ -261,6 +262,11 @@ export function FoodDayScreen({
         canLog={date <= today()}
         onAdd={(occasion) => nav.navigate("AddFood", { date, occasion })}
         onEdit={(entry) => nav.navigate("EditFood", { date, entry })}
+        onReplace={(entry) => nav.navigate('AddFood', { date, occasion: entry.occasion || undefined,
+          replacement: { reference: entry.reference!, expected_revision: entry.revision || 0, name: entry.name } })}
+        onRemove={(entry) => confirm('Remove food?', `Remove ${entry.name} from this day? You can add your own food afterwards.`, () => void action.run(async () => {
+          diary.setData(await api<FoodDiary>('foodDiary/ingredients', { method: 'PUT', body: { date, reference: entry.reference, expected_revision: entry.revision || 0, remove: true } }));
+        }))}
         onToggle={(row) =>
           void action.run(async () =>
             diary.setData(
@@ -278,7 +284,7 @@ export function FoodDayScreen({
         }
       />
       {!!diary.data?.entries.length && date <= today() && (
-        <Card>
+        <Card style={{ borderWidth: 0, backgroundColor: 'transparent', paddingHorizontal: 0 }}>
           <Txt bold>
             {diary.data.logging_complete
               ? "Food logging complete"

@@ -38,10 +38,12 @@ export function NutritionCard({
   diary,
   compact = false,
   onScan,
+  borderless = false,
 }: {
   diary: FoodDiary;
   compact?: boolean;
   onScan?: () => void;
+  borderless?: boolean;
 }) {
   const fraction = diary.targets
     ? diary.totals.energy_kcal / diary.targets.energy_kcal
@@ -52,7 +54,7 @@ export function NutritionCard({
     radius = centre - stroke,
     circumference = 2 * Math.PI * radius;
   return (
-    <Card style={compact ? { padding: 12, gap: 8 } : undefined}>
+    <Card style={{ ...(compact ? { padding: 12, gap: 8 } : {}), ...(borderless ? { borderWidth: 0, backgroundColor: 'transparent', paddingHorizontal: 0 } : {}) }}>
       {(!compact || onScan) && (
         <Row>
           <View style={{ flex: 1 }}>

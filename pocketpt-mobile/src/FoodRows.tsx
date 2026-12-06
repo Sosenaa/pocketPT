@@ -1,7 +1,7 @@
 import { Pressable, View } from "react-native";
 import type { FoodEntry, MealOccasion } from "./types";
 import { occasions } from "./foodOccasions";
-import { Card, Icon, Row, Txt, c, fmt } from "./ui";
+import { Icon, Row, Txt, c, fmt } from "./ui";
 import { zero } from "./components";
 
 const columns = ["protein_g", "carbohydrates_g", "fat_g"] as const;
@@ -24,6 +24,8 @@ export function FoodRows({
   onAdd,
   onToggle,
   onEdit,
+  onReplace,
+  onRemove,
 }: {
   rows: FoodEntry[];
   busy: boolean;
@@ -32,6 +34,8 @@ export function FoodRows({
   onAdd: (occasion: MealOccasion) => void;
   onToggle: (row: FoodEntry) => void;
   onEdit: (row: FoodEntry) => void;
+  onReplace?: (row: FoodEntry) => void;
+  onRemove?: (row: FoodEntry) => void;
 }) {
   const groups: [MealOccasion | null, string][] = [
     ...occasions,
@@ -55,9 +59,9 @@ export function FoodRows({
             { ...zero },
           );
         return (
-          <Card
+          <View
             key={occasion || "unassigned"}
-            style={{ padding: 10, gap: 4, borderRadius: 14 }}
+            style={{ paddingVertical: 12, gap: 4 }}
           >
             <Row>
               <View style={{ flex: 1 }}>
@@ -118,8 +122,8 @@ export function FoodRows({
               </View>
             )}
             {foods.map((row) => (
+              <View key={row.reference || row.id}>
               <View
-                key={row.reference || row.id}
                 style={{
                   flexDirection: "row",
                   alignItems: "center",
@@ -181,6 +185,15 @@ export function FoodRows({
                   </Txt>
                 ))}
               </View>
+              {(onReplace || onRemove) && <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 10 }}>
+                {onReplace && <Pressable accessibilityRole="button" accessibilityLabel={`Replace ${row.name}`} disabled={busy} onPress={() => onReplace(row)} style={{ minHeight: 44, paddingHorizontal: 8, flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                  <Icon name="swap-horizontal-outline" size={16} color={c.lime} /><Txt size={12} style={{ color: c.lime }}>Replace</Txt>
+                </Pressable>}
+                {onRemove && <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${row.name}`} disabled={busy} onPress={() => onRemove(row)} style={{ minHeight: 44, paddingHorizontal: 8, flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                  <Icon name="trash-outline" size={16} color={c.muted} /><Txt muted size={12}>Remove</Txt>
+                </Pressable>}
+              </View>}
+              </View>
             ))}
             {!foods.length && (
               <Txt
@@ -191,7 +204,7 @@ export function FoodRows({
                 {loading ? "Loading…" : "No food logged yet"}
               </Txt>
             )}
-          </Card>
+          </View>
         );
       })}
     </View>

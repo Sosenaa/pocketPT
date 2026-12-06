@@ -61,7 +61,7 @@ def get_progress(user_id, end=None, days=30):
             weights = [dict(row) for row in con.execute("SELECT entry_date AS date, weight_kg FROM weight_checkins WHERE user_id = ? AND entry_date <= ? ORDER BY entry_date", (user_id, end))]
             daily = {(start_date + timedelta(days=i)).isoformat(): {"date": (start_date + timedelta(days=i)).isoformat(),
                      "food_entries": 0, "calories": None, "protein_g": None, "calorie_target": None,
-                     "completed_workouts": 0, "completed_exercises": 0, "volume_kg": 0, "unmeasured_exercises": 0} for i in range(days)}
+                     "completed_workouts": 0, "completed_exercises": 0, "volume_kg": 0, "logged_seconds": 0, "logged_distance_m": 0, "unmeasured_exercises": 0} for i in range(days)}
             for row in con.execute("SELECT entry_date, snapshot_json FROM food_diary_entries WHERE user_id = ? AND entry_date BETWEEN ? AND ?", (user_id, start, end)):
                 day = daily[row["entry_date"]]
                 snapshot = json.loads(row["snapshot_json"])
@@ -88,6 +88,8 @@ def get_progress(user_id, end=None, days=30):
                 day = daily[row["entry_date"]]
                 from training_diary import recorded_volume, recorded_sets
                 day['volume_kg'] += recorded_volume(snapshot)
+                day['logged_seconds'] += sum(s.get('seconds') or 0 for s in recorded_sets(snapshot))
+                day['logged_distance_m'] += sum(s.get('distance_m') or 0 for s in recorded_sets(snapshot))
                 if not snapshot.get('is_complete', True):
                     continue
                 day["completed_exercises"] += 1
@@ -137,6 +139,8 @@ def get_progress(user_id, end=None, days=30):
                                   "average_calories_with_target": sum(d["calories"] for d in comparable) / len(comparable) if comparable else None,
                                   "average_calorie_target": sum(d["calorie_target"] for d in comparable) / len(comparable) if comparable else None},
                     "training": {"completed_workouts": sum(d["completed_workouts"] for d in values),
+                                 "logged_seconds": sum(d['logged_seconds'] for d in values),
+                                 "logged_distance_m": sum(d['logged_distance_m'] for d in values),
                                  "completed_exercises": sum(d["completed_exercises"] for d in values),
                                  "volume_kg": sum(d["volume_kg"] for d in values), "exercises": list(exercises.values())},
                     "targets": {"mode": mode, "saved": plan.get("targets") if plan else None, "suggested": suggestion, "error": target_error,

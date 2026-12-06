@@ -30,7 +30,7 @@ from shopping_storage import (
 )
 from food_diary import get_food_diary, log_planned_meal, log_manual_food, log_searched_food, delete_food_entry, update_food_entry, set_food_day_complete, FoodEditConflict
 from tracking_preferences import get_tracking_preferences, save_tracking_preferences
-from ingredient_diary import get_ingredient_diary, change_ingredient_row
+from ingredient_diary import get_ingredient_diary, change_ingredient_row, replace_ingredient_row
 import mobile_setup
 from open_food_facts import search_uk_foods, get_uk_food, sign_selection, FoodSearchUnavailable, FoodSearchBusy
 from uk_reference_foods import search_reference_foods, get_reference_food
@@ -63,7 +63,7 @@ CORS(app ,supports_credentials=True,
 
 @app.route("/api/health")
 def health():
-    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks", "ingredient_food_diary", "automatic_setup"]}, 200
+    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks", "ingredient_food_diary", "automatic_setup", "goal_aware_coaching", "food_replacement"]}, 200
 
 create_tables()
 
@@ -523,6 +523,22 @@ def barcode_food(code):
         return jsonify({"error": str(error)}), 422
 
 
+@app.route('/api/foodDiary/ingredients/replace', methods=['POST'])
+@login_required
+def replace_diary_food():
+    try:
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({'error': 'Choose a food and its replacement.'}), 400
+        return jsonify(replace_ingredient_row(session['id'], payload)), 200
+    except TrackingNotFound as error:
+        return jsonify({'error': str(error)}), 404
+    except FoodEditConflict as error:
+        return jsonify({'error': str(error)}), 409
+    except ValueError as error:
+        return jsonify({'error': str(error)}), 422
+
+
 @app.route('/api/foodDiary/ingredients', methods=['GET', 'PUT'])
 @login_required
 def ingredient_diary_api():
@@ -938,6 +954,76 @@ def userDetails():
    
     return jsonify({"message": "Data saved successfully."}),200
 
+@app.route('/api/trainingCoach/profile', methods=['GET', 'PUT'])
+@login_required
+def coaching_profile():
+    import training_coach as coach
+    try:
+        if request.method == 'GET':
+            return jsonify(coach.get_profile(session['id'], getUserData())), 200
+        return jsonify(coach.save_profile(session['id'], request.get_json(silent=True))), 200
+    except ValueError as error:
+        return jsonify({'error': str(error)}), 422
+
+
+@app.route('/api/trainingCoach/review', methods=['POST'])
+@login_required
+def coaching_review():
+    from datetime import timedelta
+    import training_coach as coach
+    body = getUserData()
+    if body is None:
+        return jsonify({'error': 'Save your personal details first.'}), 422
+    try:
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            raise ValueError('Tell your coach how training has been going.')
+        context = coach.build_context(session['id'], body, current_day()+timedelta(days=1), payload.get('feedback', ''))
+        fingerprint = context['_state_token']
+        programme = coach.generate_validated(OpenAI(timeout=90, max_retries=0), context)
+        if programme['decision'] == 'needs_information':
+            return jsonify({'programme': programme, 'id': None}), 200
+        con = get_db_connection()
+        try:
+            with con:
+                con.execute('BEGIN IMMEDIATE')
+                if coach.state_token(con, session['id']) != fingerprint:
+                    return jsonify({'error': 'Your training information changed. Request a fresh review.'}), 409
+                cursor = con.execute('INSERT INTO coaching_reviews(user_id,programme_json,effective_from,state_token) VALUES (?,?,?,?)',
+                    (session['id'], json.dumps(programme), context['effective_from'], fingerprint))
+                review_id = cursor.lastrowid
+        finally:
+            con.close()
+        return jsonify({'id': review_id, 'programme': programme, 'effective_from': context['effective_from']}), 201
+    except (ValueError, TypeError) as error:
+        app.logger.warning('Training coaching review failed: %s', error)
+        return jsonify({'error': 'Could not prepare an actionable programme. Your current plan is unchanged. Check your training details and try again.'}), 422
+    except OpenAIError:
+        return jsonify({'error': 'Your coach is unavailable right now. Your plan is unchanged.'}), 503
+
+
+@app.route('/api/trainingCoach/reviews/<int:review_id>/apply', methods=['POST'])
+@login_required
+def apply_coaching_review(review_id):
+    import training_coach as coach
+    con = get_db_connection()
+    try:
+        with con:
+            con.execute('BEGIN IMMEDIATE')
+            row = con.execute('SELECT * FROM coaching_reviews WHERE id=? AND user_id=?', (review_id, session['id'])).fetchone()
+            if row is None:
+                return jsonify({'error': 'This review was not found.'}), 404
+            if row['applied_plan_id']:
+                return jsonify({'id': row['applied_plan_id']}), 200
+            if row['effective_from'] <= current_day().isoformat() or coach.state_token(con, session['id']) != row['state_token']:
+                return jsonify({'error': 'This review is out of date. Request a fresh review with your latest results.'}), 409
+            plan_id = coach.save_programme(con, session['id'], json.loads(row['programme_json']), row['effective_from'])
+            con.execute('UPDATE coaching_reviews SET applied_plan_id=? WHERE id=?', (plan_id, review_id))
+        return jsonify({'id': plan_id}), 201
+    finally:
+        con.close()
+
+
 @app.route("/api/generateFullPlan", methods=["POST"])
 @login_required
 def generatePlan():
@@ -1023,78 +1109,33 @@ def trainingPlanGen():
         return _generate_training_plan(user_details)
     except OpenAIError:
         return jsonify({"error": "Could not generate the training plan. Please try again."}), 502
-    except (ValueError, TypeError):
-        app.logger.warning("Rejected invalid generated training plan")
+    except (ValueError, TypeError) as error:
+        app.logger.warning("Rejected generated training plan: %s", error)
         return jsonify({"error": "The generated workout did not pass validation. Your existing plan is unchanged. Please try again."}), 502
 
 
 def _generate_training_plan(user_details):
-    client = OpenAI(timeout=45.0, max_retries=0)
-    
-    #get chat gpt reponse
-    response = client.responses.create(
-    model="gpt-4o-mini",
-    text={"format":{
-        "type": "json_object"
-    }},
-    instructions="You are a qualified Personal trainer",
-    input=f'''
-    Create a professional, science-based gym training plan.
-    Ensure the program is balanced across all major muscle groups, 
-    Choose exercises appropriate to the user's available equipment and activity level.
-    Use distinct full English weekday names. Include explicit rest days (zero minutes,
-    no exercises). Active days need a positive duration in minutes, 1–12 exercises,
-    integer sets from 1–10 and positive reps (e.g. "8–12") or time (e.g. "30 seconds").
-    Do not infer exercise preferences from sex. Do not invent starting weights.
-    
-    Age: {user_details["age"]}
-    Weight:{user_details["weight"]}
-    Height: {user_details["height"]}
-    Gender: {user_details["gender"]}
-    Goal: {user_details["goal"]}
-    Training_Environment: {user_details["trainingEnvironment"]}
-    Activity: {user_details["activity"]}
-
-    Return ONLY raw JSON. 
-    Do not include markdown, 
-    code blocks, 
-    explanations, 
-    comments, 
-    or any text outside the JSON structure.
-
-    {{
-        "plan_name": "string",
-        "workouts":[
-        {{
-            "day_name": "string",
-            "focus": "string",
-            "exercise_duration": "string",
-            "exercises": [
-                {{"name": "string", "sets": "string", "reps": "string"}},
-                {{"name" : "string", "sets": "string", "reps": "string"}},
-                {{"name" : "string", "sets": "string", "reps": "string"}}
-            ]
-        }},
-
-        {{
-            "day_name": "Monday",
-            "focus": "Lower body",
-            "exercise_duration": "75 Min",
-            "exercises": [
-                {{"name": "Squats", "sets": "4", "reps":"10"}},
-                {{"name" : "Leg press", "sets": "5", "reps": "12"}},
-                {{"name" : "Leg extension", "sets": "5", "reps": "12"}},
-                {{"name" : "Jog", "sets": "1", "reps": "25 minutes"}}
-            ]
-        }}
-
-        ]
-    }}
-
-    '''
-    )
-
-    return updateTrainingPlan(json.loads(response.output_text))
+    import training_coach as coach
+    context = coach.build_context(session['id'], user_details, current_day())
+    fingerprint = context['_state_token']
+    raw = coach.generate_validated(OpenAI(timeout=90.0, max_retries=0), context)
+    # Legacy fixtures/imported plans remain supported; the provider contract is strict v2.
+    if 'decision' not in raw:
+        return updateTrainingPlan(raw)
+    programme = coach.validate_programme(raw, context)
+    if programme['decision'] == 'needs_information':
+        return jsonify({'error': programme['assessment'] + ' ' + ' '.join(programme['questions']),
+                        'questions': programme['questions'], 'requires_information': True}), 422
+    con = get_db_connection()
+    try:
+        with con:
+            con.execute('BEGIN IMMEDIATE')
+            if coach.state_token(con, session['id']) != fingerprint:
+                return jsonify({'error': 'Your training information changed. Generate again using the latest results.'}), 409
+            plan_id = coach.save_programme(con, session['id'], programme, context['effective_from'])
+    finally:
+        con.close()
+    return jsonify({'message': 'Training programme generated successfully', 'id': plan_id}), 201
     
 def dietPlanGen():
     client = OpenAI()
@@ -1321,13 +1362,20 @@ def getTrainingPlan():
         return jsonify({"message": "There are no plans"}), 404
 
     #get all workouts that belong to this plan
-    workouts = cursor.execute("SELECT * FROM workouts WHERE plan_id = ? ",(plan["id"],)).fetchall()
+    import training_coach as coach
+    selected_week = coach.week_index(plan, selected_date or current_day().isoformat())
+    workouts = cursor.execute("SELECT * FROM workouts WHERE plan_id = ? AND week_index=?",(plan["id"], selected_week)).fetchall()
 
     result = {
         "plan_name": plan["plan_name"],
         "plan_id": plan["id"],
         "workouts" : []
               }
+    if plan['coaching_json']:
+        coaching = json.loads(plan['coaching_json'])
+        result['coaching'] = {'assessment': coaching['assessment'], 'week': selected_week,
+            'effective_from': plan['effective_from'], 'review_due': selected_week > 4,
+            'roadmap': [{'week': w['week'], 'intent': w['intent']} for w in coaching['weeks']]}
     
     #Get all exercises for each workout.... Refactor SQL query..  remove *
     for workout in workouts:
@@ -1336,6 +1384,8 @@ def getTrainingPlan():
     #building a workout object
         workout_data = {
             "id": workout["id"],
+            "optional": bool(workout['optional']),
+            "session_type": workout['session_type'],
             "day_name": workout["day_name"],
             "focus" : workout["focus"],
             "exercise_duration" : workout["exercise_duration"],
@@ -1343,12 +1393,15 @@ def getTrainingPlan():
         }
 
         for exercise in exercises:
-            workout_data["exercises"].append({
+            exercise_data = {
                 "exercise_id": exercise["id"],
                 "name": exercise["exercise_name"],
                 "sets" : exercise["sets"],
                 "reps" : exercise["reps"],
-            })
+            }
+            if exercise['prescription_json']:
+                exercise_data['prescription'] = json.loads(exercise['prescription_json'])
+            workout_data["exercises"].append(exercise_data)
 
         result["workouts"].append(workout_data)
 

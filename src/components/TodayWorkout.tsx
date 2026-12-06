@@ -20,8 +20,9 @@ export default function TodayWorkout({ workout, onNextWorkout, dayLabel = "Today
     {workout?.exercises.map((exercise, index) => {
       const completed = Boolean(diary.data?.completions.some(entry => entry.exercise_id === exercise.exercise_id && entry.is_complete !== false));
       return <TrainingExerciseRow key={`${date}:${exercise.exercise_id}`} exercise={exercise} index={index} latestLog={diary.data?.latest_logs[exercise.exercise_id]} completed={completed} disabled={disabled}
+        saved={diary.data?.completions.find(e => e.exercise_id === exercise.exercise_id)}
         onSave={performance => changed(diary.completeExercise(exercise.exercise_id, performance))} onToggle={() => void changed(completed ? diary.undoExercise(exercise.exercise_id) : diary.completeExercise(exercise.exercise_id))} />;
     })}
-    {workout && <button type="button" className="pt-primary-button" disabled={disabled || complete} onClick={() => void changed(diary.completeWorkout(workout.id))}><UiIcon name="check" size={16} />{complete ? "Workout completed" : "Mark workout complete"}</button>}
+    {workout && !workout.exercises.some(e => e.prescription) && <button type="button" className="pt-primary-button" disabled={disabled || complete} onClick={() => void changed(diary.completeWorkout(workout.id))}><UiIcon name="check" size={16} />{complete ? "Workout completed" : "Mark workout complete"}</button>}
   </div>;
 }

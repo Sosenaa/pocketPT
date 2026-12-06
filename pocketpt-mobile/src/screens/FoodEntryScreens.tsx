@@ -20,38 +20,39 @@ import {
 } from "../ui";
 
 export function AddFoodScreen({ route, navigation }: ScreenProps<"AddFood">) {
-  const { date, occasion } = route.params;
+  const { date, occasion, replacement } = route.params;
   return (
     <Screen
       title={
-        occasion
+        replacement ? 'Replace food' : occasion
           ? `Add to ${occasions.find(([key]) => key === occasion)![1].toLowerCase()}`
           : "Add food"
       }
       subtitle={dayLabel(date)}
       onBack={navigation.goBack}
     >
-      {date > today() ? (
+      {replacement && <Notice text={`Choose a replacement for ${replacement.name}. The original stays until you save the new food.`} />}
+      {date > today() && !replacement ? (
         <Notice text="You can view tomorrow’s suggested meals. Log food as eaten on the day itself." />
       ) : (
         <>
           <Button
             title="Scan a barcode"
             icon="scan-outline"
-            onPress={() => navigation.navigate("Scan", { date, occasion })}
+            onPress={() => navigation.navigate("Scan", { date, occasion, replacement })}
           />
           <Button
             title="Search foods"
             icon="search-outline"
             secondary
-            onPress={() => navigation.navigate("Search", { date, occasion })}
+            onPress={() => navigation.navigate("Search", { date, occasion, replacement })}
           />
           <Button
             title="Enter manually"
             icon="create-outline"
             secondary
             onPress={() =>
-              navigation.navigate("ManualFood", { date, occasion })
+              navigation.navigate("ManualFood", { date, occasion, replacement })
             }
           />
           <Txt muted>

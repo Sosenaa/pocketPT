@@ -158,7 +158,7 @@ def _resolve(con, user_id, day, reference):
 def change_ingredient_row(user_id, payload):
     from progress_storage import current_day
     day = payload.get('date')
-    if validate_date(day) > current_day():
+    if validate_date(day) > current_day() and not payload.get('remove'):
         raise ValueError('Record food for today or an earlier date.')
     if not any(key in payload for key in ('eaten', 'remove', 'portion_multiplier', 'occasion')):
         raise ValueError('Choose a food action before saving.')
@@ -209,6 +209,51 @@ def change_ingredient_row(user_id, payload):
             con.execute('UPDATE food_diary_entries SET snapshot_json=? WHERE user_id=? AND id=?', (json.dumps(snapshot, allow_nan=False), user_id, row['id']))
             _reopen(con, user_id, day)
             if snapshot['eaten']:
+                _freeze_targets(con, user_id, day)
+            return _view(con, user_id, day)
+    finally:
+        con.close()
+
+
+def replace_ingredient_row(user_id, payload):
+    """Save the new food and replace the original in one transaction, including virtual proposals."""
+    from food_diary import manual_food_data, searched_food_data
+    from progress_storage import current_day
+    import hashlib
+    replacement = payload.get('replacement')
+    if not isinstance(replacement, dict):
+        raise ValueError('Choose the food you want to replace.')
+    builder = searched_food_data if 'selection_token' in payload else manual_food_data
+    day, request_id, new_food = builder(user_id, payload)
+    future = validate_date(day) > current_day()
+    fingerprint = hashlib.sha256(json.dumps({k: v for k, v in payload.items() if k != 'request_id'}, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    con = database.get_db_connection()
+    try:
+        with con:
+            con.execute('BEGIN IMMEDIATE')
+            row = _resolve(con, user_id, day, replacement.get('reference'))
+            if row is None:
+                raise TrackingNotFound('This food was not found. Reload your diary.')
+            old = json.loads(row['snapshot_json'])
+            if old.get('last_replace_request') == request_id:
+                if old.get('last_replace_values') != fingerprint:
+                    raise FoodEditConflict('This replacement request was already used. Reload your diary.')
+                return _view(con, user_id, day)
+            revision = replacement.get('expected_revision')
+            if isinstance(revision, bool) or not isinstance(revision, int) or revision != old.get('revision', 0):
+                raise FoodEditConflict('This food changed while you were choosing a replacement. Reload your diary.')
+            if old.get('removed'):
+                raise TrackingNotFound('This food was removed. Reload your diary.')
+            # Retain the captured proposal's identity, so it cannot reappear on
+            # refresh or be logged again by a legacy whole-meal client.
+            origin = {key: old[key] for key in ('slot_id', 'source_plan_id', 'catalogue_id', 'ingredient_index') if key in old}
+            snapshot = {**new_food, **origin, 'eaten': not future, 'removed': False,
+                        'revision': old.get('revision', 0) + 1,
+                        'last_replace_request': request_id, 'last_replace_values': fingerprint}
+            con.execute('UPDATE food_diary_entries SET snapshot_json=? WHERE user_id=? AND id=?',
+                        (json.dumps(snapshot, allow_nan=False), user_id, row['id']))
+            _reopen(con, user_id, day)
+            if not future:
                 _freeze_targets(con, user_id, day)
             return _view(con, user_id, day)
     finally:

@@ -15,6 +15,8 @@ export default function TrainingProgress({ diary, exerciseCount }: { diary: Retu
       <dl className="pt-session-stats">
         <div><dt><UiIcon name="check" size={18} />Completed</dt><dd>{totals.completed_exercises} exercises</dd></div>
         <div><dt><UiIcon name="dumbbell" size={18} />Sets logged</dt><dd>{totals.completed_sets}</dd></div>
+        {!!totals.logged_seconds && <div><dt>Timed work</dt><dd>{Math.round(totals.logged_seconds / 60)} min</dd></div>}
+        {!!totals.logged_distance_m && <div><dt>Distance logged</dt><dd>{(totals.logged_distance_m / 1000).toLocaleString('en-GB', {maximumFractionDigits: 2})} km</dd></div>}
         <div><dt><UiIcon name="chart" size={18} />Logged volume</dt><dd>{totals.completed_exercises === totals.unmeasured_exercises && totals.unmeasured_exercises > 0 ? "—" : `${totals.logged_volume_kg.toLocaleString("en-GB", { maximumFractionDigits: 0 })} kg`}</dd></div>
       </dl>
     </div>
