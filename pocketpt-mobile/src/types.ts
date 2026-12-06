@@ -40,6 +40,7 @@ export type Exercise = {
   sets: string;
   reps: string;
   target_weight_kg?: number | null;
+  replacement_revision?: number;
   adjustment?: { reason: string };
   prescription?: { kind: string; instructions: string; optional?: boolean; targets: TrainingTarget[] };
 };

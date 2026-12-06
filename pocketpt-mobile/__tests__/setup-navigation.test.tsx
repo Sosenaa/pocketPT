@@ -43,6 +43,7 @@ jest.mock("../src/screens/FoodScreens", () => ({
   ManualFoodScreen: () => null,
 }));
 jest.mock("../src/screens/PlanScreens", () => ({
+  ReplaceExerciseScreen: () => null,
   MealPlanScreen: () => null,
   TrainScreen: () => null,
   LogExerciseScreen: () => null,

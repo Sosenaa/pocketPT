@@ -6,6 +6,8 @@ import {
   waitFor,
 } from "@testing-library/react-native";
 import { ExerciseSets } from "../src/ExerciseSets";
+import { CoachingProfileForm, coachingDefault } from "../src/CoachingProfileForm";
+import { ReplaceExerciseScreen } from "../src/screens/PlanScreens";
 import { FoodRows } from "../src/FoodRows";
 import { AddFoodScreen } from "../src/screens/FoodEntryScreens";
 import { ShoppingScreen } from "../src/screens/MoreScreens";
@@ -19,6 +21,7 @@ jest.mock("../src/api", () => ({
   API_URL: "https://example.invalid",
 }));
 jest.mock("expo-font", () => ({ useFonts: () => [true, null] }));
+jest.mock("expo-crypto", () => ({ randomUUID: () => 'test-native-request-id' }));
 jest.mock("expo-constants", () => ({ expoConfig: { version: "test" } }));
 jest.mock("@expo/vector-icons/Ionicons", () => "Icon");
 jest.mock("@react-native-community/datetimepicker", () => "DateTimePicker");
@@ -60,6 +63,40 @@ function mockUseResource(path: string) {
   return { data, setData, loading: false, error: "", refresh: jest.fn() };
 }
 beforeEach(() => jest.clearAllMocks());
+
+test('session time is the only time input and stays consistent when training days change', () => {
+  const changed = jest.fn();
+  function Form() {
+    const [value, setValue] = useState(coachingDefault);
+    return <CoachingProfileForm value={value} onChange={next => { setValue(next); changed(next); }} />;
+  }
+  render(<Form />);
+  expect(screen.queryByText(/Total training time/)).toBeNull();
+  fireEvent.changeText(screen.getByLabelText('Time available per training day (minutes)'), '60');
+  expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ session_minutes: 60, weekly_minutes: 180 }));
+  fireEvent.press(screen.getByRole('button', { name: 'Fri' }));
+  expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ session_minutes: 60, weekly_minutes: 120, available_days: ['Monday', 'Wednesday'] }));
+});
+
+test('exercise guidance is collapsed and replacement uses its own accessible icon', () => {
+  const replace = jest.fn();
+  const lift: Exercise = { ...exercise, prescription: { kind: 'resistance', instructions: 'Leave three reps in reserve.', targets: [{repeat: 1, reps_min: 5, reps_max: 5, load_kg: null, seconds: null, distance_m: null, rest_seconds: 120, effort: '3 RIR'}] } };
+  render(<ExerciseSets exercise={lift} open onToggle={() => {}} disabled={false} error="" onSave={jest.fn()} onReload={() => {}} onReplace={replace} canReplace />);
+  expect(screen.queryByText('Leave three reps in reserve.')).toBeNull();
+  fireEvent.press(screen.getByRole('button', {name: 'Technique and targets for Barbell squat'}));
+  expect(screen.getByText('Leave three reps in reserve.')).toBeTruthy();
+  fireEvent.press(screen.getByRole('button', {name: 'Replace Barbell squat'}));
+  expect(replace).toHaveBeenCalledTimes(1);
+});
+
+test('replacement saves selected date, source revision and equipment reason before returning', async () => {
+  jest.mocked(api).mockResolvedValueOnce({ replaced: true });
+  render(<ReplaceExerciseScreen {...({ route: {params: {date: '2026-12-06', exerciseId: 11, name: 'Barbell squat', revision: 2}}, navigation: mockNav } as unknown as ScreenProps<'ReplaceExercise'>)} />);
+  fireEvent.changeText(screen.getByLabelText('What’s unavailable? (optional)'), 'Rack busy, dumbbells available');
+  fireEvent.press(screen.getByRole('button', {name: 'Find a replacement'}));
+  await waitFor(() => expect(mockNav.goBack).toHaveBeenCalled());
+  expect(api).toHaveBeenCalledWith('trainingDiary/exercises/11/replace', expect.objectContaining({body: expect.objectContaining({date: '2026-12-06', replacement_revision: 2, reason: 'Rack busy, dumbbells available', request_id: expect.any(String)})}));
+});
 
 test('endurance targets stay separate from actual time, distance and effort', async () => {
   const save = jest.fn().mockResolvedValue(undefined);
@@ -144,6 +181,8 @@ test("food table keeps ingredient rows separate, starts proposals unticked and s
   ).toBe(true);
   expect(screen.getByText("110 kcal eaten")).toBeTruthy();
   expect(screen.queryByText("Log as eaten")).toBeNull();
+  expect(screen.queryByText('Replace')).toBeNull();
+  expect(screen.queryByText('Remove')).toBeNull();
   fireEvent.press(screen.getByRole("checkbox", { name: "Banana, eaten" }));
   expect(toggle).toHaveBeenCalledWith(rows[0]);
   fireEvent.press(screen.getByRole('button', { name: 'Replace Banana' }));

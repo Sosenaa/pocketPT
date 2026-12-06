@@ -156,11 +156,13 @@ def validate_profile(raw):
     if not isinstance(days, list) or not days or len(days) > 7 or any(not isinstance(day, str) or day not in WEEKDAYS for day in days) or len(set(days)) != len(days):
         raise ValueError('Choose distinct available training days.')
     result['available_days'] = [d for d in WEEKDAYS if d in days]
-    for key, low, high in (('session_minutes', 10, 360), ('weekly_minutes', 20, 2400)):
+    for key, low, high in (('session_minutes', 10, 360),):
         value = raw.get(key)
         if isinstance(value, bool) or not isinstance(value, int) or not low <= value <= high:
             raise ValueError(f'Check {key.replace("_", " ")}.')
         result[key] = value
+    # Compatibility field for the planning contract, never a second user limit.
+    result['weekly_minutes'] = result['session_minutes'] * len(result['available_days'])
     for key in ('specific_focus', 'secondary_goal', 'baseline', 'equipment', 'limitations', 'event_type'):
         result[key] = clean_text(raw.get(key, ''), key)
     event_date = raw.get('event_date') or None
@@ -185,7 +187,7 @@ def get_profile(user_id, body=None):
     con = database.get_db_connection()
     try:
         row = con.execute('SELECT profile_json FROM coaching_profiles WHERE user_id=?', (user_id,)).fetchone()
-        return json.loads(row[0]) if row else default_profile(body or {})
+        return validate_profile(json.loads(row[0])) if row else default_profile(body or {})
     finally:
         con.close()
 
@@ -209,12 +211,15 @@ def build_context(user_id, body, start, feedback=''):
         latest_body = con.execute('SELECT age,weight,height,gender,goal,trainingEnvironment,activity FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1', (user_id,)).fetchone()
         body = dict(latest_body) if latest_body else body
         stored = con.execute('SELECT profile_json FROM coaching_profiles WHERE user_id=?', (user_id,)).fetchone()
-        profile = json.loads(stored[0]) if stored else default_profile(body)
+        profile = validate_profile(json.loads(stored[0])) if stored else default_profile(body)
         records = [{'date': r['entry_date'], **json.loads(r['snapshot_json'])} for r in con.execute(
             'SELECT entry_date,snapshot_json FROM exercise_completions WHERE user_id=? AND entry_date BETWEEN ? AND ? ORDER BY entry_date,exercise_id',
             (user_id, (start-timedelta(days=28)).isoformat(), start.isoformat()))]
         checkins = [{'week_end': r['week_end'], **json.loads(r['feedback_json'])} for r in con.execute('SELECT * FROM weekly_checkins WHERE user_id=? ORDER BY week_end DESC LIMIT 4', (user_id,))]
         latest = con.execute('SELECT id,coaching_json FROM training_plans WHERE user_id=? ORDER BY id DESC LIMIT 1', (user_id,)).fetchone()
+        substitutions = [{'date': r['entry_date'], 'exercise_id': r['exercise_id'], **json.loads(r['replacement_json'])}
+                         for r in con.execute('SELECT * FROM exercise_replacements WHERE user_id=? AND entry_date BETWEEN ? AND ? ORDER BY entry_date,exercise_id',
+                                              (user_id, (start-timedelta(days=28)).isoformat(), (start+timedelta(days=28)).isoformat()))]
         schedule = []
         for offset in range(28, 0, -1):
             day = start-timedelta(days=offset)
@@ -232,7 +237,7 @@ def build_context(user_id, body, start, feedback=''):
             'days_until_event': (date.fromisoformat(profile['event_date'])-start).days if profile.get('event_date') else None,
             'week_dates': [[(start+timedelta(days=w*7+d)).isoformat() for d in range(7)] for w in range(4)],
             'recent_results': records, 'checkins': checkins, 'feedback': clean_text(feedback, 'feedback', 2000),
-            'scheduled_history': schedule,
+            'scheduled_history': schedule, 'exercise_substitutions': substitutions,
             'previous_programme': json.loads(latest['coaching_json']) if latest and latest['coaching_json'] else None,
             'replaces_plan_id': latest['id'] if latest else None, '_state_token': fingerprint}
 
@@ -664,7 +669,8 @@ def state_token(con, user_id):
     state = []
     for table, order in (('user_details', 'id'), ('coaching_profiles', 'user_id'),
                          ('training_plans', 'id'), ('exercise_completions', 'entry_date,exercise_id'),
-                         ('weekly_checkins', 'week_end'), ('weight_checkins', 'entry_date'), ('completed_workouts', 'id')):
+                         ('weekly_checkins', 'week_end'), ('weight_checkins', 'entry_date'), ('completed_workouts', 'id'),
+                         ('exercise_replacements', 'entry_date,exercise_id')):
         state.append([dict(r) for r in con.execute(f'SELECT * FROM {table} WHERE user_id=? ORDER BY {order}', (user_id,))])
     return hashlib.sha256(json.dumps(state, sort_keys=True).encode()).hexdigest()
 

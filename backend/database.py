@@ -274,6 +274,13 @@ def create_tables():
           user_id INTEGER PRIMARY KEY, preferences_json TEXT NOT NULL,
           FOREIGN KEY(user_id) REFERENCES users(id)
      )''')
+     cursor.execute('''CREATE TABLE IF NOT EXISTS exercise_replacements(
+          user_id INTEGER NOT NULL, entry_date TEXT NOT NULL, exercise_id INTEGER NOT NULL,
+          replacement_json TEXT NOT NULL, revision INTEGER NOT NULL, request_id TEXT NOT NULL,
+          history_json TEXT NOT NULL,
+          PRIMARY KEY(user_id,entry_date,exercise_id),
+          FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
+          FOREIGN KEY(exercise_id) REFERENCES exercises(id))''')
      cursor.execute('CREATE TABLE IF NOT EXISTS coaching_profiles(user_id INTEGER PRIMARY KEY, profile_json TEXT NOT NULL)')
      cursor.execute('''CREATE TABLE IF NOT EXISTS coaching_reviews(
           id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, programme_json TEXT NOT NULL,

@@ -1,5 +1,6 @@
 import { FoodDayScreen } from "./DiaryScreens";
 import { useEffect, useState } from "react";
+import { randomUUID } from "expo-crypto";
 import { MuscleMap } from "../MuscleMap";
 import { ExerciseSets } from "../ExerciseSets";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
@@ -46,7 +47,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
     action = useAction();
   const [expanded, setExpanded] = useState<Set<number>>(new Set()),
     [errorFor, setErrorFor] = useState<number | null>(null);
-  const [showProgramme, setShowProgramme] = useState(false);
+  const [showProgramme, setShowProgramme] = useState(false), [showWeek, setShowWeek] = useState(false);
   useEffect(() => {
     if (route.params?.date) setDate(route.params.date);
   }, [route.params?.date]);
@@ -88,7 +89,6 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
   return (
     <Screen refreshing={plan.loading || diary.loading} onRefresh={refresh}>
       <DateSelector value={date} onChange={setDate} disabled={action.busy} />
-      <Button title="Review my programme" secondary icon="chatbubble-ellipses-outline" onPress={() => nav.navigate('Coach')} />
       <Loader
         loading={plan.loading && !plan.data}
         error={plan.error || diary.error}
@@ -160,15 +160,16 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
                 )}
               </Card>
               <Heading title="Your exercises" />
-              {!!plan.data.coaching && plan.data.coaching.week > 1 && <Notice text="These targets are provisional. Review your completed training and recovery with your coach before increasing the work." />}
               {workout.exercises.map((exercise) => (
                 <ExerciseSets
-                  key={`${date}-${exercise.exercise_id}`}
+                  key={`${date}-${exercise.exercise_id}-${exercise.replacement_revision || 0}`}
                   exercise={exercise}
                   saved={diary.data?.completions.find(
                     (e) => e.exercise_id === exercise.exercise_id,
                   )}
                   previous={diary.data?.previous_sets?.[exercise.exercise_id]}
+                  onReplace={() => nav.navigate('ReplaceExercise', { date, exerciseId: exercise.exercise_id, name: exercise.name, revision: exercise.replacement_revision || 0 })}
+                  canReplace={date >= today() && !action.busy && !plan.loading && !diary.loading && !diary.error && !complete && !diary.data?.completions.some(e => e.exercise_id === exercise.exercise_id) && !(workout as { session_type?: string }).session_type?.includes('event')}
                   open={expanded.has(exercise.exercise_id)}
                   onToggle={() =>
                     setExpanded((previous) => {
@@ -202,6 +203,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
                             date,
                             sets: rows,
                             expected_revision: revision,
+                            replacement_revision: exercise.replacement_revision || 0,
                           },
                         },
                       );
@@ -214,11 +216,6 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
                   }}
                 />
               ))}
-              <Txt muted size={11}>
-                Only completed sets add volume. Load is added weight per
-                repetition; bodyweight and timed work aren’t converted to
-                kilograms.
-              </Txt>
               {date <= today() && (
                 <Button
                   title={
@@ -257,9 +254,11 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
               <Txt muted>{plan.data.coaching.assessment}</Txt>
               <Txt>{plan.data.coaching.roadmap.find(w => w.week === plan.data?.coaching?.week)?.intent || 'Review your actual results and recovery with your coach before starting another block.'}</Txt>
             </>}
+            <Button title="Review my programme" secondary icon="chatbubble-ellipses-outline" onPress={() => nav.navigate('Coach')} />
           </Card>}
-          <Heading title="Your week" />
-          {[...plan.data.workouts].sort((a, b) => (a.date || '').localeCompare(b.date || '')).map((item) => (
+          {!plan.data.coaching && <Button title="Review my programme" secondary icon="chatbubble-ellipses-outline" onPress={() => nav.navigate('Coach')} />}
+          <Button title={showWeek ? 'Hide weekly schedule' : 'View weekly schedule'} secondary onPress={() => setShowWeek(!showWeek)} />
+          {showWeek && [...plan.data.workouts].sort((a, b) => (a.date || '').localeCompare(b.date || '')).map((item) => (
             <Card key={item.id}>
               <Txt bold>
                 {item.day_name} · {item.focus}
@@ -274,6 +273,22 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
       )}
     </Screen>
   );
+}
+export function ReplaceExerciseScreen({ route, navigation }: ScreenProps<'ReplaceExercise'>) {
+  const { date, exerciseId, name, revision } = route.params;
+  const [reason, setReason] = useState(''), [requestId] = useState(randomUUID);
+  const action = useAction();
+  return <Screen title="Replace exercise" onBack={navigation.goBack} footer={<Button title="Find a replacement" loading={action.busy} onPress={() => void action.run(async () => {
+    await api(`trainingDiary/exercises/${exerciseId}/replace`, { method: 'POST', timeout: 55000, body: { date, reason, request_id: requestId, replacement_revision: revision } });
+    navigation.goBack();
+  })} />}>
+    <Card>
+      <Txt bold size={20}>{name}</Txt>
+      <Txt muted>Choose an alternative for this session using different equipment. Your sets and targets stay the same; the suggested weight will reset.</Txt>
+      <Input label="What’s unavailable? (optional)" placeholder="E.g. cable machine busy; dumbbells available" multiline maxLength={600} value={reason} onChangeText={setReason} editable={!action.busy} />
+    </Card>
+    <Notice error text={action.error} />
+  </Screen>;
 }
 export function LogExerciseScreen({
   route,

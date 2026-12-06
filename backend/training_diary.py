@@ -79,16 +79,16 @@ def _read(con, user_id, day, workout_id=None):
                         "logged_on": row["logged_on"] or row["created_at"][:10], "created_at": row["created_at"]} for row in rows}
     previous_sets = {}
     if workout_id is not None:
-        for row in con.execute('SELECT exercise_id,snapshot_json FROM exercise_completions WHERE user_id=? AND workout_id=? AND entry_date<? ORDER BY entry_date', (user_id, workout_id, day)):
-            previous_sets[row['exercise_id']] = recorded_sets(json.loads(row['snapshot_json']))
         by_name = {}
         for row in con.execute('SELECT snapshot_json FROM exercise_completions WHERE user_id=? AND entry_date<? ORDER BY entry_date,exercise_id', (user_id, day)):
             snapshot = json.loads(row['snapshot_json'])
             measured = recorded_sets(snapshot)
             if measured:
                 by_name[snapshot['name'].casefold()] = measured
-        for exercise in con.execute('SELECT id,exercise_name,prescription_json FROM exercises WHERE workout_id=?', (workout_id,)):
-            if exercise['prescription_json'] and not previous_sets.get(exercise['id']) and exercise['exercise_name'].casefold() in by_name:
+        from training_adjustments import effective_exercise
+        for original in con.execute('SELECT * FROM exercises WHERE workout_id=?', (workout_id,)):
+            exercise = effective_exercise(con, user_id, day, original)
+            if exercise['exercise_name'].casefold() in by_name:
                 previous_sets[exercise['id']] = by_name[exercise['exercise_name'].casefold()]
     return {"date": day, "workout_id": workout_id, "completions": selected, 'previous_sets': previous_sets,
             "workout_totals": _totals(selected), "day_totals": _totals(entries),
@@ -143,7 +143,10 @@ def set_exercise_complete(user_id, exercise_id, payload):
     try:
         with con:
             con.execute("BEGIN IMMEDIATE")
-            exercise = _exercise(con, user_id, exercise_id)
+            from training_adjustments import effective_exercise
+            from exercise_replacement import assert_revision
+            exercise = effective_exercise(con, user_id, day, _exercise(con, user_id, exercise_id))
+            assert_revision(exercise, payload)
             if exercise['prescription_json']:
                 raise ValueError('Record the actual sets or intervals in the Training tab before completing this exercise.')
             if performance is not None and re.search(r"\b(sec(?:ond)?s?|min(?:ute)?s?)\b|\d\s*s\b", exercise["reps"], re.I):
@@ -222,7 +225,9 @@ def set_exercise_sets(user_id, exercise_id, payload):
     try:
         with con:
             con.execute('BEGIN IMMEDIATE')
-            exercise = _exercise(con, user_id, exercise_id)
+            from exercise_replacement import assert_revision
+            exercise = effective_exercise(con, user_id, day, _exercise(con, user_id, exercise_id))
+            assert_revision(exercise, payload)
             prescription = json.loads(exercise['prescription_json']) if exercise['prescription_json'] else None
             if prescription:
                 from training_coach import week_index, WEEKDAYS

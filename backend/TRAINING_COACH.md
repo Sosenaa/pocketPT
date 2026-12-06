@@ -13,6 +13,12 @@ Implemented and evaluated on 6 December 2026 for the 0.3.0 test release. Backend
 
 Later weeks are provisional. They do not prove that progression was earned; the client is prompted to review actual results and recovery before increasing work. A finished block asks for review rather than repeating indefinitely. This is a coaching foundation, not a guarantee of expert-level programming for every discipline.
 
+## Mobile 0.3.1 interaction update
+
+Training availability now asks for selected days and time per training day. The compatibility `weekly_minutes` API field is always derived as `session_minutes × selected days`, including when reading older saved profiles; it is no longer a separate user-entered restriction. Availability remains a ceiling, not a requirement to fill the week.
+
+An exercise refresh icon opens an optional equipment note, then requests one AI substitute for the selected date. Set/rep/time/distance targets and activity kind are retained, numeric load suggestions are cleared, and the AI chooses a matching purpose using different available equipment. Substitutions are saved separately from the programme, included in coaching context, and cannot overwrite saved exercise results. Ownership, scheduled date, stale replacement revisions, concurrent writes, repeated names and request retries are checked. Other dates, exercises and historical results stay intact. Technique/effort details and the weekly schedule are collapsed in the mobile Training screen. Device testing is still required; same-purpose exercise selection depends on AI judgement.
+
 ## Evaluation findings
 
 The live evaluation used synthetic profiles and the configured OpenAI account, never production accounts or the production database. Planning/review defaults are `gpt-4.1`, configurable through `TRAINING_PLAN_MODEL` and `TRAINING_REVIEW_MODEL`. Earlier experiments with smaller models showed materially poorer constraint adherence.

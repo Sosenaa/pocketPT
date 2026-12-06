@@ -246,7 +246,6 @@ export function FoodDayScreen({
         <NutritionCard
           diary={diary.data}
           compact
-          borderless
           onScan={() => nav.navigate("Scan", { date })}
         />
       )}
@@ -284,7 +283,7 @@ export function FoodDayScreen({
         }
       />
       {!!diary.data?.entries.length && date <= today() && (
-        <Card style={{ borderWidth: 0, backgroundColor: 'transparent', paddingHorizontal: 0 }}>
+        <Card>
           <Txt bold>
             {diary.data.logging_complete
               ? "Food logging complete"

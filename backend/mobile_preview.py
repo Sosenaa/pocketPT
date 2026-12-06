@@ -11,6 +11,7 @@ from unittest.mock import patch
 import argparse
 import json
 from pathlib import Path
+from types import SimpleNamespace
 from flask import send_from_directory
 from month_simulation import MonthSimulation, PROFILE
 
@@ -65,6 +66,12 @@ def main():
             with closing(simulation.connect()) as con, con:
                 coach.save_programme(con, 1, programme, (simulation.today-timedelta(days=simulation.today.weekday())).isoformat())
             stack.enter_context(patch('training_coach.generate_validated', return_value=programme))
+        previous_create = simulation.module.OpenAI().responses.create
+        def preview_response(**kwargs):
+            if kwargs.get('text', {}).get('format', {}).get('name') == 'exercise_replacement':
+                return SimpleNamespace(output_text=json.dumps({'name': 'Dumbbell goblet squat', 'instructions': 'Keep a controlled range; choose a load leaving three reps in reserve.'}))
+            return previous_create(**kwargs)
+        stack.enter_context(patch.object(simulation.module, 'OpenAI', return_value=SimpleNamespace(responses=SimpleNamespace(create=preview_response))))
         # Product lookup is deterministic in QA and cannot contact a real provider.
         from open_food_facts import normalise_product
         from test_food_search import PRODUCT

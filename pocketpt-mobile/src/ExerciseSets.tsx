@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Pressable, TextInput, View } from "react-native";
 import { randomUUID } from "expo-crypto";
 import type { Exercise, ExerciseCompletion, LoggedSet } from "./types";
-import { Button, Card, Icon, Notice, Row, Txt, c, font, num } from "./ui";
+import { Button, Card, Icon, Notice, Row, Txt, c, confirm, font, num } from "./ui";
 import { Thumbnail, photos } from "./visuals";
 import { targetLabel } from "./CoachingProfileForm";
 
@@ -68,6 +68,8 @@ export function ExerciseSets({
   error,
   onSave,
   onReload,
+  onReplace,
+  canReplace = false,
 }: {
   exercise: Exercise;
   saved?: ExerciseCompletion;
@@ -81,7 +83,10 @@ export function ExerciseSets({
     revision: number,
   ) => Promise<ExerciseCompletion | undefined>;
   onReload: () => void;
+  onReplace?: () => void;
+  canReplace?: boolean;
 }) {
+  const [showGuidance, setShowGuidance] = useState(false);
   const [rows, setRows] = useState(() =>
       initialSets(exercise, saved, previous),
     ),
@@ -130,12 +135,13 @@ export function ExerciseSets({
   }
   return (
     <Card style={{ padding: 12, gap: 10 }}>
+      <Row>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${exercise.name}, ${done} of ${rows.length} sets logged`}
         accessibilityState={{ expanded: open }}
         onPress={onToggle}
-        style={{ minHeight: 58 }}
+        style={{ minHeight: 58, flex: 1 }}
       >
         <Row>
           <Thumbnail source={photos.equipment} size={48} />
@@ -145,7 +151,7 @@ export function ExerciseSets({
               {exercise.prescription?.optional ? ' · Optional' : ''}
             </Txt>
             <Txt muted size={12}>
-              {exercise.prescription ? `${exercise.prescription.targets.length} ${timed ? 'intervals' : 'sets'} · view targets below` : `Target: ${exercise.reps}`}
+              {exercise.prescription ? `${exercise.prescription.targets.length} ${timed ? 'intervals' : 'sets'}` : `Target: ${exercise.reps}`}
               {timed || exercise.prescription ? "" : " reps per set"}
             </Txt>
           </View>
@@ -159,11 +165,25 @@ export function ExerciseSets({
           />
         </Row>
       </Pressable>
+      {onReplace && <Pressable accessibilityRole="button" accessibilityLabel={`Replace ${exercise.name}`} accessibilityState={{ disabled: !canReplace }} disabled={!canReplace}
+        onPress={() => dirty ? confirm('Replace this exercise?', 'Unsaved edits to this exercise will be discarded if you choose a replacement.', onReplace) : onReplace()}
+        style={{ width: 44, minHeight: 48, alignItems: 'center', justifyContent: 'center', opacity: canReplace ? 1 : 0.35 }}>
+        <Icon name="refresh-outline" size={20} color={c.lime} />
+      </Pressable>}
+      </Row>
       {open && (
         <>
           {exercise.adjustment && <Notice text={exercise.adjustment.reason} />}
-          {exercise.prescription && <Txt muted size={13}>{exercise.prescription.instructions}</Txt>}
-          {exercise.prescription && <Txt muted size={11}>Targets are suggestions. Enter your actual results. RIR means reps left in reserve; RPE is effort out of 10 (optional).</Txt>}
+          {exercise.prescription && <>
+            <Pressable accessibilityRole="button" accessibilityLabel={`Technique and targets for ${exercise.name}`} accessibilityState={{ expanded: showGuidance }} onPress={() => setShowGuidance(!showGuidance)} style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Txt muted size={12}>Technique & targets {showGuidance ? '⌃' : '⌄'}</Txt>
+            </Pressable>
+            {showGuidance && <View style={{ gap: 6 }}>
+              <Txt muted size={13}>{exercise.prescription.instructions}</Txt>
+              {exercise.prescription.targets.map((target, i) => <Txt key={i} muted size={11}>{i + 1}: {targetLabel(target)}</Txt>)}
+              <Txt muted size={11}>Log actual results below. RIR = reps left; RPE = effort out of 10.</Txt>
+            </View>}
+          </>}
           {saved && !saved.sets && saved.sets_completed == null && (
             <Notice text="Previously completed without set details. Recording sets will replace that earlier completion." />
           )}
@@ -193,7 +213,7 @@ export function ExerciseSets({
           </View>
           {rows.map((row, index) => (
             <View key={row.id}>
-            {exercise.prescription?.targets[index] && <Txt muted size={11} style={{ paddingVertical: 8 }}>Target {index + 1}: {targetLabel(exercise.prescription.targets[index])}</Txt>}
+            {exercise.prescription?.targets[index] && <Txt muted size={11} style={{ paddingVertical: 5 }}>Target {index + 1}: {targetLabel(exercise.prescription.targets[index]).split(' · ').filter(part => /reps$| kg$| s$| m$/.test(part)).join(' · ')}</Txt>}
             <View
               style={{
                 flexDirection: "row",
@@ -330,9 +350,6 @@ export function ExerciseSets({
           </Row>
           {dirty && (
             <>
-              <Txt muted size={11}>
-                Edits are saved when you tick a set or save changes.
-              </Txt>
               <Button
                 title="Save changes"
                 secondary

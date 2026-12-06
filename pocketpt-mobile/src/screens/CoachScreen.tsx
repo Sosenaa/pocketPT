@@ -17,7 +17,7 @@ export default function CoachScreen({ navigation }: ScreenProps<"Coach">) {
     {profile.data && <>
       <Card>
         <Txt bold>{goalNames[profile.data.primary_goal]} · {profile.data.sport}</Txt>
-        <Txt muted>{profile.data.available_days.map(d => d.slice(0, 3)).join(', ')} · {profile.data.weekly_minutes} min/week available</Txt>
+        <Txt muted>{profile.data.available_days.map(d => d.slice(0, 3)).join(', ')} · up to {profile.data.session_minutes} min/day</Txt>
         <Button title={editing ? "Cancel changes" : "Edit goal and starting point"} secondary disabled={action.busy} onPress={() => { if (editing) void profile.refresh(); setEditing(!editing); }} />
         {editing && <>
           <CoachingProfileForm value={profile.data} onChange={v => { profile.setData(v); setPreview(null); }} />

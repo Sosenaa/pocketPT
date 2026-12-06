@@ -24,7 +24,11 @@ export function targetLabel(t: TrainingTarget) {
 
 export function CoachingProfileForm({ value, onChange }: { value: CoachingProfile; onChange: (v: CoachingProfile) => void }) {
   const [specific, setSpecific] = useState(!!(value.specific_focus || value.event_type || value.baseline || value.limitations));
-  const set = <K extends keyof CoachingProfile>(key: K, next: CoachingProfile[K]) => onChange({ ...value, [key]: next });
+  const set = <K extends keyof CoachingProfile>(key: K, next: CoachingProfile[K]) => {
+    const updated = { ...value, [key]: next };
+    updated.weekly_minutes = updated.session_minutes * updated.available_days.length;
+    onChange(updated);
+  };
   return <>
     <Txt bold>Your training goal</Txt>
     <Row style={{ flexWrap: "wrap" }}>
@@ -40,8 +44,7 @@ export function CoachingProfileForm({ value, onChange }: { value: CoachingProfil
     <Txt bold>Days that work for you</Txt>
     <Row style={{ flexWrap: "wrap" }}>{trainingDays.map(day => <Button key={day} title={day.slice(0, 3)} secondary={!value.available_days.includes(day)} onPress={() => set("available_days", value.available_days.includes(day) ? value.available_days.filter(d => d !== day) : [...value.available_days, day])} />)}</Row>
     <Card>
-      <Input label="Longest session you can fit (minutes)" keyboardType="number-pad" value={String(value.session_minutes)} onChangeText={s => set("session_minutes", Number(s) || 0)} />
-      <Input label="Total training time available each week (minutes)" keyboardType="number-pad" value={String(value.weekly_minutes)} onChangeText={s => set("weekly_minutes", Number(s) || 0)} />
+      <Input label="Time available per training day (minutes)" keyboardType="number-pad" value={String(value.session_minutes)} onChangeText={s => set("session_minutes", Number(s) || 0)} />
     </Card>
     <Button title={specific ? "Hide specific focus" : "+ Add a specific focus or event"} secondary onPress={() => setSpecific(!specific)} />
     {specific && <View style={{ gap: 12 }}>

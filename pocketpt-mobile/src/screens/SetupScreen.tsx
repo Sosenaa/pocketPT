@@ -263,7 +263,7 @@ export default function SetupScreen({
     )
       return "Enter age 18–120, weight 20–400 kg, height 100–250 cm and the sex input for the calorie equation.";
     if (index === 2 && !p.activity) return "Choose your usual activity level.";
-    if (index === 2 && (!draft.coaching.available_days.length || draft.coaching.session_minutes < 10 || draft.coaching.session_minutes > 360 || draft.coaching.weekly_minutes < 20 || draft.coaching.weekly_minutes > 2400)) return "Choose training days and a realistic session and weekly time budget.";
+    if (index === 2 && (!draft.coaching.available_days.length || draft.coaching.session_minutes < 10 || draft.coaching.session_minutes > 360)) return "Choose training days and the time available per day (10–360 minutes).";
     if (index === 3 && !p.trainingEnvironment)
       return "Choose your training environment.";
     if (
@@ -648,7 +648,7 @@ export default function SetupScreen({
               <Card>
                 <Txt muted>Training focus</Txt>
                 <Txt bold>{goalNames[draft.coaching.primary_goal]} · {draft.coaching.sport}</Txt>
-                <Txt>{draft.coaching.available_days.map(d => d.slice(0, 3)).join(', ')} · up to {draft.coaching.weekly_minutes} min/week</Txt>
+                <Txt>{draft.coaching.available_days.map(d => d.slice(0, 3)).join(', ')} · up to {draft.coaching.session_minutes} min/day</Txt>
                 {!!draft.coaching.specific_focus && <Txt>{draft.coaching.specific_focus}</Txt>}
                 <Button title="Edit training focus" secondary onPress={() => { setShowTraining(true); setStep(2); }} />
               </Card>

@@ -63,7 +63,7 @@ CORS(app ,supports_credentials=True,
 
 @app.route("/api/health")
 def health():
-    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks", "ingredient_food_diary", "automatic_setup", "goal_aware_coaching", "food_replacement"]}, 200
+    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks", "ingredient_food_diary", "automatic_setup", "goal_aware_coaching", "food_replacement", "exercise_replacement", "daily_training_time"]}, 200
 
 create_tables()
 
@@ -611,6 +611,22 @@ def training_diary_api(exercise_id=None, workout_id=None):
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
     return jsonify(result), 200
+
+
+@app.route('/api/trainingDiary/exercises/<int:exercise_id>/replace', methods=['POST'])
+@login_required
+def replace_training_exercise(exercise_id):
+    from exercise_replacement import replace_exercise
+    try:
+        return jsonify(replace_exercise(OpenAI(timeout=40, max_retries=0), session['id'], exercise_id, request.get_json(silent=True))), 200
+    except TrackingNotFound as error:
+        return jsonify({'error': str(error)}), 404
+    except SetConflict as error:
+        return jsonify({'error': str(error)}), 409
+    except (ValueError, TypeError) as error:
+        return jsonify({'error': str(error)}), 422
+    except OpenAIError:
+        return jsonify({'error': 'Could not find an alternative right now. Your exercise is unchanged.'}), 503
 
 
 @app.route("/api/shoppingList/items", methods=["POST"])
@@ -1434,6 +1450,9 @@ def createLog():
                 JOIN training_plans p ON p.id=w.plan_id WHERE e.id=? AND p.user_id=?""", (exerciseId, userId)).fetchone()
             if owned is None:
                 return jsonify({"error": "This exercise was not found."}), 404
+            if con.execute('SELECT 1 FROM exercise_replacements WHERE user_id=? AND exercise_id=? AND entry_date=?',
+                           (userId, exerciseId, current_day().isoformat())).fetchone():
+                return jsonify({'error': 'This exercise was replaced. Record its actual sets in the updated Training tab.'}), 409
             con.execute("INSERT INTO exercise_logs (exercise_id, user_id, weight, reps) VALUES (?,?,?,?)", (exerciseId, userId, newWeight, newReps))
     finally:
         con.close()

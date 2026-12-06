@@ -1,11 +1,11 @@
-import { Pressable, View } from "react-native";
+import { Pressable, View, useWindowDimensions } from "react-native";
 import type { FoodEntry, MealOccasion } from "./types";
 import { occasions } from "./foodOccasions";
-import { Icon, Row, Txt, c, fmt } from "./ui";
+import { Card, Icon, Row, Txt, c, fmt } from "./ui";
 import { zero } from "./components";
 
 const columns = ["protein_g", "carbohydrates_g", "fat_g"] as const;
-const columnStyle = { width: 44, textAlign: "right" as const };
+const columnStyle = { width: 30, textAlign: "right" as const };
 function displayName(row: FoodEntry) {
   if (row.kind !== "planned_ingredient") return row.name;
   // Catalogue preparation/measurement details remain in the edit view.
@@ -37,6 +37,8 @@ export function FoodRows({
   onReplace?: (row: FoodEntry) => void;
   onRemove?: (row: FoodEntry) => void;
 }) {
+  const compact = useWindowDimensions().width < 380;
+  const hasActions = !!(onReplace || onRemove);
   const groups: [MealOccasion | null, string][] = [
     ...occasions,
     ...(rows.some((row) => !row.occasion)
@@ -59,9 +61,9 @@ export function FoodRows({
             { ...zero },
           );
         return (
-          <View
+          <Card
             key={occasion || "unassigned"}
-            style={{ paddingVertical: 12, gap: 4 }}
+            style={{ padding: 10, gap: 4 }}
           >
             <Row>
               <View style={{ flex: 1 }}>
@@ -100,7 +102,7 @@ export function FoodRows({
                 </Txt>
               ))}
             </View>
-            {!!foods.length && (
+            {!!foods.length && !compact && (
               <View
                 style={{
                   flexDirection: "row",
@@ -115,15 +117,16 @@ export function FoodRows({
                 </Txt>
                 {["Protein", "Carbs", "Fat"].map((label) => (
                   <Txt key={label} muted size={10} style={columnStyle}>
-                    {label}
+                    {label[0]}
                     {"\n"}(g)
                   </Txt>
                 ))}
+                {hasActions && <View style={{ width: (onReplace ? 44 : 0) + (onRemove ? 44 : 0) }} />}
               </View>
             )}
             {foods.map((row) => (
-              <View key={row.reference || row.id}>
               <View
+                key={row.reference || row.id}
                 style={{
                   flexDirection: "row",
                   alignItems: "center",
@@ -143,7 +146,7 @@ export function FoodRows({
                   disabled={busy || !canLog}
                   onPress={() => onToggle(row)}
                   style={{
-                    width: 44,
+                    width: 28,
                     minHeight: 48,
                     justifyContent: "center",
                     alignItems: "flex-start",
@@ -178,19 +181,21 @@ export function FoodRows({
                     {row.quantity}
                     {row.eaten === false ? " · Planned" : ""}
                   </Txt>
+                  {compact && <Txt muted size={10} style={{ marginTop: 3 }}>
+                    P {fmt(row.totals.protein_g, 1)} · C {fmt(row.totals.carbohydrates_g, 1)} · F {fmt(row.totals.fat_g, 1)}
+                  </Txt>}
                 </Pressable>
-                {columns.map((key) => (
-                  <Txt key={key} size={13} style={columnStyle}>
+                {!compact && columns.map((key) => (
+                  <Txt key={key} size={12} style={columnStyle}>
                     {fmt(row.totals[key], 1)}
                   </Txt>
                 ))}
-              </View>
-              {(onReplace || onRemove) && <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 10 }}>
-                {onReplace && <Pressable accessibilityRole="button" accessibilityLabel={`Replace ${row.name}`} disabled={busy} onPress={() => onReplace(row)} style={{ minHeight: 44, paddingHorizontal: 8, flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                  <Icon name="swap-horizontal-outline" size={16} color={c.lime} /><Txt size={12} style={{ color: c.lime }}>Replace</Txt>
+              {hasActions && <View style={{ flexDirection: 'row' }}>
+                {onReplace && <Pressable accessibilityRole="button" accessibilityLabel={`Replace ${row.name}`} disabled={busy} onPress={() => onReplace(row)} style={{ width: 44, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}>
+                  <Icon name="refresh-outline" size={19} color={c.lime} />
                 </Pressable>}
-                {onRemove && <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${row.name}`} disabled={busy} onPress={() => onRemove(row)} style={{ minHeight: 44, paddingHorizontal: 8, flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                  <Icon name="trash-outline" size={16} color={c.muted} /><Txt muted size={12}>Remove</Txt>
+                {onRemove && <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${row.name}`} disabled={busy} onPress={() => onRemove(row)} style={{ width: 44, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}>
+                  <Icon name="trash-outline" size={19} color={c.muted} />
                 </Pressable>}
               </View>}
               </View>
@@ -204,7 +209,7 @@ export function FoodRows({
                 {loading ? "Loading…" : "No food logged yet"}
               </Txt>
             )}
-          </View>
+          </Card>
         );
       })}
     </View>

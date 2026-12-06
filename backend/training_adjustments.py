@@ -293,7 +293,8 @@ def effective_exercise(con, user_id, day, exercise):
             if change["exercise_id"] == result["id"] and change["date"] == day:
                 result.update(sets=change["after"]["sets"], reps=change["after"]["reps"], target_weight_kg=change["after"]["weight_kg"],
                               adjustment={"id": row["id"], "reason": change["reason"], "before": change["before"]})
-    return result
+    from exercise_replacement import effective_replacement
+    return effective_replacement(con, user_id, day, result)
 
 
 def project_plan(user_id, plan, day=None):
@@ -303,16 +304,19 @@ def project_plan(user_id, plan, day=None):
         start = validate_date(plan['coaching']['effective_from']) + timedelta(days=(plan['coaching']['week']-1)*7)
         for workout in plan['workouts']:
             workout['date'] = (start+timedelta(days=(WEEKDAYS.index(workout['day_name'])-start.weekday()) % 7)).isoformat()
-        return plan
     con = database.get_db_connection()
     try:
         for workout in plan["workouts"]:
             if workout["day_name"] not in WEEKDAYS:
                 continue
-            session_day = (monday+timedelta(days=WEEKDAYS.index(workout["day_name"]))).isoformat()
+            session_day = workout.get('date') or (monday+timedelta(days=WEEKDAYS.index(workout["day_name"]))).isoformat()
             for exercise in workout["exercises"]:
                 effective = effective_exercise(con, user_id, session_day, {"id": exercise["exercise_id"], "workout_id": workout["id"], **exercise})
-                exercise.update({key: effective[key] for key in ("sets", "reps", "target_weight_kg", "adjustment") if key in effective})
+                exercise.update({key: effective[key] for key in ("sets", "reps", "target_weight_kg", "adjustment", "replacement_revision") if key in effective})
+                if 'exercise_name' in effective:
+                    exercise['name'] = effective['exercise_name']
+                if effective.get('prescription_json'):
+                    exercise['prescription'] = json.loads(effective['prescription_json'])
             workout["date"] = session_day
         history = con.execute("SELECT * FROM training_adjustments WHERE user_id=? AND plan_id=? AND status IN ('applied','stopped') ORDER BY id DESC LIMIT 1", (user_id, plan["plan_id"])).fetchone()
         plan["adjustment"] = _public(history) if history else None

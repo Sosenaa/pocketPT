@@ -31,6 +31,7 @@ import {
   MealPlanScreen,
   TrainScreen,
   LogExerciseScreen,
+  ReplaceExerciseScreen,
 } from "./src/screens/PlanScreens";
 import {
   ProgressScreen,
@@ -168,6 +169,7 @@ export function Navigator() {
               <Stack.Screen name="Checkin" component={CheckinScreen} />
               <Stack.Screen name="Adjustments" component={AdjustmentsScreen} />
               <Stack.Screen name="Coach" component={CoachScreen} />
+              <Stack.Screen name="ReplaceExercise" component={ReplaceExerciseScreen} />
               <Stack.Screen name="About" component={AboutScreen} />
               <Stack.Screen
                 name="LogWeight"
