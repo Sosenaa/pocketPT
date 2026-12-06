@@ -52,15 +52,24 @@ export function Txt({
   size = 15,
   bold = false,
   style,
+  numberOfLines,
+  adjustsFontSizeToFit,
+  minimumFontScale,
 }: {
   children: ReactNode;
   muted?: boolean;
   size?: number;
   bold?: boolean;
   style?: ComponentProps<typeof Text>["style"];
+  numberOfLines?: number;
+  adjustsFontSizeToFit?: boolean;
+  minimumFontScale?: number;
 }) {
   return (
     <Text
+      numberOfLines={numberOfLines}
+      adjustsFontSizeToFit={adjustsFontSizeToFit}
+      minimumFontScale={minimumFontScale}
       style={[
         {
           color: muted ? c.muted : c.text,

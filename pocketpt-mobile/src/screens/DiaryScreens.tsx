@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { randomUUID } from "expo-crypto";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { Tabs } from "../navigation";
 import { Pressable, View } from "react-native";
@@ -198,6 +199,8 @@ export function FoodDayScreen({
   );
   const prefs = useResource<Preferences>("nutritionPreferences");
   const action = useAction();
+  const swapRequests = useRef<Record<string, string>>({});
+  const [swapping, setSwapping] = useState<string | null>(null);
   useEffect(() => {
     if (initialDate) setDate(initialDate);
   }, [initialDate]);
@@ -261,8 +264,18 @@ export function FoodDayScreen({
         canLog={date <= today()}
         onAdd={(occasion) => nav.navigate("AddFood", { date, occasion })}
         onEdit={(entry) => nav.navigate("EditFood", { date, entry })}
-        onReplace={(entry) => nav.navigate('AddFood', { date, occasion: entry.occasion || undefined,
-          replacement: { reference: entry.reference!, expected_revision: entry.revision || 0, name: entry.name } })}
+        refreshingReference={swapping}
+        onReplace={(entry) => {
+          if (action.busy) return;
+          const key = `${date}|${entry.reference}|${entry.revision || 0}`;
+          const requestId = swapRequests.current[key] ||= randomUUID();
+          setSwapping(entry.reference!);
+          void action.run(async () => {
+            try {
+              diary.setData(await api<FoodDiary>('foodDiary/ingredients/refresh', { method: 'POST', body: {date, reference: entry.reference, expected_revision: entry.revision || 0, request_id: requestId} }));
+            } finally { setSwapping(null); }
+          });
+        }}
         onRemove={(entry) => confirm('Remove food?', `Remove ${entry.name} from this day? You can add your own food afterwards.`, () => void action.run(async () => {
           diary.setData(await api<FoodDiary>('foodDiary/ingredients', { method: 'PUT', body: { date, reference: entry.reference, expected_revision: entry.revision || 0, remove: true } }));
         }))}

@@ -9,6 +9,8 @@ export type FoodEntry = {
   kind: "planned_meal" | "planned_ingredient" | "manual" | "searched_food";
   name: string;
   quantity: string;
+  amount?: number;
+  unit?: 'g' | 'ml' | 'serving';
   brand?: string;
   source?: string;
   source_food_id?: string;

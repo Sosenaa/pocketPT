@@ -5,7 +5,7 @@ import { Macros } from "../components";
 import { OccasionPicker, occasions } from "../foodOccasions";
 import { useAction } from "../hooks";
 import type { ScreenProps } from "../navigation";
-import type { FoodDiary, MealOccasion } from "../types";
+import type { FoodDiary, FoodEntry, MealOccasion } from "../types";
 import {
   Button,
   Card,
@@ -64,13 +64,24 @@ export function AddFoodScreen({ route, navigation }: ScreenProps<"AddFood">) {
   );
 }
 
+export function editableFoodAmount(entry: FoodEntry): { amount: number; unit: 'g' | 'ml' | 'serving' } {
+  if (entry.amount && entry.unit) return { amount: entry.amount, unit: entry.unit };
+  const match = entry.quantity.match(/^\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/i);
+  if (match && Number(match[1].replace(',', '.')) > 0) {
+    const unit = match[2].toLowerCase();
+    return {amount: Number(match[1].replace(',', '.')) * (unit === 'kg' || unit === 'l' ? 1000 : 1), unit: unit === 'ml' || unit === 'l' ? 'ml' : 'g'};
+  }
+  return {amount: 1, unit: 'serving'};
+}
+
 export function EditFoodScreen({ route, navigation }: ScreenProps<"EditFood">) {
   const request = useRef(randomUUID());
   const { date, entry } = route.params,
+    base = editableFoodAmount(entry),
     [occasion, setOccasion] = useState<MealOccasion | null>(entry.occasion),
-    [multiplier, setMultiplier] = useState("1"),
+    [amount, setAmount] = useState(String(base.amount)),
     action = useAction();
-  const scale = num(multiplier),
+  const scale = num(amount) / base.amount,
     preview =
       Number.isFinite(scale) && scale > 0
         ? (Object.fromEntries(
@@ -94,8 +105,8 @@ export function EditFoodScreen({ route, navigation }: ScreenProps<"EditFood">) {
             onPress={() =>
               void action.run(async () => {
                 if (!occasion) throw new Error("Choose a meal occasion.");
-                if (!multiplier.trim() || !Number.isFinite(scale) || scale <= 0)
-                  throw new Error("Enter a positive portion multiplier.");
+                if (!amount.trim() || !Number.isFinite(scale) || scale <= 0)
+                  throw new Error("Enter a positive food amount.");
                 await api<FoodDiary>(
                   entry.reference
                     ? "foodDiary/ingredients"
@@ -107,7 +118,8 @@ export function EditFoodScreen({ route, navigation }: ScreenProps<"EditFood">) {
                         ? { date, reference: entry.reference }
                         : {}),
                       occasion,
-                      portion_multiplier: scale,
+                      amount: num(amount),
+                      unit: base.unit,
                       request_id: request.current,
                       expected_revision: entry.revision || 0,
                     },
@@ -156,19 +168,18 @@ export function EditFoodScreen({ route, navigation }: ScreenProps<"EditFood">) {
         </Txt>
         <Txt muted>{entry.quantity || "Logged portion"}</Txt>
         <Input
-          label="Multiply this portion by"
+          label={base.unit === 'g' ? 'Amount (g)' : base.unit === 'ml' ? 'Amount (ml)' : 'Number of portions'}
           keyboardType="decimal-pad"
-          value={multiplier}
+          value={amount}
           maxLength={8}
           onChangeText={(value) => {
-            setMultiplier(value);
+            setAmount(value);
             request.current = randomUUID();
           }}
           editable={!action.busy}
         />
         <Txt muted size={12}>
-          Use 0.5 for half, 1 for the same amount, or 2 for double. This scales
-          the nutrition already saved with this entry.
+          {base.unit === 'serving' ? 'One portion is the amount originally logged. Nutrition updates as you change the number of portions.' : 'Nutrition updates as you change the amount.'}
         </Txt>
         {preview && <Macros totals={preview} />}
       </Card>

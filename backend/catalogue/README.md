@@ -21,6 +21,8 @@ suitability and allergens remain pending.
 
 ## Meaning of quantities
 
+Mobile 0.3.2 supports direct gram/millilitre edits from the saved diary snapshot. The per-row refresh action uses `food_swaps.py`: 28 source-checked catalogue foods plus 36 explicit local CoFID references, grouped by culinary role. It selects a practical portion with similar energy/macros, avoids foods already on the date and cycles alternatives before repeating. Calculations run locally without an AI or supplier request. Full nutrition/source/measurement snapshots are retained. Proposals stay unticked; an already-eaten row retains its consumed state. A failed match leaves the original untouched. Unknown branded foods and some seasonings may have no suitable automatic substitute; this is not a universal product substitution or allergen-suitability engine. Existing dietary/allergen limitations still apply.
+
 Each meal has one base serving. Quantities are grams of the ingredient in the
 measurement state specified by its food record: raw edible portion, dry, drained,
 frozen, cooked, dried or as sold. Meat/fish entries exclude bones and eggs exclude

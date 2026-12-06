@@ -63,7 +63,7 @@ CORS(app ,supports_credentials=True,
 
 @app.route("/api/health")
 def health():
-    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks", "ingredient_food_diary", "automatic_setup", "goal_aware_coaching", "food_replacement", "exercise_replacement", "daily_training_time"]}, 200
+    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks", "ingredient_food_diary", "automatic_setup", "goal_aware_coaching", "food_replacement", "exercise_replacement", "daily_training_time", "automatic_food_swaps", "direct_food_amounts"]}, 200
 
 create_tables()
 
@@ -521,6 +521,23 @@ def barcode_food(code):
         return jsonify({"error": str(error)}), 503
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
+
+
+@app.route('/api/foodDiary/ingredients/refresh', methods=['POST'])
+@login_required
+def refresh_diary_ingredient():
+    from ingredient_diary import refresh_ingredient_row
+    try:
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({'error': 'Choose a food to refresh.'}), 400
+        return jsonify(refresh_ingredient_row(session['id'], payload)), 200
+    except TrackingNotFound as error:
+        return jsonify({'error': str(error)}), 404
+    except FoodEditConflict as error:
+        return jsonify({'error': str(error)}), 409
+    except (ValueError, TypeError) as error:
+        return jsonify({'error': str(error)}), 422
 
 
 @app.route('/api/foodDiary/ingredients/replace', methods=['POST'])

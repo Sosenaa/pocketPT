@@ -1,6 +1,7 @@
 """Dated, user-owned consumed-food snapshots; planned meals are never intake."""
 from copy import deepcopy
 import json
+import re
 
 import database
 from nutrition_targets import calculate_nutrition_targets
@@ -223,12 +224,45 @@ def log_searched_food(user_id, payload):
         con.close()
 
 
+def food_amount(snapshot):
+    if isinstance(snapshot.get('amount'), (int, float)) and not isinstance(snapshot['amount'], bool) and snapshot['amount'] > 0 and snapshot.get('unit') in ('g', 'ml', 'serving'):
+        return snapshot['amount'], snapshot['unit']
+    match = re.match(r'^\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b', snapshot.get('quantity', ''), re.I)
+    if match:
+        amount, unit = float(match[1].replace(',', '.')), match[2].lower()
+        if amount > 0:
+            return amount * (1000 if unit in ('kg', 'l') else 1), 'ml' if unit in ('ml', 'l') else 'g'
+    return 1, 'serving'
+
+
+def resize_food(snapshot, payload):
+    """Use saved nutrition and measured units; never fetch a new food reference."""
+    base, unit = food_amount(snapshot)
+    if 'amount' in payload:
+        if 'portion_multiplier' in payload or payload.get('unit') != unit:
+            raise ValueError('Use the saved food measurement unit.')
+        amount = number(payload['amount'], 'food amount', minimum=.001)
+        if amount > 1000000:
+            raise ValueError('Enter an amount no greater than 1,000,000.')
+        scale = amount / base
+    else:
+        scale = number(payload.get('portion_multiplier', 1), 'portion multiplier', minimum=.001)
+        if scale > 1000:
+            raise ValueError('Choose a portion multiplier no greater than 1,000.')
+        amount = base * scale
+    snapshot['totals'] = {key: number(value * scale, key) for key, value in snapshot['totals'].items()}
+    if scale != 1 or 'amount' in payload:
+        snapshot.update(amount=amount, unit=unit)
+        snapshot['quantity'] = (f"{amount:g} {unit}" if unit != 'serving' else f"{amount:g} portions") + (f" · {snapshot['measurement_state']}" if unit in ('g', 'ml') and snapshot.get('measurement_state') else '')
+        for ingredient in snapshot.get('ingredients', []):
+            for key in ('portion_grams', *NUTRIENTS):
+                if key in ingredient.get('portion', {}):
+                    ingredient['portion'][key] = number(ingredient['portion'][key] * scale, key)
+
+
 def update_food_entry(user_id, entry_id, payload):
     positive_id(entry_id)
     occasion = meal_occasion(payload.get('occasion'))
-    scale = number(payload.get('portion_multiplier', 1), 'portion multiplier', minimum=.001)
-    if scale > 1000:
-        raise ValueError('Choose a portion multiplier no greater than 1,000.')
     con = database.get_db_connection()
     try:
         with con:
@@ -238,7 +272,7 @@ def update_food_entry(user_id, entry_id, payload):
                 raise TrackingNotFound('This food entry was not found.')
             snapshot = json.loads(row['snapshot_json'])
             request_id = payload.get('request_id')
-            fingerprint = json.dumps({'occasion': occasion, 'scale': scale}, sort_keys=True)
+            fingerprint = json.dumps({key: payload[key] for key in ('occasion', 'amount', 'unit', 'portion_multiplier') if key in payload}, sort_keys=True)
             if request_id is not None and (not isinstance(request_id, str) or not 1 <= len(request_id) <= 80):
                 raise ValueError('Provide a valid edit request ID.')
             if request_id and snapshot.get('last_edit_request') == request_id:
@@ -250,15 +284,7 @@ def update_food_entry(user_id, entry_id, payload):
                 raise FoodEditConflict('This food entry changed. Reopen it from your diary before saving again.')
             snapshot.update(revision=snapshot.get('revision', 0) + 1, last_edit_request=request_id, last_edit_values=fingerprint)
             snapshot['occasion'] = occasion
-            snapshot['totals'] = {key: number(value * scale, key) for key, value in snapshot['totals'].items()}
-            if scale != 1:
-                snapshot['quantity'] = f"{scale:g} × ({snapshot['quantity'] or 'logged portion'})"[:120]
-                if snapshot.get('amount') is not None:
-                    snapshot['amount'] *= scale
-                for ingredient in snapshot.get('ingredients', []):
-                    for key in ('portion_grams', *NUTRIENTS):
-                        if key in ingredient.get('portion', {}):
-                            ingredient['portion'][key] = number(ingredient['portion'][key] * scale, key)
+            resize_food(snapshot, payload)
             con.execute('UPDATE food_diary_entries SET snapshot_json=? WHERE user_id=? AND id=?', (json.dumps(snapshot, allow_nan=False), user_id, entry_id))
             _reopen(con, user_id, row['entry_date'])
             return _read(con, user_id, row['entry_date'])

@@ -90,7 +90,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
     <Screen refreshing={plan.loading || diary.loading} onRefresh={refresh}>
       <DateSelector value={date} onChange={setDate} disabled={action.busy} />
       <Loader
-        loading={plan.loading && !plan.data}
+        loading={(plan.loading && !plan.data) || (diary.loading && !diary.data)}
         error={plan.error || diary.error}
         retry={refresh}
       />
@@ -160,6 +160,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
                 )}
               </Card>
               <Heading title="Your exercises" />
+              {date > today() && <Txt muted size={12}>Preview for {date}. Log your actual sets on the day of the session.</Txt>}
               {workout.exercises.map((exercise) => (
                 <ExerciseSets
                   key={`${date}-${exercise.exercise_id}-${exercise.replacement_revision || 0}`}

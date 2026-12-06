@@ -158,9 +158,10 @@ def _resolve(con, user_id, day, reference):
 def change_ingredient_row(user_id, payload):
     from progress_storage import current_day
     day = payload.get('date')
-    if validate_date(day) > current_day() and not payload.get('remove'):
+    future = validate_date(day) > current_day()
+    if future and payload.get('eaten'):
         raise ValueError('Record food for today or an earlier date.')
-    if not any(key in payload for key in ('eaten', 'remove', 'portion_multiplier', 'occasion')):
+    if not any(key in payload for key in ('eaten', 'remove', 'portion_multiplier', 'occasion', 'amount')):
         raise ValueError('Choose a food action before saving.')
     con = database.get_db_connection()
     try:
@@ -175,12 +176,12 @@ def change_ingredient_row(user_id, payload):
             remove = payload.get('remove', False)
             if not isinstance(remove, bool):
                 raise ValueError('Choose a valid food action.')
-            editing = 'portion_multiplier' in payload or 'occasion' in payload
-            wanted = payload.get('eaten', snapshot.get('eaten', True))
+            editing = 'portion_multiplier' in payload or 'occasion' in payload or 'amount' in payload
+            wanted = False if future else payload.get('eaten', snapshot.get('eaten', True))
             if not editing and (snapshot.get('removed') == remove and snapshot.get('eaten', True) == wanted):
                 return _view(con, user_id, day)
             request_id = payload.get('request_id')
-            fingerprint = json.dumps({k: payload[k] for k in ('portion_multiplier', 'occasion', 'eaten', 'remove') if k in payload}, sort_keys=True)
+            fingerprint = json.dumps({k: payload[k] for k in ('portion_multiplier', 'occasion', 'eaten', 'remove', 'amount', 'unit') if k in payload}, sort_keys=True)
             if request_id is not None and (not isinstance(request_id, str) or not 1 <= len(request_id) <= 80):
                 raise ValueError('Provide a valid edit request ID.')
             if request_id and snapshot.get('last_edit_request') == request_id:
@@ -193,22 +194,55 @@ def change_ingredient_row(user_id, payload):
             if snapshot.get('removed') and not remove:
                 raise TrackingNotFound('This food was removed. Reload your diary.')
             if editing:
-                scale = number(payload.get('portion_multiplier', 1), 'portion multiplier', minimum=.001)
-                if scale > 1000:
-                    raise ValueError('Choose a portion multiplier no greater than 1,000.')
                 snapshot['occasion'] = meal_occasion(payload.get('occasion', snapshot.get('occasion')))
-                snapshot['totals'] = {key: number(value * scale, key) for key, value in snapshot['totals'].items()}
-                if scale != 1:
-                    if snapshot.get('amount') is not None:
-                        snapshot['amount'] = number(snapshot['amount'] * scale, 'portion amount')
-                        snapshot['quantity'] = f"{snapshot['amount']:g} {snapshot['unit']}"
-                    else:
-                        snapshot['quantity'] = f"{scale:g} × ({snapshot.get('quantity') or 'logged portion'})"[:120]
+                from food_diary import resize_food
+                resize_food(snapshot, payload)
             snapshot.update(eaten=wanted and not remove, removed=remove, revision=snapshot.get('revision', 0) + 1,
                             last_edit_request=request_id, last_edit_values=fingerprint)
             con.execute('UPDATE food_diary_entries SET snapshot_json=? WHERE user_id=? AND id=?', (json.dumps(snapshot, allow_nan=False), user_id, row['id']))
             _reopen(con, user_id, day)
             if snapshot['eaten']:
+                _freeze_targets(con, user_id, day)
+            return _view(con, user_id, day)
+    finally:
+        con.close()
+
+
+def refresh_ingredient_row(user_id, payload):
+    from food_swaps import choose_swap
+    day = payload.get('date')
+    validate_date(day)
+    request_id = payload.get('request_id')
+    if not isinstance(request_id, str) or not 1 <= len(request_id) <= 80:
+        raise ValueError('Provide a refresh request ID.')
+    fingerprint = json.dumps({k: payload.get(k) for k in ('date', 'reference', 'expected_revision')}, sort_keys=True)
+    con = database.get_db_connection()
+    try:
+        with con:
+            con.execute('BEGIN IMMEDIATE')
+            row = _resolve(con, user_id, day, payload.get('reference'))
+            if row is None:
+                raise TrackingNotFound('This food was not found.')
+            old = json.loads(row['snapshot_json'])
+            if old.get('last_auto_request') == request_id:
+                if old.get('last_auto_values') != fingerprint:
+                    raise FoodEditConflict('This refresh request was already used. Reload your diary.')
+                return _view(con, user_id, day)
+            revision = payload.get('expected_revision')
+            if isinstance(revision, bool) or not isinstance(revision, int) or revision != old.get('revision', 0):
+                raise FoodEditConflict('This food changed. Reload your diary before refreshing it.')
+            if old.get('removed'):
+                raise TrackingNotFound('This food was removed.')
+            neighbours = [r for r in _view(con, user_id, day)['rows'] if r['id'] != row['id']]
+            candidate = choose_swap(old, neighbours)
+            from progress_storage import current_day
+            eaten = old.get('eaten', True) and validate_date(day) <= current_day()
+            snapshot = {**candidate, **{k: old[k] for k in ('slot_id', 'source_plan_id', 'catalogue_id', 'ingredient_index') if k in old},
+                        'eaten': eaten, 'revision': old.get('revision', 0) + 1,
+                        'last_auto_request': request_id, 'last_auto_values': fingerprint}
+            con.execute('UPDATE food_diary_entries SET snapshot_json=? WHERE id=? AND user_id=?', (json.dumps(snapshot, allow_nan=False), row['id'], user_id))
+            _reopen(con, user_id, day)
+            if eaten:
                 _freeze_targets(con, user_id, day)
             return _view(con, user_id, day)
     finally:

@@ -9,7 +9,7 @@ import { ExerciseSets } from "../src/ExerciseSets";
 import { CoachingProfileForm, coachingDefault } from "../src/CoachingProfileForm";
 import { ReplaceExerciseScreen } from "../src/screens/PlanScreens";
 import { FoodRows } from "../src/FoodRows";
-import { AddFoodScreen } from "../src/screens/FoodEntryScreens";
+import { AddFoodScreen, EditFoodScreen } from "../src/screens/FoodEntryScreens";
 import { ShoppingScreen } from "../src/screens/MoreScreens";
 import { api } from "../src/api";
 import type { Exercise, ExerciseCompletion, Shopping } from "../src/types";
@@ -83,7 +83,7 @@ test('exercise guidance is collapsed and replacement uses its own accessible ico
   const lift: Exercise = { ...exercise, prescription: { kind: 'resistance', instructions: 'Leave three reps in reserve.', targets: [{repeat: 1, reps_min: 5, reps_max: 5, load_kg: null, seconds: null, distance_m: null, rest_seconds: 120, effort: '3 RIR'}] } };
   render(<ExerciseSets exercise={lift} open onToggle={() => {}} disabled={false} error="" onSave={jest.fn()} onReload={() => {}} onReplace={replace} canReplace />);
   expect(screen.queryByText('Leave three reps in reserve.')).toBeNull();
-  fireEvent.press(screen.getByRole('button', {name: 'Technique and targets for Barbell squat'}));
+  fireEvent.press(screen.getByRole('button', {name: 'Information for Barbell squat'}));
   expect(screen.getByText('Leave three reps in reserve.')).toBeTruthy();
   fireEvent.press(screen.getByRole('button', {name: 'Replace Barbell squat'}));
   expect(replace).toHaveBeenCalledTimes(1);
@@ -98,7 +98,7 @@ test('replacement saves selected date, source revision and equipment reason befo
   expect(api).toHaveBeenCalledWith('trainingDiary/exercises/11/replace', expect.objectContaining({body: expect.objectContaining({date: '2026-12-06', replacement_revision: 2, reason: 'Rack busy, dumbbells available', request_id: expect.any(String)})}));
 });
 
-test('endurance targets stay separate from actual time, distance and effort', async () => {
+test('endurance targets stay separate from actual time and distance without an RPE input', async () => {
   const save = jest.fn().mockResolvedValue(undefined);
   const run: Exercise = { exercise_id: 22, name: 'Easy run', sets: '1', reps: '1200 seconds', prescription: {
     kind: 'running', instructions: 'Run at a conversational effort.', targets: [{ repeat: 1, reps_min: null, reps_max: null, load_kg: null, seconds: 1200, distance_m: null, rest_seconds: 0, effort: 'Easy' }],
@@ -107,14 +107,15 @@ test('endurance targets stay separate from actual time, distance and effort', as
   expect(screen.getByLabelText('Easy run, set 1, seconds').props.value).toBe('');
   fireEvent.changeText(screen.getByLabelText('Easy run, set 1, seconds'), '1300');
   fireEvent.changeText(screen.getByLabelText('Easy run, set 1, distance in metres'), '3100');
-  fireEvent.changeText(screen.getByLabelText('Easy run, set 1, effort out of ten'), '4');
+  expect(screen.queryByText('RPE / 10')).toBeNull();
   fireEvent.press(screen.getByLabelText('Easy run, set 1 complete'));
-  await waitFor(() => expect(save).toHaveBeenCalledWith([expect.objectContaining({ seconds: 1300, distance_m: 3100, rpe: 4, weight: null, reps: null, completed: true })], 0));
+  await waitFor(() => expect(save).toHaveBeenCalledWith([expect.objectContaining({ seconds: 1300, distance_m: 3100, rpe: null, weight: null, reps: null, completed: true })], 0));
 });
 
 test('different target reps are displayed per set without filling actual results', () => {
   const lift: Exercise = { ...exercise, prescription: { kind: 'resistance', instructions: 'Leave two reps in reserve.', targets: [12, 10, 8].map(n => ({repeat: 1, reps_min: n, reps_max: n, load_kg: null, seconds: null, distance_m: null, rest_seconds: 120, effort: '2 RIR'})) } };
   render(<ExerciseSets exercise={lift} open onToggle={() => {}} disabled={false} error="" onSave={jest.fn()} onReload={() => {}} />);
+  fireEvent.press(screen.getByRole('button', {name: 'Information for Barbell squat'}));
   expect(screen.getByText(/Target 1: 12 reps/)).toBeTruthy();
   expect(screen.getByText(/Target 2: 10 reps/)).toBeTruthy();
   expect(screen.getByText(/Target 3: 8 reps/)).toBeTruthy();
@@ -179,7 +180,7 @@ test("food table keeps ingredient rows separate, starts proposals unticked and s
     screen.getByRole("checkbox", { name: "Yoghurt, eaten" }).props
       .accessibilityState.checked,
   ).toBe(true);
-  expect(screen.getByText("110 kcal eaten")).toBeTruthy();
+  expect(screen.getByText(/110 kcal.*P/)).toBeTruthy();
   expect(screen.queryByText("Log as eaten")).toBeNull();
   expect(screen.queryByText('Replace')).toBeNull();
   expect(screen.queryByText('Remove')).toBeNull();
@@ -245,6 +246,44 @@ test("individual sets preserve different loads/reps and only complete the checke
       0,
     ),
   );
+});
+
+test('Done points out missing reps and saves a tick after editable weight and reps are entered', async () => {
+  const save = jest.fn(async rows => ({ exercise_id: 11, workout_id: 1, name: exercise.name, planned_sets: '3', planned_reps: '8–12', sets: rows, revision: 1 } as ExerciseCompletion));
+  render(<ExerciseSets exercise={exercise} open onToggle={() => {}} disabled={false} error="" onSave={save} onReload={() => {}} />);
+  expect(screen.getByLabelText('Barbell squat, set 1, reps').props.editable).toBe(true);
+  expect(screen.queryByText('RPE / 10')).toBeNull();
+  fireEvent.changeText(screen.getByLabelText('Barbell squat, set 1, weight in kilograms'), '60');
+  fireEvent.press(screen.getByRole('checkbox', {name: 'Barbell squat, set 1 complete'}));
+  expect(screen.getByText(/enter your completed reps/)).toBeTruthy();
+  expect(save).not.toHaveBeenCalled();
+  fireEvent.changeText(screen.getByLabelText('Barbell squat, set 1, reps'), '8');
+  fireEvent.press(screen.getByRole('checkbox', {name: 'Barbell squat, set 1 complete'}));
+  await waitFor(() => expect(screen.getByRole('checkbox', {name: 'Barbell squat, set 1 complete'}).props.accessibilityState.checked).toBe(true));
+  expect(save).toHaveBeenCalledWith(expect.arrayContaining([expect.objectContaining({weight: 60, reps: 8, completed: true})]), 0);
+});
+
+test('failed training saves leave Done unticked and allow retry without losing entered results', async () => {
+  const save = jest.fn().mockRejectedValueOnce(new Error('Connection failed'));
+  render(<ExerciseSets exercise={exercise} open onToggle={() => {}} disabled={false} error="" onSave={save} onReload={() => {}} />);
+  fireEvent.changeText(screen.getByLabelText('Barbell squat, set 1, weight in kilograms'), '0');
+  fireEvent.changeText(screen.getByLabelText('Barbell squat, set 1, reps'), '12');
+  fireEvent.press(screen.getByRole('checkbox', {name: 'Barbell squat, set 1 complete'}));
+  expect(await screen.findByText('Connection failed')).toBeTruthy();
+  expect(screen.getByRole('checkbox', {name: 'Barbell squat, set 1 complete'}).props.accessibilityState.checked).toBe(false);
+  expect(screen.getByLabelText('Barbell squat, set 1, reps').props.value).toBe('12');
+  expect(screen.getByRole('checkbox', {name: 'Barbell squat, set 1 complete'}).props.accessibilityState.disabled).toBe(false);
+});
+
+test('food editing accepts actual grams instead of a multiplier', async () => {
+  jest.mocked(api).mockResolvedValueOnce({});
+  const entry: FoodEntry = { id: 4, reference: 'entry:4', revision: 2, kind: 'planned_ingredient', name: 'Banana', quantity: '100 g', amount: 100, unit: 'g', occasion: 'breakfast', slot_id: 'breakfast', eaten: false, totals: {energy_kcal: 90, protein_g: 1, carbohydrates_g: 23, fat_g: .3} };
+  render(<EditFoodScreen {...({route: {params: {date: '2026-12-06', entry}}, navigation: mockNav} as unknown as ScreenProps<'EditFood'>)} />);
+  expect(screen.queryByText('Multiply this portion by')).toBeNull();
+  fireEvent.changeText(screen.getByLabelText('Amount (g)'), '60');
+  fireEvent.press(screen.getByRole('button', {name: 'Save changes'}));
+  await waitFor(() => expect(mockNav.goBack).toHaveBeenCalled());
+  expect(api).toHaveBeenCalledWith('foodDiary/ingredients', expect.objectContaining({body: expect.objectContaining({amount: 60, unit: 'g', expected_revision: 2})}));
 });
 
 test("dirty set edits keep their original revision when a newer server result arrives", async () => {
