@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import { randomUUID } from "expo-crypto";
 import { MuscleMap } from "../MuscleMap";
 import { ExerciseSets } from "../ExerciseSets";
+import { TrainingAuditSummary } from '../TrainingAuditSummary';
+import { prepareWorkoutControls, discardPreparedExercise } from '../workoutNotifications';
+import { useSession } from '../session';
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { Tabs } from "../navigation";
 import { View } from "react-native";
@@ -41,6 +44,7 @@ export function MealPlanScreen({ route, navigation }: ScreenProps<"MealPlan">) {
   );
 }
 export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
+  const {member} = useSession();
   const nav = useNav(),
     [date, setDate] = useSelectedDate(),
     plan = useResource<TrainingPlan>(`getTrainingPlan?date=${date}`, true),
@@ -169,6 +173,10 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
                     (e) => e.exercise_id === exercise.exercise_id,
                   )}
                   previous={diary.data?.previous_sets?.[exercise.exercise_id]}
+                  onPrepareControls={date === today() && member ? async (rows, revision) => {
+                    await prepareWorkoutControls(member.id, date, exercise, rows, revision);
+                    action.setMessage('Workout controls are ready. The tick confirms the values you entered.');
+                  } : undefined}
                   onReplace={() => nav.navigate('ReplaceExercise', { date, exerciseId: exercise.exercise_id, name: exercise.name, revision: exercise.replacement_revision || 0 })}
                   canReplace={date >= today() && !action.busy && !plan.loading && !diary.loading && !diary.error && !complete && !diary.data?.completions.some(e => e.exercise_id === exercise.exercise_id) && !(workout as { session_type?: string }).session_type?.includes('event')}
                   open={expanded.has(exercise.exercise_id)}
@@ -193,6 +201,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
                     void diary.refresh();
                   }}
                   onSave={async (rows, revision) => {
+                    await discardPreparedExercise(exercise.exercise_id);
                     setErrorFor(exercise.exercise_id);
                     let saved: ExerciseCompletion | undefined;
                     await action.run(async () => {
@@ -249,11 +258,14 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
             </Card>
           )}
           {plan.data.coaching && <Card>
-            <Txt bold>{plan.data.coaching.review_due ? 'Time to review your next block' : `Week ${plan.data.coaching.week} of 4`}</Txt>
+            {plan.data.coaching.profile_status === 'changed' && <Notice text="Your training preferences have changed. Review this programme to match your current goal and availability." />}
+            <Txt bold>{plan.data.coaching.repeating ? 'Continuing your routine' : plan.data.coaching.review_due ? 'Time to review your next block' : `Week ${plan.data.coaching.week} of 4`}</Txt>
             <Button title={showProgramme ? 'Hide programme details' : 'About this block'} secondary onPress={() => setShowProgramme(!showProgramme)} />
             {showProgramme && <>
+              {plan.data.coaching.repeating && <Txt muted>Your current prescription continues. Log your results when you want your coach to review progression.</Txt>}
               <Txt muted>{plan.data.coaching.assessment}</Txt>
               <Txt>{plan.data.coaching.roadmap.find(w => w.week === plan.data?.coaching?.week)?.intent || 'Review your actual results and recovery with your coach before starting another block.'}</Txt>
+              <TrainingAuditSummary audit={plan.data.coaching.audit} strategy={plan.data.coaching.strategy} week={plan.data.coaching.week} />
             </>}
             <Button title="Review my programme" secondary icon="chatbubble-ellipses-outline" onPress={() => nav.navigate('Coach')} />
           </Card>}

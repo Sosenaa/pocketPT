@@ -1,0 +1,34 @@
+import os
+from unittest.mock import patch
+import unittest
+from evaluation_budget import EvaluationBudget, BudgetExceeded
+from training_models import training_model, output_token_limit
+
+
+class BudgetTests(unittest.TestCase):
+    def test_owner_mini_policy_cannot_be_silently_overridden(self):
+        with patch.dict(os.environ,{'OPENAI_MODEL':'gpt-4.1','TRAINING_PLAN_MODEL':'gpt-4.1','TRAINING_REVIEW_MODEL':'gpt-4.1'}):
+            self.assertEqual(training_model('plan'),'gpt-4o-mini')
+            self.assertEqual(training_model('review'),'gpt-4o-mini')
+        self.assertEqual(output_token_limit(20000),16000)
+
+    def test_in_flight_reservations_count_toward_cap(self):
+        budget=EvaluationBudget(.002)
+        options={'model':'gpt-4o-mini','input':'small prompt','max_output_tokens':1000}
+        first=budget.reserve(options)
+        with self.assertRaises(BudgetExceeded): budget.reserve(options)
+        budget.finish(first,usage={'input_tokens':100,'output_tokens':100,'input_tokens_details':{'cached_tokens':0}})
+        second=budget.reserve(options)
+        self.assertGreater(second,0)
+        self.assertLessEqual(budget.spent+budget.pending,budget.maximum)
+
+    def test_unknown_error_keeps_reservation_and_other_models_never_dispatch(self):
+        budget=EvaluationBudget(.01)
+        options={'model':'gpt-4o-mini','input':'small','max_output_tokens':1000}
+        reservation=budget.reserve(options); budget.finish(reservation,error=TimeoutError())
+        self.assertEqual(budget.spent,reservation)
+        with self.assertRaisesRegex(ValueError,'gpt-4o-mini only'):
+            budget.reserve({**options,'model':'gpt-4.1'})
+
+
+if __name__=='__main__': unittest.main()

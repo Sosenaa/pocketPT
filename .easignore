@@ -9,6 +9,7 @@
 /tmp/
 /.git/
 /.codex/
+/.codex-attachments/
 /.agents/
 /.venv/
 /PROJECT_NOTES.md
@@ -30,6 +31,7 @@
 /pocketpt-mobile/screens/
 /pocketpt-mobile/__tests__/
 /pocketpt-mobile/jest.config.js
+/pocketpt-mobile/jest.setup.js
 **/.claude/
 **/AGENTS.md
 **/CLAUDE.md
@@ -38,6 +40,7 @@
 **/node_modules/
 **/.expo/
 **/dist/
+**/dist-release-*/
 **/web-build/
 **/android/
 **/ios/

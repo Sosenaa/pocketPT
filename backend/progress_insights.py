@@ -30,7 +30,8 @@ def _workout_streak(con, user_id, end, today):
         except ValueError:
             continue
         workouts = {(w['week_index'], w['day_name']): w['id'] for w in con.execute('SELECT w.id,w.day_name,w.week_index FROM workouts w WHERE w.plan_id=? AND w.optional=0 AND EXISTS (SELECT 1 FROM exercises e WHERE e.workout_id=w.id)', (row['id'],))}
-        plans.append((first, workouts, bool(row['coaching_json'])))
+        repeat = bool(row['coaching_json'] and json.loads(row['coaching_json']).get('coaching_metadata',{}).get('repeat_stable_template'))
+        plans.append((first, workouts, bool(row['coaching_json']), repeat))
     if not plans:
         return {'current': 0, 'unit': 'scheduled workouts', 'tracked_from': None}
     earliest = max(min(p[0] for p in plans), end - timedelta(days=3650))
@@ -39,6 +40,7 @@ def _workout_streak(con, user_id, end, today):
     while cursor >= earliest:
         active = next((p for p in reversed(plans) if p[0] <= cursor), None)
         week = (cursor-active[0]).days // 7 + 1 if active and active[2] else 1
+        if active and active[3]: week = min(4,week)
         workout = active[1].get((week, WEEKDAYS[cursor.weekday()])) if active else None
         if workout:
             if (cursor.isoformat(), workout) in completions:

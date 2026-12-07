@@ -17,6 +17,7 @@ import { Icon, Loader, Screen, Txt, c, font, type IconName } from "./src/ui";
 import { LoginScreen, RegisterScreen } from "./src/screens/AuthScreens";
 import SetupScreen from "./src/screens/SetupScreen";
 import CoachScreen from "./src/screens/CoachScreen";
+import NotificationSettings from './src/screens/NotificationSettings';
 import { WeightScreen } from "./src/screens/WeightScreen";
 import { WeighInSettings } from "./src/screens/WeighInSettings";
 import { AddFoodScreen, EditFoodScreen } from "./src/screens/FoodEntryScreens";
@@ -171,6 +172,7 @@ export function Navigator() {
               <Stack.Screen name="Coach" component={CoachScreen} />
               <Stack.Screen name="ReplaceExercise" component={ReplaceExerciseScreen} />
               <Stack.Screen name="About" component={AboutScreen} />
+              <Stack.Screen name="Notifications" component={NotificationSettings} />
               <Stack.Screen
                 name="LogWeight"
                 component={WeightScreen}

@@ -13,6 +13,10 @@ import {
   storeToken,
 } from "./api";
 import type { Member } from "./types";
+import { AppState, Platform } from 'react-native';
+import * as Notifications from 'expo-notifications';
+import { handleWorkoutAction } from './workoutNotifications';
+import { clearDeviceNotifications, refreshReminders } from './reminders';
 
 type State = {
   member: Member | null;
@@ -32,6 +36,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [needsSetup, setNeedsSetup] = useState(false);
   async function clear() {
     await storeToken(null);
+    await clearDeviceNotifications().catch(() => {});
     setMember(null);
     setNeedsSetup(false);
   }
@@ -66,6 +71,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     });
     void restore();
   }, []);
+  useEffect(() => {
+    if (!member || needsSetup) return;
+    const refresh = () => { void refreshReminders(member.id).catch(() => {}); };
+    refresh();
+    const app = AppState.addEventListener('change', state => { if (state === 'active') refresh(); });
+    const actions = Platform.OS === 'web' ? undefined : Notifications.addNotificationResponseReceivedListener(response => { void handleWorkoutAction(response); });
+    if (Platform.OS !== 'web') void Notifications.getLastNotificationResponseAsync().then(response => { if (response) void handleWorkoutAction(response); }).catch(() => {});
+    return () => { app.remove(); actions?.remove(); };
+  }, [member?.id, needsSetup]);
   async function login(username: string, password: string) {
     const result = await api<{
       token: string;

@@ -1,0 +1,584 @@
+{
+  "date": "2026-12-07",
+  "model": "gpt-4o-mini",
+  "synthetic_accounts": 20,
+  "method": "Isolated synthetic accounts and real production logging/check-in helpers. Retained latest expected outcomes after iterative fixes and targeted retries; not first-pass reliability or physical outcome evidence.",
+  "initial": {
+    "expected": 20,
+    "total": 20,
+    "decisions": {
+      "programme": 17,
+      "needs_information": 3
+    },
+    "first_full_run": {
+      "structurally_valid": 19,
+      "expected": 17,
+      "total": 20
+    },
+    "cases": [
+      {
+        "scenario": "advanced_calibration",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 8.5,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "advanced_chest_4x60",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 9.5,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "advanced_legs",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 7.8,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "beginner_hypertrophy",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 7.0,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "beginner_unknown",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 8.8,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "bench_only",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 14.7,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "bodybuilding",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 15.1,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "bodybuilding_contest",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 18.2,
+        "ai_requests": 5
+      },
+      {
+        "scenario": "cycling_endurance",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 24.2,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "dumbbells_only",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 7.2,
+        "ai_requests": 2
+      },
+      {
+        "scenario": "marathon",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 42.8,
+        "ai_requests": 5
+      },
+      {
+        "scenario": "mixed_muscle_running",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 6.6,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "pain_reported",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 7.0,
+        "ai_requests": 2
+      },
+      {
+        "scenario": "poor_recovery",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 6.7,
+        "ai_requests": 2
+      },
+      {
+        "scenario": "powerlifting",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 11.7,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "short_sessions",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 13.5,
+        "ai_requests": 5
+      },
+      {
+        "scenario": "strength_progress_review",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 7.1,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "triathlon",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 77.7,
+        "ai_requests": 5
+      },
+      {
+        "scenario": "triathlon_missing_access",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 2.5,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "unrealistic_marathon",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 2.7,
+        "ai_requests": 1
+      }
+    ]
+  },
+  "weekly_checkins": {
+    "expected": 40,
+    "total": 40,
+    "decisions": {
+      "keep": 27,
+      "programme": 5,
+      "needs_information": 8
+    },
+    "first_full_run": {
+      "structurally_valid": 39,
+      "expected": 38,
+      "total": 40
+    },
+    "no_log_replays": {
+      "cases": 2,
+      "ai_requests": 0,
+      "decision": "keep"
+    },
+    "cases": [
+      {
+        "scenario": "advanced_calibration-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 2.7,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "advanced_calibration-week2-poor_recovery",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 5.0,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "advanced_chest_4x60-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 3.3,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "advanced_chest_4x60-week2-equipment_change",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 2.6,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "advanced_legs-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 3.1,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "advanced_legs-week2-no_logs",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 0.1,
+        "ai_requests": 0
+      },
+      {
+        "scenario": "beginner_hypertrophy-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 2.5,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "beginner_hypertrophy-week2-time_change",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 7.7,
+        "ai_requests": 2
+      },
+      {
+        "scenario": "beginner_unknown-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 3.1,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "beginner_unknown-week2-returning",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 3.4,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "bench_only-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 6.2,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "bench_only-week2-plateau",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 2.8,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "bodybuilding-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 5.0,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "bodybuilding-week2-missed_sessions",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 2.3,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "bodybuilding_contest-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 3.8,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "bodybuilding_contest-week2-no_logs",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 0.1,
+        "ai_requests": 0
+      },
+      {
+        "scenario": "cycling_endurance-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 4.4,
+        "ai_requests": 2
+      },
+      {
+        "scenario": "cycling_endurance-week2-technique_uncertain",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 5.3,
+        "ai_requests": 2
+      },
+      {
+        "scenario": "dumbbells_only-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 2.7,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "dumbbells_only-week2-returning",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 2.8,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "marathon-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 5.0,
+        "ai_requests": 2
+      },
+      {
+        "scenario": "marathon-week2-new_pain",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 1.8,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "mixed_muscle_running-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 2.7,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "mixed_muscle_running-week2-time_change",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 20.4,
+        "ai_requests": 4
+      },
+      {
+        "scenario": "pain_reported-week1-unresolved",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 11.8,
+        "ai_requests": 3
+      },
+      {
+        "scenario": "pain_reported-week2-unresolved",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 3.1,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "poor_recovery-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 3.3,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "poor_recovery-week2-missed_sessions",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 2.8,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "powerlifting-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 4.9,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "powerlifting-week2-poor_recovery",
+        "status": "valid",
+        "decision": "programme",
+        "expectation_met": true,
+        "seconds": 5.1,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "short_sessions-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 3.6,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "short_sessions-week2-missed_sessions",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 3.2,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "strength_progress_review-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 3.0,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "strength_progress_review-week2-new_pain",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 3.8,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "triathlon-week1-good_progress",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 4.7,
+        "ai_requests": 2
+      },
+      {
+        "scenario": "triathlon-week2-equipment_change",
+        "status": "valid",
+        "decision": "keep",
+        "expectation_met": true,
+        "seconds": 4.3,
+        "ai_requests": 2
+      },
+      {
+        "scenario": "triathlon_missing_access-week1-unresolved",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 2.1,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "triathlon_missing_access-week2-unresolved",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 2.9,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "unrealistic_marathon-week1-unresolved",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 3.2,
+        "ai_requests": 1
+      },
+      {
+        "scenario": "unrealistic_marathon-week2-unresolved",
+        "status": "valid",
+        "decision": "needs_information",
+        "expectation_met": true,
+        "seconds": 2.2,
+        "ai_requests": 1
+      }
+    ]
+  },
+  "cost_accounting": {
+    "model": "gpt-4o-mini",
+    "phase_ceiling_usd": 0.5,
+    "phase_recorded_or_reserved_usd": 0.127606,
+    "prior_post_topup_recorded_or_reserved_usd": 0.674083,
+    "post_topup_total_recorded_or_reserved_usd": 0.801689,
+    "processes": [
+      {
+        "description": "initial pilot",
+        "usd": 0.008708
+      },
+      {
+        "description": "corrected pilot",
+        "usd": 0.005133
+      },
+      {
+        "description": "full initial and first check-ins shared process",
+        "usd": 0.047835
+      },
+      {
+        "description": "targeted initial retries",
+        "usd": 0.006963
+      },
+      {
+        "description": "full weekly check-ins",
+        "usd": 0.047656
+      },
+      {
+        "description": "targeted weekly retries",
+        "usd": 0.010283
+      },
+      {
+        "description": "bounded recovery retest",
+        "usd": 0.000693
+      },
+      {
+        "description": "new-pain recovery replay",
+        "usd": 0.000335
+      },
+      {
+        "description": "two no-log replays",
+        "usd": 0.0
+      }
+    ],
+    "note": "Conservative local accounting, not authoritative provider billing. Shared initial/check-in process counted once. Earlier pre-top-up incident excluded."
+  },
+  "automated_tests": {
+    "backend": 253,
+    "mobile": 40,
+    "mobile_suites": 6,
+    "mobile_typecheck": "passed",
+    "web_production_build": "passed",
+    "android_hermes_export": "passed",
+    "expo_archive": "59 application files; professor asset included; no env, database, backend, keys or attachments"
+  },
+  "limitations": [
+    "Failed attempts and budget stops are retained locally; current results are not unbiased first-pass success rates.",
+    "Offline mocked decisions verify contracts, arithmetic, continuity and storage, not model judgement.",
+    "Simulations cannot establish muscle growth, strength gains, injury risk or race performance. Qualified-coach and longitudinal user review remain pending.",
+    "Honor Magic V2 notification actions/background/lock-screen behaviour needs physical-device validation.",
+    "Starting workload defaults and bounded recovery reductions are product guardrails informed by cited evidence, not validated individual optima."
+  ]
+}

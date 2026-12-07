@@ -45,6 +45,7 @@ export type Exercise = {
   prescription?: { kind: string; instructions: string; optional?: boolean; targets: TrainingTarget[] };
 };
 export type TrainingTarget = {
+  set_type?: 'working' | 'warmup';
   repeat: number; reps_min: number | null; reps_max: number | null; load_kg: number | null;
   seconds: number | null; distance_m: number | null; rest_seconds: number; effort: string;
 };
@@ -54,7 +55,9 @@ export type CoachingProfile = {
   baseline: string; equipment: string; limitations: string; event_type: string; event_date: string | null;
 };
 export type CoachingProgramme = {
-  decision: "programme" | "needs_information"; assessment: string; questions: string[]; plan_name: string;
+  strategy?: TrainingStrategy;
+  coaching_metadata?: { audit?: TrainingAudit };
+  decision: "programme" | "needs_information" | "keep"; assessment: string; questions: string[]; plan_name: string;
   weeks: { week: number; intent: string; workouts: {
     day_name: string; focus: string; duration_minutes: number;
     exercises: {name: string; kind: string; instructions: string; optional?: boolean; targets: TrainingTarget[]}[];
@@ -74,8 +77,23 @@ export type TrainingPlan = {
   plan_name: string;
   workouts: Workout[];
   adjustment?: { title: string; reason: string; end_date: string };
-  coaching?: { assessment: string; week: number; effective_from: string; review_due: boolean;
+  coaching?: { assessment: string; week: number; effective_from: string; review_due: boolean; repeating?: boolean;
+    profile_status?: 'current' | 'changed' | 'unknown'; strategy?: TrainingStrategy; audit?: TrainingAudit;
     roadmap: {week: number; intent: string}[] };
+};
+export type TrainingStrategy = {
+  phase: string; rationale: string; progression: {increase: string; hold: string; reduce: string};
+  muscle_targets: {muscle: string; min_sets: number; max_sets: number; rationale: string}[];
+  workload_budget?: {counting: string};
+};
+export type TrainingAudit = {
+  sources?: {id: string; title: string; url: string}[];
+  policy_version: string; counting_note: string; time_note: string; continuity_preserved: boolean;
+  issues: string[]; weeks: {week: number; warnings: string[];
+    muscles: Record<string, {direct_sets: number; supporting_sets: number; equivalent_sets: number; frequency: number}>;
+    groups?: Record<string, {direct_sets: number; supporting_sets: number; equivalent_sets: number; frequency: number}> | null;
+    sessions: {day_name: string; estimated_minutes: number; planned_minutes: number}[];
+  }[];
 };
 export type ShoppingItem = {
   id: string;

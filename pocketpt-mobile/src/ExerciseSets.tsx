@@ -4,6 +4,7 @@ import { randomUUID } from "expo-crypto";
 import type { Exercise, ExerciseCompletion, LoggedSet } from "./types";
 import { Button, Card, Icon, Notice, Row, Txt, c, confirm, font, num } from "./ui";
 import { targetLabel } from "./CoachingProfileForm";
+import { discardPreparedExercise } from './workoutNotifications';
 
 type DraftSet = {
   id: string;
@@ -69,6 +70,7 @@ export function ExerciseSets({
   onReload,
   onReplace,
   canReplace = false,
+  onPrepareControls,
 }: {
   exercise: Exercise;
   saved?: ExerciseCompletion;
@@ -84,8 +86,10 @@ export function ExerciseSets({
   onReload: () => void;
   onReplace?: () => void;
   canReplace?: boolean;
+  onPrepareControls?: (rows: (LoggedSet & {id: string})[], revision: number) => Promise<void>;
 }) {
   const [showGuidance, setShowGuidance] = useState(false);
+  const [controlMessage, setControlMessage] = useState('');
   const [localError, setLocalError] = useState(''), [saving, setSaving] = useState(false);
   const savingLock = useRef(false);
   const inputs = useRef<Record<string, TextInput | null>>({});
@@ -122,6 +126,8 @@ export function ExerciseSets({
     key: "weight" | "reps" | "seconds" | "distance_m" | "rpe",
     value: string,
   ) {
+    void discardPreparedExercise(exercise.exercise_id).catch(() => {});
+    setControlMessage('');
     setRows((old) =>
       old.map((row, i) => (i === index ? { ...row, [key]: value } : row)),
     );
@@ -310,6 +316,11 @@ export function ExerciseSets({
             </View>
             </View>
           ))}
+          {onPrepareControls && showGuidance && <Button title="Use lock-screen controls" secondary icon="notifications-outline" disabled={disabled || saving} onPress={() => void (async () => {
+            try { await onPrepareControls(serializeSets(rows), baseRevision); setLocalError(''); setControlMessage('Controls ready. The lock-screen tick confirms these values.'); }
+            catch (failure) { setLocalError(failure instanceof Error ? failure.message : 'Could not enable controls.'); }
+          })()} />}
+          {!!controlMessage && <Notice text={controlMessage} />}
           {(!!error || (dirty && baseRevision !== revision)) && (
             <Button
               title="Reload saved sets"

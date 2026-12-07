@@ -282,6 +282,10 @@ def create_tables():
           FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
           FOREIGN KEY(exercise_id) REFERENCES exercises(id))''')
      cursor.execute('CREATE TABLE IF NOT EXISTS coaching_profiles(user_id INTEGER PRIMARY KEY, profile_json TEXT NOT NULL)')
+     cursor.execute('''CREATE TABLE IF NOT EXISTS generation_progress(
+          user_id INTEGER PRIMARY KEY, request_id TEXT NOT NULL, stage TEXT NOT NULL,
+          updated_at REAL NOT NULL,
+          FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE)''')
      cursor.execute('''CREATE TABLE IF NOT EXISTS coaching_reviews(
           id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, programme_json TEXT NOT NULL,
           effective_from TEXT NOT NULL, state_token TEXT NOT NULL, applied_plan_id INTEGER,

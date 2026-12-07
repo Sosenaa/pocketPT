@@ -8,12 +8,15 @@ import { useTrainingDiary } from "../hooks/useDailyTracking";
 import { dateKey, parseDate, moveDate, validDateKey } from "../utils/dates";
 import TrainingProgress from "./TrainingProgress";
 import type { TrainingAdjustment } from "./AITrainingAdjustment";
+import TrainingAuditSummary from './TrainingAuditSummary';
+import type { TrainingAudit, TrainingStrategy } from './TrainingAuditSummary';
 
 type Workout = {
   id: number; day_name: string; focus: string; exercise_duration: string;
   exercises: TrainingExercise[];
 };
-type TrainingPlanData = { plan_name: string; workouts: Workout[]; adjustment: TrainingAdjustment | null };
+type TrainingPlanData = { plan_name: string; workouts: Workout[]; adjustment: TrainingAdjustment | null;
+  coaching?: {week:number; assessment:string; profile_status?:string; audit?:TrainingAudit; strategy?:TrainingStrategy} };
 type View = "day" | "week" | "plan";
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -128,6 +131,8 @@ export default function TrainingPlan() {
       {(["day", "week", "plan"] as const).map(value => <button type="button" key={value} disabled={busy} aria-pressed={view === value} className={view === value ? "is-active" : ""} onClick={() => setView(value)}>{value === "day" ? isToday ? "Today" : selectedDay : value === "week" ? "Week" : "Plan"}</button>)}
     </div>
     {error && <p className="pt-training-message is-error" role="alert">{error}</p>}
+    {savedPlan?.coaching?.profile_status === 'changed' && <p role="status">Your training preferences changed. <Link to="/TrainingCoach">Review your programme</Link> to match your current goal and availability.</p>}
+    {savedPlan?.coaching && <details className="pt-panel" style={{marginBottom:16}}><summary>About this block · week {savedPlan.coaching.week}</summary><p>{savedPlan.coaching.assessment}</p><TrainingAuditSummary audit={savedPlan.coaching.audit} strategy={savedPlan.coaching.strategy} week={savedPlan.coaching.week} /></details>}
     {message && <p className="pt-training-message" role="status">{message}</p>}
     {loading || loadedDate !== selectedDateKey ? <section className="pt-panel pt-empty" role="status">Loading your training plan…</section> : !plan ? <section className="pt-panel pt-training-empty">
       <UiIcon name="dumbbell" size={48} /><h2>Your next chapter starts here.</h2><p>Create a training plan around your goals and available equipment.</p><Link className="pt-primary-button" to="/UserForm">Create training plan<UiIcon name="arrow" size={17} /></Link>

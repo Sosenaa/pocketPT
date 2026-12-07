@@ -1,86 +1,79 @@
-# Goal-aware training coach
+# Goal-aware training coach — private 0.4 preview
 
-Implemented and evaluated on 6 December 2026 for the 0.3.0 test release. Backend and native app must be released together; deployment/build outcomes are recorded separately in the project notes.
+Updated 7 December 2026. Backend and mobile must be deployed together. Actual deployment/build status is recorded separately in the project notes.
 
-## Coaching flow
+## Model and spending policy
 
-1. Save a training profile separately from the nutrition/body-weight goal: primary goal, sport, experience, available days and time, optional focus, secondary goal, baseline, equipment/access, limitations and event.
-2. Assess readiness with OpenAI. Unknown working weights can use calibration. Essential missing context, new pain, an unrealistic event timeline or missing safe swimming access produce focused questions before a programme is generated.
-3. Allocate calendar time, then prescribe a four-week block using strict structured output. Resistance has individual set targets; endurance has explicit seconds/metres, effort and recovery. Identical target groups expand into individual loggable sets/intervals.
-4. Check ownership-independent data constraints, dates, units, measured-load evidence, availability and timing arithmetic. A separate AI critique checks coaching suitability. Up to two targeted corrections share a bounded 110-second budget; rejected drafts never become the active plan.
-5. Record actual sets, load, reps, time, distance and optional RPE. Proposals never count as completed work. Optional exercises do not prevent mandatory work from completing the session and are never fabricated as performed.
-6. Review the latest 28 days of actual results, scheduled/completed sessions, check-ins, recovery feedback and previous programme. Preview a new block and apply it from tomorrow. A fingerprint rejects previews if profile, plans, results or check-ins changed. Earlier sessions remain available by date.
+PocketPT training calls use **gpt-4o-mini only**, as explicitly required by the owner. `training_models.py` ignores older expensive model environment overrides. A model change or fallback requires the owner's confirmation.
 
-Later weeks are provisional. They do not prove that progression was earned; the client is prompted to review actual results and recovery before increasing work. A finished block asks for review rather than repeating indefinitely. This is a coaching foundation, not a guarantee of expert-level programming for every discipline.
+Live evaluation is opt-in and requires a process USD cap including reservations for in-flight requests. A timeout retains its reservation because billing is unknown. These are conservative development counters, not the provider's account balance or an account-wide production spending limit. Failed attempts and prior budgets are retained locally under ignored `.training-evaluation/`.
 
-## Mobile 0.3.1 interaction update
+## New resistance plans
 
-Training availability now asks for selected days and time per training day. The compatibility `weekly_minutes` API field is always derived as `session_minutes × selected days`, including when reading older saved profiles; it is no longer a separate user-entered restriction. Availability remains a ceiling, not a requirement to fill the week.
+The bounded engine currently covers **strength and hypertrophy**, across beginner, intermediate and advanced profiles. Other goals/sports retain their existing adapters; this is not a claim of specialist-level programming for every sport.
 
-An exercise refresh icon opens an optional equipment note, then requests one AI substitute for the selected date. Set/rep/time/distance targets and activity kind are retained, numeric load suggestions are cleared, and the AI chooses a matching purpose using different available equipment. Substitutions are saved separately from the programme, included in coaching context, and cannot overwrite saved exercise results. Ownership, scheduled date, stale replacement revisions, concurrent writes, repeated names and request retries are checked. Other dates, exercises and historical results stay intact. Technique/effort details and the weekly schedule are collapsed in the mobile Training screen. Device testing is still required; same-purpose exercise selection depends on AI judgement.
+1. Read the separate coaching profile: goal, experience, selected days, time per day, optional priority, baseline, equipment, limitations and event. Weekly availability is derived from selected days and daily time.
+2. `resistance_policy.py` chooses an independent workload budget before a plan exists. Specific weekly muscle-set statements inform tolerance; broad per-muscle estimates guide targets without pretending that the client used our exact overlap accounting.
+3. `resistance_structure.py` chooses a starting structure and fits working sets, rep ranges, rest and preparation into requested time. Strength compounds use lower-rep practice; hypertrophy uses complementary compound/isolation work. Priority muscles receive deliberate emphasis within feasible capacity. Beginner/calibration and recovery doses can be below ten sets.
+4. AI selects one allowed canonical exercise per supplied slot and gives a concise assessment, or asks essential questions. It cannot invent set counts, dates, loads or extra exercises in this contract. Four complete provisional weeks are expanded in code with stable exercises and prescriptions.
+5. Code checks identity, duplicates, availability, units, measured same-exercise load evidence, group budgets, continuity and timing. A qualitative AI review checks goal/context/safety interpretation. Invalid drafts do not become active plans.
 
-## Evaluation findings
+Unknown loads stay unknown. A demographic or an old weight from a different exercise never becomes measured evidence. Canonical aliases can match the same lift; different variants cannot inherit each other's loads. Warm-up and optional work are excluded from working-set accounting and never fabricated as performed.
 
-The live evaluation used synthetic profiles and the configured OpenAI account, never production accounts or the production database. Planning/review defaults are `gpt-4.1`, configurable through `TRAINING_PLAN_MODEL` and `TRAINING_REVIEW_MODEL`. Earlier experiments with smaller models showed materially poorer constraint adherence.
+### Evidence and product assumptions
 
-Seventeen profiles were evaluated iteratively. An earlier full run accepted 14/17 responses; cycling timing, race scheduling and missing-access cases needed fixes and focused retests. The latest accepted output for each profile was rechecked with the current validator: 13 programmes and four clarification responses. This is **not** a claim of a single 17/17 run, a measured reliability rate, or proven physical outcomes.
+Sources and applicability are versioned in `training_evidence.json`:
 
-| Synthetic client | Observed behaviour | Coaching interpretation |
-| --- | --- | --- |
-| Intermediate bodybuilding, shoulders/back priority | Four sessions, 280 min/week; compound and isolation work with RIR guidance | Goal-specific hypertrophy emphasis; actual tolerance and muscle-volume balance still need monitoring |
-| Experienced powerlifting | Squat, bench and deadlift practice; lower-rep main work and supporting exercises, 320 min/week | Different emphasis from the bodybuilding plan; suggestions use measured lift evidence |
-| Bench-only strength focus | Bench prioritised within a 240-minute week | Supports a specific lift rather than replacing the whole goal with general conditioning |
-| Cycling endurance, no power meter | Time/effort prescriptions, 305–315 min/week; no invented FTP | Sport-specific endurance work with explicit units |
-| First marathon, established running base | 290–305 min/week; first long run 100 minutes against a reported 95-minute baseline | A gradual preparation block, not a four-week promise of marathon readiness |
-| Olympic triathlon | Swim, bike, run and transition practice; 360–388 min/week | Maintains the three disciplines and builds from the stated six-hour baseline |
-| Natural bodybuilding contest preparation | Five sessions, 400 min/week, resistance work plus explicit posing practice | Training/posing support; nutrition, cutting and peak-week procedures are outside this feature |
-| Muscle growth with running maintained | Resistance and running present within 270 min/week | Secondary activity retained while the main goal remains visible |
-| Beginner with no lifting numbers | Introductory targets, 135 min/week, unknown loads left null | Calibration instead of demographic guesses or forced maximal testing |
-| Poor recovery and missed training | Reduced, manageable block at 180 min/week rather than filling the available 240 minutes | Recovery changes the prescription |
-| Good measured bench progress | After successful 3×5 at 75 kg, proposed main work 3×5 at 77.5 kg | A plausible small progression, conditional on technique and recovery |
-| Bench fatigue/partial sets | After 70 kg ×4 at RPE 9 with unfinished sets, proposed main work at 60 kg and lighter supporting work | Actual difficulty overrides the previous proposed increase |
-| Experienced runner approaching marathon | Event on Sunday of week two: 42,195 m / 255 minutes; weekly durations 305, 360, 85, 135 minutes | Taper, event and recovery phases; no invented race cutoff |
-| Never-run beginner, marathon in two weeks | Clarification about a later event or changed goal | Does not silently accept an infeasible readiness claim |
-| Triathlon without swim confidence/safe pool access | Clarification about swimming lessons and access | Does not substitute unsafe open-water prescriptions |
-| Unknown contest discipline | Clarification before prescribing | Avoids guessing the sport |
-| New unassessed sharp knee pain | Clarification and assessment first | Does not increase squat loading through the report of pain |
+- [ACSM 2026](https://acsm.org/resistance-training-guidelines-update-2026/): goal-specific resistance training and individualisation in healthy adults.
+- [IUSCA hypertrophy position stand](https://journal.iusca.org/index.php/Journal/article/view/81): recoverable volume, distribution and gradual individualisation.
+- [Baz-Valle 2022 review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/): the suggested 12–20 weekly-set range concerned young trained men, not every client or muscle subdivision.
+- [Pelland dose-response review](https://pubmed.ncbi.nlm.nih.gov/41343037/): direct/supporting work and diminishing returns; fractional counting is a model, not measured biological stimulus.
+- [Robinson proximity-to-failure review](https://pubmed.ncbi.nlm.nih.gov/38970765/): effort matters, with uncertainty about precise individual optima.
+- [2023 deloading Delphi consensus](https://doi.org/10.1186/s40798-023-00633-0): lower training stress and familiar exercises can support recovery. This is expert consensus, not an efficacy trial for our preset.
 
-The successful bench and fatigue examples are alternative synthetic situations, not observed improvements in a real person. The programme comparisons assess plausibility, specificity, continuity and constraints. They cannot establish strength gains, hypertrophy, injury risk or race performance. A qualified coach's review and longitudinal user testing remain necessary, particularly for contest preparation, advanced endurance and unfamiliar sports.
+Starting defaults, muscle mappings, 0.5 supporting-set credit, workload ceilings, rep/rest choices and time estimates are **product assumptions informed by evidence**. They are not scientifically established personal optima. Back and shoulder regions share group budgets so regional bookkeeping cannot multiply the intended dose.
 
-## Problems the evaluation exposed and corrected
+A four-week volume anchor prevents repeated weekly reviews from compounding a 20% volume allowance. That is a conservative product guard informed by limited evidence, never automatic permission to progress.
 
-- Generic gym examples leaked into unrelated goals; these were replaced with goal-aware contracts and instructions.
-- Arrays permitted missing/repeated weekdays. Provider responses now use fixed weekday keys and typed active/rest sessions.
-- Endurance work sometimes used lifting fields. Separate schema branches enforce appropriate units.
-- Repeated intervals and recoveries overfilled labelled session time. The app now audits all weeks and supplies exact per-group time ceilings to targeted correction requests.
-- A race was placed in the wrong week, and an AI time allocation was mistaken for a race cutoff. Explicit calendars, exact event-date validation, readiness assessment and critique now address those failures. This was found by manual review despite an earlier AI approval.
-- A skipped optional exercise could block a streak or be synthesised as completed. Optional work is now explicit and never generates unperformed results.
+Separately, the owner approved **20% calculated timing overrun** temporarily. Requested minutes remain the planning target; tolerance is applied once to the smallest labelled/user/day limit. It does not relax load or volume rules. Resistance estimates include rep time, rest, preparation and transitions; estimates are not a stopwatch prediction.
 
-Automated AI critique is another model judgement, not an independent human sign-off. The system can still decline a proposal or time out without changing the active plan. Specialist coaching quality and repeated-run reliability need continuing evaluation.
+## Reviews and continuity
 
-## Checks and reproduction
+- **Incomplete results alone: keep the current prescription, no AI call and no new programme version.** A schedule or completion tick is not measured performance. Optional sessions do not create missing required results.
+- An explicit concern or changed constraint can justify review. Unknown substantive feedback is not silently discarded. Missing evidence still cannot justify progression.
+- Successful routine reviews use a small keep/target-change/question contract. Exercise identities, split and order remain fixed. A keep response creates no replacement plan.
+- For resistance recovery concerns, AI chooses repeat, a bounded recovery reduction, or essential questions. The reduction preserves exercises/reps/rest, removes one working set where more than one exists, and gives an easier effort cue. Known suggestions are capped by recent same-lift evidence; unknown or insufficient evidence leaves the load unspecified. Review response after one week before increasing work. This exact preset is a product default, not a universal deload prescription.
+- New pain/illness or essential safety uncertainty requires questions. There is no automatic week-four deload.
+- Equipment-only changes replace affected exercises within available matching purposes, clear variant loads and preserve unrelated exercises/targets. Missing equipment for a specific barbell-lift goal requires clarification. Older exact names can receive canonical accounting; ambiguous choices ask for the actual variant instead of guessing.
+- Apply accepted changes from tomorrow with ownership and stale-state checks. Earlier plans, dated replacements and actual snapshots remain intact.
+- New ordinary stable resistance routines remain loggable after four weeks by repeating the existing prescription until review. This introduces no progression. Event-specific and legacy programmes retain their expiry semantics; race/taper weeks do not repeat indefinitely.
 
-- 175 backend tests passed: profile isolation, four-week dates, event dates, actual units and mixed sets, optional work, stale previews, concurrent changes, ownership, atomic rollback and preserved history.
-- 18 native interaction tests passed, covering setup completion, per-set targets, blank actual fields, endurance time/distance/RPE logging, and existing food/scanner/shopping flows.
-- Native TypeScript, Android/Hermes export, browser build and targeted lint checks.
-- Isolated native web preview: synthetic login, actual cycling result saved, coaching proposal previewed/applied, today's result retained. Mobile browser emulation is not an on-device Honor test.
+## Mobile interaction
 
-Run deterministic tests from the repository root:
+Daily set logging remains the main Training interaction. Technique/effort, sources and workload detail are collapsed. About-this-block summaries show grouped direct/supporting/estimated sets and days, with timing and progress/hold/reduce guidance.
+
+The approved Professor PocketPT asset is stored in the mobile project. Gentle native movement respects reduced motion and pauses in background. Generation messages follow authenticated server snapshots rather than elapsed-time milestones. Success/navigation still depends on the actual request response; a failed/unavailable progress poll does not fail generation. Gunicorn uses four threads so it can answer progress polls while generation waits for a model.
+
+Optional workout controls prepare entered actuals before enabling Android notification actions. Preparation does not log work. A completion action writes only prepared actual values with ownership/revision/idempotency checks. Notifications/reminders are opt-in. Honor Magic V2 lock-screen/background behaviour still needs physical-device testing; this is not an Android media session or universal unlock bypass.
+
+## Evaluation and limits
+
+Current aggregate results are in `training_evaluation_summary.json`. Twenty synthetic clients cover strength, hypertrophy, limited equipment/time, recovery, calibration, endurance and essential blockers. Their two weekly reviews include success, missed sessions, poor recovery, plateau, uncertain technique, pain, equipment changes, missing logs, availability changes and returning after missed training.
+
+The retained results reached **20/20 expected initial outcomes** and **40/40 expected check-in responses after fixes and targeted retries**. These are not first-pass rates or a reliability estimate. The first full initial run had 19 structurally valid/17 expected outcomes; the first weekly run had 39 structurally valid/38 expected. Failed drafts and budget stops remain retained. A stopped spending cap is reported separately from a model validation failure.
+
+Offline contracts also create 20 isolated stored resistance clients and use production logging/check-in helpers. Mocked decisions verify history, continuity, non-progression and storage; they do not validate model judgement. Simulations cannot establish hypertrophy, strength gains, injury risk or race outcomes. Qualified-coach review and longitudinal user testing remain pending, particularly for specialist competition/endurance use.
+
+## Reproduce
 
 ```powershell
 .\backend\.venv\Scripts\python.exe -B -m unittest discover -s backend -p 'test_*.py'
 ```
 
-Run a fresh live proposal evaluation explicitly (uses the configured API key and provider billing):
+Paid evaluations require explicit authorisation and a cap. The example below is a command shape, not permission to spend:
 
 ```powershell
-.\backend\.venv\Scripts\python.exe -B backend/evaluate_training_coach.py --live --output .training-evaluation/new-run
+.\backend\.venv\Scripts\python.exe -B backend/evaluate_training_coach.py --live --suite upgrade20 --checkins --max-cost-usd 0.10 --output .training-evaluation/new-run
 ```
 
-Use `--case triathlon`, for example, for a focused run. Outputs include synthetic input, final response, stage trace, model usage and elapsed time. Local evaluation artifacts are ignored by Git and excluded from deployment/build uploads. They are not production user records.
-
-The app exposes `/api/trainingCoach/profile`, `/api/trainingCoach/review`, and `/api/trainingCoach/reviews/<id>/apply`. The web entry is `/TrainingCoach`; mobile entry is Training → Review my programme. First-time mobile setup saves the training profile before automatic generation. Existing legacy plans retain their prior logging/adjustment path.
-
-## Reference criteria
-
-Resistance goals were compared with the [ACSM resistance-training guideline update](https://acsm.org/resistance-training-guidelines-update-2026/); marathon structure with [Boston Athletic Association training guidance](https://www.baa.org/races/boston-marathon/info-for-athletes/boston-marathon-training/); and multi-discipline structure with [California Triathlon's training example](https://www.californiatriathlon.org/training-plans/12-week-sprint-triathlon/). These informed review criteria, not a claim that the generated plans reproduce or are endorsed by those organisations. Four weeks is the product's review horizon, not a universally optimal training cycle.
+`--resume` retains expected validated outputs and retries failures. `--replay-file <saved-case.json>` replays an isolated saved context without changing its database. The longitudinal simulator uses its own disabled synthetic accounts/database, never production users.

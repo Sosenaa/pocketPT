@@ -47,6 +47,7 @@ export type RootStack = {
   Coach: undefined;
   ReplaceExercise: { date: string; exerciseId: number; name: string; revision: number };
   About: undefined;
+  Notifications: undefined;
   LogWeight: undefined;
 };
 export type FoodReplacement = { reference: string; expected_revision: number; name: string };

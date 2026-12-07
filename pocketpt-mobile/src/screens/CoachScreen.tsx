@@ -1,6 +1,9 @@
 import { useState } from "react";
+import { TrainingAuditSummary } from '../TrainingAuditSummary';
 import { api } from "../api";
 import { useAction, useResource } from "../hooks";
+import { usePlanGeneration } from '../planGeneration';
+import { ProfessorProgress } from '../ProfessorProgress';
 import { CoachingProfileForm, goalNames, targetLabel } from "../CoachingProfileForm";
 import type { CoachingProfile, CoachingProgramme } from "../types";
 import type { ScreenProps } from "../navigation";
@@ -12,6 +15,10 @@ export default function CoachScreen({ navigation }: ScreenProps<"Coach">) {
   const [editing, setEditing] = useState(false), [feedback, setFeedback] = useState("");
   const [preview, setPreview] = useState<Preview | null>(null), [week, setWeek] = useState(1);
   const action = useAction();
+  const generation = usePlanGeneration();
+  if (generation.active) return <Screen title="Your coach">
+    <ProfessorProgress stage={generation.stage} goal={profile.data?.primary_goal} review />
+  </Screen>;
   return <Screen title="Your coach" onBack={navigation.goBack}>
     <Loader loading={profile.loading} error={profile.error} retry={() => void profile.refresh()} />
     {profile.data && <>
@@ -32,7 +39,7 @@ export default function CoachScreen({ navigation }: ScreenProps<"Coach">) {
         <Input label="Feedback or answers to your coach" multiline value={feedback} onChangeText={s => { setFeedback(s); setPreview(null); }} />
         <Button title="Review my programme" loading={action.busy} disabled={editing || profile.loading} onPress={() => void action.run(async () => {
           setPreview(null);
-          setPreview(await api<Preview>('trainingCoach/review', { method: 'POST', body: { feedback }, timeout: 140000 }));
+          setPreview(await generation.run<Preview>('trainingCoach/review', { body: { feedback }, timeout: 140000 }));
           setWeek(1);
         })} />
       </Card>
@@ -48,6 +55,7 @@ export default function CoachScreen({ navigation }: ScreenProps<"Coach">) {
       {preview.programme.weeks.map(w => <Card key={w.week}>
         <Button title={`Week ${w.week}${week === w.week ? ' · Hide sessions' : ' · View sessions'}`} secondary onPress={() => setWeek(week === w.week ? 0 : w.week)} />
         <Txt>{w.intent}</Txt>
+        {week === w.week && <TrainingAuditSummary audit={preview.programme.coaching_metadata?.audit} strategy={preview.programme.strategy} week={w.week} />}
         {week === w.week && w.workouts.map(day => <Card key={day.day_name}>
           <Txt bold>{day.day_name} · {day.focus} · {day.duration_minutes} min</Txt>
           {day.exercises.map(e => <Card key={e.name}>

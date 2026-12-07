@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../api';
+import TrainingAuditSummary from './TrainingAuditSummary';
+import type { TrainingAudit, TrainingStrategy } from './TrainingAuditSummary';
 
 type Profile = { primary_goal: string; sport: string; experience: string; available_days: string[];
   session_minutes: number; weekly_minutes: number; specific_focus: string; secondary_goal: string;
@@ -8,6 +10,7 @@ type Profile = { primary_goal: string; sport: string; experience: string; availa
 type Target = { repeat: number; reps_min: number | null; reps_max: number | null; load_kg: number | null;
   seconds: number | null; distance_m: number | null; rest_seconds: number; effort: string };
 type Preview = { id: number | null; effective_from?: string; programme: { plan_name: string; assessment: string; questions: string[];
+  strategy?: TrainingStrategy; coaching_metadata?: {audit?: TrainingAudit};
   weeks: {week: number; intent: string; workouts: {day_name: string; focus: string; duration_minutes: number;
     exercises: {name: string; instructions: string; targets: Target[]}[]}[]}[] } };
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -64,6 +67,7 @@ export default function TrainingCoach() {
       <h2>{preview.programme.plan_name}</h2><p>{preview.programme.assessment}</p>
       {preview.programme.questions.map(q => <p key={q}>{q}</p>)}
       {preview.programme.weeks.map(w => <details key={w.week} style={{ marginBottom: 20 }}><summary>Week {w.week}</summary><p>{w.intent}</p>
+        <TrainingAuditSummary audit={preview.programme.coaching_metadata?.audit} strategy={preview.programme.strategy} week={w.week} />
         {w.workouts.map(d => <div key={d.day_name} style={{ borderTop: '1px solid #343a30', padding: 12 }}><h3>{d.day_name} · {d.focus} · {d.duration_minutes} min</h3>
           {d.exercises.map(e => <div key={e.name}><h4>{e.name}</h4><p>{e.instructions}</p>{e.targets.map((t, i) => <p key={i}>{t.repeat} × {t.reps_min != null ? `${t.reps_min}–${t.reps_max} reps · ` : ''}{t.load_kg != null ? `${t.load_kg} kg · ` : ''}{t.seconds ? `${t.seconds}s · ` : ''}{t.distance_m ? `${t.distance_m}m · ` : ''}{t.effort} · {t.rest_seconds}s rest</p>)}</div>)}
         </div>)}

@@ -37,6 +37,17 @@ class CoachingTests(unittest.TestCase):
             name = kwargs['text']['format']['name']
             if name == 'training_readiness':
                 value = {k: raw[k] for k in ('decision', 'assessment', 'questions')} if raw.get('decision') == 'needs_information' else {'decision': 'ready', 'assessment': 'Enough fixture information.', 'questions': []}
+            elif name == 'training_target_review':
+                existing = json.loads(kwargs['input'])['existing_week']
+                changes = []
+                for session in raw['weeks'][0]['workouts']:
+                    before = next(s for s in existing['workouts'] if s['day_name'] == session['day_name'])
+                    for i, exercise in enumerate(session['exercises']):
+                        if i >= len(before['exercises']) or exercise['targets'] != before['exercises'][i]['targets']:
+                            changes.append({'slot':f"{session['day_name']}:{i}", 'targets':exercise['targets'], 'reason':'Fixture requests a measured target change.'})
+                value = {'decision':'adjust' if changes else 'keep', 'assessment':raw['assessment'], 'questions':[], 'phase':'calibration',
+                         'intent':raw['weeks'][0]['intent'], 'progression':{'increase':'Increase only after completed targets and good recovery.',
+                         'hold':'Repeat when technique or recovery is uncertain.', 'reduce':'Reduce manageable work when recovery is poor.'},'changes':changes}
             else:
                 value = {'decision': 'approve', 'assessment': 'Matches this fixture.', 'questions': [], 'issues': []} if name == 'training_quality_review' else raw
             return SimpleNamespace(output_text=json.dumps(value))
@@ -119,8 +130,11 @@ class CoachingTests(unittest.TestCase):
 
     def test_review_is_preview_then_future_apply_with_ownership_and_stale_guards(self):
         first = self.generate()
-        with self.provider(programme()):
-            response = self.client.post('/api/trainingCoach/review', json={'feedback': 'Good recovery'})
+        adjusted = programme()
+        for w in adjusted['weeks']:
+            w['workouts'][1]['exercises'][0]['targets'][0].update(reps_min=4, reps_max=4)
+        with self.provider(adjusted):
+            response = self.client.post('/api/trainingCoach/review', json={'feedback': 'Please review whether this routine needs changes.'})
         self.assertEqual(response.status_code, 201, response.get_json())
         review = response.get_json()
         self.assertEqual(self.plan()['plan_id'], first)
@@ -131,8 +145,10 @@ class CoachingTests(unittest.TestCase):
         self.assertEqual(self.client.post(url).get_json(), applied.get_json())
         self.assertEqual(self.plan()['plan_id'], first)
         self.assertEqual(self.plan('2026-12-02')['plan_id'], applied.get_json()['id'])
-        with self.provider(programme()):
-            pending = self.client.post('/api/trainingCoach/review', json={'feedback': 'Okay'}).get_json()
+        for w in adjusted['weeks']:
+            w['workouts'][1]['exercises'][0]['targets'][0].update(reps_min=3, reps_max=3)
+        with self.provider(adjusted):
+            pending = self.client.post('/api/trainingCoach/review', json={'feedback': 'Please review whether this routine needs changes.'}).get_json()
         self.profile(specific_focus='Bench')
         self.assertEqual(self.client.post(f'/api/trainingCoach/reviews/{pending["id"]}/apply').status_code, 409)
 
@@ -214,8 +230,11 @@ class CoachingTests(unittest.TestCase):
     def test_preview_becomes_stale_when_actual_performance_changes(self):
         self.generate()
         exercise = self.plan()['workouts'][1]['exercises'][0]
-        with self.provider(programme()):
-            draft = self.client.post('/api/trainingCoach/review', json={'feedback': 'Okay'}).get_json()
+        adjusted = programme()
+        for w in adjusted['weeks']:
+            w['workouts'][1]['exercises'][0]['targets'][0].update(reps_min=4, reps_max=4)
+        with self.provider(adjusted):
+            draft = self.client.post('/api/trainingCoach/review', json={'feedback': 'Please review whether this routine needs changes.'}).get_json()
         rows = [{'id': str(i), 'weight': 50, 'reps': 5, 'seconds': None, 'completed': True} for i in range(3)]
         self.client.put(f'/api/trainingDiary/exercises/{exercise["exercise_id"]}', json={'date': '2026-12-01', 'expected_revision': 0, 'sets': rows})
         self.assertEqual(self.client.post(f'/api/trainingCoach/reviews/{draft["id"]}/apply').status_code, 409)
@@ -230,6 +249,21 @@ class CoachingTests(unittest.TestCase):
         raw = programme('running')
         raw['weeks'][0]['workouts'][1]['exercises'][0]['targets'][0]['seconds'] = 3000
         with self.assertRaisesRegex(ValueError, 'session duration'):
+            coach.validate_programme(raw, context)
+
+    def test_endurance_timing_allows_twenty_percent_but_preserves_requested_duration(self):
+        context = {'profile': self.profile(), 'recent_results': []}
+        raw = programme('running')
+        target = raw['weeks'][0]['workouts'][1]['exercises'][0]['targets'][0]
+        target['seconds'] = 2160  # 36 minutes of work for a 30-minute target.
+        coach.validate_programme(raw, context)
+        self.assertEqual(raw['weeks'][0]['workouts'][1]['duration_minutes'], 30)
+        target['seconds'] = 2161
+        with self.assertRaisesRegex(ValueError, '20% tolerance'):
+            coach.validate_programme(raw, context)
+        target['seconds'] = 2160
+        context['session_time_limits'] = {'Tuesday': 25}
+        with self.assertRaisesRegex(ValueError, 'day limit|20% tolerance'):
             coach.validate_programme(raw, context)
 
     def test_optional_work_does_not_block_workout_or_create_unperformed_results(self):

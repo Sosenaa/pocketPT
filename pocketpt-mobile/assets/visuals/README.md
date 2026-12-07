@@ -1,5 +1,13 @@
 # PocketPT preview photography
 
+## Professor PocketPT avatar
+
+`professor-pocketpt-v1.png` is the owner's approved transparent avatar concept, generated with the built-in image-generation tool on 7 December 2026. Original: `C:/Users/Kryst/.codex/generated_images/01a20e8a-1f49-7bd3-a501-64f9f5069e80/exec-605720e1-50cc-4216-9dee-f60ec3a0e075.png`. The app uses this project-local copy, with gentle native movement and a static reduced-motion presentation. This image itself is not an animated asset.
+
+Prompt: Original fictional older male professor, approximately 65–75, thoughtful and approachable, swept-back silver-white hair, round dark glasses, expressive silver eyebrows, gentle wrinkles, neatly trimmed white beard and moustache, warm eyes and a small knowing smile. Head and upper shoulders, genuine transparent background, polished stylized 3D illustration, readable at mobile-avatar size. Charcoal casual zip-up sports top with electric-lime collar detail and tiny P monogram. No medical clothing/equipment, graduation hat, props, headphones, robot features, UI, captions, watermark or resemblance to a specific person. One expression and one character; a still concept for subsequent animation.
+
+## Food and training photographs
+
 Generated with the built-in image-generation tool on 3 December 2026 for the native mobile preview. These are decorative, illustrative photos, not exact product labels, nutrition records or exercise demonstrations. Food images are used only for matching food types; unmatched items use an icon. Nutrition always comes from the saved diary or catalogue, never the image.
 
 Prompts:

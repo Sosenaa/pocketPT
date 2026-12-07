@@ -6,6 +6,8 @@ import * as SecureStore from "expo-secure-store";
 import { api } from "../api";
 import { useSession } from "../session";
 import { useAction } from "../hooks";
+import { usePlanGeneration } from '../planGeneration';
+import { ProfessorProgress } from '../ProfessorProgress';
 import { CoachingProfileForm, coachingDefault, goalNames } from "../CoachingProfileForm";
 import {
   Button,
@@ -117,6 +119,7 @@ export default function SetupScreen({
   );
   const [estimateError, setEstimateError] = useState("");
   const action = useAction();
+  const generation = usePlanGeneration();
   const needsEstimate = step >= 4;
   const draftKey = `pocketpt.setup.${session.member?.id}`;
   async function load() {
@@ -330,8 +333,7 @@ export default function SetupScreen({
       if (!editing) {
         setPreparing(true);
         try {
-          await api("mobile/setup/complete", {
-            method: "POST",
+          await generation.run("mobile/setup/complete", {
             body: {},
             timeout: 150000,
           });
@@ -359,6 +361,10 @@ export default function SetupScreen({
         },
       );
   }
+  if (preparing) return <Screen>
+    <ProfessorProgress stage={generation.stage} goal={draft.coaching.primary_goal} />
+    <Txt muted style={{textAlign: 'center'}}>Your details are saved. Any plan already created will be kept if you need to retry.</Txt>
+  </Screen>;
   return (
     <Screen
       key={step}
@@ -370,15 +376,6 @@ export default function SetupScreen({
       footer={
         <>
           {step === 5 && <Notice error text={action.error} />}
-          {preparing && (
-            <Txt muted>
-              {draft.mode === "meal_plan"
-                ? "Preparing your training and meal plans…"
-                : "Preparing your training plan…"}{" "}
-              Keep this screen open. Your saved plans are kept if you need to
-              retry.
-            </Txt>
-          )}
           <Button
             title={
               editing && step === 5

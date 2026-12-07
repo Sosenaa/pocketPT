@@ -274,7 +274,7 @@ test("setup waits for plan creation before opening the dashboard", async () => {
   });
   render(<Harness />);
   fireEvent.press(await screen.findByText("Finish setup"));
-  await screen.findByText(/Preparing your training plan/);
+  await screen.findByText('PROFESSOR POCKETPT');
   expect(screen.queryByText("Dashboard fixture")).toBeNull();
   await waitFor(() => expect(finish).toBeDefined());
   finish!({ status: "complete" });

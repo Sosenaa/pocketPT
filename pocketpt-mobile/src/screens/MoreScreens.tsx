@@ -3,9 +3,11 @@ import { Linking, Pressable, View } from "react-native";
 import Constants from "expo-constants";
 import { api, API_URL } from "../api";
 import { useAction, useResource } from "../hooks";
+import { usePlanGeneration } from '../planGeneration';
+import { ProfessorProgress } from '../ProfessorProgress';
 import { useNav, type ScreenProps } from "../navigation";
 import { useSession } from "../session";
-import type { Preferences, Shopping } from "../types";
+import type { CoachingProfile, Preferences, Shopping } from "../types";
 import {
   Button,
   Card,
@@ -214,10 +216,15 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
   );
 }
 export function MoreScreen() {
+  const generation = usePlanGeneration();
+  const coaching = useResource<CoachingProfile>('trainingCoach/profile');
   const nav = useNav(),
     session = useSession(),
     prefs = useResource<Preferences>("nutritionPreferences"),
     action = useAction();
+  if (generation.active) return <Screen>
+    <ProfessorProgress stage={generation.stage} goal={coaching.data?.primary_goal} />
+  </Screen>;
   return (
     <Screen
       title="Your PocketPT"
@@ -272,6 +279,7 @@ export function MoreScreen() {
         secondary
         onPress={() => nav.navigate("WeighInSettings")}
       />
+      <Button title="Notifications" secondary icon="notifications-outline" onPress={() => nav.navigate('Notifications')} />
       <Button
         title="Suggested meal plan"
         secondary
@@ -301,8 +309,7 @@ export function MoreScreen() {
               "AI will use your saved personal details to generate a new programme. This may take a minute. Your current programme will be replaced.",
               () =>
                 void action.run(async () => {
-                  await api("generateTrainingPlan", {
-                    method: "POST",
+                  await generation.run("generateTrainingPlan", {
                     body: {},
                     timeout: 140000,
                   });

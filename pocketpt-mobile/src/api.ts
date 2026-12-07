@@ -41,6 +41,7 @@ export async function api<T>(
     signal?: AbortSignal;
     anonymous?: boolean;
     timeout?: number;
+    generationId?: string;
   } = {},
 ): Promise<T> {
   const controller = new AbortController();
@@ -62,6 +63,7 @@ export async function api<T>(
         ...(!options.anonymous && sentToken
           ? { Authorization: `Bearer ${sentToken}` }
           : {}),
+        ...(options.generationId ? { 'X-PocketPT-Generation': options.generationId } : {}),
       },
       ...(options.body !== undefined
         ? { body: JSON.stringify(options.body) }
