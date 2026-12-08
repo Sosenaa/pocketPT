@@ -1,0 +1,420 @@
+POCKETPT 2.0 — IMPLEMENTATION AUTHORISATION AND NEXT DEVELOPMENT INSTRUCTIONS
+=============================================================================
+Date: 8 December 2026
+Repository: https://github.com/Sosenaa/pocketPT
+Reviewed milestone: 5fe61e69266041ffda2a80e81b2acdfa7cd1727c
+Suggested repository location: docs/POCKETPT_NEXT_IMPLEMENTATION_INSTRUCTIONS.txt
+Status: Follow-on implementation brief for owner approval and use in Codex.
+
+This document supplements, and does not replace, docs/POCKETPT_MASTER_SPECIFICATION.txt.
+The master specification remains authoritative for product direction. The current
+architecture documents define the proposed migration and acceptance strategy. If a
+material conflict is discovered, explain it and obtain direction rather than silently
+changing the objective. The owner can authorise the following scope by submitting
+this document to Codex with an explicit instruction to proceed.
+
+1. WHY THIS DEVELOPMENT STARTED
+-------------------------------
+During testing of the PocketPT mobile application, a lower-body workout intended
+for an intermediate hypertrophy client raised concerns about the quality of the
+programme. The initial discussion concerned a male friend aged 32, weighing 90 kg,
+174 cm tall and moderately active. These are the reported circumstances, not a
+verified copy of the saved generation profile.
+
+The screenshot showed:
+
+Exercise                           Working sets
+---------------------------------  ------------
+Barbell back squat                 3
+Conventional barbell deadlift      4
+Leg extension                      2
+Lying leg curl                     2
+Standing calf raise                2
+Cable crunch                       2
+TOTAL                              15
+
+The owner's concern was not merely that two sets appeared in the workout. It was
+that the engine seemed to make questionable exercise and dose decisions for a
+muscle-building objective, particularly placing four conventional deadlift sets
+after squats while assigning two sets to each accessory. The engine should explain
+why a prescription is appropriate to the athlete's goal, experience, prior workload,
+recovery, facilities and complete weekly programme.
+
+Two sets can be appropriate for an intermediate or advanced athlete. Conventional
+deadlifts can be appropriate for hypertrophy and particularly for strength and
+powerlifting. The screenshot alone cannot establish that the full programme was
+under-dosed or inappropriate. Do not implement a universal three/four-set minimum,
+a blanket deadlift ban or a fixed 17-set replacement routine.
+
+The larger objective is to create a professional, personalised, multi-disciplinary
+coaching platform rather than merely repairing one workout. The new architecture
+must allow different sporting disciplines to be added without rewriting the core.
+
+2. WHAT THE AUDIT CONFIRMED
+--------------------------
+The GitHub commit 5fe61e6, entitled "Document coaching audit, diagnostic baseline
+and migration design", was inspected independently. It contains documentation and
+offline diagnostic artefacts, not production coaching-engine modifications.
+
+Confirmed source-level findings:
+- backend/resistance_structure.py: target_for() starts resistance slots at two
+  working sets; construct() adds or removes sets according to a greedy workload
+  and time allocation algorithm. Exercise-specific dose is not an AI decision in
+  this pathway.
+- The allocator rewards contributions to multiple muscle targets, which can favour
+  conventional deadlifts when several lower-body deficits remain. It lacks explicit
+  exercise-specific systemic/lower-back fatigue costs and role-aware allocation.
+- PREFERRED ordering and matching[:4] exclude otherwise suitable options, including
+  incline presses, hack squats and some machine/unilateral options in a full gym.
+- backend/resistance_policy.py uses conservative starting equivalent-set targets,
+  with direct plus fractional supporting credits. It primarily enforces ceilings;
+  material shortfalls need better contextual review, not universal minimums.
+- backend/exercise_catalogue.py lacks sufficient goal-specific selection, fatigue,
+  skill, stability and complementary movement metadata.
+- backend/resistance_generation.py limits AI to canonical exercise choices inside
+  predefined slots rather than meaningful programme and dose proposals.
+- backend/training_coach.py and backend/training_audit.py provide valuable validation
+  and continuity safeguards, but grouped review can obscure regional/direct exposure
+  and the present system does not establish professional coaching quality.
+- The four-week assumption is embedded in schema, generation, storage, review and
+  presentation. The current API roadmap field is not the desired strategic roadmap.
+- Sport routing is currently explicit branching; a trusted registry and specialist
+  capability contracts are not yet implemented.
+
+Audit-reported results (not independently rerun by the reviewer):
+- 253 existing backend tests passed.
+- 16 deterministic offline diagnostic variants recorded; eight synthetic profiles
+  each tested with two controlled selection policies.
+- No paid AI requests and no changes to runtime application behaviour.
+- Exact screenshot generation was not reproduced. Its saved profile, full week,
+  programme phase, time, equipment, historical actuals and generator/deployment
+  provenance were unavailable. Keep this limitation explicit.
+
+Do not claim the original issue has been fixed, a deployed version verified, or
+professional plan quality established merely because these tests passed. The exact
+phone installation/backend generating the reported plan remains unconfirmed.
+
+3. REPOSITORY DOCUMENTS TO READ BEFORE IMPLEMENTATION
+----------------------------------------------------
+Read the complete master specification and the latest versions of:
+- AGENTS.md (and pocketpt-mobile/AGENTS.md before mobile changes)
+- docs/POCKETPT_MASTER_SPECIFICATION.txt
+- docs/COACHING_ARCHITECTURE.md
+- docs/COACHING_AUDIT_2026-12-08.md
+- docs/COACHING_DATA_CONTRACTS.md
+- docs/COACHING_PLANNING_POLICY.md
+- docs/IMPLEMENTATION_ROADMAP.md
+- docs/VALIDATION_STRATEGY.md
+- docs/baselines/coaching-2026-12-08.json
+- scripts/audit_coaching_baseline.py
+
+Commit reference:
+https://github.com/Sosenaa/pocketPT/commit/5fe61e69266041ffda2a80e81b2acdfa7cd1727c
+
+Check actual HEAD, branch, working-tree status and any changes made since this
+review. Preserve unrelated work. Do not assume this commit remains the latest.
+Reconcile document paths and use the master specification already stored in the
+repository. Do not overwrite or duplicate it unnecessarily. Reference this follow-on
+brief in AGENTS.md or the implementation roadmap once the owner approves it.
+
+4. APPROVED DIRECTION AND SCOPE OF THE NEXT DEVELOPMENT INCREMENT
+----------------------------------------------------------------
+Upon the owner's explicit instruction to proceed, begin actual implementation in
+small working increments. The immediate scope is Slices A, B, C and D as defined in
+IMPLEMENTATION_ROADMAP.md. Develop the extension acceptance test alongside A/B;
+complete its full flow before declaring the architecture extensible. Proceed to the
+next slice only after relevant acceptance gates pass. If a gate fails, repair the
+slice or report a specific blocker; do not hide the failure by moving on.
+
+Do not merely write another architecture proposal, move files around, or create
+empty interfaces and claim progress. Each increment must demonstrate working
+behaviour, with tests and documented limitations. Do not implement all advanced
+features or additional disciplines in this task. Their architectural support is
+required now; their production implementations remain later increments.
+
+5. NON-NEGOTIABLE ARCHITECTURAL OUTCOME
+--------------------------------------
+Build a modular monolith with explicit, trusted discipline registration. Retain
+Flask, React, Expo and existing persistence initially. Avoid premature microservices,
+new distributed infrastructure or speculative abstractions. Follow the dependency
+boundaries agreed in COACHING_ARCHITECTURE.md.
+
+Shared orchestration should depend on typed capabilities, not specific sports.
+Specialist modules own assessment, baseline, coaching methodology, knowledge,
+programme proposals, metric calculations, validation and adaptation as applicable.
+Shared code owns lifecycle, identity, units, finite scheduling, resource coordination,
+acceptance, evidence provenance and transaction boundaries. Infrastructure implements
+provider and repository ports. Pure domain functions must not import Flask, SQLite
+or OpenAI. Use optional capability interfaces rather than forcing irrelevant methods.
+
+The target lifecycle is:
+  Athlete assessment and typed goals
+    -> specialist discipline resolution and baseline
+    -> independent workload / recovery / availability constraints
+    -> validated strategic roadmap and current phase
+    -> detailed current training block proposal
+    -> integrated scheduling where needed
+    -> deterministic workload, timing, identity and quality validation
+    -> independent qualitative AI review and bounded correction
+    -> accepted, transactional publication
+    -> actual performance recording
+    -> evidence-based review and roadmap/block adaptation
+
+Preserve current continuity and hold-without-evidence safeguards. New safety or
+access concerns must still be addressed even when training logs are incomplete.
+
+6. SLICE A — CORE CONTRACTS AND LEGACY COMPATIBILITY
+---------------------------------------------------
+Purpose: establish a safe extension seam without changing workout prescriptions.
+
+Implement:
+- Typed, versioned request/result/error contracts; distinguish proposals from active
+  plans, and represent needs-information, hold, unsupported and deferred outcomes.
+- Explicit trusted discipline registry; reject duplicate IDs and incompatible
+  contract versions. Disabled generation must not disable historical readers.
+- Provider interface with structured responses, deadlines, bounded retries, usage
+  tracking and mock implementation; retain gpt-4o-mini exclusively.
+- Appropriate repository ports and owner-scoped transaction boundaries.
+- Working legacy resistance adapter behind the existing generation path. Preserve
+  current dates, IDs, targets, actual snapshots, routes and storage semantics.
+- Default-off gate for new generation semantics, with a documented compatible
+  fallback. Do not silently route existing athletes to an unfinished engine.
+- Minimal test-only rowing registration seam alongside the registry.
+
+Acceptance:
+A1. Legacy prescriptions and dated projections remain semantically unchanged on
+    all retained baseline cases; explain any changed source hash separately.
+A2. Existing tests remain passing; add contract, duplicate/disabled registry,
+    provider failure, ownership and historical-read tests.
+A3. Missing actuals alone produce hold with zero provider calls and no replacement
+    plan; explicit concerns still receive scoped assessment.
+A4. Existing mobile/web routes and logging remain compatible.
+A5. No production schema or plan changes are required solely for this slice.
+A6. Demonstrate a registered capability being called through shared orchestration,
+    not simply an unused registry or placeholder interface.
+
+7. SLICE B — ROADMAP-FIRST COACHING VERTICAL SLICE
+-------------------------------------------------
+Purpose: replace the universal four-week assumption in the new creation pathway.
+
+The roadmap is the strategic plan for reaching the athlete's objective. It must
+exist and be validated BEFORE detailed workouts are generated. A four-week block
+may be selected only when appropriate; it must never be the universal default.
+For ongoing goals, use rolling milestones and review gates without inventing a
+completion date. For event goals, assess baseline, event date, demands and feasibility.
+
+Implement a working vertical slice for an ongoing hypertrophy objective:
+- Typed goal and relevant assessment revision, with known and unknown baseline data.
+- Roadmap revision linked to goals, feasibility, assumptions, phase purposes, entry
+  and exit criteria, provisional horizons, measurable milestones and review gates.
+- Detailed current block with an explicitly justified, variable horizon. Future
+  phases remain provisional strategic intentions, not fixed daily workouts.
+- Separate draft, validated proposal, accepted/active, superseded and completed
+  states. Preserve previous revisions and dated training history.
+- Additive persistence and migration records, plus the smallest useful API and
+  readable roadmap/current-phase presentation. Reuse current daily workout screens.
+- Ownership, revision checks, idempotency and atomic publication of compatible
+  active-plan projections. Repeated accepted keys must not duplicate spending.
+- Preserve existing plan reading/logging and label legacy plans without fabricating
+  historical strategic roadmaps.
+- Validate roadmap feasibility before requesting a detailed block. Implement
+  conditional adaptation and revision of future phases; no calendar-driven increase
+  or mandatory fourth-week deload.
+
+Acceptance:
+B1. Demonstrate assessment -> persisted validated roadmap -> phase -> generated
+    detailed block -> acceptance -> dated workout -> recorded actual -> review.
+B2. Demonstrate distinct justified block horizons, an ongoing goal without an invented
+    deadline, and an infeasible/uncertain goal outcome without a false promise.
+B3. Test that an invalid roadmap cannot trigger detailed prescription or activation.
+B4. A failed or stale proposal leaves the existing active programme unchanged.
+B5. Legacy four-week programmes remain readable/loggable; no automatic migration
+    of their coaching history into fictional roadmaps.
+B6. Rehearse additive migration, old/new compatibility and rollback with new actuals
+    present. Preserve existing row identities and logs. No destructive rollback.
+B7. The new user-facing roadmap is distinguishable from the old weekly-intent field.
+
+8. SLICE C — PROFESSIONAL HYPERTROPHY PROGRAMMING CORRECTION
+-----------------------------------------------------------
+Purpose: resolve the original quality concern within the new roadmap-first pathway.
+
+Implement:
+- Expand existing canonical exercise/activity metadata with roles, complementary
+  alternatives, stability/skill, goal-specific suitability, relevant fatigue demands
+  and practical prescription preferences. Preserve IDs and historical variants.
+- Replace static first-four truncation with explainable goal/context-aware candidate
+  filtering/ranking that retains suitable available equipment options. Do not send
+  unnecessary entire catalogues to the model. Do not turn preferences into bans.
+- Establish independent workload ranges and ceilings from the athlete's baseline,
+  goal, recovery, training history and availability. Preserve evidence-based workload
+  anchors across blocks; do not reset tolerance or compound increments by changing dates.
+- Give AI meaningful responsibility to propose split, exercise selection, role-
+  specific working sets, reps, rest and RIR/RPE within those independent constraints.
+  Remove the universal two-set initialisation from the new prescription pathway.
+- Recompute workload, timing and load provenance in Python. The proposal cannot
+  select or relax its own safety or workload constraints.
+- Review direct, supporting, equivalent and regional exposure separately. Preserve
+  grouped caps without multiplying regional targets. Fractional credits are a
+  modelling convention, not measured muscle stimulus.
+- Review exercise combinations and adjacent sessions for local/systemic fatigue,
+  lower-back loading, redundancy, technical demands and recovery. Do not rely on
+  a universal numerical fatigue score.
+- Require structured exceptions for material shortfalls: affected goal/muscle,
+  proposed vs reference workload, specific constraint/evidence or uncertainty,
+  alternatives considered and review trigger. Generic boilerplate is insufficient.
+- Have an independent qualitative review critique the actual programme and ledger.
+  Repair specific defects within unchanged constraints; preserve accepted portions.
+- Verify scientific sources and applicability before adopting new numerical rules.
+  Record coaching heuristics as such and obtain specialist review before making
+  professional-validation claims.
+
+Acceptance:
+C1. Compare prior and revised outputs for the same labelled synthetic baseline
+    inputs. Use an exact replay only if an authorised redacted original profile/plan
+    and generator provenance become available. Do not access unrelated user data.
+C2. Demonstrate improved goal-aware candidate coverage including appropriate incline,
+    machine, hack/split and supported-row options where facilities permit.
+C3. Test beginner, intermediate, advanced, muscle-priority, limited-time/equipment,
+    calibration and poor-recovery cases. Meaningful differences must reflect athlete
+    context, not random variations or experience labels alone.
+C4. Include justified two-set accessories, three/four-set primary movements when
+    appropriate, and examples needing lower or redistributed workload. Do not assert
+    that every intermediate client requires the same sets or split.
+C5. Demonstrate that overlapping muscle credits cannot alone justify excessive
+    high-fatigue allocations; preserve deadlift availability for suitable objectives.
+C6. Demonstrate that material coverage shortfalls are corrected or specifically
+    justified, and that critical constraint violations cannot be approved by AI.
+C7. Provide representative full-week tables (not just one leg day), including sets,
+    rep ranges, rest, effort, time, regional/direct/group ledgers, fatigue rationale
+    and relevant exceptions. Label mocked or deterministic outputs clearly.
+C8. Establish a coach-review reference rubric. Automated tests are not evidence
+    of hypertrophy outcomes or equivalence to a qualified coach.
+
+9. SLICE D — MANDATORY EXTENSIBILITY DEMONSTRATION
+-------------------------------------------------
+Purpose: prove that future sporting disciplines are additions, not core rewrites.
+
+Implement a test-only rowing discipline, registered through the same trusted module
+mechanism. It is not a production offering and need not contain professionally
+validated rowing methodology. Use deterministic fixtures and shared contracts.
+
+Demonstrate end to end:
+1. Registration and capability discovery.
+2. Declarative assessment and objective selection.
+3. Baseline and constraints.
+4. Strategic roadmap and current block generation.
+5. Shared schedule and persistence.
+6. API projection and reused timed/distance presentation contract or component.
+7. Recording actual performance with appropriate units and ownership checks.
+8. Review and adaptation based on observations.
+9. Disable new rowing generation while retaining history readability/logging.
+
+Acceptance: no rowing-specific core orchestration changes or alterations to existing
+specialist internals. Trusted registration/configuration, new module code and genuinely
+new schema/renderer extensions are permitted. Record permitted changes and demonstrate
+that existing discipline regression tests pass. A registry that merely imports a
+module is insufficient. If the extension exposes a deficient core contract, correct
+that contract generically, then rerun the acceptance test before claiming success.
+
+10. FUTURE SLICES — PRESERVE THE PLATFORM VISION
+------------------------------------------------
+After A-D, report results and the next recommended bounded scope. Later slices
+remain governed by the master specification and existing implementation roadmap:
+E. General strength, powerlifting and distance running: specialist baselines,
+   prescriptions, sport-specific validation, periodisation and progression.
+F. Concurrent training and athlete intelligence: multiple prioritised goals,
+   finite shared scheduling, recovery coordination, evidence-linked observations
+   and decisions, training-aware nutrition interfaces.
+G. Cycling, sprinting, swimming, triathlon and other disciplines, plus mature
+   dynamic assessment, roadmap, prescription rendering and performance UX.
+H. Advanced features: consent-aware wearables, live bounded adaptation, goal
+   simulator, performance laboratory, individual response learning, proactive
+   Professor PocketPT, voice and future professional-coach platform.
+
+Keep all these capabilities feasible through existing typed contracts and service
+boundaries, but do not create empty placeholder packages or unnecessary features now.
+
+The athlete model should distinguish recorded observations, user reports, device
+measurements, calculated estimates, hypotheses and unknowns. Maintain supporting
+evidence, units, timestamps, uncertainty, versioning and invalidation. Do not claim
+causal physiological findings from short-term trends. Training and nutrition should
+interoperate via explicit interfaces, not direct circular dependencies. Do not
+invent food macros, expenditure, FTP, race pace or lifting capacity. Preserve
+verified food, ingredient, diary, shopping and nutrition functionality.
+
+11. IMPLEMENTATION CONTROLS AND TESTING
+---------------------------------------
+Before changes, run relevant offline baseline and existing tests in the available
+repository environment. The audit documented these Windows commands from repo root:
+  .\backend\.venv\Scripts\python.exe -B -m unittest discover -s backend -p 'test_*.py'
+  .\backend\.venv\Scripts\python.exe -B scripts/audit_coaching_baseline.py --check docs/baselines/coaching-2026-12-08.json
+Use the appropriate available interpreter if the environment differs; record the
+actual commands, outputs and skipped checks. Preserve the original baseline file;
+record new comparisons separately rather than rewriting the historical evidence.
+
+Test pure policies, contracts, integration, migrations, dated projections, security,
+concurrency, stale/duplicate acceptance, malformed model responses and failure paths.
+Use mocks for provider calls during offline testing. If code or test data cannot be
+executed in the environment, say so explicitly; do not claim a pass.
+
+Keep the existing owner constraints:
+- gpt-4o-mini only; no model changes or automatic fallback without approval.
+- No paid AI calls without explicit task-specific authorisation and spending cap.
+- No production deployment, production migration, or new mobile release without
+  owner authorisation. Do not open production athlete data for ordinary tests.
+- Preserve user data, existing programmes, historical snapshots and installed-client
+  compatibility. Keep new creation gated until its rollout is explicitly approved.
+- Preserve the temporary 20% calculated timing tolerance, applied once to the smallest
+  applicable session/day limit. Aim for requested time. Never apply it to volume/load.
+- No automatic progression from missing logs or calendar passage.
+- Do not invent scientific references, user inputs or successful test outcomes.
+- Do not weaken existing ownership, history, validation or safety protections to
+  make tests pass. No blanket bans or universal dose rules.
+- Do not make professional-quality, injury-free or superiority claims without
+  appropriate independent review and supporting evidence.
+
+12. DELIVERY AND DEFINITION OF DONE
+------------------------------------
+Work in small reviewable increments. For each slice, provide:
+- Scope, actual implementation and changed files.
+- Architecture decisions and any deviations from approved documents.
+- Actual test commands, counts, failures, skips and retained baseline comparison.
+- Evidence of working end-to-end paths; distinguish production, fixture and mock.
+- Data/API compatibility and rollback considerations.
+- Open issues, unresolved specialist-policy questions and next recommended scope.
+- Commit hash if committed; do not claim a push or deployment that did not occur.
+
+Create separate commits for independently verified increments where repository
+permissions and the owner's workflow allow. Do not alter unrelated code. Update the
+implementation roadmap with actual status and evidence instead of checking off work
+merely because documents exist. Keep the original audit and master specification.
+
+Final report for A-D must explicitly state which acceptance gates passed, which did
+not, and why. Include a before/after programme comparison and the rowing extension
+proof. State whether the new engine is enabled, whether the deployed app is affected,
+and whether real-world or independent coach validation remains outstanding.
+
+If a blocker prevents a later slice, finish and verify the current bounded increment
+where possible, report the blocker and the precise next action. Ask for owner input
+only on unresolved material choices or authorisation boundaries. Routine engineering
+choices can be made within the agreed requirements and documented.
+
+13. OWNER'S PRODUCT OBJECTIVE — DO NOT LOSE SIGHT OF THIS
+---------------------------------------------------------
+PocketPT must become a professional adaptive coaching platform, capable of guiding
+athletes across hypertrophy, strength, powerlifting, distance running, sprinting,
+cycling, swimming, triathlon and future disciplines.
+
+The athlete's long-term roadmap comes first. The system learns from actual results,
+uses specialist programming methodologies, integrates competing goals, explains
+its decisions and progressively personalises the athlete's experience. Adding a
+new discipline or feature should extend the foundation rather than require another
+fundamental rewrite.
+
+The immediate success is not more documents or more generated workouts. It is a
+working modular foundation, a genuinely roadmap-first creation pathway, a materially
+better hypertrophy programming mechanism and demonstrated architectural extensibility,
+with all existing functionality and data protected. Professional quality must then
+be established with qualified specialist review and appropriate real-world testing.
+
+END OF IMPLEMENTATION BRIEF

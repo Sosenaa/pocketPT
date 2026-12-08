@@ -955,6 +955,12 @@ These targets form the next provisional stable block, reviewed from actual feedb
 
 
 def generate_validated(client, context):
+    """Registered compatibility capability; new semantics use a separate gated API."""
+    from coaching.adapters.legacy import generate_legacy
+    return generate_legacy(client, context, _generate_legacy_validated)
+
+
+def _generate_legacy_validated(client, context):
     """Separate coaching critique and bounded corrections before any programme is saved."""
     from training_review_policy import hold_without_evidence, sufficient_results
     report_generation('reviewing')

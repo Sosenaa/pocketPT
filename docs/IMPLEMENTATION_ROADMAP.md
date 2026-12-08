@@ -2,6 +2,16 @@
 
 Proposed staged plan, 8 December 2026. This increment delivers the audit/design requested before broad implementation; it does not implement the new coaching engine. The [master specification](POCKETPT_MASTER_SPECIFICATION.txt) remains authoritative. Each future slice needs a bounded change set, actual verification and preserved history.
 
+## Implementation status — 8 December 2026
+
+The owner explicitly authorised A–D in [the follow-on brief](POCKETPT_NEXT_IMPLEMENTATION_INSTRUCTIONS.txt). No paid AI calls, production migrations/deployments or releases are authorised. New creation remains disabled pending review.
+
+**Slice A verified.** `backend/coaching` now contains pure typed request/outcome/owner/provider contracts, a trusted registry with disabled-generation/historical-read separation, generic dispatch, a fixed-mini/deadline/call-bounded provider bridge with usage records and mocks, and an owner-scoped legacy history repository. `training_coach.generate_validated` calls the registered legacy adapter; the existing algorithm and wire payloads are preserved. Other legacy sports retain their previous routing inside that compatibility adapter.
+
+A1–A6 passed: all 16 retained deterministic baseline variants preserve semantics; original versus registered full generation/validation/metadata agree using controlled mock selections; all **259 backend tests passed** (65.705 s, no skips reported); registry/version/disabled-history, provider failure/deadline/model/call bounds, ownership and pure-core import tests passed. Existing API/logging/hold-without-evidence regressions remain green. No production schema change. Test-only rowing dispatch is demonstrated as a seam, **not** the full Slice D proof.
+
+The preserved baseline JSON is unchanged. Its strict `--check` now detects the intentional `training_coach.py` source hash change; semantic parity is tested separately in `test_coaching_foundation.py`. No claim of improved workout quality, new roadmap behaviour or professional validation is made by Slice A. B–D remain outstanding at this milestone. The creation gate accepts only an explicit application boolean and defaults off; environment/request strings do not opt in.
+
 ## Initial deliverables index (master specification section 48)
 
 | Deliverable | Repository evidence |
