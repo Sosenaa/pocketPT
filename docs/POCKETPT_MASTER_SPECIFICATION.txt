@@ -1,0 +1,596 @@
+POCKETPT 2.0 — MASTER PRODUCT VISION, ARCHITECTURE AND CODEX IMPLEMENTATION BRIEF
+================================================================================
+Date: 8 December 2026
+Repository: https://github.com/Sosenaa/pocketPT
+Document status: Owner's proposed requirements and design direction; not an implementation report or a claim of professional validation.
+Suggested repository destination: docs/POCKETPT_MASTER_SPECIFICATION.txt
+
+INSTRUCTIONS TO CODEX
+---------------------
+Read this entire document before changing the application. Treat it as the master specification for the PocketPT coaching redesign and long-term product vision. The immediate objective is to resolve the observed workout programming problem and build a sound, extensible, roadmap-first coaching architecture. The subsequent objective is to develop an exceptional multi-disciplinary adaptive coaching platform.
+
+Audit the actual current repository before implementation. Preserve working features, user data, existing plans, logging, and API compatibility. Do not undertake an uncontrolled rewrite. First establish a baseline, reproduce the problem where possible, identify architectural decisions and propose a staged migration plan. Implement in small, testable increments. Report what is actually implemented, tested, deferred, or unresolved. Update project documentation and reference this specification from AGENTS.md so future Codex sessions retain the agreed direction.
+
+The advanced product capabilities in Part IV are architectural requirements and a future roadmap, not an instruction to build everything at once. Do not create speculative empty modules or introduce unnecessary infrastructure simply to match a suggested directory tree.
+
+CONTENTS
+--------
+Part I   — Why this project started and the discovered problems (sections 1–4)
+Part II  — Core architecture and roadmap-first coaching (sections 5–16)
+Part III — Specialist professional programming and validation (sections 17–26)
+Part IV  — Exceptional product capabilities and athlete intelligence (sections 27–40)
+Part V   — Infrastructure, testing, implementation and acceptance (sections 41–48)
+Appendix — Example roadmap, illustrative data contracts, documentation and source pointers
+
+PART I — WHY THIS PROJECT STARTED AND THE DISCOVERED PROBLEMS
+================================================================================
+
+1. ORIGINAL CLIENT AND TESTING PROBLEM
+-------------------------------------
+While testing the PocketPT mobile app, I noticed that generated training programmes do not consistently resemble the quality of plans I would expect from a professional personal trainer.
+
+The discussion began with a muscle-building programme for a friend: male, 32 years old, 90 kg, 174 cm tall, moderately active in daily life. The workout under review was intended for an intermediate hypertrophy client. The exact persisted profile, equipment, training duration, baseline, full training week, generator version and actual deployment version must be recovered rather than assumed to match this initial discussion.
+
+The following lower-body session appeared in the app screenshot:
+
+Exercise                          Working sets
+--------------------------------  ------------
+Barbell back squat                3
+Conventional barbell deadlift     4
+Leg extension                     2
+Lying leg curl                    2
+Standing calf raise               2
+Cable crunch                      2
+TOTAL                             15
+
+My concerns:
+- Why are so many exercises assigned only two working sets for an intermediate client?
+- Why does a hypertrophy programme allocate four sets to conventional deadlifts immediately after squats while giving relatively little direct accessory work?
+- Does the exercise selection reflect muscle-building priorities rather than simply covering movement patterns?
+- Does the system account for systemic fatigue, lower-back loading, overlapping muscle stimulus and weekly recovery?
+- Are plans genuinely personalised or merely mathematically valid templates?
+
+Two sets can be appropriate for intermediate or advanced lifters. Conventional deadlifts can also be appropriate, especially for strength or powerlifting. Neither the number two nor the exercise itself is a universal error. The concern is that decisions must be justified in the context of the athlete, the exercise, the goal, the full week, available time and recovery. The screenshot alone does not establish that the complete programme is under-dosed or inappropriate. Do not fix the problem by blindly changing every two-set prescription to three or four or by banning conventional deadlifts.
+
+Illustrative alternative for a healthy hypertrophy client, assuming suitable equipment, recovery and sufficient weekly time:
+Back squat 3 x 6–10; Romanian deadlift 3 x 8–12; leg extension 3 x 10–15; leg curl 3 x 10–15; standing calf raise 3 x 12–20; cable crunch 2 x 12–20 (17 working sets). This is an example of more targeted allocation, not a mandatory golden workout or proof of superiority. Assess the full week before choosing the actual prescription.
+
+2. CONFIRMED SOURCE-CODE FINDINGS FROM THE PREVIOUS REVIEW
+---------------------------------------------------------
+The GitHub main branch was inspected during the original discussion. These findings are based on that source snapshot, not on a reproduced production request. Recheck them against the current checkout.
+
+A. backend/resistance_structure.py (previously lines 97–109)
+   target_for() initially returns 'repeat': 2 for all resistance exercise slots.
+   This is independent of experience and individual exercise role. The constructor then greedily adds sets toward outstanding group targets. Calibration, recovery or conservative mode caps additional allocation at two sets; beginner build mode caps at three; intermediate/advanced build mode at five. Time or workload caps can reduce the starting prescription further.
+   The initial value is not necessarily the final set count, but the design can systematically leave accessories at two sets without a meaningful exercise-specific decision.
+
+B. backend/resistance_policy.py (previously lines 60–68, 97–129)
+   Hypertrophy starting targets for major groups are 6/10/12 equivalent weekly sets for beginner/intermediate/advanced. Other groups use max(4, default minus 4), giving 4/6/8. Strength major group defaults are 4/6/8. Priority hypertrophy groups can receive +2; reported or measured tolerance can override defaults; calibration caps targets at six; recovery reduces targets. These are product assumptions, not universally established physiological optima.
+   Direct muscle work receives 1.0 credit; supporting work receives 0.5 credit; a group is counted once per exercise. Back and shoulders share grouped budgets. This avoids duplicating regional totals but can hide insufficient regional or direct work if only the group total is used.
+   Example: eight sets of pulling can produce four equivalent biceps sets. Two direct curl sets may then satisfy the six-set intermediate target. That may be fine for some athletes, but not all.
+   The code has useful protections around recorded baseline tolerance and a four-week volume anchor preventing repeated compounding of the 20% increase allowance. Preserve the purpose of this safeguard while decoupling it from an arbitrary universal planning horizon. The 20% timing tolerance is a separate existing product rule, not a target or a physiological progression rule.
+
+C. backend/resistance_structure.py (previously lines 150–191)
+   The greedy set allocator rewards contributions to multiple groups with deficits and accounts for estimated session time. It has no explicit exercise-specific systemic or lower-back fatigue penalty. It can therefore favour conventional deadlift sets over leg curls or extensions.
+   Existing catalogue credits:
+   Exercise              Quads  Hamstrings  Glutes
+   Back squat            1.0    0.0         1.0
+   Conventional deadlift 0.5    1.0         1.0
+   Romanian deadlift     0.0    1.0         1.0
+   Leg extension         1.0    0.0         0.0
+   Leg curl              0.0    1.0         0.0
+   These are internal accounting approximations, not precise measured stimulus. The deadlift can contribute to three group deficits simultaneously, providing a plausible explanation for the screenshot's set allocation. It is not a proven reproduction.
+
+D. backend/resistance_structure.py (previously lines 14–38, 50–94)
+   Fixed full-body, upper/lower and push/pull/legs templates are selected largely by availability and experience. Hardcoded PREFERRED rankings are not sufficiently goal-specific. Candidates are truncated using matching[:4]. In the standard unrestricted full-gym pools, incline dumbbell/barbell press, hack squat, dumbbell split squat and machine seated row can be excluded even though present in the catalogue, while bodyweight squats and conventional deadlifts are offered. The AI cannot choose an exercise it is not offered.
+
+E. backend/exercise_catalogue.py
+   Exercise records contain canonical keys, names, patterns, primary/supporting muscles, equipment and aliases. They lack sufficiently expressive programming information: exercise role, goal suitability, technical skill, stability, systemic/local fatigue, lower-back loading, complementary movement selection and prescription preferences. Preserve canonical IDs and historical identities; expand metadata rather than replacing identities.
+
+F. backend/resistance_generation.py
+   The model is constrained to select one allowed canonical exercise per predefined slot and provide a short assessment. The structured output explicitly excludes sets, reps, load, rest and extra exercises. Python constructs and expands the actual plan. This means a larger model or a rewritten prompt alone will not fix the two-set issue.
+
+G. backend/resistance_policy.py validate_budget(), backend/training_audit.py, backend/training_coach.py
+   Budget validation enforces ceilings. Under-target workloads generally become warnings; the qualitative reviewer is instructed to accept justified conservative workloads and not reject generic below-benchmark cases. This is useful in recovery/calibration but may permit materially suboptimal plans. The review payload also omits regional muscle details for bounded resistance plans. Preserve sensible exceptions, but improve detection of insufficient coverage, goal mismatch and fatigue.
+
+H. backend/test_resistance_generation.py and related tests
+   Existing tests cover JSON/contracts, stable four-week expansion, time fitting, equipment, volume ceilings, baseline protection and continuity. Some generation tests use first or random allowed candidates. This does not establish professional exercise selection or realistic programming quality. The documented synthetic evaluations are useful regression evidence but do not prove athletic outcomes or first-pass reliability.
+
+I. backend/endurance_generation.py and backend/training_coach.py
+   Existing endurance pathway supports running, cycling, swimming and triathlon. The sport enum includes resistance, running, cycling, swimming, triathlon and other. Sprinting was not explicitly represented as a separate discipline in the reviewed snapshot. Existing endurance features should be migrated, not needlessly discarded.
+
+3. REPRODUCE AND BASELINE BEFORE FIXING
+--------------------------------------
+Trace mobile onboarding/profile selection -> API -> profile normalisation -> phase selection -> baseline -> workload budget -> template/slot selection -> AI exercise choices -> set allocation -> validation/review -> storage -> API response -> UI display.
+
+Recover the exact stored client profile and generated plan if available and authorised. Check requested days, minutes, experience, goals, equipment, limitations, baseline, phase, recovery, existing programme history, selected exercise keys, workload ledger, warnings, model/prompt versions, app build and deployed backend commit. Confirm that the UI is correctly rendering the stored working sets and not misinterpreting repeat, warmups or optional work. Redact identifiers and sensitive data in diagnostic fixtures. Do not access or alter other users' records without authorisation.
+
+Create a reproducible regression fixture for the reported session and full week, if the exact inputs are available. Otherwise state which inputs are unavailable and create a labelled synthetic approximation; do not claim reproduction. Capture before/after direct and equivalent volumes, exercise choices, fatigue concerns, time estimates, validation decisions and explanations. Establish baseline tests and quality measures before making changes.
+
+4. PRODUCT OBJECTIVE
+--------------------
+PocketPT must evolve from an AI workout generator into an evidence-informed, adaptive personal athletic development platform. It should understand the athlete, establish realistic objectives, generate a long-term strategy, prescribe appropriate training, monitor actual performance and adapt the strategy. It should approach the structure and reasoning of experienced specialist coaches, but must not claim professional certification, equivalence or superiority until appropriately validated.
+
+Support hypertrophy, general strength, powerlifting, running, sprinting, cycling, swimming, triathlon, general fitness and hybrid training. Future disciplines such as rowing, Olympic weightlifting and combat-sport conditioning must extend the platform without rewriting the core.
+
+Commercial vision: One coach. Every goal. The app should become more useful as an athlete accumulates relevant history, even when their sporting interests change. Similar adaptive coaching products already exist; differentiation must be demonstrated through coaching quality, integrated strategy, adherence, usefulness and measurable outcomes, not through unverified claims of novelty.
+
+PART II — CORE ARCHITECTURE AND ROADMAP-FIRST COACHING
+================================================================================
+
+5. ARCHITECTURAL PRINCIPLES
+---------------------------
+Use a modular monolith with a plugin-style discipline architecture. Maintain clear module boundaries, SOLID (especially Open/Closed, Single Responsibility and Dependency Inversion), separation of concerns, loose coupling, high cohesion, DRY, explicit contracts, backward compatibility and testability. Avoid premature microservices and speculative abstractions.
+
+Core orchestration must depend on interfaces rather than concrete sports. Sport-specific logic belongs to its owning discipline. Shared capabilities should not duplicate domain-specific policies. New modules may extend trusted registration/configuration and add a genuinely new renderer or schema where necessary, but must not rewrite the core or existing disciplines.
+
+6. CONCEPTUAL ARCHITECTURE
+--------------------------
+Mobile (Expo) / Web (React) / Future interfaces
+                  |
+Shared API, authentication and application services
+                  |
+Coaching orchestrator <-> Athlete intelligence and shared data services
+                  |
+Discipline registry -> specialist coaching modules
+                  |
+Roadmap planning / integrated scheduler / recovery coordination
+                  |
+AI-assisted prescriptions + deterministic calculations and validation
+                  |
+Independent qualitative coaching review and bounded repairs
+                  |
+Versioned programme and roadmap persistence
+                  |
+Performance recording -> adaptive decisions -> roadmap revision
+
+Shared capabilities: assessment, goals, athlete intelligence, roadmap planning, scheduling, nutrition integration, performance analytics, recovery, knowledge, AI provider, coaching decisions, safety, persistence and audit. Keep dependencies directional; avoid circular dependencies between training, nutrition, scheduling and analytics.
+
+7. RECOMMENDED BACKEND ORGANISATION (CONCEPTUAL)
+-----------------------------------------------
+backend/
+  coaching/
+    core/                 orchestrator, registry, interfaces, scheduler, assessment, periodisation
+    models/               athlete, goal, roadmap, phase, block, week, session, activity, prescription, performance, decision
+    disciplines/          hypertrophy, strength, powerlifting, distance_running, sprinting, cycling, swimming, triathlon, general_fitness
+    shared/               catalogue, workload utilities, calculations, safety, recovery coordination
+    validation/           shared contracts and concurrent-training checks
+    intelligence/         observations, derived metrics, hypotheses, decision history
+    ai/                   provider interface, OpenAI adapter, structured responses, reviewer
+  api/                    HTTP contracts, authentication, application services
+  database/               persistence interfaces, migrations, implementations
+  tests/                  core, discipline, contract, integration, regression tests
+
+This structure is illustrative. Fit it to the existing Flask project; do not mechanically move every file or duplicate current services. Implement features when needed. Within a discipline, separate manifest, assessment, programming, progression, validation, metrics, schemas, prompts and knowledge as justified by complexity.
+
+8. COMMON COACHING CONTRACT AND DISCIPLINE REGISTRY
+--------------------------------------------------
+Define typed/versioned inputs, outputs and errors. Conceptual operations: get_manifest, get_assessment_schema, assess_client, establish_baseline, establish_workload, create_roadmap, generate_block, calculate_metrics, validate_programme, review_performance, adapt_programme. Use optional capability interfaces where methods would otherwise be irrelevant. Separate pure deterministic functions from AI and persistence side effects.
+
+A trusted registry maps stable discipline IDs to registered implementations. Modules expose name, version, supported objectives, assessment schema, supported prescription types, performance metrics, facility/equipment capabilities, knowledge version and availability status. Avoid a growing chain of sport-specific if/else statements. Explicit registration or trusted package discovery is acceptable; never load arbitrary user-supplied code. Disable future generation for a disabled module without making historical plans unreadable.
+
+The orchestrator resolves relevant modules dynamically, allocates common resources, requests their proposals, resolves scheduling conflicts and runs shared and specialist validators. It should not need to know how to program a marathon or a powerlifting peak internally.
+
+9. SHARED CLIENT ASSESSMENT
+----------------------------
+Age, height, weight and daily activity do not establish an optimal workout. Collect only relevant information, using dynamic questions and appropriate consent.
+
+Shared fields: demographics where relevant, primary/secondary/maintenance goals, actual training experience and consistency, recent breaks, current and past routine, training tolerance, previous response, available days and minutes per day, equipment and facilities, preferences/dislikes, limitations/pain/injuries, sleep, occupational demands, stress, other sports, recovery, recent performance, events and dates.
+
+Use experience classification as one input, not a fixed workload multiplier. Do not infer strength, running pace, FTP, physiological response or optimal volume from demographics. Ask focused questions only when needed. Offer a safe, explained calibration phase if appropriate; unknown performance should remain unknown. Concerning symptoms or safety uncertainty may require deferral and appropriate qualified assessment.
+
+10. DYNAMIC DISCIPLINE ASSESSMENT
+---------------------------------
+Hypertrophy: current direct/indirect weekly workload, muscle priorities, exercises and working weights/reps, effort, recovery and preferences.
+General strength/powerlifting: recent lift-specific performance, tested or estimated 1RM and its provenance, competition experience, weak points, equipment/rules, event date.
+Distance running: weekly mileage/duration/frequency, longest recent run, recent race results, training history, target distance/time/date, terrain and limitations.
+Sprinting: target event distance, recorded sprint times where available, acceleration/max-speed experience, track access, prior relevant injury and recent high-speed exposure.
+Cycling: weekly riding hours/distance, longest ride, FTP where available, power/HR availability, indoor/outdoor equipment, terrain/climbing and event demands.
+Swimming: proficiency, stroke/technique, pool access, recent distance/pace, supervision and water safety.
+Triathlon: discipline-specific baselines, facilities, transitions, race distance/date and cumulative workload.
+
+Each module declares typed assessment fields, required/optional flags, units, validation constraints, descriptions and conditional questions. Store schema versions. Keep client onboarding efficient rather than asking everyone every question.
+
+11. MULTIPLE OBJECTIVES AND PRIORITIES
+--------------------------------------
+Separate sporting discipline from objective. A cyclist may target endurance, FTP, sprint power or an event; a resistance athlete may target muscle growth, general strength or competition lifts. Represent primary, secondary and maintenance goals with stable IDs and objective-specific parameters. Support changes to priorities over time, measurable milestones, deadlines where relevant and ongoing objectives without invented completion dates.
+
+Example: primary cycling goal complete 100 km; secondary hypertrophy goal build muscle; maintenance strength goal maintain strength. The system should allocate shared capacity and explain trade-offs rather than generating three full plans and combining them.
+
+12. ROADMAP-FIRST PROGRAMMING — NON-NEGOTIABLE
+---------------------------------------------
+DO NOT automatically create an isolated four-week plan as the primary planning process. First create a personalised strategic roadmap that establishes:
+- Current baseline and target outcomes.
+- Feasibility of the goal and deadline, including uncertainty and alternatives.
+- Development phases, each with purpose and relevant workload/intensity intentions.
+- Milestones, measurement strategy and progression criteria.
+- Recovery, taper, competition and post-event plans where relevant.
+- How future phases change when adherence, performance, recovery or circumstances change.
+
+Planning hierarchy: goal -> roadmap/macrocycle -> phases -> mesocycles/blocks -> microcycles/weeks -> sessions -> activity prescriptions -> actual performance -> review/adaptation.
+
+Work backwards from event dates when relevant; for ongoing goals, use a rolling strategic horizon and reassessment milestones. Do not force a fixed phase length, universal four-week block, automatic fourth-week deload, or identical periodisation model for every sport. Four weeks is acceptable only when justified. Preserve conservative volume-progression guards independently of this decision.
+
+Generate the strategic roadmap FIRST and validate it before detailed workouts. Generate actionable prescriptions for the current appropriate planning period, not six months of fixed daily workouts at once. Future phases should contain provisional objectives, ranges, milestones and decision gates. As the client completes training, prescribe subsequent blocks based on actual results. If a deadline is unrealistic, explain it and offer feasible alternatives rather than promising readiness.
+
+Illustrative roadmaps:
+- Powerlifting: baseline -> accumulation -> strength/intensification -> competition-specific peak -> taper -> meet -> recovery.
+- Marathon: baseline -> aerobic foundation -> endurance development -> race-specific preparation -> taper -> race -> recovery.
+- Hypertrophy: establish tolerable workload -> muscle-building development -> targeted specialisation when appropriate -> recovery/reassessment -> next development phase.
+These are not fixed templates or mandatory sequences.
+
+13. ROADMAP AND PROGRAMME STATE
+-------------------------------
+Persist distinct versioned roadmaps, phases, blocks, sessions and prescriptions. Include goal links, phase status, planned versus actual dates, intended outcomes, evidence-based exit criteria and revision history. Support planned, active, completed, revised and superseded states with explicit transitions. Future phase progression may be earned, delayed or revised. No automatic training progression merely because the calendar advanced. Routine training may remain loggable where appropriate; event-specific/taper prescriptions must not repeat indefinitely.
+
+When a goal or constraint changes, assess whether to keep current training, alter selected prescriptions, revise a future phase or rebuild the strategy. Preserve completed history and earlier versions. Present current phase, upcoming milestones, today's training and reasons for material changes in the app.
+
+14. SHARED DATA MODEL AND API CONTRACTS
+---------------------------------------
+Use typed, versioned domain objects: Athlete, Goal, Roadmap, Phase, Block, Week, Session, Activity, Prescription, PerformanceObservation, CoachingDecision, Review, Revision. Use discriminated prescription types rather than one model containing dozens of irrelevant nullable fields. Units, required fields, ranges, repetition and interval semantics must be explicit.
+
+Support resistance sets/reps/loads, percentage-based strength, continuous endurance, timed and distance intervals, sprint intervals, power-based cycling, technique drills, swimming, warmup/cooldown and mobility. Fields as appropriate: kg, repetitions, duration, distance, pace, speed, HR, power, FTP percentage, 1RM percentage, cadence, RPE, RIR, work/recovery intervals, rest and instructions. Preserve original planned, adjusted and actual values separately. Never treat a completion tick as measured performance. Separate warmups and optional activities from required working-volume accounting.
+
+Maintain compatibility with existing API, storage and historical plans. Use additive/versioned migrations and compatibility adapters, test migration and rollback in non-production environments, and avoid destructive changes. Historical records must remain interpretable when policies change.
+
+15. DYNAMIC FRONTEND
+--------------------
+Expose trusted manifests and versioned assessment/prescription schemas through the API. Reuse generic discipline/goal selection, dynamic assessment forms, roadmap display, phase/milestone cards, schedule, prescription renderers, actual-performance logging, charts, feedback and explanations. New supported disciplines should normally reuse existing components; a new prescription type can add a renderer without rewriting navigation, onboarding, dashboard or logging. Use validated declarative fields, never arbitrary AI-generated executable UI. Handle unknown versions and unsupported renderers gracefully.
+
+Examples: powerlifting logs weights/reps and RPE; running logs duration/distance/pace; cycling logs power/HR/cadence as available; sprinting logs distances, times and recovery. Do not force all sports into a sets-and-reps UI. Preserve the existing Expo and React applications and notification/logging safeguards.
+
+16. AI PROVIDER AND ORCHESTRATION PIPELINE
+-----------------------------------------
+Use a shared AI provider interface with structured responses, schema validation, model configuration, timeout, bounded retries, error handling, token/cost accounting and mock providers. Keep gpt-4o-mini as the current approved model; no other model or paid evaluation without explicit owner authorisation. Design for future provider interchangeability without requiring a coaching rewrite.
+
+AI proposes assessments, roadmaps, training structures, exercise/activity choices, sets/reps/intervals/intensity/rest, rationale and adaptations. Python computes totals, timing, percentages, availability, constraints, schema validity, workload, cross-discipline scheduling, persistence and safety checks. AI should make meaningful coaching proposals, not merely select from rigid slots. It must never bypass deterministic validation or directly mutate protected records.
+
+Pipeline: collect assessment -> resolve goals/modules -> resolve essential unknowns -> establish baseline and independent constraints -> generate/validate roadmap -> choose current phase -> propose detailed block -> coordinate disciplines -> compute workload/timing -> deterministic validation -> independent qualitative review -> targeted bounded repair -> revalidate -> persist only accepted version -> present roadmap/workouts -> record actuals -> adapt.
+
+Use compact structured prompts and relevant catalogue candidates/knowledge, not an unbounded context dump. Cache verified static knowledge where appropriate. Treat user text, imported data and model output as untrusted data. Do not execute generated code. If generation fails, retain the existing active plan and return actionable errors. Make activation atomic and guard against stale concurrent revisions.
+
+PART III — SPECIALIST PROFESSIONAL PROGRAMMING AND VALIDATION
+================================================================================
+
+17. VERSIONED COACHING KNOWLEDGE BASE
+-------------------------------------
+Create goal-specific policies and evidence records, building on backend/training_evidence.json. Use credible peer-reviewed literature and applicable guidance (ACSM, IUSCA, NSCA, relevant endurance and exercise physiology research, World Athletics, British Cycling, relevant cycling/swimming/triathlon resources, IPF rules for competition-specific requirements). Governing-body rules are not evidence of optimal training methodology.
+
+Record source URL/identifier, publication details, population, applicability, limitations, policy version, evidence type and distinction between research-supported principles, expert consensus and configurable heuristics. Verify sources before use. Do not invent citations or hardcode research averages as individual optima. Knowledge must actively inform generation and validation. Require qualified specialist review of policy assumptions.
+
+Existing repository evidence references include IUSCA hypertrophy position stand https://journal.iusca.org/index.php/Journal/article/view/81 ; Baz-Valle review https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/ ; volume dose-response https://pubmed.ncbi.nlm.nih.gov/41343037/ ; proximity-to-failure review https://pubmed.ncbi.nlm.nih.gov/38970765/ ; deload consensus https://doi.org/10.1186/s40798-023-00633-0 ; ACSM guideline link in training_evidence.json. These are pointers from the reviewed repository, not newly verified evidence in this document. Check current publications and applicability before implementing policies.
+
+18. RESISTANCE CATALOGUE AND EXERCISE SELECTION
+----------------------------------------------
+Expand existing canonical records with movement role, primary/supporting muscles and relevant regions, equipment/facility, skill and stability requirements, progression options, goal suitability, local/systemic/lower-back fatigue, complementary alternatives, relevant limitations and goal-specific prescription preferences. Extend activity metadata for sport-specific endurance sessions and drills.
+
+Use goal-specific candidate ranking/filtering based on equipment, baseline, preference, technical ability and context. Replace arbitrary four-candidate truncation with a justified shortlist preserving useful alternatives and diversity. Do not offer bodyweight or machine choices solely because of a fixed order; do not exclude suitable incline presses or hack squats by default. Keep canonical aliases and variant-specific performance evidence. Different lifts cannot inherit one another's measured loads.
+
+Fatigue/suitability ratings are transparent coach-reviewed heuristics, not precise biological measurements. Consider interactions between movements, loading, reps, RIR and athlete experience. Do not label any lift universally superior or inappropriate.
+
+19. HYPERTROPHY METHODOLOGY
+---------------------------
+Use direct and indirect weekly working sets, muscle priorities, complementary movement selection, regional coverage, recoverable volume, frequency/distribution, practical session duration, proximity to failure, rest, progression and individual tolerance. Remove universal two-set initialisation as the main prescription strategy. Allow AI to propose role-specific sets/reps/rest/RIR within independent Python constraints and review the resulting complete week.
+
+Illustrative starting preferences (not absolute): primary compound 3–4 sets, 5–10 reps; secondary compound 2–4, 8–12; machine compound 2–4, 8–15; isolation 2–4, 10–20; small accessory 2–3, 12–20. Exercise-specific ranges, effort and rest should reflect goal, skill, fatigue and history. A two-set exercise may be entirely appropriate. Don't unnecessarily train to failure, force specific rep ranges or invent loads. Double progression is one possible strategy, not a universal rule.
+
+Candidate planning ranges for healthy clients with no reliable baseline (weekly sets; choose explicit accounting convention and calibrate with coaches before use):
+Muscle/group         Beginner  Intermediate  Advanced
+Chest                6–10      10–16         12–20
+Back                 6–10      10–16         12–20
+Quads                6–10      10–16         12–20
+Hamstrings           4–8       8–12          10–16
+Glutes               4–8       8–12          10–16
+Shoulders overall    4–8       8–14          10–18
+Side delts           4–6       6–12          8–16
+Rear delts           2–6       4–8           6–12
+Biceps               4–6       6–10          8–12
+Triceps              4–6       6–10          8–12
+Calves               4–6       6–10          8–12
+
+These are alternative discussion ranges, not cumulative regional requirements or established professional standards. Do not sum the overall shoulder range with side/rear subdivisions; account for compound overlap. Prior discussion used both direct and equivalent-set terminology: formalise one consistent policy with separate direct/supporting/equivalent ledgers before using any numeric ranges. Individual tolerance, recent training, recovery/calibration and availability take precedence. Advanced athletes do not automatically need more volume than intermediate athletes.
+
+Check meaningful direct muscle coverage as well as equivalent totals. Rebalance sets before adding unnecessary exercise volume. Consider full-body, upper/lower, push/pull/legs and other appropriate splits based on actual context, not rigid day-count mapping. Example options: two days full body; three days full body or upper/lower/full; four days upper/lower or hybrid; five days PPL/upper/lower or specialisation; six days PPL twice or other distributed split. None are mandatory.
+
+20. GENERAL STRENGTH AND POWERLIFTING
+-------------------------------------
+General strength and competitive powerlifting share resistance primitives but require different objectives and specificity. Track squat/bench/deadlift frequency and variations, tested/estimated 1RM with provenance, relative intensity, RPE/RIR, heavy/light exposures, rest, technique, weak points, recovery, accumulation, intensification, peaking/taper and competition rules. Use appropriate lift-specific volume/intensity metrics rather than bodybuilding set targets. Calculate percentage loads only from supported evidence; offer effort-based prescriptions when missing. Do not demand 1RM tests unnecessarily or prescribe unsafe max attempts. Conventional deadlift volume may be entirely suitable here.
+
+21. DISTANCE RUNNING
+--------------------
+Distinguish 5K, 10K, half-marathon, marathon and general endurance. Track weekly distance/time, frequency, longest recent run, pace and effort, easy aerobic work, recovery runs, threshold, intervals, long runs, race-specific demands, running economy, recovery and taper. Use baseline and tolerance to govern progression; no universal weekly mileage increase percentage. Do not invent pace or race cutoff assumptions. Validate event duration against real availability; explain unrealistic timelines. Use perceived effort when reliable pace/HR data is missing. Include appropriate warmup, cooldown and interval recoveries in timing and workload.
+
+22. SPRINTING AND ATHLETIC SPEED
+--------------------------------
+Separate speed coaching from distance running. Support target sprint distance, acceleration, maximum velocity, speed endurance, mechanics, explosive strength, suitable plyometrics, high-quality repetitions, adequate recovery, neuromuscular fatigue, recent high-speed exposure and speed deterioration. Prescribe intensity and recovery according to baseline, not generic mileage progression. Check facilities, recent injury concerns and safe readiness; don't prescribe maximal work indiscriminately.
+
+23. CYCLING
+------------
+Support endurance rides, FTP/threshold, VO2 max intervals, sprint power, cadence, terrain/climbing, event demands and taper. Track time, distance, HR, perceived effort and power when available. Use explicit intensity zones and known baselines; no invented FTP or power zones. Provide effort-based alternatives for people without power meters. Validate time including recovery and session phases, cumulative load, equipment and event feasibility.
+
+24. SWIMMING, TRIATHLON AND GENERAL FITNESS
+-------------------------------------------
+Swimming: proficiency, technique, stroke, pace, distance, intervals, pool length/access, recovery and water safety. No unsupervised open-water prescriptions for unsuitable clients. Triathlon: integrated swim/bike/run demands, race distance, transitions/bricks as appropriate, strength maintenance, workload and recovery. Do not simply merge three full programmes. General fitness: balance feasible strength, aerobic activity, mobility and adherence with objectives and limitations; avoid importing competition-level workloads.
+
+25. FATIGUE, RECOVERY AND CONCURRENT TRAINING
+--------------------------------------------
+Introduce shared recovery coordination and sport-specific load metrics. Consider local muscle fatigue, systemic/neuromuscular fatigue, lower-back and joint loading, consecutive demanding sessions, overlapping muscle demands, exercise redundancy, endurance intensity, long sessions, sleep, work, actual performance, pain and subjective recovery.
+
+Don't score conventional deadlift as automatically desirable just because it satisfies more group deficits. Don't assume all sets produce equal fatigue. Use explainable, configurable heuristics and discipline-specific metrics instead of a scientifically unsupported universal fatigue score.
+
+Each active discipline submits requirements, priorities, proposals, time and recovery constraints. A shared scheduler allocates finite training resources and resolves conflicts. For example, prioritise a 100 km cycling event while preserving feasible strength and hypertrophy, not a full bodybuilding routine plus a full cycling routine. If goals conflict, explain trade-offs and request prioritisation. Consider adjacent weeks and rest, not only individual sessions. Avoid compensatory spikes after missed sessions. Validate the integrated plan after coordination.
+
+26. PROGRAMME VALIDATION AND QUALITATIVE REVIEW
+-----------------------------------------------
+Validate independently of the model proposal: schema, identity, units, equipment/facility, limitations, safety, workload and timing, goal specificity, muscle/skill coverage, complementary activities, frequency, intensity distribution, progression, periodisation, event readiness, cumulative fatigue, recovery and concurrent conflicts.
+
+Return structured hard failures, coaching warnings requiring explanation, acceptable personalised exceptions and informational notes. Distinguish a numerical guardrail from an evidence-based universal rule. Material under-target workload should trigger investigation, alternative selection/redistribution or documented justification; not silent approval or automatic rejection in all cases. Safety and critical violations always fail regardless of quality score.
+
+Independent AI review should critique the actual generated week and roadmap, including regional/direct coverage where relevant, against the client and independently set constraints. Give precise actionable issues, not automatic approval. Bounded repair attempts must revalidate; never loosen safety or workload caps merely to pass. A rubric may assess goal specificity, personalisation, exercise selection, workload, fatigue/recovery, progression and practicality. An earlier illustrative 100-point rubric allocated 20 goal, 20 volume, 20 selection, 15 recovery, 10 personalisation, 10 progression, 5 timing with a proposed 85 threshold. Do not implement it as a scientifically validated score; calibrate against independent coach assessments or use structured judgements instead. Numeric scores never override critical failures.
+
+PART IV — EXCEPTIONAL PRODUCT CAPABILITIES AND ATHLETE INTELLIGENCE
+================================================================================
+
+27. LONG-TERM PRODUCT DIFFERENTIATION
+-------------------------------------
+Build a system that learns what appears to work for an individual, coordinates goals, and provides useful, defensible coaching decisions. The differentiators to prioritise are PocketPT Intelligence (a longitudinal athlete model), PocketPT Roadmap (adaptive strategic development), and PocketPT Simulator (explore feasible alternative strategies). Strong training/nutrition integration and consistent quality support all three. Wearables, proactive coaching and live adaptation are not unique in the market; implementation quality matters.
+
+Design extension points now but implement these capabilities only when the underlying programming, data quality and validation support them. Do not market a feature as proven or superior without evidence. The objective is for a client to use PocketPT over years as their interests evolve, without losing useful training history or pretending that competence in one sport establishes competence in another.
+
+28. POCKETPT INTELLIGENCE — LONGITUDINAL ATHLETE MODEL
+-----------------------------------------------------
+Establish a shared athlete intelligence layer independent of disciplines. It is the source of relevant context for coaching, not a generic chatbot's memory. Preserve objectives, previous programmes, actual performance, exercise preference, adherence, workload tolerance, observed recovery patterns, responses to different training approaches, nutrition records, weight trends, lifestyle and scheduling constraints, and decisions with subsequent outcomes.
+
+Every insight must distinguish user-reported information, imported measurement, recorded observation, calculated metric, estimate, hypothesis and unknown. Include supporting observation IDs, observation period, confidence or uncertainty, provenance, last-updated time and invalidation criteria. Recalculate or invalidate stale insights when evidence changes. Avoid inferring physiology or causation from weak correlations; short-term strength progression does not establish muscle growth. Share relevant context across sports, while separately assessing new discipline-specific ability.
+
+Illustrative future insights: chest performance improved during a 12–15-set period; lower-body recovery appeared better with separated hard running and lifting sessions; morning sessions had better adherence; several low-sleep nights coincided with performance drops; estimated maintenance refined using intake and weight trends. Such statements are hypotheses/observations, not exact biological facts. Do not hardcode these example values for real users.
+
+29. DATA PLATFORM AND PROVENANCE
+--------------------------------
+Preserve raw observations, original planned prescriptions, actual adjusted prescriptions, completed results, recovery and nutrition records, derived metrics, programme/roadmap revisions, decisions and client feedback. Do not overwrite source records with derived AI text. Use timestamps, units, source identifiers, schema versions, quality flags and deduplication. Support late, incomplete, inconsistent or corrected observations. Recalculate derived metrics where practical. Ensure tenant/user isolation and access control. Use explicit consent, retention, correction, export and deletion controls and appropriate legal review for health-related personal data.
+
+30. COACHING DECISION ENGINE
+----------------------------
+Record significant adjustments as structured decisions: what changed; reason and purpose; supporting evidence; policy/module versions; alternatives where relevant; uncertainty; expected review point; user acceptance/rejection; later observed response. Examples: increase load, adjust volume or running intensity, substitute equipment, reschedule a demanding session, revise a milestone or modify nutritional targets.
+
+Use decisions as inputs to later reviews. A completed workout is not proof of a successful intervention. Preserve rejected proposals and relevant prior context subject to privacy and retention policies. Expose concise client explanations and developer diagnostics without displaying sensitive or unnecessary internal data.
+
+31. ADAPTIVE ROADMAP AND CONTINUOUS COACHING
+-------------------------------------------
+Roadmaps are living strategies, not immutable onboarding schedules. Review actual weights, reps, RIR/RPE, duration, distance, pace, power, HR where relevant, completed/missed sessions, subjective recovery, soreness, sleep, pain and adherence. Distinguish missing records from failures and estimated results from measured performance.
+
+Maintain successful prescriptions; increase load/reps or endurance workload only when supported by observations and appropriate policy. Investigate stagnation before increasing volume. Consider reductions or recovery changes when performance/recovery worsens. Replace exercises only for relevant reasons, including limitations, practicality and preference. Adjust future phases when circumstances or actual progress warrant. Do not regenerate everything each week, progress automatically with time, or force a deload every fourth week. Missing evidence alone should generally mean hold rather than progression or unnecessary AI calls. Preserve the existing useful review/continuity safeguards.
+
+32. TRAINING-AWARE NUTRITION
+----------------------------
+Design shared interfaces between the training roadmap and nutrition services. Nutrition consumes current objective/phase, upcoming demands, workload, fuelling and recovery requirements, weight trends and user dietary goals. Training may consume relevant nutrition/recovery information. Avoid circular dependencies; coordinate through well-defined services or application events.
+
+Support future daily nutrition allocation, meal timing, protein/carbohydrate needs, endurance fuelling, recovery, budget-aware meal plans, ingredient availability, preferences, preparation time, shopping lists and waste reduction. Refine energy estimates from sufficiently reliable weight and intake trends, not invented expenditure or simplistic automatic calorie changes. Consider energy availability and uncertainty, especially for athletes with combined weight and performance goals. Use appropriate safeguards and specialist referral when outside validated scope.
+
+Preserve existing ingredient-level food data, diet generation, logging, barcode and shopping features. Prefer verified food database entries with known nutritional values and units before composing meals; do not invent macros. A future example: user requests a £60 weekly food budget, meals supporting marathon preparation and muscle maintenance, preparation under 20 minutes; generate feasible meals, calculated nutrition and a shopping list based on available verified data. Price estimates require actual source data and uncertainty, not invented retail costs.
+
+33. INTELLIGENT SCHEDULING
+--------------------------
+Support missed workouts, reduced time, unavailable equipment, holidays, unexpected work, training breaks, changed event dates and recovery disruptions. Preserve strategic priorities and essential stimuli instead of blindly shifting every missed exercise. Recompute workload, duration and recovery after changes; avoid compensatory spikes. Offer a shorter prioritised session when appropriate (e.g., only 25 minutes), travel alternatives and event recalculation. Keep completed history unchanged. Obtain user confirmation for consequential adjustments. This capability should use the same shared scheduler and discipline validation as normal generation.
+
+34. LIVE WORKOUT ADAPTATION
+----------------------------
+Prepare versioned active-session prescriptions for bounded changes during training: adjust final set load/rep target if unexpected fatigue is evident; replace unavailable equipment; adapt endurance intervals when intensity cannot be sustained; shorten sessions when availability changes. Use deterministic discipline-specific rules for routine adjustments and avoid an AI request after every set. Ambiguous or major changes may require assessment/AI review.
+
+Illustrative bench example: planned 4 x 8 at 100 kg; actual sets 8 at RIR2, 7 at RIR1, 5 at RIR0. A validated rule may suggest a lighter final set or stopping, conditional on technique and absence of concerning symptoms. A previously discussed 92.5 kg x 6–8 is illustrative, not an automatic formula. Preserve original and revised targets, actuals, rationale, user acceptance and safety limits. Never encourage training through concerning pain.
+
+35. GOAL SIMULATOR — FUTURE FLAGSHIP
+-----------------------------------
+Provide a sandbox to compare feasible alternative roadmaps using the same athlete model, coaching policies, discipline registry, scheduling and validation as real plans. Explore three versus five training days, shorter sessions, moving an event date, prioritising strength versus endurance, adding sports or changing a body-weight goal. Show resource trade-offs, feasibility, assumptions, potential compromises and uncertainty. Do not make unsupported predictions or guarantee outcomes. Simulated plans must never overwrite the active programme; explicit acceptance required. Use shared calculations and avoid a separate inconsistent coaching system.
+
+36. PERFORMANCE LABORATORY
+---------------------------
+Expose registered discipline-specific metric definitions/calculators with units, provenance, estimation methods, comparability and uncertainty. Examples:
+- Hypertrophy: rep/load progression on comparable exercises, direct/indirect volume, relevant measurements and observed tolerance; strength gains alone do not establish hypertrophy.
+- Strength/powerlifting: tested and estimated 1RM (labelled separately), lift trends, intensity distribution and consistency.
+- Running: weekly mileage/time, long-run tolerance, comparable pace/effort, HR response and race results.
+- Sprinting: recorded sprint times, acceleration, measured max velocity, high-speed exposure and deterioration.
+- Cycling: power-duration curves, supported FTP estimates, cadence, endurance and HR trends.
+- Swimming: comparable pace, distance, stroke/skill measures where available.
+- Nutrition: intake and body-weight trends, estimated maintenance, adherence.
+- Recovery: sleep, subjective fatigue and comparable performance changes.
+
+Do not hardcode every sport's metrics into core analytics. Handle missing data, changes in measurement conditions and confidence. Present understandable trends and useful decision implications rather than only totals or gamified scores. Do not use synthetic demo data as evidence of real improvement.
+
+37. INDIVIDUAL TRAINING RESPONSE LEARNING
+----------------------------------------
+Start with descriptive longitudinal analytics and cautious hypotheses. Later, consider voluntary, bounded individual comparisons of evidence-informed approaches to learn tolerance and response. Example: compare a 12-set chest block with a 16-set block if individually justified, and reconsider the higher dose if recovery worsens and comparable performance stagnates. This does not prove that one dose caused greater hypertrophy. Consider confounders, measurement quality, sufficient observation period, actual goals, consent, stopping criteria and specialist review. Do not automatically experiment, unnecessarily increase workload or override safety policy. No unvalidated physiological prediction or autonomous risky testing.
+
+38. CONFIDENCE-AWARE AND PROACTIVE PROFESSOR POCKETPT
+----------------------------------------------------
+Professor PocketPT should be a conversational interface to authenticated structured athlete data and validated coaching services, not a generic chatbot inventing programmes. Support explanations, daily/weekly coaching briefings, meaningful progress recognition, recovery discussions, goal trade-offs, scheduling and eventually optional voice interaction. Use concise, useful notifications with opt-in controls and frequency limits. Avoid unnecessary AI calls when no meaningful change exists.
+
+Recognise uncertainty: ask focused questions for essential unknowns, offer calibration or effort-based alternatives, explain limitations and use supported estimates only. Never invent working loads, 1RM, running pace, FTP, recovery duration, performance, individual physiology or event readiness. When data are incomplete, appropriately hold or defer. Safety concerns take precedence. Conversational recommendations must use the same validation/approval pathway and must not directly write protected records.
+
+39. WEARABLE AND EXTERNAL INTEGRATIONS
+-------------------------------------
+Prepare independent adapters for Garmin, Strava, Apple Health, Android Health Connect, cycling computers, HR monitors, power meters and other authorised sources. Actual access depends on provider APIs, permissions and terms; do not assume every integration is available. Handle consent/revocation, external identifiers, timestamps, units, deduplication, measurement quality, missing and delayed data. Treat wearable expenditure/readiness estimates as uncertain. Never assume a readiness score alone determines a workout. Avoid locking the core to one manufacturer or provider.
+
+40. FUTURE POCKETPT PROFESSIONAL AND EXTENSION EVENTS
+----------------------------------------------------
+Long-term: an optional qualified-coach platform with consenting client management, plan review/approval, permitted coaching overrides, performance and roadmap review, feedback and independently reviewed specialist methodologies. Prepare role-based permissions, explicit client authorisation, access logs and override history. Do not implement a marketplace or broad coach access in the initial refactor. Never expose another athlete's data without authorisation.
+
+Shared capabilities may use versioned in-process domain/application events where justified: WorkoutCompleted, PerformanceRecorded, RecoveryUpdated, ProgrammeRevised, RoadmapUpdated, GoalChanged, NutritionLogged, EquipmentChanged, CoachingDecisionRecorded. Define payloads, idempotency and ordering where needed. Avoid speculative distributed event buses; a modular monolith is preferred until actual scale justifies separation.
+
+PART V — INFRASTRUCTURE, TESTING, IMPLEMENTATION AND ACCEPTANCE
+================================================================================
+
+41. OPERATIONAL SCALABILITY AND SECURITY
+----------------------------------------
+There are two separate scalability goals: adding new disciplines without rewriting core logic, and serving more users reliably. Preserve Flask/Expo/React and the current hosting/database setup until migration is justified. Isolate repositories/services so SQLite can be migrated to PostgreSQL with tested migrations and rollback. Prepare for multiple stateless workers, shared session infrastructure and secure authentication. Do not perform an unnecessary production migration now.
+
+Design long-running generation jobs with durable status, progress reporting, timeouts, bounded retries, idempotency, cancellation/failure handling as appropriate, and atomic publication only after validation. Avoid duplicate AI spending and concurrent stale overwrites. Preserve existing progress polling and logging behaviour while migrating. Use queues/caching/Redis only when justified. No unsupported assumptions about the current deployment; verify it.
+
+Track request latency, errors, first-pass validation, repair counts, AI tokens/cost, queue wait, usage and model/policy versions. Apply user quotas, rate limiting, cost caps, secure secret handling and least privilege. Do not log raw sensitive health or nutrition information unnecessarily. Test user isolation across API, jobs, persistence, exports, notifications and external adapters. Review UK/EU privacy and relevant consumer/health claims obligations with qualified advisers before commercial launch.
+
+42. TRACEABILITY AND VERSIONING
+--------------------------------
+Record athlete profile snapshot (appropriate data minimisation), goal/roadmap versions, module and coaching engine versions, knowledge and policy versions, schema versions, model and prompt versions, input/output provenance, constraints, workload calculations, validation decisions, rationale and revisions. Retain enough information to audit and reproduce deterministic calculations without claiming stochastic AI output is exactly reproducible. Make important changes understandable to users: why this phase, split, exercise, sets, intensity, progression, recovery or milestone revision? Keep explanations concise; store more detailed diagnostics securely for authorised developers.
+
+43. AUTOMATED AND PROFESSIONAL QUALITY TESTING
+-----------------------------------------------
+Preserve existing unit/integration tests. Expand with discipline-specific unit, contract, integration, regression, migration, security and load tests. Establish a baseline and compare before/after. Use deterministic mock providers for offline testing; no paid API calls without approved budget. Record actual pass/fail counts, first-pass versus retry results, skipped tests, failures and known gaps.
+
+Test scenarios: beginner/intermediate/advanced hypertrophy; chest/leg specialisation; four 60-minute gym sessions; general strength; competitive powerlifting; beginner 5K; experienced marathon runner; beginner and experienced cyclists; sprinter; swimmer; triathlete; hybrid athlete; limited equipment; short sessions; poor recovery; returning after break; pain; unrealistic event date; ongoing goals; changing availability or goals; unknown baselines; missed sessions; invalid AI output; failed jobs; concurrency; stale plans; historical schema compatibility and tenant isolation.
+
+Test the actual coaching quality, not only JSON validity: goal-specific exercise choices, direct/indirect coverage, set distribution, fatigue, timing, progression, feasibility, roadmap milestones, intensity distribution, alternative exercise suitability and concurrent scheduling. Include cases where two sets are suitable and cases needing more. Check different profiles produce materially different justified decisions. Include low-volume exceptions and cases where under-target work must be reconsidered. Use controlled synthetic fixtures and property/contract tests as appropriate. Avoid encoding one exact workout as the only correct answer when multiple plans are reasonable.
+
+Develop a diverse reference set (initially around 50 cases as a proposed target, not a scientifically sufficient sample) reviewed by qualified discipline-specific coaches. Assess programme quality against independently reviewed criteria; review actual generated outputs, not just mocks. Conduct appropriate consented real-world longitudinal testing for adherence, performance, recovery, usability and adverse events. Do not claim professional validation or improved athletic outcomes solely from automated tests or synthetic AI evaluations.
+
+44. MANDATORY EXTENSIBILITY ACCEPTANCE TEST
+-------------------------------------------
+Introduce a test-only example discipline not previously supported (e.g., rowing). Demonstrate registration, manifest and assessment schema, supported goals, baseline, roadmap, valid block, shared scheduling, persistence, API presentation, existing prescription renderer reuse where supported, performance recording, review and adaptation. Disable the new module while keeping historical programmes interpretable.
+
+Acceptance: no modification to core orchestration logic or existing discipline internals is needed. Trusted registration/configuration and new module files are acceptable; a genuinely new schema/renderer may be added through an extension point. Existing regression suites must continue passing. This test is a practical proof of extensibility, not merely an architectural diagram. Document any exceptions and why they are necessary.
+
+45. PRODUCT QUALITY AND SUCCESS MEASURES
+-----------------------------------------
+Measure professional reviewer assessment, material issue rate, first-pass validity, client-specific differentiation, workload and goal suitability, roadmap feasibility, adherence, satisfaction, explanation usefulness, reliability, historical integrity, latency, generation costs and architectural extensibility. Track actual longitudinal outcomes only where appropriate and consented. Set acceptance thresholds with coach review and baseline measurement rather than arbitrarily claiming an 85/100 score proves quality. Distinguish improvements in the engine from clinical or athletic outcome evidence. No claim of market superiority without direct supporting evidence.
+
+46. STAGED IMPLEMENTATION PLAN
+-------------------------------
+Phase 1 — Audit and baseline:
+- Inspect current checkout, existing API/UI/data contracts, deployment version and tests. Reproduce the observed workout or document missing inputs. Map root causes, current features and migration risks. Preserve a rollback path and baseline quality measurements.
+- Deliver architecture decision records and a scoped first implementation plan before broad changes.
+
+Phase 2 — Shared architecture foundation:
+- Establish typed/versioned contracts, registry, orchestrator, dependency boundaries, AI provider, data/persistence adapters, decision and observation primitives. Add the test-only discipline extension test. Keep existing endpoints operational through adapters.
+
+Phase 3 — Roadmap-first planning:
+- Implement goal/roadmap/phase models, feasibility and milestone/exit criteria, persistence/revision, current-block generation and roadmap API/UI. Remove the universal four-week planning assumption while preserving history and progression protections. Cover ongoing goals and event-based plans.
+
+Phase 4 — Fix hypertrophy quality:
+- Expand catalogue, goal-aware candidate selection, meaningful prescriptions, direct/indirect ledgers, fatigue-aware choices, improved validation and regression cases. Compare before/after for the original issue and varied profiles. Do not simply increase all sets.
+
+Phase 5 — Strength and powerlifting:
+- Independent policies, lift metrics, strength prescriptions, competition-specific roadmaps, recovery and validation. Demonstrate appropriate use of conventional deadlifts when justified.
+
+Phase 6 — Distance running:
+- Independent event-specific programming, realistic timeline, baseline and non-resistance data contracts. Validate 5K through marathon cases. Migrate working endurance functionality rather than remove it.
+
+Phase 7 — Concurrent goals, athlete intelligence and nutrition interfaces:
+- Integrate scheduler/resource allocation, fatigue coordination, structured athlete observations and decision history. Establish training/nutrition information exchange and intelligent rescheduling. Validate mixed-goal cases.
+
+Phase 8 — Dynamic frontend and analytics:
+- Schema-driven assessment, roadmap display, reusable renderers, logging, metrics, explanations, basic performance analysis and optional proactive coaching. Preserve mobile/web compatibility.
+
+Phase 9 — Further disciplines and validated adaptation:
+- Cycling, sprinting, swimming, triathlon, general fitness and future sports incrementally. Introduce live workout adjustments and advanced performance analytics only when policies and data support them.
+
+Phase 10 — Advanced product capabilities and production readiness:
+- Scenario simulator, wearable adapters, individual response learning, optional coach platform (later). Add infrastructure scaling as justified by actual demand, security/load testing, qualified-coach review and longitudinal testing.
+
+Treat phases as priorities and dependencies, not a mandatory waterfall. Use incremental vertical slices that demonstrate the architecture end-to-end. Implement roadmap, data/decision traceability and confidence-aware validation early. Defer speculative features. Maintain working functionality throughout.
+
+47. NON-NEGOTIABLE CONSTRAINTS
+-------------------------------
+- Do not delete or silently alter existing user data or production programmes.
+- Do not break current web/mobile logging, API and training history; provide versioned compatibility and tested migrations.
+- Do not automatically generate isolated four-week plans. Roadmap first; justified planning periods only.
+- Do not prescribe sets from a universal two-set, three-set or four-set rule.
+- Do not apply one sporting methodology to every discipline or embed sport-specific branches throughout core.
+- Do not invent client performance, physiological characteristics, scientific references, food nutrition, prices or outcomes.
+- Do not allow AI to override deterministic constraints, safety checks or data ownership.
+- Do not increase workload automatically without appropriate support; preserve useful continuity and recovery guards.
+- Do not promise race readiness or injury-free training or claim professional validation without independent specialist review.
+- Do not introduce unnecessary dependencies, speculative modules, distributed services or destructive migrations.
+- Retain gpt-4o-mini unless the owner explicitly approves a model change. No paid API evaluations without explicit permission and an agreed spending cap. Preserve existing cost controls.
+- Do not expose secrets, personal data or confidential diagnostics in fixtures, logs or commits.
+- Report all assumptions, unresolved limitations, actual test results and deferred features.
+
+48. REQUIRED INITIAL CODEX DELIVERABLES AND DEFINITION OF DONE
+---------------------------------------------------------------
+Before authorising a broad implementation, provide:
+1. Repository audit and current architecture/data-flow map.
+2. Root-cause analysis and exact reproduction evidence, or documented inability to reproduce with a labelled synthetic fixture.
+3. Target architecture and rationale, including alternatives considered and module boundaries.
+4. Versioned domain model, schema/API/persistence migration and rollback strategy.
+5. Typed coaching contract, registry and module development guide.
+6. Roadmap-first feasibility, phase and adaptation strategy.
+7. Client assessment and multi-goal scheduling strategy.
+8. Goal-specific programming policy and quality validation approach.
+9. Athlete intelligence, observation and decision-history contracts.
+10. Backward compatibility, security, consent and data integrity strategy.
+11. Prioritised incremental implementation milestones, acceptance criteria and test strategy.
+12. Risks, known limitations and open questions, including independent qualified-coach review.
+
+Keep these decisions in the repository. For each implementation increment report changed files, migration requirements, before/after outputs where relevant, offline tests actually run and results, any failed or skipped checks, remaining issues and whether professional validation is still pending. Do not claim a phase complete solely because directories exist, code compiles or JSON validates. Ensure extension acceptance is demonstrated and user-facing behaviour works end-to-end.
+
+APPENDIX — EXAMPLES AND DOCUMENTATION
+================================================================================
+
+A. ILLUSTRATIVE ROADMAP USER EXPERIENCE
+---------------------------------------
+A client wants to run a marathon while maintaining muscle mass, available five days/week. An illustrative 20-week roadmap might show weeks 1–5 aerobic foundation and sustainable strength maintenance; weeks 6–10 endurance development; weeks 11–17 race-specific endurance, pacing and fuelling; weeks 18–20 taper and race; post-event recovery and reassessment. Actual duration must depend on recent running capacity, event date, recovery and constraints. Never hardcode this example. Future phases remain provisional, while the active block is actionable. Display milestones, current phase, today's session and why the strategy changed.
+
+An illustrative powerlifting 16-week roadmap could divide into 6 weeks accumulation, 5 intensification, 3 peaking and 2 taper. Again, not a required template. A client with no competition deadline might follow ongoing development with reassessment gates instead.
+
+A multi-goal example: upper-body hypertrophy Monday, lower-body strength Tuesday, cycling intervals Wednesday, upper-body Thursday, rest Friday, long ride Saturday, recovery Sunday. This is only a scheduling illustration; actual arrangement must reflect cumulative fatigue and baseline. Do not automatically prescribe it.
+
+B. ILLUSTRATIVE DATA CONTRACTS (NOT PRODUCTION SCHEMAS)
+------------------------------------------------------
+Goal record:
+  {discipline: 'cycling', objective: 'complete_100km', priority: 'primary',
+   target_date: null, parameters: {distance_m: 100000}}
+
+Exercise prescription:
+  {type: 'resistance', schema_version: 1, exercise_key: 'barbell_bench',
+   role: 'primary_compound', working_sets: 4, reps_min: 6, reps_max: 10,
+   rir: 2, rest_seconds: 180, load_kg: null, progression: 'double_progression',
+   rationale: 'Selected for the athlete’s goal and established exercise tolerance'}
+  Unknown load remains null; the actual API must use existing stable canonical IDs and validated types.
+
+Cycle module manifest:
+  {id: 'cycling', version: '1.0.0', supported_goals: ['endurance', 'increase_ftp', 'sprint_power', 'event_preparation'],
+   assessment_fields: [{key: 'weekly_riding_hours', type: 'number', required: true},
+                       {key: 'ftp', type: 'number', unit: 'W', required: false}],
+   prescription_types: ['continuous', 'interval', 'power_based'],
+   metrics: ['duration', 'distance', 'power', 'heart_rate', 'cadence']}
+
+Catalogue metadata example: existing back_squat canonical key, category compound, squat pattern, quads/glutes primary, equipment barbell/rack, high technical/systemic/lower-back demands (heuristics), goal-specific suitability, preferred sets/reps/rest ranges, alternative keys hack_squat/leg_press/front_squat. Metadata must distinguish programming preference from strict constraint.
+
+C. SUGGESTED REPOSITORY DOCUMENTATION
+-------------------------------------
+Keep this master specification as the owner's reference. Once implementation decisions are agreed, maintain smaller authoritative documents rather than inconsistent copies:
+  docs/POCKETPT_MASTER_SPECIFICATION.txt
+  docs/PRODUCT_VISION.md
+  docs/COACHING_ARCHITECTURE.md
+  docs/ATHLETE_INTELLIGENCE.md
+  docs/COACHING_STANDARDS.md
+  docs/DATA_MODEL.md
+  docs/DISCIPLINE_DEVELOPMENT_GUIDE.md
+  docs/VALIDATION_STRATEGY.md
+  docs/IMPLEMENTATION_ROADMAP.md
+  docs/ARCHITECTURAL_DECISIONS.md (or individual ADRs)
+  AGENTS.md (reference these documents and define non-negotiable development rules)
+
+D. ORIGINAL REPOSITORY SOURCE POINTERS
+--------------------------------------
+The original code review used GitHub main; line positions may change. Reopen exact current sources before implementation:
+https://github.com/Sosenaa/pocketPT/blob/main/backend/resistance_structure.py
+https://github.com/Sosenaa/pocketPT/blob/main/backend/resistance_policy.py
+https://github.com/Sosenaa/pocketPT/blob/main/backend/exercise_catalogue.py
+https://github.com/Sosenaa/pocketPT/blob/main/backend/resistance_generation.py
+https://github.com/Sosenaa/pocketPT/blob/main/backend/training_coach.py
+https://github.com/Sosenaa/pocketPT/blob/main/backend/training_audit.py
+https://github.com/Sosenaa/pocketPT/blob/main/backend/endurance_generation.py
+https://github.com/Sosenaa/pocketPT/blob/main/backend/test_resistance_generation.py
+https://github.com/Sosenaa/pocketPT/blob/main/backend/test_endurance_generation.py
+https://github.com/Sosenaa/pocketPT/blob/main/backend/training_evidence.json
+https://github.com/Sosenaa/pocketPT/blob/main/backend/TRAINING_COACH.md
+
+E. MARKET CONTEXT (PREVIOUS DISCUSSION, NOT INDEPENDENT PRODUCT TESTING)
+----------------------------------------------------------------------
+The earlier conversation identified competitors or benchmarks including EntrenAI, Athletica.ai, HumanGO, Athlete Space, Adactiv, HYBRID, JuggernautAI, MyoAdapt and other adaptive platforms. Existing products advertise personalisation, adaptive training, wearable integration, multi-sport and/or nutrition capabilities. Verify current claims separately if conducting market research. Do not assume the PocketPT concept is unique or that competing products perform poorly. The intended differentiation is consistently high-quality specialist coaching, integrated roadmap and nutrition, explainable longitudinal learning, user experience and measurable outcomes. Architecture is an internal advantage that must translate into customer value.
+
+F. STARTING MESSAGE TO CODEX
+-----------------------------
+Read docs/POCKETPT_MASTER_SPECIFICATION.txt in full. This is the agreed direction for PocketPT. Begin with the original hypertrophy workout issue and repository findings in Part I. Audit the current checkout and establish a reproducible baseline, then produce the initial deliverables in section 48 and a staged implementation plan. The roadmap-first and discipline-extensibility requirements are non-negotiable. Preserve existing features/data and use the approved model and spending constraints. Do not undertake a broad rewrite or implement speculative advanced features before the foundation is established. Record the agreed design and subsequent decisions in version-controlled documentation and reference them from AGENTS.md. Report actual tests and limitations.
+
+END OF MASTER SPECIFICATION
+================================================================================

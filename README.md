@@ -4,6 +4,10 @@ PocketPT is an AI-powered personal training web app that generates personalised 
 
 Users can register, log in, enter their training details, generate a plan with AI, view their workouts, log exercise performance, and track simple training stats through a dashboard.
 
+## Development direction
+
+The [PocketPT master development specification](docs/POCKETPT_MASTER_SPECIFICATION.txt) defines the owner's long-term product vision, coaching architecture, constraints and staged roadmap. Read it alongside [AGENTS.md](AGENTS.md) before application changes. It describes intended development, not the current implementation status.
+
 ## Screen Shots
 ## Login
 ![Login](screenshots/LoginPage.png)
