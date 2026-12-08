@@ -1,0 +1,161 @@
+{
+  "scope": "TEST ONLY deterministic rowing fixture; not validated rowing methodology or physical-outcome evidence",
+  "base_slice_c_commit": "0849162",
+  "tests_run": 5,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "test_names": [
+    "test_rowing_extension.RowingExtensionTests.test_complete_extension_discovery_roadmap_schedule_api_actual_metrics_and_review",
+    "test_rowing_extension.RowingExtensionTests.test_disable_generation_retains_readers_logging_and_current_history",
+    "test_rowing_extension.RowingExtensionTests.test_invalid_assessment_objective_access_or_unknown_distance_never_activates",
+    "test_rowing_extension.RowingExtensionTests.test_rowing_not_registered_by_default_and_existing_render_contract_already_handles_it",
+    "test_rowing_extension.RowingExtensionTests.test_stale_and_cross_owner_publication_leave_original_history_unchanged"
+  ],
+  "executed_flow": {
+    "discovered": "test-rowing",
+    "assessment_duration_unit": "s",
+    "provider_tasks": [
+      "test_rowing_roadmap_v1",
+      "test_rowing_block_v1"
+    ],
+    "current_horizon_weeks": 3,
+    "presentation_kind": "other",
+    "prescription_seconds": 600,
+    "actual_metrics": {
+      "duration_s": 590,
+      "distance_m": 1800.0,
+      "completed_bouts": 1,
+      "provenance": "recorded completed actuals; no estimated pace, calories or capacity"
+    },
+    "actual_day_totals": {
+      "completed_exercises": 1,
+      "completed_sets": 1,
+      "logged_distance_m": 1800.0,
+      "logged_seconds": 590,
+      "logged_volume_kg": 0,
+      "unmeasured_exercises": 0
+    },
+    "review_status": "revision_proposal",
+    "accepted_roadmap_revision": 2,
+    "provisional_future_horizon": 1,
+    "current_workout_preserved": true,
+    "original_dated_plan_preserved": true
+  },
+  "core_and_existing_specialist_files": [
+    {
+      "file": "backend/coaching/__init__.py",
+      "sha256_lf": "5083f8ae3582df921410793425bad4ad844f3ce37a7c259e96b6414f5e707b48",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/adapters/__init__.py",
+      "sha256_lf": "1326c8ac35e0c043e3eeac497d0019a9afd849cf39d18a1dcdce243a9f0d4c43",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/adapters/bootstrap.py",
+      "sha256_lf": "81cd01109ac8f471ff14085fb25ae8545d5b9a998ddacc302187f73ed184ffb0",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/adapters/http.py",
+      "sha256_lf": "be4107e76a7e691f0bbd10d4a43d94a0db82f73e090e0d21c5b1cceb3f00779f",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/adapters/legacy.py",
+      "sha256_lf": "c0f8f912db9cb18078dc22ec79219cc8ce4401721fef783cce7504002dea2f4d",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/adapters/provider.py",
+      "sha256_lf": "8d6e9bc649166d7a25b6d45ae0e070bf81c7197b7fbe25747ea466b5048d0f40",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/adapters/repository.py",
+      "sha256_lf": "9ebe6c0a09243de1351dc36968561fd6399c30912467552e1ac742057e58b485",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/adapters/sqlite_store.py",
+      "sha256_lf": "0121ca26420e50a62d6ef70c3357bad82b6456ace90b4bcfe8f1323ff98b849c",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/contracts.py",
+      "sha256_lf": "eb9f3117975ea54e11f6f5b1de985856fdb14b1551474d24704278b96cfd116d",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/disciplines/__init__.py",
+      "sha256_lf": "d4d96325f1716a443bc2ed2c60f3109f3d4b3332305b3bf5ce5154aac8f603ce",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/disciplines/hypertrophy.py",
+      "sha256_lf": "834c6e2700afecb02f615e097f1529c49a583f949d99ad022ef7676d92ed4cb1",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/disciplines/hypertrophy_catalogue.py",
+      "sha256_lf": "72089d2998ba27091e37b2a89e64464da64659de013ef1b8e0f14e1b5f2a3096",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/disciplines/hypertrophy_evidence.json",
+      "sha256_lf": "faf66ab84aded28c4f16d230f6c0d31ba5eb4f27ed325f2e459210e25d27a733",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/disciplines/hypertrophy_programming.py",
+      "sha256_lf": "64e95d61545d692234d93527e28642db2791d29151b71b5f3d8836c7a5a8e5a4",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/disciplines/hypertrophy_review_rubric.json",
+      "sha256_lf": "57bc4156fc6b868737c0e0d1ed754a7699df37ae6b5421d962b3f90a9e67bd30",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/feature.py",
+      "sha256_lf": "c13098dd45e3cbc669b97dec2e589f696b210303ddc5e798f4fcc2f018261edf",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/orchestrator.py",
+      "sha256_lf": "c3eb73a9d4d4d2a6f348082b2501034690401867abf613a226a1db2c3831aee1",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/planning.py",
+      "sha256_lf": "cf6d6232c635bf9207d38934c26b003776f99aeaf0a03881ad41fdda3860ddc7",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/registry.py",
+      "sha256_lf": "5708945d9b552e76a24e63e4ffe45974b5d98656d96e25277cf2695fdcb5ff96",
+      "unchanged": true
+    },
+    {
+      "file": "backend/coaching/roadmaps.py",
+      "sha256_lf": "9e06c9f5cb4a2559d3503b33e47d020f83f20316729aed14eb7e0821ec155d6b",
+      "unchanged": true
+    }
+  ],
+  "production_registered": false,
+  "paid_calls": 0,
+  "extensions": [
+    "new test-only module",
+    "explicit injected registry config",
+    "new acceptance tests/proof runner",
+    "disposable preview registration option"
+  ],
+  "presentation": "Existing kind=other legacy projection reuses web/native Seconds and Metres inputs; no renderer changes",
+  "limitations": [
+    "Mock provider and deterministic review; no live AI or professional rowing claim",
+    "Future-phase revision is demonstrated; current workload stays unchanged",
+    "Native device interaction is not exercised by this backend acceptance test"
+  ]
+}

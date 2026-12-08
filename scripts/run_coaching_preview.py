@@ -24,12 +24,18 @@ def fixture_response(task):
         return prescription_fixture(task.payload)
     if task.name=='coaching_block_review_v1':
         return {'decision':'approve','assessment':'Deterministic fixture approval for previewing the lifecycle only.','issues':[]}
+    if task.name=='test_rowing_roadmap_v1':
+        from coaching.testing.rowing import rowing_roadmap_fixture
+        return rowing_roadmap_fixture(1)
+    if task.name=='test_rowing_block_v1':
+        return {'seconds':600,'distance_m':None,'effort':'Comfortable offline fixture; record actual time and distance.'}
     raise AssertionError(f'No offline fixture for {task.name}')
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port',type=int,default=5188)
+    parser.add_argument('--discipline',choices=['hypertrophy','rowing'],default='hypertrophy')
     args=parser.parse_args()
     if not 1024<=args.port<=65535: parser.error('Choose a non-system local port.')
     preview_root=ROOT/'.training-evaluation'; preview_root.mkdir(exist_ok=True)
@@ -57,8 +63,16 @@ def main():
                 'available_days':['Monday','Tuesday','Thursday','Friday'],'session_minutes':60,
                 'specific_focus':'Chest','baseline':'Synthetic demo: regular lifting on four days, good recovery, no measured loads.'}
             coach.save_profile(1,profile)
+            from coaching.adapters.bootstrap import default_registry
+            registry=default_registry()
+            if args.discipline=='rowing':
+                from coaching.testing.rowing import TestRowing
+                registry.register(TestRowing())
+                coach.save_profile(1,{**profile,'primary_goal':'endurance','sport':'other','specific_focus':'',
+                    'baseline':'Self-reported comfortable ten-minute indoor rowing; no race pace.'})
             host.app.config.update(TESTING=False,SECRET_KEY='disposable-loopback-fixture-only',
-                COACHING_V2_ENABLED=True,COACHING_V2_PROVIDER_FACTORY=lambda:MockProvider(fixture_response))
+                COACHING_V2_ENABLED=True,COACHING_V2_REGISTRY=registry,
+                COACHING_V2_PROVIDER_FACTORY=lambda:MockProvider(fixture_response))
             # Both constructor guards and socket denial prevent accidental live use
             # through other existing routes in this isolated development process.
             host.OpenAI=lambda **kwargs: (_ for _ in ()).throw(RuntimeError('Live providers disabled in fixture preview'))
@@ -73,8 +87,11 @@ def main():
             def frontend(): return send_from_directory(ROOT/'dist','index.html')
             with host.app.test_client() as client:
                 with client.session_transaction() as session: session['id']=1
-                proposed=client.post('/api/coaching/v1/roadmap-proposals',json={'discipline_id':'hypertrophy',
-                    'goal':{'objective':'build_muscle'},'request_key':'disposable-preview-request',
+                proposed=client.post('/api/coaching/v1/roadmap-proposals',json={
+                    'discipline_id':'test-rowing' if args.discipline=='rowing' else 'hypertrophy',
+                    'goal':{'objective':'comfortable_indoor_rowing' if args.discipline=='rowing' else 'build_muscle'},
+                    'assessment':{'erg_available':True,'comfortable_seconds':600} if args.discipline=='rowing' else {},
+                    'request_key':'disposable-preview-request',
                     'start_date':(current_day()+timedelta(days=1)).isoformat()})
                 if proposed.status_code!=201: raise RuntimeError(proposed.get_json())
                 accepted=client.post(f'/api/coaching/v1/proposals/{proposed.get_json()["roadmap_id"]}/accept',json={'expected_revision':0})
