@@ -8,6 +8,8 @@ Users can register, log in, enter their training details, generate a plan with A
 
 The [PocketPT master development specification](docs/POCKETPT_MASTER_SPECIFICATION.txt) defines the owner's long-term product vision, coaching architecture, constraints and staged roadmap. Read it alongside [AGENTS.md](AGENTS.md) before application changes. It describes intended development, not the current implementation status.
 
+The [8 December coaching audit](docs/COACHING_AUDIT_2026-12-08.md) records the current baseline and programming limitations. The [implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md) links the proposed architecture, data contracts, planning policy and validation gates; these designs are not yet implemented.
+
 ## Screen Shots
 ## Login
 ![Login](screenshots/LoginPage.png)

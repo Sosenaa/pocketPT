@@ -1,0 +1,77 @@
+# Coaching corrective implementation roadmap
+
+Proposed staged plan, 8 December 2026. This increment delivers the audit/design requested before broad implementation; it does not implement the new coaching engine. The [master specification](POCKETPT_MASTER_SPECIFICATION.txt) remains authoritative. Each future slice needs a bounded change set, actual verification and preserved history.
+
+## Initial deliverables index (master specification section 48)
+
+| Deliverable | Repository evidence |
+|---|---|
+| 1. Current architecture and data flow | [Audit](COACHING_AUDIT_2026-12-08.md), current-flow diagram and source map |
+| 2. Root cause / reproduction boundary | [Audit](COACHING_AUDIT_2026-12-08.md), [synthetic diagnostic fixture/report](baselines/coaching-2026-12-08.json), [repeatable script](../scripts/audit_coaching_baseline.py) |
+| 3. Target architecture / alternatives | [Architecture](COACHING_ARCHITECTURE.md), ADRs 001–008 |
+| 4. Versioned domain/API/storage / rollback | [Data contracts](COACHING_DATA_CONTRACTS.md) |
+| 5. Typed capabilities / registry / module guide | [Architecture](COACHING_ARCHITECTURE.md), capability signatures and extension acceptance |
+| 6. Roadmap, feasibility, phase and adaptation | [Planning policy](COACHING_PLANNING_POLICY.md) |
+| 7. Efficient assessment / concurrent goals | [Planning policy](COACHING_PLANNING_POLICY.md), schema-driven assessment and shared scheduling |
+| 8. Goal-specific programming / quality | [Planning policy](COACHING_PLANNING_POLICY.md), [validation strategy](VALIDATION_STRATEGY.md) |
+| 9. Athlete observations / decision history | [Data contracts](COACHING_DATA_CONTRACTS.md), provenance and discriminated decisions |
+| 10. Compatibility, privacy, ownership | [Data contracts](COACHING_DATA_CONTRACTS.md), migration/security gates |
+| 11. Prioritised increments / acceptance | This document and [validation strategy](VALIDATION_STRATEGY.md) |
+| 12. Risks, gaps and independent review | [Audit](COACHING_AUDIT_2026-12-08.md), validation limitations and risks below |
+
+## Completed audit increment
+
+- Rechecked current source rather than treating the master specification as an implementation report.
+- Traced profile -> planning -> validation -> persistence -> API -> actual logging/review.
+- Retained the reported single-session counts separately from synthetic assumptions; exact generation is not reproduced.
+- Ran the 253 existing backend tests and 16 deterministic diagnostic variants; recorded zero paid AI requests.
+- Documented target contracts, dependencies, migration/rollback, specialist policy, validation and extension gate.
+- No production code, storage, user programme, app version or deployed behaviour changed. No paid evaluation, new schema or speculative empty modules introduced.
+
+## Proposed increments
+
+| Slice | Concrete scope | Acceptance and rollback gate |
+|---|---|---|
+| A — Contract/adapter seam | Version envelopes, pure contracts, trusted registry, provider/repository ports and one legacy resistance adapter. Extract behind existing endpoints without changing output. | Retained baseline and existing API/history tests agree; provider stays mini; no new active programme semantics. Default-off new creation flag can return to legacy path. |
+| B — Roadmap vertical slice | One typed ongoing hypertrophy goal, baseline/feasibility, strategic roadmap and phase with a justified current-block horizon; additive persisted proposal and explicit acceptance. Provide API and a small readable client view while preserving existing daily screens. | Roadmap validated before block, history preserved, stale/idempotent publication tested, unknown baseline represented. No universal four-week assumption in new path; old four-week payloads still readable. Migration/rollback rehearsal must pass. |
+| C — Hypertrophy quality correction | Enrich canonical metadata, goal-aware candidate pools, bounded role-specific AI prescriptions, direct/regional coverage and fatigue-aware review with structured exceptions. | Before/after outputs on original fixture if available or clearly labelled synthetic approximation; varied experience/time/equipment cases; valid two-set/recovery exceptions; no blanket set increase/deadlift ban/cap relaxation. Independent specialist criteria reviewed before professional-quality claims. |
+| D — Prove extension | Test-only rowing module through assessment/roadmap/schedule/persistence/API/logging/review, reused renderer, disable generation while reading history. | No sport-specific core or existing-module changes. Required by the master specification before architecture is declared extensible; failure feeds back into A/B, not a hidden exemption. |
+| E — Strength/powerlifting and distance running | Migrate existing strength/endurance functionality through specialist policies; lift-specific or running baselines, appropriate roadmaps and actual-performance reviews. | Existing plans/actuals stay interpretable; no bodybuilding-volume rules imposed on other sports; event/ongoing fixtures and reviewer assessment. Preserve existing cycling/swimming/triathlon adapters during migration. |
+| F — Multi-goal coordination and intelligence | Typed secondary/maintenance objectives, finite shared scheduling, local-demand/recovery coordination, observation/decision provenance and training/nutrition interfaces. | Integrated schedule revalidated, conflicts explained, no concatenated full programmes or invented expenditure, no-log hold and continuity intact. |
+| G — Further disciplines and mature UX | Independently reviewed cycling, sprinting, swimming, triathlon/general-fitness modules; declarative assessment, roadmap milestones and registered metric/render capabilities. | Each discipline passes its contract/quality/history gates; newly disabled modules keep historical readers. No whole-navigation rewrite for another supported sport. |
+| H — Later advanced capabilities | Consent-aware wearable adapters, descriptive response learning, optional proactive/voice coach, live bounded adaptation, scenario simulation and later coach access. | Underlying data/policies validated, explicit activation/consent, same provider/validation services, simulations isolated from active plans. No speculative implementation now. |
+
+Dependencies matter more than waterfall labels. C can begin designing reviewed catalogue metadata while B is built, but corrected new generation must enter through the roadmap/contract path. D should be developed alongside A/B and must pass before declaring that foundation complete. Each slice should be a working vertical increment, not merely moved files or interfaces with stub methods.
+
+## First implementation slice in detail
+
+The next bounded code change should be **A: a contract/legacy-adapter seam**. It should not alter the training prescription yet.
+
+1. Add typed versioned request/result/error envelopes and explicit trusted registry with duplicate/disabled/version checks.
+2. Wrap current resistance generation behind the interface; route existing calls through a compatibility adapter while leaving dates, IDs, targets and storage unchanged.
+3. Inject provider and repository dependencies rather than creating clients or opening databases in pure domain functions. Pin `gpt-4o-mini`; ordinary parity checks use mocks.
+4. Add ownership, no-log zero-provider, stable review, error and old-client contract checks. Compare deterministic construction to the retained baseline, with any changed source hash explained independently of behavioural parity.
+5. Publish no new roadmap/phase tables until B needs them. Implement the smallest useful rowing fixture seam alongside the registry; do not claim full extension acceptance until the complete D flow exists.
+6. Report changed files, semantic parity, tests, any changed constraints and rollback option. Seek direction only for unresolved product choices or broad scope changes, not routine implementation choices already authorised.
+
+## Quality and operational risks
+
+| Risk / unknown | Required response |
+|---|---|
+| Original user inputs/version missing | Label synthetic approximation; obtain an authorised redacted export if available; do not invent exact reproduction. |
+| Coaching assumptions unreviewed | Verify applicable primary sources and recruit discipline-specific qualified reviewers. Internal arithmetic tests are insufficient. |
+| Expanding prescription freedom increases invalid output | Keep independent constraints, typed schema, actual-ledger review, bounded repairs and old-plan fallback; measure first-pass validity/cost. |
+| Grouped budgets hide regional gaps | Preserve overlap caps while reviewing regional/direct exposure; do not multiply overall and subdivision targets. |
+| New horizon breaks dated history/notifications | Add dated schedule resolver and compatibility projection; test old/current/future dates, actual snapshots, event expiry and reminders. |
+| Roadmap import fabricates history | Label legacy origin and explicit new strategic revision; preserve historical programme unchanged. |
+| Duplicate requests spend twice | Current progress snapshot is not a spend lock. Add request claims/idempotency and production quotas as part of lifecycle work. Evaluation process caps are not account-wide production controls. |
+| SQLite migration/ephemeral hosting | Preserve current setup initially. Rehearse additive migration, backup/restore and new-actual-preserving rollback; no automatic PostgreSQL migration. |
+| Concurrency/context growth | Current state fingerprint reads broad owner histories and schedule lookup runs per date. Establish bounded context/revision strategy with parity tests before serving larger histories. |
+| Device assumptions | Test new native behaviour on Honor Magic V2; a successful cloud build does not establish lock-screen reliability. |
+| Privacy and claims | Minimise sensitive payloads, enforce ownership/consent and obtain qualified UK/EU launch review. Do not claim certification, superiority or injury-free outcomes. |
+
+## Deferred decisions and owner input
+
+No owner input is required to finish this audit/design. An exact authorised plan/profile export would improve reproduction fidelity. The first user-facing roadmap presentation, handling of mixed priorities and independent coach-reviewed specialist policy should be reviewed at their corresponding slice, using concrete examples rather than a long speculative settings questionnaire.
+
+No new paid tests, model changes, production migrations or APK release are authorised merely by saving this roadmap. Subsequent implementation should continue under explicit task scope and established model/data safeguards.
