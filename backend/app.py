@@ -1018,6 +1018,13 @@ def coaching_review():
         if not isinstance(payload, dict):
             raise ValueError('Tell your coach how training has been going.')
         context = coach.build_context(session['id'], body, current_day()+timedelta(days=1), payload.get('feedback', ''))
+        if (context.get('previous_programme') or {}).get('coaching_metadata', {}).get('roadmap_id'):
+            from training_review_policy import hold_without_evidence
+            held = hold_without_evidence(context)
+            if held is not None:
+                return jsonify({'programme': held, 'id': None}), 200
+            return jsonify({'error': 'Review this roadmap through your training strategy.',
+                            'code': 'roadmap_review_required'}), 409
         fingerprint = context['_state_token']
         programme = coach.generate_validated(OpenAI(timeout=90, max_retries=0), context)
         if programme['decision'] in ('needs_information', 'keep'):
@@ -1431,7 +1438,8 @@ def getTrainingPlan():
         coaching = json.loads(plan['coaching_json'])
         elapsed_week = (date.fromisoformat(selected_date or current_day().isoformat())-date.fromisoformat(plan['effective_from'])).days//7+1
         result['coaching'] = {'assessment': coaching['assessment'], 'week': selected_week,
-            'effective_from': plan['effective_from'], 'review_due': elapsed_week > 4,
+            'horizon_weeks': len(coaching['weeks']),
+            'effective_from': plan['effective_from'], 'review_due': elapsed_week > len(coaching['weeks']),
             'repeating': elapsed_week > 4 and bool(coaching.get('coaching_metadata',{}).get('repeat_stable_template')),
             'roadmap': [{'week': w['week'], 'intent': w['intent']} for w in coaching['weeks']]}
         import training_audit
@@ -1471,7 +1479,7 @@ def getTrainingPlan():
 
     try:
         projected = project_plan(user_id, result, selected_date)
-        if plan['coaching_json'] and coaching.get('strategy') and 1 <= selected_week <= 4:
+        if plan['coaching_json'] and coaching.get('strategy') and 1 <= selected_week <= len(coaching['weeks']):
             # Recompute the visible week's ledger after dated substitutions/adjustments.
             import copy
             actual = copy.deepcopy(coaching)
@@ -1636,5 +1644,8 @@ def getWeeklyVolume():
     return jsonify({"result": weeklyVolume}), 200
     
     
+from coaching.adapters.http import install as install_coaching_preview
+install_coaching_preview(app, login_required)
+
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

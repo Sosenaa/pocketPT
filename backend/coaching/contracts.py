@@ -1,6 +1,6 @@
 """Domain contracts: no framework, database or provider SDK dependencies."""
-from dataclasses import dataclass, field
-from typing import Any, Mapping, Protocol
+from dataclasses import dataclass
+from typing import Any, Mapping, Protocol, TypedDict
 
 CONTRACT_VERSION = 1
 
@@ -72,3 +72,38 @@ class GenerationCapability(Protocol):
 
 class ProgrammeReader(Protocol):
     def read(self, owner: Owner, plan_id: int) -> Mapping[str, Any]: ...
+
+
+class Goal(TypedDict):
+    schema_version: int
+    objective: str
+    priority: str
+    target_date: str | None
+    parameters: dict[str, Any]
+
+
+class Phase(TypedDict):
+    id: str
+    purpose: str
+    entry_criteria: list[str]
+    exit_criteria: list[str]
+    milestones: list[str]
+    horizon_weeks: int
+    horizon_reason: str
+
+
+class Roadmap(TypedDict):
+    feasibility: str
+    assessment: str
+    questions: list[str]
+    assumptions: list[str]
+    phases: list[Phase]
+
+
+class ProposalRepository(Protocol):
+    def claim(self, owner: Owner, key: str, digest: str, module_id: str, context: Mapping[str, Any]) -> Mapping[str, Any]: ...
+    def save_roadmap(self, owner: Owner, request_id: int, goal: Goal, roadmap: Roadmap, context: Mapping[str, Any]) -> int: ...
+    def finish(self, owner: Owner, request_id: int, result: Mapping[str, Any]) -> Mapping[str, Any]: ...
+    def fail(self, owner: Owner, request_id: int, code: str) -> None: ...
+    def current(self, owner: Owner) -> Mapping[str, Any] | None: ...
+    def record_review(self, owner: Owner, roadmap_id: int, decision: Mapping[str, Any], context: Mapping[str, Any], expected_revision: int) -> Mapping[str, Any]: ...

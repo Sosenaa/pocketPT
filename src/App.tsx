@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import UserForm from "./components/UserForm";
 import TrainingPlan from "./components/TrainingPlan";
 import TrainingCoach from "./components/TrainingCoach";
+import CoachingRoadmap from "./components/CoachingRoadmap";
 import "bootstrap/dist/css/bootstrap.css";
 import "./App.css";
 import "./styles/dashboard.css";
@@ -31,6 +32,7 @@ function App() {
           <Route path="/UserForm" element={<UserForm />} />
           <Route path="/TrainingPlan" element={<TrainingPlan />} />
           <Route path="/TrainingCoach" element={<TrainingCoach />} />
+          <Route path="/CoachingPreview" element={<CoachingRoadmap />} />
           <Route path="/Login" element={<Login />} />
           <Route path="/Dashboard" element={<Dashboard />} />
           <Route path="/Plan" element={<Plan />} />

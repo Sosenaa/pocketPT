@@ -382,8 +382,11 @@ def validate_programme(raw, context):
             raise ValueError('Clarification must not contain a programme.')
         return {**raw, 'plan_name': raw['plan_name'] or 'A little more information'}
     clean_text(raw['plan_name'], 'programme name', 120, False)
-    if raw['decision'] != 'programme' or raw['questions'] or not isinstance(raw['weeks'], list) or len(raw['weeks']) != 4:
-        raise ValueError('Provide four programme weeks or focused questions.')
+    expected_weeks = context.get('_block_horizon_weeks', 4)
+    if type(expected_weeks) is not int or not 1 <= expected_weeks <= 6:
+        raise ValueError('Invalid trusted block horizon.')
+    if raw['decision'] != 'programme' or raw['questions'] or not isinstance(raw['weeks'], list) or len(raw['weeks']) != expected_weeks:
+        raise ValueError(f'Provide {expected_weeks} programme weeks or focused questions.')
     known = {r['name'].casefold() for r in context.get('recent_results', [])
              if any(s.get('completed') and (s.get('weight') or 0) > 0 for s in r.get('sets', []))
              or (r.get('sets_completed') and (r.get('weight') or 0) > 0)}
@@ -489,7 +492,7 @@ def validate_programme(raw, context):
             timing_errors.append(f'Week {index}: {minutes} minutes exceeds weekly time {profile["weekly_minutes"]}, or there is no training.')
     if timing_errors:
         raise ValueError(' '.join(timing_errors))
-    if start_date and profile.get('event_date') and 0 <= (date.fromisoformat(profile['event_date'])-start_date).days < 28 and not event_sessions:
+    if start_date and profile.get('event_date') and 0 <= (date.fromisoformat(profile['event_date'])-start_date).days < expected_weeks*7 and not event_sessions:
         raise ValueError('The event falls within this block. Schedule it on the exact event date or ask for readiness/timeline clarification.')
     return raw
 

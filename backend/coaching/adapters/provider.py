@@ -8,6 +8,7 @@ MODEL = 'gpt-4o-mini'
 
 
 class MiniProvider:
+    mode = 'openai'
     def __init__(self, client, *, deadline=None, maximum_calls=16, records=None, lock=None):
         self.client = client
         self.deadline = deadline if deadline is not None else time.monotonic() + 110
@@ -71,6 +72,7 @@ class MiniProvider:
 
 class MockProvider:
     """Explicit deterministic task fixtures; never creates a network client."""
+    mode = 'fixture'
     def __init__(self, responder):
         self.responder = responder
         self.tasks = []

@@ -14,7 +14,9 @@ class Registry:
             raise CoachingError('unsupported_version', 'Incompatible discipline contract.')
         if not manifest.id or manifest.id in self._modules:
             raise CoachingError('duplicate_discipline', 'Discipline IDs must be unique.')
-        if not callable(getattr(module, 'generate', None)) or not callable(getattr(module, 'read_history', None)):
+        planning = all(callable(getattr(module, name, None)) for name in
+                       ('assess','constraints','propose_roadmap','validate_roadmap','propose_block','validate_block','review_block','review_performance'))
+        if not (callable(getattr(module, 'generate', None)) or planning) or not callable(getattr(module, 'read_history', None)):
             raise CoachingError('invalid_module', 'A registered discipline needs generation and history capabilities.')
         self._modules[manifest.id] = module
         self._manifests[manifest.id] = manifest
