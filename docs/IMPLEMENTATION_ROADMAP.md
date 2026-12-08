@@ -20,6 +20,10 @@ Full regression: **271 backend tests passed** (73.505 s); subsequent focused fou
 
 At this milestone the block still deliberately uses the old dose constructor behind the new roadmap-first lifecycle; that is **not the Slice C quality correction**. New native horizon presentation has not been released. New generation/acceptance remains default-off for all real users. No paid AI request, production migration/deployment or Expo release occurred. Slice C and the full Slice D proof remain outstanding.
 
+**Slice C verified (offline scope).** New registered hypertrophy proposals now own split, role, exercise selection, explicit sets/reps/rest/RIR within independently computed constraints; the old constructor remains only in legacy generation and explicitly labelled fixture helpers. Goal/context-aware candidates retain suitable incline, machine, hack/split and supported-row alternatives. Structured shortfall/fatigue explanations cannot waive ceilings, unsupported loads or available-time checks. Scoped fatigue repairs preserve unaffected sessions. Workload envelopes persist across new block dates; missing results cannot earn progression. Source verification, heuristic status and an independent-review reference rubric are recorded without a professional-validation claim.
+
+Full regression: **287 tests passed in 76.600 s**, no skips reported. All **16 original legacy behavioural variants** remain unchanged. Eight controlled full-week comparisons include beginner/intermediate/advanced, priorities, equipment/time limits, unknown baseline and poor recovery, with personal roadmap horizons, detailed doses, timing, group/region ledgers and exceptions. [Slice C implementation/evidence](COACHING_SLICE_C.md), [full-week tables](fixtures/coaching-slice-c-comparisons.md), [numeric fixtures](fixtures/coaching-slice-c-comparisons.json). No paid call, production migration, deployment or Expo release. C1–C8 engineering gates passed at this fixture scope; live AI quality and qualified coach review remain pending. Full Slice D proof is next.
+
 ## Initial deliverables index (master specification section 48)
 
 | Deliverable | Repository evidence |

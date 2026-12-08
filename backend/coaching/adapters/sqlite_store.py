@@ -78,7 +78,8 @@ class SQLiteCoachingRepository:
                 raise CoachingError('stale_revision','Athlete data changed; refresh before requesting a proposal.')
             active=con.execute('SELECT COALESCE(MAX(revision),0) FROM coaching_roadmaps WHERE user_id=? AND status="active"',(owner.user_id,)).fetchone()[0]
             snapshot={'schema_version':1,'profile':context['profile'],'training_environment':context['body_details'].get('trainingEnvironment'),
-                      'effective_from':context['effective_from']}
+                      'effective_from':context['effective_from'],'discipline_assessment':context.get('discipline_assessment',{}),
+                      'assessment_version':context.get('assessment_version',1)}
             cursor=con.execute('''INSERT INTO coaching_requests(user_id,request_key,request_hash,discipline_id,state,
                 context_token,active_revision,assessment_json) VALUES (?,?,?,?,'pending',?,?,?)''',
                 (owner.user_id,key,digest,module_id,token,active,json.dumps(snapshot)))

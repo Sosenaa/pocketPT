@@ -1,0 +1,18 @@
+{
+  "version": "hypertrophy-evidence-2026-12-08.1",
+  "checked_on": "2026-12-08",
+  "review_status": "source_verification_and_engineering_review; independent_specialist_review_pending",
+  "sources": [
+    {"id":"iusca-2021","url":"https://journal.iusca.org/index.php/Journal/article/download/81/140","type":"expert position stand","population":"athletic populations","application":"Individualise volume, effort, exercise selection and distribution; do not impose one exercise dose.","limitation":"Consensus informed by research, not validation of PocketPT defaults or individual fatigue labels."},
+    {"id":"pelland-2026","url":"https://pubmed.ncbi.nlm.nih.gov/41343037/","type":"meta-regressions; 67 studies, 2058 participants","population":"mixed training status, predominantly men","application":"Separate direct and supporting work; fractional counting can model overlap; gains show diminishing returns.","limitation":"Group-level models do not establish an individual's optimum or exact stimulus per exercise."},
+    {"id":"robinson-2024","url":"https://pure.solent.ac.uk/en/publications/exploring-the-dose-response-relationship-between-estimated-resist/","type":"exploratory meta-regressions","population":"pooled interventions, training status adjusted","application":"Use practical effort guidance; proximity-to-failure relationships differ between outcomes.","limitation":"RIR was estimated; no exact optimal RIR or fatigue/injury formula established."},
+    {"id":"acsm-2026","url":"https://acsm.org/resistance-training-guidelines-update-2026/","type":"ACSM overview-of-reviews summary","population":"healthy adults; specialist athletes need individual programming","application":"Goal-specific individualisation and sustainable participation; equipment category alone does not establish superiority.","limitation":"General benchmarks are not mandatory specialist set ranges."}
+  ],
+  "policy": {
+    "workload_defaults":"Retain the independently selected existing product budgets; no new scientific set minima or numerical fatigue score.",
+    "supporting_credit":"0.5 remains a bookkeeping convention, not measured physiological stimulus.",
+    "fatigue_labels":"Engineering heuristics used to request contextual justification and compare alternatives; not a validated readiness or injury model.",
+    "prescription_examples":"Existing rep/rest examples remain preferences; the structured proposal owns its actual role-specific dose.",
+    "source_access_limit":"The Baz-Valle PMC page was challenged during this verification; no new numerical rule is adopted from it. Existing legacy references remain unchanged."
+  }
+}

@@ -5,8 +5,7 @@ from flask import Blueprint, current_app, jsonify, request, session
 from ..contracts import CoachingError, Owner
 from ..feature import require_new_creation
 from ..planning import PlanningService
-from ..registry import Registry
-from ..disciplines.hypertrophy import Hypertrophy
+from .bootstrap import default_registry
 from .sqlite_store import SQLiteCoachingRepository
 
 
@@ -31,7 +30,7 @@ def install(app,login_required):
         import database
         registry=current_app.config.get('COACHING_V2_REGISTRY')
         if registry is None:
-            registry=Registry(); registry.register(Hypertrophy())
+            registry=default_registry()
         return PlanningService(registry,SQLiteCoachingRepository(database.get_db_connection))
 
     def endpoint(fn,creation=True):
@@ -68,7 +67,7 @@ def install(app,login_required):
         from progress_storage import current_day
         from tracking_dates import validate_date
         payload=request.get_json(silent=True)
-        if not isinstance(payload,dict) or set(payload)-{'discipline_id','goal','request_key','start_date'}:
+        if not isinstance(payload,dict) or set(payload)-{'discipline_id','goal','request_key','start_date','assessment','assessment_version'}:
             raise CoachingError('invalid_input','Provide discipline, goal and a request key.')
         start=validate_date(payload.get('start_date') or (current_day()+timedelta(days=1)).isoformat())
         if start<=current_day() or start>current_day()+timedelta(days=90):
@@ -76,6 +75,7 @@ def install(app,login_required):
         body=getUserData()
         if not body: raise CoachingError('invalid_input','Save your athlete assessment first.')
         context=training_coach.build_context(session['id'],body,start)
+        context.update(discipline_assessment=payload.get('assessment',{}),assessment_version=payload.get('assessment_version',1))
         result=service().propose(Owner(session['id']),payload.get('request_key'),payload.get('discipline_id'),
                                  payload.get('goal'),context,ConfiguredProvider())
         return jsonify(result),201 if result['status']=='proposal' else 200

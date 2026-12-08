@@ -56,13 +56,13 @@ class RoadmapTests(unittest.TestCase):
             result=roadmap_fixture(self.horizon,self.feasibility)
             if self.invalid: result['phases'][0]['horizon_weeks']=0
             return result
-        if task.name=='coaching_legacy_selection_v1':
+        if task.name=='hypertrophy_prescription_v1':
             with closing(self.connection()) as con:
                 latest=con.execute('SELECT id,state FROM coaching_requests ORDER BY id DESC LIMIT 1').fetchone()
                 self.assertEqual(latest['state'],'roadmap_validated')
                 self.assertIsNotNone(con.execute('SELECT id FROM coaching_roadmaps WHERE request_id=? AND status="validated"',(latest['id'],)).fetchone())
-            return {'assessment':'Controlled selections for this offline roadmap compatibility fixture.',
-                    'selections':{s['id']:s['candidates'][0] for s in task.payload['slots']}}
+            from coaching_fixture_data import prescription_fixture
+            return prescription_fixture(task.payload)
         if task.name=='coaching_block_review_v1':
             self.assertEqual(len(task.payload['block']['weeks']),self.horizon)
             self.assertIn('phases',task.payload['roadmap'])
@@ -83,7 +83,7 @@ class RoadmapTests(unittest.TestCase):
     def test_roadmap_is_saved_before_block_then_accept_read_log_and_hold(self):
         before=self.client.get('/api/getTrainingPlan?date=2026-12-01').get_json()
         response=self.propose(); self.assertEqual(response.status_code,201,response.get_json()); result=response.get_json()
-        self.assertEqual(self.tasks,['coaching_roadmap_v1','coaching_legacy_selection_v1','coaching_block_review_v1'])
+        self.assertEqual(self.tasks,['coaching_roadmap_v1','hypertrophy_prescription_v1','coaching_block_review_v1'])
         self.assertEqual(self.client.get('/api/getTrainingPlan?date=2026-12-01').get_json(),before)
         self.assertEqual(self.accept(result,client=self.client_for(2)).status_code,404)
         accepted=self.accept(result); self.assertEqual(accepted.status_code,200,accepted.get_json())
@@ -243,6 +243,39 @@ class RoadmapTests(unittest.TestCase):
         with closing(self.connection()) as con:
             self.assertEqual([tuple(r) for r in con.execute('SELECT * FROM exercise_completions')],snapshots)
             self.assertEqual([tuple(r) for r in con.execute('SELECT * FROM exercises')],exercise_rows)
+
+    def test_invalid_prescription_is_repaired_within_unchanged_caps_and_bounded_calls(self):
+        attempts=[]
+        def respond(task):
+            result=self.respond(task)
+            if task.name=='hypertrophy_prescription_v1':
+                attempts.append(deepcopy(task.payload['budget']))
+                if len(attempts)==1:
+                    exercise=next(e for s in result['workouts'].values() for e in s['exercises'])
+                    exercise['sets'][0]['repeat']=30
+                else:
+                    self.assertTrue(task.payload['corrections_required'])
+            return result
+        with patch.dict(self.app.config,{'COACHING_V2_PROVIDER_FACTORY':lambda:MockProvider(respond)}):
+            response=self.propose()
+        self.assertEqual(response.status_code,201,response.get_json())
+        self.assertEqual(len(attempts),2); self.assertEqual(attempts[0],attempts[1])
+        self.assertEqual(self.tasks.count('coaching_block_review_v1'),1)
+
+    def test_repeated_invalid_prescription_never_reaches_approval_or_activation(self):
+        def respond(task):
+            result=self.respond(task)
+            if task.name=='hypertrophy_prescription_v1':
+                exercise=next(e for s in result['workouts'].values() for e in s['exercises'])
+                exercise['sets'][0]['load_kg']=999
+            return result
+        with patch.dict(self.app.config,{'COACHING_V2_PROVIDER_FACTORY':lambda:MockProvider(respond)}):
+            response=self.propose()
+        self.assertEqual(response.status_code,422,response.get_json())
+        self.assertEqual(self.tasks.count('hypertrophy_prescription_v1'),3)
+        self.assertNotIn('coaching_block_review_v1',self.tasks)
+        with closing(self.connection()) as con:
+            self.assertIsNone(con.execute('SELECT id FROM coaching_roadmaps WHERE status="active"').fetchone())
 
 
 if __name__=='__main__': unittest.main()

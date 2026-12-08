@@ -1,0 +1,16 @@
+{
+  "version":"hypertrophy-review-2026-12-08.1",
+  "status":"engineering rubric; independent specialist calibration pending",
+  "critical_failures":["ownership or stale revision","unavailable identity or equipment","unsupported load or numerical invention","workload ceiling or timing violation","unresolved reported safety concern"],
+  "review_categories":[
+    {"id":"specificity","question":"Do goals, established tolerance and preferences explain the split and exercise roles?"},
+    {"id":"coverage","question":"Do actual direct, supporting and regional exposures serve the goal without multiplying grouped targets?"},
+    {"id":"fatigue","question":"Were combinations and adjacent demands compared with suitable lower-fatigue alternatives and actual tolerance evidence?"},
+    {"id":"dose","question":"Are dose, effort and rest context-specific rather than universal set counts or overlap-driven allocations?"},
+    {"id":"exceptions","question":"Are material shortfalls specifically supported with relevant alternatives and review gates?"},
+    {"id":"adaptation","question":"Are successful exercises retained and increases conditional on actual performance, technique and recovery?"},
+    {"id":"strategy","question":"Does the current block serve the validated roadmap and explain a justified horizon without promising outcomes?"}
+  ],
+  "acceptance":"No unresolved critical failures or material issues. No aggregate score can override these checks.",
+  "outcome_validation":"Not established by automated tests or this rubric. Qualified reviewers and real-world assessment remain required."
+}

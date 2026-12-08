@@ -2,6 +2,7 @@
 from copy import deepcopy
 import hashlib
 import json
+import math
 from .contracts import CoachingError, Owner, Request, Goal, ProposalRepository
 
 
@@ -30,6 +31,30 @@ def validate_goal(raw, manifest) -> Goal:
             'target_date':raw.get('target_date'), 'parameters':deepcopy(raw.get('parameters',{}))}
 
 
+def validate_assessment(raw,schema,version=1):
+    if type(version) is not int or version!=1:
+        raise CoachingError('unsupported_version','Unsupported discipline assessment version.')
+    properties=schema.get('properties',{})
+    if not isinstance(raw,dict) or set(raw)-set(properties) or set(schema.get('required',[]))-set(raw):
+        raise CoachingError('invalid_input','Complete only the declared discipline assessment fields.')
+    for key,value in raw.items():
+        field=properties[key]; kind=field.get('type')
+        if kind=='string':
+            if not isinstance(value,str) or len(value)>field.get('maxLength',1200) or len(value)<field.get('minLength',0):
+                raise CoachingError('invalid_input',f'Check {key}.')
+        elif kind in ('number','integer'):
+            if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or kind=='integer' and type(value) is not int:
+                raise CoachingError('invalid_input',f'Check {key} and its unit.')
+            if not field.get('minimum',float('-inf'))<=value<=field.get('maximum',float('inf')):
+                raise CoachingError('invalid_input',f'Check {key} and its allowed range.')
+        elif kind=='boolean':
+            if type(value) is not bool: raise CoachingError('invalid_input',f'Check {key}.')
+        else: raise CoachingError('unsupported_version','This assessment field type is not supported.')
+        if 'enum' in field and value not in field['enum']:
+            raise CoachingError('invalid_input',f'Choose a valid {key}.')
+    return deepcopy(raw)
+
+
 class PlanningService:
     def __init__(self, registry, repository: ProposalRepository):
         self.registry=registry; self.repository=repository
@@ -38,9 +63,12 @@ class PlanningService:
         if not isinstance(owner,Owner): raise CoachingError('forbidden','An authenticated owner is required.')
         module=self.registry.resolve(discipline_id)
         goal=validate_goal(goal,module.manifest)
+        context={**context,'discipline_assessment':validate_assessment(context.get('discipline_assessment',{}),
+            module.manifest.assessment_schema,context.get('assessment_version',1))}
         request=Request(discipline_id,context,owner)
         content={'discipline_id':discipline_id,'goal':goal,'start':context['effective_from'],
-                 'profile':context['profile']}
+                 'profile':context['profile'],'assessment':context['discipline_assessment'],
+                 'assessment_version':context.get('assessment_version',1)}
         digest=hashlib.sha256(json.dumps(content,sort_keys=True).encode()).hexdigest()
         claim=self.repository.claim(owner,key,digest,discipline_id,context)
         if claim['existing']: return claim['result']
@@ -57,16 +85,23 @@ class PlanningService:
                     'assessment':roadmap['assessment'],'questions':roadmap['questions']})
             # The validated strategy is durable BEFORE any detailed-block task.
             roadmap_id=self.repository.save_roadmap(owner,request_id,goal,roadmap,context)
-            block=module.propose_block(request,roadmap,constraints,provider)
-            module.validate_block(request,roadmap,constraints,block)
-            critique=module.review_block(request,roadmap,constraints,block,provider)
-            for attempt in range(2):
-                if critique['decision']!='revise': break
-                block=module.propose_block(request,roadmap,constraints,provider,
-                                          draft=block,issues=critique['issues'])
-                module.validate_block(request,roadmap,constraints,block)
+            block=None; issues=[]; approved=False
+            for attempt in range(3):
+                try:
+                    block=module.propose_block(request,roadmap,constraints,provider,draft=block,issues=issues)
+                except CoachingError as error:
+                    if error.code not in ('invalid_block','invalid_exception','validation_failed'): raise
+                    issues=getattr(error,'issues',[str(error)])
+                    continue
+                try:
+                    module.validate_block(request,roadmap,constraints,block)
+                except ValueError as error:
+                    issues=getattr(error,'issues',[str(error)])
+                    continue
                 critique=module.review_block(request,roadmap,constraints,block,provider)
-            if critique['decision']!='approve':
+                if critique['decision']=='approve': approved=True; break
+                issues=critique['issues']
+            if not approved:
                 raise CoachingError('validation_failed','The proposal still needs coaching corrections.')
             return self.repository.finish(owner,request_id,{'status':'proposal',
                 'roadmap_id':roadmap_id,'roadmap':roadmap,'block':block,

@@ -19,9 +19,9 @@ sys.path.insert(0,str(ROOT/'backend'))
 def fixture_response(task):
     from test_coaching_roadmap import roadmap_fixture
     if task.name=='coaching_roadmap_v1': return roadmap_fixture(2)
-    if task.name=='coaching_legacy_selection_v1':
-        return {'assessment':'Deterministic local preview: exercise choices are fixtures, not live model judgements.',
-                'selections':{s['id']:s['candidates'][0] for s in task.payload['slots']}}
+    if task.name=='hypertrophy_prescription_v1':
+        from coaching_fixture_data import prescription_fixture
+        return prescription_fixture(task.payload)
     if task.name=='coaching_block_review_v1':
         return {'decision':'approve','assessment':'Deterministic fixture approval for previewing the lifecycle only.','issues':[]}
     raise AssertionError(f'No offline fixture for {task.name}')
