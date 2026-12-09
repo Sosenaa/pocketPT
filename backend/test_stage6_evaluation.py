@@ -7,6 +7,19 @@ from scripts.evaluate_coaching_lifecycle import repeat_cases,cases,estimate
 
 
 class Stage6EvaluationTests(unittest.TestCase):
+    def test_provider_initialisation_failure_is_retained_without_dispatch(self):
+        from scripts.evaluate_coaching_lifecycle import main
+        with (TemporaryDirectory() as directory,
+            patch('scripts.evaluate_coaching_lifecycle.claim_approval') as claim,
+            patch('dotenv.load_dotenv'),patch('openai.OpenAI',side_effect=RuntimeError('synthetic startup failure'))):
+            with patch('sys.argv',['evaluate','--live','--approval-id','SYNTHETIC_TEST_ONLY','--max-cost-usd','.01','--cases','H12','--output',directory]):
+                with self.assertRaisesRegex(RuntimeError,'synthetic startup'):main()
+            claim.assert_called_once()
+            saved=json.loads(next(Path(directory).glob('live-*/summary.json')).read_text())
+            self.assertEqual(saved['startup_failure']['stage'],'provider_initialisation')
+            self.assertEqual(saved['budget']['recorded_or_reserved_usd'],0)
+            self.assertFalse(saved['outcomes'])
+
     def test_repeats_have_distinct_audit_ids_and_identical_inputs(self):
         rows=repeat_cases(cases(1,['H02']),3)
         self.assertEqual(len({r['evaluation_id'] for r in rows}),3)

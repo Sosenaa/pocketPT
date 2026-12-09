@@ -165,8 +165,15 @@ def main():
     # Deliberately after all opt-in checks; never instantiated in default mode.
     from dotenv import load_dotenv
     from openai import OpenAI
-    load_dotenv(ROOT/'backend/.env');client=OpenAI(max_retries=0,timeout=110)
     root=args.output/('live-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f'));root.mkdir(parents=True,exist_ok=False)
+    try:
+        load_dotenv(ROOT/'backend/.env');client=OpenAI(max_retries=0,timeout=110)
+    except Exception as error:
+        root.joinpath('summary.json').write_text(json.dumps({'synthetic':True,'approval_id':args.approval_id,
+            'model':'gpt-4o-mini','outcomes':[],'budget':budget.summary(),
+            'startup_failure':{'stage':'provider_initialisation','error_type':type(error).__name__},
+            'professional_or_physical_validation':False},indent=2)+'\n',encoding='utf-8')
+        raise
     outcomes=[]
     for ordinal,case in enumerate(selected,1):
         directory=root/case['evaluation_id'];repo=ArtifactRepository(directory,case.get('current'))
