@@ -1,0 +1,4 @@
+Observed manual archive-verifier failure before final commit:
+KeyError: filename REVIEW_COMPARABLE-r02\outcome.json not found in tar.
+Cause: source mapping uses Windows path separators; tar member names use POSIX separators.
+Correction: normalise separators in the verifier lookup, preserving the exact original-outcome SHA-256 criterion and all original bytes. This was a lookup/verification-tool error, not an outcome hash mismatch.

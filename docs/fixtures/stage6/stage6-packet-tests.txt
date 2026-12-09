@@ -1,0 +1,9 @@
+test_actual_generated_fixture_is_reviewed_without_model_or_database (backend.test_stage6_evaluation.Stage6EvaluationTests.test_actual_generated_fixture_is_reviewed_without_model_or_database) ... ok
+test_repeats_have_distinct_audit_ids_and_identical_inputs (backend.test_stage6_evaluation.Stage6EvaluationTests.test_repeats_have_distinct_audit_ids_and_identical_inputs) ... ok
+test_review_packet_keeps_full_programmes_blank_judgements_and_previous_reviews (backend.test_stage6_evaluation.Stage6EvaluationTests.test_review_packet_keeps_full_programmes_blank_judgements_and_previous_reviews) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.824s
+
+OK
+{"packets": 1, "professional_reviews": 0, "paid_calls": 0}

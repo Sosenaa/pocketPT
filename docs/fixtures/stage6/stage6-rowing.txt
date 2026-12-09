@@ -1,0 +1,6 @@
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 2.508s
+
+OK
+Existing core/specialist changed: backend/coaching/adapters/http.py

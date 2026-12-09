@@ -13,6 +13,8 @@ Remove-Item Env:VITE_API_BASE_URL
 
 Open [the local coaching sandbox](http://127.0.0.1:5188/CoachingSandbox). Keep that terminal running. On restricted agent hosts the loopback server may need the approved unsandboxed command; no firewall/security changes are required. Stop with Ctrl+C. Its temporary SQLite data is discarded; subsequent starts are fresh. No production credentials or personal details are needed. A localhost build is for this preview only; restore the ordinary local build afterward with `npm run build` and no API override. Nothing in these commands invokes a deploy or Expo.
 
+Use one tester at a time: this loopback preview intentionally shares a test clock across its disposable accounts. It is not a multi-user staging server or a performance/load test. Restart for a clean scenario.
+
 1. Create the suggested disposable account (password `demo-only-local`). Complete the synthetic assessment, explicitly specifying limitations, days, minutes, equipment and recent tolerance. Unknown baseline/load stays unknown. Try a separate fresh account for a contrasting beginner/limited-time case or an active limitation that should defer.
 2. Review the strategic phases and complete first week before accepting. The fixture uses a three-week measurement window for this walkthrough; that is not a universal block length or evidence of AI output quality.
 3. Acceptance moves the **test** clock from fifteen days ago back to the real local day, allowing past test sessions to be logged. The roadmap link points to the accepted block's own start date, including after revisions. Select an actual past training day rather than a rest day.

@@ -1,0 +1,9 @@
+test_clock_is_bounded_and_synthetic_seeding_requires_explicit_confirmation (backend.test_coaching_sandbox_preview.SandboxPreviewTests.test_clock_is_bounded_and_synthetic_seeding_requires_explicit_confirmation) ... ok
+test_guest_status_discloses_only_fixture_mode_and_denies_mutation (backend.test_coaching_sandbox_preview.SandboxPreviewTests.test_guest_status_discloses_only_fixture_mode_and_denies_mutation) ... ok
+test_actual_generated_fixture_is_reviewed_without_model_or_database (backend.test_stage6_evaluation.Stage6EvaluationTests.test_actual_generated_fixture_is_reviewed_without_model_or_database) ... ok
+test_repeats_have_distinct_audit_ids_and_identical_inputs (backend.test_stage6_evaluation.Stage6EvaluationTests.test_repeats_have_distinct_audit_ids_and_identical_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.244s
+
+OK

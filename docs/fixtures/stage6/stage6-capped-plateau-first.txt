@@ -1,0 +1,47 @@
+test_phase_completion_requires_results_matching_the_current_prescription (backend.test_stage6_coaching_review.Stage6ReviewTests.test_phase_completion_requires_results_matching_the_current_prescription) ... FAIL
+test_repeated_below_target_decline_is_explained_not_described_as_success (backend.test_stage6_coaching_review.Stage6ReviewTests.test_repeated_below_target_decline_is_explained_not_described_as_success) ... FAIL
+test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision (backend.test_stage6_coaching_review.Stage6ReviewTests.test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision) ... ERROR
+
+======================================================================
+ERROR: test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision (backend.test_stage6_coaching_review.Stage6ReviewTests.test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_stage6_coaching_review.py", line 26, in test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision
+    result=HypertrophyLifecycle(module).review(Request('hypertrophy',ctx),current)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 177, in review
+    return self.proposal(request,current,ctx,block,roadmap,action,reason,changes,evidence,phase)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 440, in proposal
+    _,issues=quality_issues(block,constraints);exceptions=[]
+             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_programming.py", line 160, in quality_issues
+    audit=training_audit.audit_programme(block,context)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\training_audit.py", line 268, in audit_programme
+    raise ValueError(' '.join(errors[:16]))
+ValueError: Week 1 chest: 11 calculated equivalent working sets is outside the justified range 0�10. Week 1 triceps: 7.5 calculated equivalent working sets is outside the justified range 0�7. Week 1: chest: 11 equivalent weekly sets exceeds the preselected 10-set workload budget. Week 1: shoulders: 12 equivalent weekly sets exceeds the preselected 11.5-set workload budget. Week 1: triceps: 7.5 equivalent weekly sets exceeds the preselected 7-set workload budget. Week 2 chest: 11 calculated equivalent working sets is outside the justified range 0�10. Week 2 triceps: 7.5 calculated equivalent working sets is outside the justified range 0�7. Week 2: chest: 11 equivalent weekly sets exceeds the preselected 10-set workload budget. Week 2: shoulders: 12 equivalent weekly sets exceeds the preselected 11.5-set workload budget. Week 2: triceps: 7.5 equivalent weekly sets exceeds the preselected 7-set workload budget.
+
+======================================================================
+FAIL: test_phase_completion_requires_results_matching_the_current_prescription (backend.test_stage6_coaching_review.Stage6ReviewTests.test_phase_completion_requires_results_matching_the_current_prescription)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_stage6_coaching_review.py", line 52, in test_phase_completion_requires_results_matching_the_current_prescription
+    self.assertFalse(HypertrophyLifecycle(module).phase_ready(ctx,current['roadmap'],block,by_key,ctx['review_report'],None))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_repeated_below_target_decline_is_explained_not_described_as_success (backend.test_stage6_coaching_review.Stage6ReviewTests.test_repeated_below_target_decline_is_explained_not_described_as_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_stage6_coaching_review.py", line 41, in test_repeated_below_target_decline_is_explained_not_described_as_success
+    self.assertEqual(result.get('action'),'assess_performance')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'assess_plateau' != 'assess_performance'
+- assess_plateau
++ assess_performance
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.360s
+
+FAILED (failures=2, errors=1)

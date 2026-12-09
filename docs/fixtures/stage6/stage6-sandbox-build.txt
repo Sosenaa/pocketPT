@@ -1,0 +1,5 @@
+
+> pocketpt@0.0.0 build
+> tsc -b && vite build
+
+src/components/CoachingSandbox.tsx(10,1): error TS1131: Property or signature expected.

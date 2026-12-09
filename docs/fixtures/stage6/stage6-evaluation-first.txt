@@ -1,0 +1,28 @@
+test_actual_generated_fixture_is_reviewed_without_model_or_database (backend.test_stage6_evaluation.Stage6EvaluationTests.test_actual_generated_fixture_is_reviewed_without_model_or_database) ... ok
+test_repeats_have_distinct_audit_ids_and_identical_inputs (backend.test_stage6_evaluation.Stage6EvaluationTests.test_repeats_have_distinct_audit_ids_and_identical_inputs) ... ok
+test_approval_is_one_use_and_metrics_require_actual_validation_and_review (backend.test_lifecycle_evaluation.EvaluationTests.test_approval_is_one_use_and_metrics_require_actual_validation_and_review) ... ok
+test_evaluation_stops_on_critical_validation_without_erasing_event (backend.test_lifecycle_evaluation.EvaluationTests.test_evaluation_stops_on_critical_validation_without_erasing_event) ... ok
+test_full_stage3_manifest_runs_offline_and_pain_case_has_zero_tasks (backend.test_lifecycle_evaluation.EvaluationTests.test_full_stage3_manifest_runs_offline_and_pain_case_has_zero_tasks) ... ok
+test_live_requires_new_approval_and_cap_before_creating_sdk (backend.test_lifecycle_evaluation.EvaluationTests.test_live_requires_new_approval_and_cap_before_creating_sdk) ... usage: evaluate [-h] [--live] [--approval-id APPROVAL_ID]
+                [--max-cost-usd MAX_COST_USD] [--max-cases MAX_CASES]
+                [--cases CASES [CASES ...]] [--repeats REPEATS]
+                [--review-generated] --output OUTPUT
+evaluate: error: Live requires a new owner approval reference AND explicit process spending cap.
+usage: evaluate [-h] [--live] [--approval-id APPROVAL_ID]
+                [--max-cost-usd MAX_COST_USD] [--max-cases MAX_CASES]
+                [--cases CASES [CASES ...]] [--repeats REPEATS]
+                [--review-generated] --output OUTPUT
+evaluate: error: Live requires a new owner approval reference AND explicit process spending cap.
+usage: evaluate [-h] [--live] [--approval-id APPROVAL_ID]
+                [--max-cost-usd MAX_COST_USD] [--max-cases MAX_CASES]
+                [--cases CASES [CASES ...]] [--repeats REPEATS]
+                [--review-generated] --output OUTPUT
+evaluate: error: Live requires a new owner approval reference AND explicit process spending cap.
+ok
+test_reservation_retained_on_timeout_and_attempt_is_not_erased (backend.test_lifecycle_evaluation.EvaluationTests.test_reservation_retained_on_timeout_and_attempt_is_not_erased) ... ok
+test_usage_raw_response_and_latency_preserved_with_fixed_model (backend.test_lifecycle_evaluation.EvaluationTests.test_usage_raw_response_and_latency_preserved_with_fixed_model) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.104s
+
+OK

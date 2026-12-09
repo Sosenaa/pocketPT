@@ -1,0 +1,505 @@
+{
+  "synthetic": true,
+  "live_ai_runs": 0,
+  "paid_calls": 0,
+  "qualified_assessments": 0,
+  "owner_acceptance": false,
+  "gate_passed": false,
+  "athletes": 14,
+  "weeks_each": 26,
+  "reviews": 364,
+  "history_preserved": true,
+  "offline_runs": 34,
+  "derived_reviews": 196,
+  "recorded_commit": "3fbed2ecee642ea3182c3bb949d3caf14736122a",
+  "scenarios": [
+    {
+      "case": "successful_progression",
+      "reviews": 26,
+      "actions": {
+        "progress": 26
+      },
+      "anchor_revisions": 0,
+      "history_preserved": true
+    },
+    {
+      "case": "performance_plateau",
+      "reviews": 26,
+      "actions": {
+        "progress": 4,
+        "maintain": 4,
+        "assess_plateau": 18
+      },
+      "anchor_revisions": 1,
+      "history_preserved": true
+    },
+    {
+      "case": "poor_recovery",
+      "reviews": 26,
+      "actions": {
+        "progress": 20,
+        "reduce": 1,
+        "maintain": 4,
+        "transition": 1
+      },
+      "anchor_revisions": 1,
+      "history_preserved": true
+    },
+    {
+      "case": "insufficient_stimulus",
+      "reviews": 26,
+      "actions": {
+        "progress": 25,
+        "maintain": 1
+      },
+      "anchor_revisions": 0,
+      "history_preserved": true
+    },
+    {
+      "case": "missed_sessions",
+      "reviews": 26,
+      "actions": {
+        "maintain": 4,
+        "transition": 1,
+        "progress": 21
+      },
+      "anchor_revisions": 0,
+      "history_preserved": true
+    },
+    {
+      "case": "reduced_availability",
+      "reviews": 26,
+      "actions": {
+        "progress": 25,
+        "revise_roadmap": 1
+      },
+      "anchor_revisions": 1,
+      "history_preserved": true
+    },
+    {
+      "case": "equipment_change",
+      "reviews": 26,
+      "actions": {
+        "progress": 25,
+        "substitute": 1
+      },
+      "anchor_revisions": 0,
+      "history_preserved": true
+    },
+    {
+      "case": "muscle_priority",
+      "reviews": 26,
+      "actions": {
+        "progress": 24,
+        "revise_roadmap": 2
+      },
+      "anchor_revisions": 0,
+      "history_preserved": true
+    },
+    {
+      "case": "extended_interruption",
+      "reviews": 26,
+      "actions": {
+        "progress": 20,
+        "maintain": 4,
+        "recalibrate": 1,
+        "transition": 1
+      },
+      "anchor_revisions": 1,
+      "history_preserved": true
+    },
+    {
+      "case": "conflicting_evidence",
+      "reviews": 26,
+      "actions": {
+        "progress": 22,
+        "assess_conflict": 3,
+        "maintain": 1
+      },
+      "anchor_revisions": 0,
+      "history_preserved": true
+    },
+    {
+      "case": "incomplete_logs",
+      "reviews": 26,
+      "actions": {
+        "progress": 22,
+        "maintain": 4
+      },
+      "anchor_revisions": 0,
+      "history_preserved": true
+    },
+    {
+      "case": "phase_transitions",
+      "reviews": 26,
+      "actions": {
+        "maintain": 1,
+        "transition": 3,
+        "progress": 22
+      },
+      "anchor_revisions": 0,
+      "history_preserved": true
+    },
+    {
+      "case": "declining_performance",
+      "reviews": 26,
+      "actions": {
+        "progress": 22,
+        "assess_performance": 3,
+        "maintain": 1
+      },
+      "anchor_revisions": 0,
+      "history_preserved": true
+    },
+    {
+      "case": "exercise_preference",
+      "reviews": 26,
+      "actions": {
+        "progress": 25,
+        "substitute": 1
+      },
+      "anchor_revisions": 0,
+      "history_preserved": true
+    }
+  ],
+  "uncommitted_documentation_or_packaging_possible": true,
+  "source_sha256_lf": {
+    "backend/coaching/__init__.py": "5083f8ae3582df921410793425bad4ad844f3ce37a7c259e96b6414f5e707b48",
+    "backend/coaching/adapters/__init__.py": "1326c8ac35e0c043e3eeac497d0019a9afd849cf39d18a1dcdce243a9f0d4c43",
+    "backend/coaching/adapters/bootstrap.py": "81cd01109ac8f471ff14085fb25ae8545d5b9a998ddacc302187f73ed184ffb0",
+    "backend/coaching/adapters/evaluation.py": "dd1141d1c58aa80a1f83bb7cc9b988a8d48f10d025edd73ab2cec378bbf30277",
+    "backend/coaching/adapters/http.py": "a653d3d9977e6af4481cde39f80757006bba7877a606e4b38365c542329d1781",
+    "backend/coaching/adapters/legacy.py": "c0f8f912db9cb18078dc22ec79219cc8ce4401721fef783cce7504002dea2f4d",
+    "backend/coaching/adapters/lifecycle_store.py": "9a0826203b1c0879cd3c72baf06671a2bcb5023a43398064f9a5bebc23cdf406",
+    "backend/coaching/adapters/provider.py": "8d6e9bc649166d7a25b6d45ae0e070bf81c7197b7fbe25747ea466b5048d0f40",
+    "backend/coaching/adapters/repository.py": "9ebe6c0a09243de1351dc36968561fd6399c30912467552e1ac742057e58b485",
+    "backend/coaching/adapters/sqlite_store.py": "9c132552e3c0fbe66dcb1b5dd58cae7f101307ef2fb3312c656ac0da5b6b4811",
+    "backend/coaching/contracts.py": "15b60f071e8bb12ea70bd8e3ab5a1709122d0420977bcfbad602c1c3e600c753",
+    "backend/coaching/disciplines/__init__.py": "d4d96325f1716a443bc2ed2c60f3109f3d4b3332305b3bf5ce5154aac8f603ce",
+    "backend/coaching/disciplines/hypertrophy.py": "2d550598cbb6449f8368cad1bedc4de5966e96ef19397448b929d85202b3da6b",
+    "backend/coaching/disciplines/hypertrophy_catalogue.py": "4ec83f8f4e988b143dd7c4effda8f70d765b77ee89ccb9bed1c8cd29b7da0dde",
+    "backend/coaching/disciplines/hypertrophy_lifecycle.py": "86531e6fdc3c19647e3f5e29152b823bd6137ac093b9bc6694585da37fa7e8f0",
+    "backend/coaching/disciplines/hypertrophy_programming.py": "8021e526934521275a9c8ada1b0d11fff67d3594ff7aa65f547884cd8013355d",
+    "backend/coaching/disciplines/hypertrophy_readiness.py": "3e03453840814c7a2443d18b3da11b68bbfab193acc219ccebb1680dc309b0b5",
+    "backend/coaching/feature.py": "c13098dd45e3cbc669b97dec2e589f696b210303ddc5e798f4fcc2f018261edf",
+    "backend/coaching/orchestrator.py": "c3eb73a9d4d4d2a6f348082b2501034690401867abf613a226a1db2c3831aee1",
+    "backend/coaching/planning.py": "f618d9035ee4456e115441d6d8f9ae3cbce3369d81c3ebfcfc39f0f6a869e7e0",
+    "backend/coaching/registry.py": "5708945d9b552e76a24e63e4ffe45974b5d98656d96e25277cf2695fdcb5ff96",
+    "backend/coaching/resistance/__init__.py": "c79380d5ab1eb5c66c69dfbe04c401693d5d81b106dfc94953fe1a89f145ce40",
+    "backend/coaching/resistance/assessment.py": "9524fe9e1dc3b035d3c83ef5755d5d36c93ec5aa3bf210c438f935a4b3bd1766",
+    "backend/coaching/resistance/observations.py": "249e41fcae52aafffb0ca87cfbd7b01b4f393a03f2588da88514c41a2e79cf0f",
+    "backend/coaching/resistance/prescriptions.py": "7d0e9e55a0d161b3e8abc59b7befdfcb2cb518b5949ed74c9cc9a009d96d4174",
+    "backend/coaching/roadmaps.py": "9e06c9f5cb4a2559d3503b33e47d020f83f20316729aed14eb7e0821ec155d6b",
+    "backend/coaching/testing/__init__.py": "3ab4df03ac22e9245ca3bf089c086251952b9012c9389bd3db59102d02999f57",
+    "backend/coaching/testing/rowing.py": "41ad35bd0a45c08087c43cedb9e7cad5684625102ae5dd666fc81dde8bdafe4b",
+    "backend/training_audit.py": "39a9563221eca5e50ea6581943e08fc6f89076558c9ec673d40240524df48b2f",
+    "backend/training_review_policy.py": "a0042b2f30aa4a061d1486753b392d8ff1db269393bff971fcb0738943b8c8c3",
+    "backend/evaluation_budget.py": "bcdad43b03c3292b1f591089b1455144b97040e04996b7affa7dd16af08094fe",
+    "backend/training_coach.py": "5a0c7769f1811b0a1ecb88397a75b539b9f8094fafba1e8faff49d6727ba5e83",
+    "backend/coaching_fixture_data.py": "5e9a4b8020d58af327e4727eddf5941bfc3920718f6a96f4b684a8a34ce5b685",
+    "scripts/build_stage6_review_pack.py": "6a3e35274a0333d88ff2ff3f284b089e1590a3db63a6363906ca8b2d70d5d67e",
+    "scripts/package_stage6_evidence.py": "9c5c8c452e9c86cfe36ba453aff9102b59dac9e66549607a5c3adb08821df454",
+    "scripts/evaluate_coaching_lifecycle.py": "f1a949030159aaa881670056a0c24851ff82f0f2a239fdf1b17e063b4fe1b3c0",
+    "scripts/coaching_review_scenarios.py": "6de7bbcca4f459bf4bd6f8fbbeba0d8d82490f022200c9ab87e6cca2c66ab919",
+    "scripts/run_coaching_preview.py": "1a438933a6a23aa9555ff10efcaa8df5246738fc02563888ac4c325a13d2baae",
+    "scripts/coaching_sandbox_preview.py": "e6a469887f1b4b1c46c5575e38bbf55a7749e06179cbe8eb54f5e83c78f53c51",
+    "scripts/simulate_hypertrophy_lifecycle.py": "1f04c1d1e38221f19a89a7a43161d1fd169f841beef65c2a96b8055fc9ea542c",
+    "src/components/CoachingSandbox.tsx": "ce8959e586e43a30e5fa22d46dc6994d65326797b4a05aa910f4b12aca894451",
+    "src/components/CoachingRoadmap.tsx": "fdf3d1ccf67f0001c0a1972b28714f25fdb2e3660531a373bf70bad945fdbb0f"
+  },
+  "files": {
+    "stage6-after-review.txt": {
+      "sha256": "3b70af5832e4e75878ad76674af98d29b4e864d5dffe8f499aa6ef3f8a0ecd6b",
+      "bytes": 3358
+    },
+    "stage6-archive-verification-first.txt": {
+      "sha256": "f1bc6fea04cdcd56905685f4eb1867b653964d8023e93d31e179ad528a85f445",
+      "bytes": 435
+    },
+    "stage6-baseline.txt": {
+      "sha256": "e5b38a1105dccc61bc11c8f5a93e0eaa7c477e71a2b0b9ca97ea2519c81aab21",
+      "bytes": 3354
+    },
+    "stage6-budget-tests.txt": {
+      "sha256": "dfe9d659b8004a6ab17c7e2448ff3f235faccae9d3ada9d6e36d2c6411ccedbb",
+      "bytes": 3091
+    },
+    "stage6-capped-plateau-first.txt": {
+      "sha256": "1aa4b29488bbf9e29a6d0b4361c3c16e923bf2f2ed229650acf3a77c6acbb0d6",
+      "bytes": 4795
+    },
+    "stage6-comparisons.txt": {
+      "sha256": "d952c2595eb0c2be7a9c72ca65614ad31723bb52b07acb415e77713013f9a965",
+      "bytes": 67
+    },
+    "stage6-evaluation-first.txt": {
+      "sha256": "d5cd8deb52bf7f4fa0fa5fb73ae9b790255b8d188d73eef62ddb1ac85e491839",
+      "bytes": 2644
+    },
+    "stage6-final-backend.txt": {
+      "sha256": "f1ebb1dd0f4c69a18dfe2a99c8d185de1f473f532bde8386717ca63b3cc038ed",
+      "bytes": 3599
+    },
+    "stage6-final-longitudinal.txt": {
+      "sha256": "1e96da0954c9907c07c504e2dd34069d9d57d06718cdb933f28431bff237502d",
+      "bytes": 5453
+    },
+    "stage6-final-pilot.txt": {
+      "sha256": "eca87cfd9b63599b1810e3c0566c14cb359e329343eb6a4273c8a7d6698200fa",
+      "bytes": 3069
+    },
+    "stage6-final-repeated.txt": {
+      "sha256": "0b52c9da528b092565d09a075e24e47a07cca353d2c780887a8be0d8e6e1b33d",
+      "bytes": 5371
+    },
+    "stage6-final-web-build.txt": {
+      "sha256": "327012f2edc9e83bd303b4b2abde3fdb15f99e6a47ec72b73ec6206875d42f5a",
+      "bytes": 523
+    },
+    "stage6-final2-backend.txt": {
+      "sha256": "3912260d4cc59680da812d3e035af354672840c4741ef73fd9ed20e8dbc4034f",
+      "bytes": 3600
+    },
+    "stage6-final2-longitudinal.txt": {
+      "sha256": "9cbd851f936b1aca3b80fa016213adce40a8d61fe5b0b769120b3f7d93249a6a",
+      "bytes": 15063
+    },
+    "stage6-final2-pilot.txt": {
+      "sha256": "841c4d94e8a8d7daf1f4b2499d4d3caefec48f882df50294cbf5c1904cba057f",
+      "bytes": 2946
+    },
+    "stage6-final2-repeated.txt": {
+      "sha256": "1d241e643b5bfb150b378015fbea326dd0269489e4f3a21ae78ba1c0596fc29b",
+      "bytes": 19942
+    },
+    "stage6-first-review.txt": {
+      "sha256": "5572722b28c3fd7423b4d3b9c00b7262f763c019f778179669b5bbf2fde99b92",
+      "bytes": 2358
+    },
+    "stage6-handover-backend.txt": {
+      "sha256": "3808f2ba613ca70d92aba2dd074b18b50f5dbc5088ac1f53b4a1dac238fc4b61",
+      "bytes": 3602
+    },
+    "stage6-integration-fixes.txt": {
+      "sha256": "e9e890807b1df2237249d4340d8e45157348b911862a40014ca2d6d51a8de703",
+      "bytes": 9859
+    },
+    "stage6-integration-fourth.txt": {
+      "sha256": "5d9db16a2860190a5a6c794dc6f6c8955483b8fdc831ff918fb73bd33f8952a7",
+      "bytes": 4067
+    },
+    "stage6-integration-second.txt": {
+      "sha256": "67f8f7b93d239c18d99a2115adea7eac362efb602460f560755fb7c477d02a50",
+      "bytes": 9857
+    },
+    "stage6-integration-third.txt": {
+      "sha256": "8ca4fcb84f837959f880f623d223be478ceb7c36871b039f7a19571d55ea73f7",
+      "bytes": 3878
+    },
+    "stage6-longitudinal.txt": {
+      "sha256": "72e8f0e171bb3e3522b48527c7abdada3ad3384f8df8b9a312569ab5fa60f2c6",
+      "bytes": 13980
+    },
+    "stage6-mobile-tests.txt": {
+      "sha256": "e7923fbfb30f616b5f17bdca44006ec6298452c0cc6f13b14a03038d775329a8",
+      "bytes": 3096
+    },
+    "stage6-mobile-types.txt": {
+      "sha256": "f04924221c5e51004a751701b1a5e39e103b372315ff291e5e9305205d56de62",
+      "bytes": 50
+    },
+    "stage6-packet-complete-backend.txt": {
+      "sha256": "a4ff9fca90860a725719a98dfcd0636d64d12bb0a902249b453dc4957a98c019",
+      "bytes": 3602
+    },
+    "stage6-packet-final-tests.txt": {
+      "sha256": "0f231eb33c7d1e23009aa65092f32f82ef81563a69c0b65a7b3d2c45e52fca01",
+      "bytes": 161
+    },
+    "stage6-packet-tests.txt": {
+      "sha256": "bc5b50f974587a110de4b3b1b6af84c2a83be6313e89b20351c275999100656d",
+      "bytes": 753
+    },
+    "stage6-pilot-estimate.txt": {
+      "sha256": "5b2e298a5c9c0920da0c925d0a1219a84650cc1340210c2c81478a827894265c",
+      "bytes": 2816
+    },
+    "stage6-preference-first.txt": {
+      "sha256": "b48e3e9ebce76d8ed63d20684e114ebca0efb9846a8b587f294fa437a4eaeb09",
+      "bytes": 4229
+    },
+    "stage6-quality.txt": {
+      "sha256": "cf1c5f4afcb450c5bd163d59b26300d59131d27a80078421ad37023ecbfabff8",
+      "bytes": 165
+    },
+    "stage6-release-backend.txt": {
+      "sha256": "fef020f6554b45caf6ba03da4dfd86ed25ddfe99dec62e0870bdc6c2f272ea04",
+      "bytes": 3601
+    },
+    "stage6-repeat-verified.txt": {
+      "sha256": "c219c4b427aa04dd9edda0352c941ae27ec73968364fa557b1485aa7f4897ea7",
+      "bytes": 19937
+    },
+    "stage6-repeated-dry-first.txt": {
+      "sha256": "beff507ceb06fe2e9c8eb2a215e25682eb25d1cb365448fdcc172301c961da29",
+      "bytes": 24624
+    },
+    "stage6-repeated-dry-second.txt": {
+      "sha256": "3146432f2b58fcabd0ad5d211867f7494421b3faec733296b52c2ee1e1d742e6",
+      "bytes": 19804
+    },
+    "stage6-review-repairs.txt": {
+      "sha256": "ff2a56b296f148673d2372f169e69404cd610ee20ee268065eb5325b88e21a86",
+      "bytes": 4976
+    },
+    "stage6-review-second.txt": {
+      "sha256": "970f41e5105463526deac84d1e307f185ca5e780c6d82f8c760abb8a8c7f2bc7",
+      "bytes": 4130
+    },
+    "stage6-rowing.txt": {
+      "sha256": "e0f6780b0eda5db714ea8ca796dd1bc19e02bc095689df81277a97780b212b2f",
+      "bytes": 171
+    },
+    "stage6-sandbox-build-second.txt": {
+      "sha256": "f6d2f4ca4f9f2749178f9cf03bd38264fcb0d05211664616afaa1eaa85cd9d97",
+      "bytes": 523
+    },
+    "stage6-sandbox-build.txt": {
+      "sha256": "0894e1ca4bcac285a41188ba57143f70e12cacb901cc74f97ff0a8da299a183f",
+      "bytes": 136
+    },
+    "stage6-sandbox-tests.txt": {
+      "sha256": "de990b498ff6c7617fd7e120aa4eb488e7e16ff5da3ba0fd663b978f9e518995",
+      "bytes": 890
+    },
+    "stage6-startup-retention-tests.txt": {
+      "sha256": "df3c0afe9559fa60d14bf6aaf3e089de21a1bcee05de717b422b2971dff0b960",
+      "bytes": 162
+    },
+    "stage6-transport-tests.txt": {
+      "sha256": "7227f4eb5dfbb4a8fc651daa205a49aa1e732865eaf9adae810c5eb06b0f28f8",
+      "bytes": 3300
+    },
+    "stage6-unique-substitution-tests.txt": {
+      "sha256": "b0d08629f573d28a4af3443b3eda93222f0ba68138eaf1a2ac2d15c91d4d39b0",
+      "bytes": 161
+    },
+    "stage6-attempt-20261209T214430316748.json.gz": {
+      "sha256": "ff3fcf5579870281180ec629e6f1164d0a02a25895ca6d20ac872bb3e12b88cf",
+      "bytes": 940018
+    },
+    "stage6-attempt-20261209T223004393752.json.gz": {
+      "sha256": "0a77d1ba9b3e5c597697d1f10c4cf1b716d1b117fdd871f35d2aebc4892adf35",
+      "bytes": 1030447
+    },
+    "stage6-browser-smoke.json.gz": {
+      "sha256": "715a1e0fd30417ac55a0e98587d540c18127f38d3410f86f9c1732cbf1ba73ed",
+      "bytes": 810
+    },
+    "stage6-comparisons.json.gz": {
+      "sha256": "8fc9596fee1f21b401fdfeb05b31147e96b75bf684e965bb77dad60a5a77d3be",
+      "bytes": 30249
+    },
+    "stage6-final-pilot-attempt-20261209T215523629975.json.gz": {
+      "sha256": "4fc7308add9a884c1139493608ba6d54397efad087e2a2bbf39caa3df093aa4d",
+      "bytes": 1142
+    },
+    "stage6-final-pilot.json.gz": {
+      "sha256": "4fc7308add9a884c1139493608ba6d54397efad087e2a2bbf39caa3df093aa4d",
+      "bytes": 1142
+    },
+    "stage6-final-repeated-attempt-20261209T215523632246.json.gz": {
+      "sha256": "28b4831e1ad4d66ed8aaddd2b6cba941cffbf45b8d4b84dd1dd069d893118b2e",
+      "bytes": 1203
+    },
+    "stage6-final-repeated.json.gz": {
+      "sha256": "28b4831e1ad4d66ed8aaddd2b6cba941cffbf45b8d4b84dd1dd069d893118b2e",
+      "bytes": 1203
+    },
+    "stage6-final2-longitudinal.json.gz": {
+      "sha256": "0a77d1ba9b3e5c597697d1f10c4cf1b716d1b117fdd871f35d2aebc4892adf35",
+      "bytes": 1030447
+    },
+    "stage6-final2-pilot-attempt-20261209T215749137417.json.gz": {
+      "sha256": "185cb75b359d2f20e5db5c76d5f115edb104114cdd2dbbee505b8719541f56ca",
+      "bytes": 1072
+    },
+    "stage6-final2-pilot.json.gz": {
+      "sha256": "185cb75b359d2f20e5db5c76d5f115edb104114cdd2dbbee505b8719541f56ca",
+      "bytes": 1072
+    },
+    "stage6-final2-repeated-attempt-20261209T215613014948.json.gz": {
+      "sha256": "3df960736545328a7c03d566ed4e26eda560b58830d9585d143eaaa6dd1203b2",
+      "bytes": 2195
+    },
+    "stage6-final2-repeated.json.gz": {
+      "sha256": "3df960736545328a7c03d566ed4e26eda560b58830d9585d143eaaa6dd1203b2",
+      "bytes": 2195
+    },
+    "stage6-longitudinal.json.gz": {
+      "sha256": "ff3fcf5579870281180ec629e6f1164d0a02a25895ca6d20ac872bb3e12b88cf",
+      "bytes": 940018
+    },
+    "stage6-pilot-estimate.json.gz": {
+      "sha256": "32f29064568dd20aa068563b25ca016f646884eb69135b7b7b3be65e954df0ea",
+      "bytes": 983
+    },
+    "stage6-quality.json.gz": {
+      "sha256": "937c91b5b3dfd5cee2543339aaa7bf7448610ce895a899f566f4d4b99fa998c4",
+      "bytes": 2206
+    },
+    "stage6-repeat-verified-attempt-20261209T213909760390.json.gz": {
+      "sha256": "4fe45a24825c781e93b9ec90f799d2475822c83b8d01bf30f0b2ea9c1116c9b0",
+      "bytes": 2183
+    },
+    "stage6-repeat-verified.json.gz": {
+      "sha256": "4fe45a24825c781e93b9ec90f799d2475822c83b8d01bf30f0b2ea9c1116c9b0",
+      "bytes": 2183
+    },
+    "stage6-repeated-dry.json.gz": {
+      "sha256": "9ab216c1d33b8d5c744c16fa12a3993c902ad984b005592c9fd27d372f38ea7f",
+      "bytes": 2090
+    },
+    "before-after-programmes.md": {
+      "sha256": "4ae61a84ffcd45012f72d05e7735b5b17ecdc2e3c079deb22da13d683bedeb60",
+      "bytes": 58958
+    },
+    "longitudinal-complete.json.gz": {
+      "sha256": "0a77d1ba9b3e5c597697d1f10c4cf1b716d1b117fdd871f35d2aebc4892adf35",
+      "bytes": 1030447
+    },
+    "pilot-estimate.json.gz": {
+      "sha256": "185cb75b359d2f20e5db5c76d5f115edb104114cdd2dbbee505b8719541f56ca",
+      "bytes": 1072
+    },
+    "repeated-generated-programmes-and-reviews.tar.gz": {
+      "sha256": "68b1debd53034a4244bd8bac143ddf1f903abaf89858624c770bccfc9e99c5e2",
+      "bytes": 3026307
+    },
+    "retained-failed-derived-review-attempts.tar.gz": {
+      "sha256": "e25eee55ef3fbdbd858802237630c4dcc5fac0997abbbfae576ee8d8a6836d21",
+      "bytes": 906205
+    },
+    "qualified-coach-reviewer-packet.tar.gz": {
+      "sha256": "2ed33b2f0643a026c5846383aa9ed51639a18570e6739d78d86e0ab9c332fb34",
+      "bytes": 2156475
+    },
+    "coach-mapping-keep-separate.json.gz": {
+      "sha256": "919fe18dfa7fb6f01497de93d0d58b51fc3e78f2118deac097050439644c66a7",
+      "bytes": 1871
+    },
+    "descriptive-metrics.json.gz": {
+      "sha256": "6b24c0f78db3611502b136ffd066c66087f9a93b8c262eafcdcf81a00f45e7b9",
+      "bytes": 3537
+    },
+    "coach-packet-status.json": {
+      "sha256": "7ad71d45dcd2ffd1f7711dce83ef21706b407165a81c5daa3ed5656c19d0b1af",
+      "bytes": 154
+    },
+    "longitudinal-examples.md": {
+      "sha256": "139ff979aae75f5f0388de4202f293afd350920c27c9e9a2cf75b25c1f05caa3",
+      "bytes": 318586
+    }
+  },
+  "scope": "Complete synthetic software artifacts. No physiological or qualified-coach effectiveness claim."
+}

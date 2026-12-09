@@ -1,0 +1,35 @@
+test_phase_completion_requires_results_matching_the_current_prescription (backend.test_stage6_coaching_review.Stage6ReviewTests.test_phase_completion_requires_results_matching_the_current_prescription) ... ok
+test_repeated_below_target_decline_is_explained_not_described_as_success (backend.test_stage6_coaching_review.Stage6ReviewTests.test_repeated_below_target_decline_is_explained_not_described_as_success) ... ok
+test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision (backend.test_stage6_coaching_review.Stage6ReviewTests.test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision) ... ok
+test_ambiguous_assistance_band_or_bodyweight_units_never_earn_kg_increment (backend.test_hypertrophy_lifecycle.LifecycleTests.test_ambiguous_assistance_band_or_bodyweight_units_never_earn_kg_increment) ... ok
+test_anchor_revision_uses_demonstrated_work_not_the_new_trial (backend.test_hypertrophy_lifecycle.LifecycleTests.test_anchor_revision_uses_demonstrated_work_not_the_new_trial) ... FAIL
+test_calibration_phase_completion_keeps_the_current_dose (backend.test_hypertrophy_lifecycle.LifecycleTests.test_calibration_phase_completion_keeps_the_current_dose) ... ok
+test_conflicting_effort_cannot_complete_a_phase_or_earn_anchor (backend.test_hypertrophy_lifecycle.LifecycleTests.test_conflicting_effort_cannot_complete_a_phase_or_earn_anchor) ... ok
+test_easy_plateau_is_distinguished_from_unknown_plateau (backend.test_hypertrophy_lifecycle.LifecycleTests.test_easy_plateau_is_distinguished_from_unknown_plateau) ... ok
+test_equipment_substitution_does_not_inherit_variant_load (backend.test_hypertrophy_lifecycle.LifecycleTests.test_equipment_substitution_does_not_inherit_variant_load) ... ok
+test_expired_plateau_preserves_training_while_requesting_assessment (backend.test_hypertrophy_lifecycle.LifecycleTests.test_expired_plateau_preserves_training_while_requesting_assessment) ... ok
+test_identical_evidence_cannot_repeatedly_earn_progression (backend.test_hypertrophy_lifecycle.LifecycleTests.test_identical_evidence_cannot_repeatedly_earn_progression) ... ok
+test_incomplete_actuals_do_not_progress_even_with_positive_report (backend.test_hypertrophy_lifecycle.LifecycleTests.test_incomplete_actuals_do_not_progress_even_with_positive_report) ... ok
+test_later_lower_exact_variant_measurement_recalibrates_unsupported_old_load (backend.test_hypertrophy_lifecycle.LifecycleTests.test_later_lower_exact_variant_measurement_recalibrates_unsupported_old_load) ... ok
+test_muscle_priority_changes_strategy_without_randomly_replacing_programme (backend.test_hypertrophy_lifecycle.LifecycleTests.test_muscle_priority_changes_strategy_without_randomly_replacing_programme) ... ok
+test_plateau_is_assessed_instead_of_automatic_set_increase (backend.test_hypertrophy_lifecycle.LifecycleTests.test_plateau_is_assessed_instead_of_automatic_set_increase) ... ok
+test_previous_phase_results_cannot_complete_a_new_calibration_phase (backend.test_hypertrophy_lifecycle.LifecycleTests.test_previous_phase_results_cannot_complete_a_new_calibration_phase) ... ok
+test_reduced_availability_is_replanned_inside_requested_minutes (backend.test_hypertrophy_lifecycle.LifecycleTests.test_reduced_availability_is_replanned_inside_requested_minutes) ... ok
+test_reported_break_recalibrates_but_missing_logs_alone_does_not (backend.test_hypertrophy_lifecycle.LifecycleTests.test_reported_break_recalibrates_but_missing_logs_alone_does_not) ... ok
+test_reported_recovery_problem_reduces_not_progresses (backend.test_hypertrophy_lifecycle.LifecycleTests.test_reported_recovery_problem_reduces_not_progresses) ... ok
+test_success_uses_exact_actuals_and_declared_increment_without_replacing_exercises (backend.test_hypertrophy_lifecycle.LifecycleTests.test_success_uses_exact_actuals_and_declared_increment_without_replacing_exercises) ... ok
+test_unequal_recorded_set_loads_are_not_flattened_to_one_weight (backend.test_hypertrophy_lifecycle.LifecycleTests.test_unequal_recorded_set_loads_are_not_flattened_to_one_weight) ... ok
+
+======================================================================
+FAIL: test_anchor_revision_uses_demonstrated_work_not_the_new_trial (backend.test_hypertrophy_lifecycle.LifecycleTests.test_anchor_revision_uses_demonstrated_work_not_the_new_trial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_lifecycle.py", line 112, in test_anchor_revision_uses_demonstrated_work_not_the_new_trial
+    self.assertGreater(result['proposed_block']['strategy']['workload_budget']['achieved_groups']['chest']['equivalent_sets'],actual)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 10.0 not greater than 10.0
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.989s
+
+FAILED (failures=1)

@@ -1,0 +1,24 @@
+test_explicit_alternative_preference_can_change_an_otherwise_stable_routine (backend.test_stage6_coaching_review.Stage6ReviewTests.test_explicit_alternative_preference_can_change_an_otherwise_stable_routine) ... ERROR
+
+======================================================================
+ERROR: test_explicit_alternative_preference_can_change_an_otherwise_stable_routine (backend.test_stage6_coaching_review.Stage6ReviewTests.test_explicit_alternative_preference_can_change_an_otherwise_stable_routine)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_stage6_coaching_review.py", line 16, in test_explicit_alternative_preference_can_change_an_otherwise_stable_routine
+    result=HypertrophyLifecycle(module).review(Request('hypertrophy',ctx),current)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 178, in review
+    return self.proposal(request,current,ctx,block,roadmap,action,reason,changes,evidence,phase)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 466, in proposal
+    _,issues=quality_issues(block,constraints);exceptions=[]
+             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_programming.py", line 160, in quality_issues
+    audit=training_audit.audit_programme(block,context)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\training_audit.py", line 268, in audit_programme
+    raise ValueError(' '.join(errors[:16]))
+ValueError: Week 1 Monday: preserve the successful split and exercise identities ['incline_dumbbell_press', 'assisted_pull_up', 'barbell_overhead_press', 'chest_supported_row', 'machine_lateral_raise', 'close_grip_push_up']. Adjust targets, not the routine, unless the client requests structural changes or their saved constraints change. Week 1 Tuesday: preserve the successful split and exercise identities ['hack_squat', 'barbell_rdl', 'leg_extension', 'lying_leg_curl', 'seated_calf_raise', 'cable_crunch']. Adjust targets, not the routine, unless the client requests structural changes or their saved constraints change. Week 1 Thursday: preserve the successful split and exercise identities ['incline_dumbbell_press', 'chest_supported_row', 'pec_deck', 'assisted_pull_up', 'band_curl', 'machine_lateral_raise']. Adjust targets, not the routine, unless the client requests structural changes or their saved constraints change. Week 1 Friday: preserve the successful split and exercise identities ['hack_squat', 'barbell_rdl', 'lying_leg_curl', 'seated_calf_raise', 'cable_crunch']. Adjust targets, not the routine, unless the client requests structural changes or their saved constraints change. Week 2 Monday: preserve the successful split and exercise identities ['incline_dumbbell_press', 'assisted_pull_up', 'barbell_overhead_press', 'chest_supported_row', 'machine_lateral_raise', 'close_grip_push_up']. Adjust targets, not the routine, unless the client requests structural changes or their saved constraints change. Week 2 Tuesday: preserve the successful split and exercise identities ['hack_squat', 'barbell_rdl', 'leg_extension', 'lying_leg_curl', 'seated_calf_raise', 'cable_crunch']. Adjust targets, not the routine, unless the client requests structural changes or their saved constraints change. Week 2 Thursday: preserve the successful split and exercise identities ['incline_dumbbell_press', 'chest_supported_row', 'pec_deck', 'assisted_pull_up', 'band_curl', 'machine_lateral_raise']. Adjust targets, not the routine, unless the client requests structural changes or their saved constraints change. Week 2 Friday: preserve the successful split and exercise identities ['hack_squat', 'barbell_rdl', 'lying_leg_curl', 'seated_calf_raise', 'cable_crunch']. Adjust targets, not the routine, unless the client requests structural changes or their saved constraints change.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.136s
+
+FAILED (errors=1)

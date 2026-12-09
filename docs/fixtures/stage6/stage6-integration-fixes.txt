@@ -1,0 +1,77 @@
+test_explicit_alternative_preference_can_change_an_otherwise_stable_routine (backend.test_stage6_coaching_review.Stage6ReviewTests.test_explicit_alternative_preference_can_change_an_otherwise_stable_routine) ... ERROR
+test_phase_completion_requires_results_matching_the_current_prescription (backend.test_stage6_coaching_review.Stage6ReviewTests.test_phase_completion_requires_results_matching_the_current_prescription) ... ok
+test_repeated_below_target_decline_is_explained_not_described_as_success (backend.test_stage6_coaching_review.Stage6ReviewTests.test_repeated_below_target_decline_is_explained_not_described_as_success) ... ok
+test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision (backend.test_stage6_coaching_review.Stage6ReviewTests.test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision) ... ok
+test_additive_migration_is_repeatable_and_retains_existing_rows (backend.test_lifecycle_workflows.LifecycleWorkflowTests.test_additive_migration_is_repeatable_and_retains_existing_rows) ... ok
+test_hold_review_date_is_part_of_idempotency_without_new_actuals_or_provider_calls (backend.test_lifecycle_workflows.LifecycleWorkflowTests.test_hold_review_date_is_part_of_idempotency_without_new_actuals_or_provider_calls) ... ok
+test_initial_acceptance_preserves_preferences_and_current_block_start (backend.test_lifecycle_workflows.LifecycleWorkflowTests.test_initial_acceptance_preserves_preferences_and_current_block_start) ... FAIL
+test_new_report_stales_a_proposal_and_rollback_prevents_publication (backend.test_lifecycle_workflows.LifecycleWorkflowTests.test_new_report_stales_a_proposal_and_rollback_prevents_publication) ... ok
+test_reports_immutable_correctable_owned_and_idempotent (backend.test_lifecycle_workflows.LifecycleWorkflowTests.test_reports_immutable_correctable_owned_and_idempotent) ... ok
+test_review_acceptance_publishes_future_block_and_retains_actual_history (backend.test_lifecycle_workflows.LifecycleWorkflowTests.test_review_acceptance_publishes_future_block_and_retains_actual_history) ... ok
+test_actual_generated_fixture_is_reviewed_without_model_or_database (backend.test_stage6_evaluation.Stage6EvaluationTests.test_actual_generated_fixture_is_reviewed_without_model_or_database) ... FAIL
+test_repeats_have_distinct_audit_ids_and_identical_inputs (backend.test_stage6_evaluation.Stage6EvaluationTests.test_repeats_have_distinct_audit_ids_and_identical_inputs) ... ok
+test_review_packet_keeps_full_programmes_blank_judgements_and_previous_reviews (backend.test_stage6_evaluation.Stage6EvaluationTests.test_review_packet_keeps_full_programmes_blank_judgements_and_previous_reviews) ... FAIL
+test_complete_extension_discovery_roadmap_schedule_api_actual_metrics_and_review (backend.test_rowing_extension.RowingExtensionTests.test_complete_extension_discovery_roadmap_schedule_api_actual_metrics_and_review) ... ok
+test_disable_generation_retains_readers_logging_and_current_history (backend.test_rowing_extension.RowingExtensionTests.test_disable_generation_retains_readers_logging_and_current_history) ... ok
+test_invalid_assessment_objective_access_or_unknown_distance_never_activates (backend.test_rowing_extension.RowingExtensionTests.test_invalid_assessment_objective_access_or_unknown_distance_never_activates) ... ok
+test_rowing_not_registered_by_default_and_existing_render_contract_already_handles_it (backend.test_rowing_extension.RowingExtensionTests.test_rowing_not_registered_by_default_and_existing_render_contract_already_handles_it) ... ok
+test_stale_and_cross_owner_publication_leave_original_history_unchanged (backend.test_rowing_extension.RowingExtensionTests.test_stale_and_cross_owner_publication_leave_original_history_unchanged) ... ok
+
+======================================================================
+ERROR: test_explicit_alternative_preference_can_change_an_otherwise_stable_routine (backend.test_stage6_coaching_review.Stage6ReviewTests.test_explicit_alternative_preference_can_change_an_otherwise_stable_routine)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_stage6_coaching_review.py", line 16, in test_explicit_alternative_preference_can_change_an_otherwise_stable_routine
+    result=HypertrophyLifecycle(module).review(Request('hypertrophy',ctx),current)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 178, in review
+    return self.proposal(request,current,ctx,block,roadmap,action,reason,changes,evidence,phase)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 479, in proposal
+    self.specialist.validate_block(Request(request.discipline_id,ctx,request.owner),validation_roadmap,constraints,block)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy.py", line 98, in validate_block
+    return validate(request,roadmap,constraints,block)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_programming.py", line 290, in validate
+    accepted=validate_exceptions(block,context,issues)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_programming.py", line 271, in validate_exceptions
+    if unresolved: raise PrescriptionIssues(unresolved)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+coaching.disciplines.hypertrophy_programming.PrescriptionIssues: Monday/Tuesday: review adjacent demanding lumbar sessions and their recovery evidence. The supplied limitation is not supported or another useful set fits.
+
+======================================================================
+FAIL: test_initial_acceptance_preserves_preferences_and_current_block_start (backend.test_lifecycle_workflows.LifecycleWorkflowTests.test_initial_acceptance_preserves_preferences_and_current_block_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_lifecycle_workflows.py", line 121, in test_initial_acceptance_preserves_preferences_and_current_block_start
+    self.assertEqual(current['block_effective_from'],'2026-12-04')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-02' != '2026-12-04'
+- 2026-12-02
+?          ^
++ 2026-12-04
+?          ^
+
+
+======================================================================
+FAIL: test_actual_generated_fixture_is_reviewed_without_model_or_database (backend.test_stage6_evaluation.Stage6EvaluationTests.test_actual_generated_fixture_is_reviewed_without_model_or_database)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_stage6_evaluation.py", line 23, in test_actual_generated_fixture_is_reviewed_without_model_or_database
+    self.assertTrue(all(c['offline_failure'] is None for c in report['cases']),report['cases'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+{"packets": 1, "professional_reviews": 0, "paid_calls": 0}
+AssertionError: False is not true : [{'case': 'H02', 'evaluation_id': 'H02-r01', 'replicate': 1, 'input_sha256': 'e760b46458ec922762d11c3aae3b5bbbc4b159c5e6d33579b03e67d3cc47e208', 'first_pass_upper_output_rough_input_usd': 0.008304, 'conservative_reserved_first_pass_usd': 0.019219, 'bounded_repair_ceiling_usd': 0.051455, 'offline_outcome': 'proposal', 'offline_failure': {'type': 'PrescriptionIssues', 'message': 'Monday/Tuesday: review adjacent demanding lumbar sessions and their recovery evidence. The supplied limitation is not supported or another useful set fits.'}, 'fixture_tasks': 3, 'offline_action': None, 'stages': [{'name': 'coaching_roadmap_v1', 'max_output_tokens': 2200}, {'name': 'hypertrophy_prescription_v1', 'max_output_tokens': 5000}, {'name': 'coaching_block_review_v1', 'max_output_tokens': 1600}]}, {'case': 'H02', 'evaluation_id': 'H02-r02', 'replicate': 2, 'input_sha256': 'e760b46458ec922762d11c3aae3b5bbbc4b159c5e6d33579b03e67d3cc47e208', 'first_pass_upper_output_rough_input_usd': 0.008304, 'conservative_reserved_first_pass_usd': 0.019219, 'bounded_repair_ceiling_usd': 0.051455, 'offline_outcome': 'proposal', 'offline_failure': {'type': 'PrescriptionIssues', 'message': 'Monday/Tuesday: review adjacent demanding lumbar sessions and their recovery evidence. The supplied limitation is not supported or another useful set fits.'}, 'fixture_tasks': 3, 'offline_action': None, 'stages': [{'name': 'coaching_roadmap_v1', 'max_output_tokens': 2200}, {'name': 'hypertrophy_prescription_v1', 'max_output_tokens': 5000}, {'name': 'coaching_block_review_v1', 'max_output_tokens': 1600}]}]
+
+======================================================================
+FAIL: test_review_packet_keeps_full_programmes_blank_judgements_and_previous_reviews (backend.test_stage6_evaluation.Stage6EvaluationTests.test_review_packet_keeps_full_programmes_blank_judgements_and_previous_reviews)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_stage6_evaluation.py", line 37, in test_review_packet_keeps_full_programmes_blank_judgements_and_previous_reviews
+    self.assertEqual(len(packet['coaching_reviews']),7)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 7
+
+----------------------------------------------------------------------
+Ran 18 tests in 7.561s
+
+FAILED (failures=3, errors=1)

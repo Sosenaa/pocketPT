@@ -1,0 +1,29 @@
+test_phase_completion_requires_results_matching_the_current_prescription (backend.test_stage6_coaching_review.Stage6ReviewTests.test_phase_completion_requires_results_matching_the_current_prescription) ... FAIL
+test_repeated_below_target_decline_is_explained_not_described_as_success (backend.test_stage6_coaching_review.Stage6ReviewTests.test_repeated_below_target_decline_is_explained_not_described_as_success) ... FAIL
+test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision (backend.test_stage6_coaching_review.Stage6ReviewTests.test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision) ... ok
+
+======================================================================
+FAIL: test_phase_completion_requires_results_matching_the_current_prescription (backend.test_stage6_coaching_review.Stage6ReviewTests.test_phase_completion_requires_results_matching_the_current_prescription)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_stage6_coaching_review.py", line 49, in test_phase_completion_requires_results_matching_the_current_prescription
+    self.assertFalse(HypertrophyLifecycle(module).phase_ready(ctx,current['roadmap'],block,by_key,ctx['review_report'],None))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_repeated_below_target_decline_is_explained_not_described_as_success (backend.test_stage6_coaching_review.Stage6ReviewTests.test_repeated_below_target_decline_is_explained_not_described_as_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_stage6_coaching_review.py", line 38, in test_repeated_below_target_decline_is_explained_not_described_as_success
+    self.assertEqual(result.get('action'),'assess_performance')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'assess_plateau' != 'assess_performance'
+- assess_plateau
++ assess_performance
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.466s
+
+FAILED (failures=2)

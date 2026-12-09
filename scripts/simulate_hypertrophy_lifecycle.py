@@ -27,7 +27,7 @@ CASES=[('successful_progression','intermediate',4,60),('performance_plateau','ad
     ('equipment_change','intermediate',4,60),('muscle_priority','advanced',4,60),
     ('extended_interruption','intermediate',4,60),('conflicting_evidence','intermediate',3,60),
     ('incomplete_logs','intermediate',4,60),('phase_transitions','beginner',3,45),
-    ('declining_performance','intermediate',4,60)]
+    ('declining_performance','intermediate',4,60),('exercise_preference','intermediate',4,60)]
 
 
 def run(weeks,selected=None):
@@ -160,6 +160,8 @@ def run(weeks,selected=None):
                         'phase_review_requested':name=='phase_transitions' and week in (8,20),
                         'exercise_feedback':[{'exercise_key':k,'effort':'too_easy' if name=='insufficient_stimulus' and week>=4 else 'appropriate',
                             'load_increment_kg':2.5,'plateau_reviewed':name=='performance_plateau' and week==6} for k in keys]}
+                    if name=='exercise_preference' and week==8:
+                        report['preferences']={'avoid':['machine_lateral_raise'],'prefer':[]}
                     require(client.post('/api/coaching/v1/review-reports',json={'request_key':f'sim-report-{ordinal:04d}-{week:04d}','report':report}))
                     decision=require(client.post('/api/coaching/v1/reviews',json={'feedback':'good recovery' if report['recovery']=='good' else 'poor recovery'}))
                     if decision['status']=='adaptation_proposal':
@@ -175,6 +177,8 @@ def run(weeks,selected=None):
                         assert decision.get('action') in ('reduce','maintain'), 'Poor recovery must not increase demand.'
                     if name=='declining_performance' and 9<=week<=11:
                         assert decision.get('action') in ('assess_performance','maintain','assess_plateau'), 'Below-target decline must not earn progression.'
+                    if name=='exercise_preference' and week>=9:
+                        assert 'machine_lateral_raise' not in keys,'An explicitly avoided exercise reappeared.'
                     athlete['reviews'].append({k:deepcopy(v) for k,v in decision.items() if k not in
                         ('proposed_block','proposed_roadmap','before_roadmap','context_token','profile_snapshot')})
                     assert len(provider_tasks)==start_tasks,'Adaptive reviews must not call the initial/model provider.'
@@ -191,7 +195,7 @@ def run(weeks,selected=None):
                     'insufficient_stimulus':'progress','missed_sessions':'maintain','reduced_availability':'revise_roadmap',
                     'equipment_change':'substitute','muscle_priority':'revise_roadmap','extended_interruption':'recalibrate',
                     'conflicting_evidence':'assess_conflict','incomplete_logs':'maintain','phase_transitions':'transition',
-                    'declining_performance':'assess_performance'}[name]
+                    'declining_performance':'assess_performance','exercise_preference':'substitute'}[name]
                 assert required in athlete['actions'],f'The intended {required} behaviour was not demonstrated.'
                 athlete['decision_count']=len(require(client.get('/api/coaching/v1/decisions'))['decisions'])
             except Exception as error:
