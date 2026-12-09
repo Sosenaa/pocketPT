@@ -1,5 +1,7 @@
 # A–D implementation handover — 8 December 2026
 
+**Later verification:** the [9 December Stage 4 review](STAGE4_QUALITY_VERIFICATION_2026-12-09.md) adds adversarial checks, records newly exposed defects and bounded corrections, and sets the resistance-first quality priorities. Counts/proofs below retain their original historical scope; they are not launch approval. In particular, the original rowing hash proof refers to its original Slice C/D source, not to all subsequent legitimate specialist changes.
+
 The four engineering slices are implemented and verified in isolated offline workflows. **The new engine remains disabled for production.** No paid AI calls, production data access/migrations, deployments, model changes, pushes or Expo releases occurred during A–D. Existing gpt-4o-mini policy is unchanged. Professional programme quality is **not established** by these tests; independent coach review and explicitly authorised live proposal evaluation remain rollout gates.
 
 ## Architecture delivered

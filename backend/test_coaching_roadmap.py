@@ -164,6 +164,27 @@ class RoadmapTests(unittest.TestCase):
         self.assertEqual(self.tasks,[])
         self.assertEqual(self.app.test_client().get('/api/coaching/v1/roadmaps/current').status_code,401)
 
+    def test_uninterpreted_restriction_stops_before_roadmap_without_ai(self):
+        coach.save_profile(1,{**self.profile,'limitations':'Physio advised avoiding overhead pressing.'})
+        response=self.propose()
+        self.assertEqual(response.status_code,200,response.get_json())
+        self.assertEqual(response.get_json()['status'],'needs_information')
+        self.assertEqual(self.tasks,[])
+        self.assertIsNone(self.client.get('/api/coaching/v1/roadmaps/current').get_json()['current'])
+
+    def test_reported_symptom_review_preserves_active_plan_without_provider(self):
+        result=self.propose().get_json();self.accept(result)
+        original=self.client.get('/api/getTrainingPlan?date=2026-12-04').get_json()
+        current=self.client.get('/api/coaching/v1/roadmaps/current').get_json()['current']
+        calls=len(self.tasks)
+        response=self.client.post('/api/coaching/v1/reviews',json={'feedback':'My knee hurts under load.'})
+        self.assertEqual(response.status_code,200,response.get_json())
+        self.assertEqual(response.get_json()['status'],'needs_information')
+        self.assertTrue(response.get_json()['questions'])
+        self.assertEqual(len(self.tasks),calls)
+        self.assertEqual(self.client.get('/api/getTrainingPlan?date=2026-12-04').get_json(),original)
+        self.assertEqual(self.client.get('/api/coaching/v1/roadmaps/current').get_json()['current'],current)
+
     def test_legacy_review_of_new_plan_holds_or_redirects_without_unscoped_generation(self):
         result=self.propose().get_json(); self.accept(result); calls=len(self.tasks)
         with patch('app.OpenAI',side_effect=AssertionError('No old-engine call')):

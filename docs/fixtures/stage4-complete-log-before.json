@@ -1,0 +1,86 @@
+{
+  "scope": "Independent adversarial software-policy checks using synthetic input, not live AI or professional/physiological validation",
+  "utc_recorded_at": "2026-12-09T19:21:10.929345+00:00",
+  "checkout_commit": "21ea35cd95a4932c80b78f2773c8fcbb75553431",
+  "working_tree_may_include_uncommitted_repairs": true,
+  "source_sha256_lf": {
+    "backend/coaching/__init__.py": "5083f8ae3582df921410793425bad4ad844f3ce37a7c259e96b6414f5e707b48",
+    "backend/coaching/adapters/__init__.py": "1326c8ac35e0c043e3eeac497d0019a9afd849cf39d18a1dcdce243a9f0d4c43",
+    "backend/coaching/adapters/bootstrap.py": "81cd01109ac8f471ff14085fb25ae8545d5b9a998ddacc302187f73ed184ffb0",
+    "backend/coaching/adapters/http.py": "be4107e76a7e691f0bbd10d4a43d94a0db82f73e090e0d21c5b1cceb3f00779f",
+    "backend/coaching/adapters/legacy.py": "c0f8f912db9cb18078dc22ec79219cc8ce4401721fef783cce7504002dea2f4d",
+    "backend/coaching/adapters/provider.py": "8d6e9bc649166d7a25b6d45ae0e070bf81c7197b7fbe25747ea466b5048d0f40",
+    "backend/coaching/adapters/repository.py": "9ebe6c0a09243de1351dc36968561fd6399c30912467552e1ac742057e58b485",
+    "backend/coaching/adapters/sqlite_store.py": "0121ca26420e50a62d6ef70c3357bad82b6456ace90b4bcfe8f1323ff98b849c",
+    "backend/coaching/contracts.py": "ec103bd790cdb274ec9266a9237e0cb3012d484e2692d625a912b55547d32d99",
+    "backend/coaching/disciplines/__init__.py": "d4d96325f1716a443bc2ed2c60f3109f3d4b3332305b3bf5ce5154aac8f603ce",
+    "backend/coaching/disciplines/hypertrophy.py": "c9b00bb773e686dcc8bed6e72022d9e5f0be78c2801ee90c668d79b23a30d88e",
+    "backend/coaching/disciplines/hypertrophy_catalogue.py": "72089d2998ba27091e37b2a89e64464da64659de013ef1b8e0f14e1b5f2a3096",
+    "backend/coaching/disciplines/hypertrophy_programming.py": "f412633d79b46aa78163647580ef545358c1205a0840f6cbcaaa15953781b6fe",
+    "backend/coaching/disciplines/hypertrophy_readiness.py": "24c19793a287c5ecf73e186a09ab1748d4ae1d0d3a6ce0fc808f466bb2f8d827",
+    "backend/coaching/feature.py": "c13098dd45e3cbc669b97dec2e589f696b210303ddc5e798f4fcc2f018261edf",
+    "backend/coaching/orchestrator.py": "c3eb73a9d4d4d2a6f348082b2501034690401867abf613a226a1db2c3831aee1",
+    "backend/coaching/planning.py": "ddfa69d6c784f431e7d3aad68fafe366e00ec7821a5117bfc94446b344e55d6c",
+    "backend/coaching/registry.py": "5708945d9b552e76a24e63e4ffe45974b5d98656d96e25277cf2695fdcb5ff96",
+    "backend/coaching/roadmaps.py": "9e06c9f5cb4a2559d3503b33e47d020f83f20316729aed14eb7e0821ec155d6b",
+    "backend/coaching/testing/__init__.py": "3ab4df03ac22e9245ca3bf089c086251952b9012c9389bd3db59102d02999f57",
+    "backend/coaching/testing/rowing.py": "41ad35bd0a45c08087c43cedb9e7cad5684625102ae5dd666fc81dde8bdafe4b"
+  },
+  "tests_run": 9,
+  "failures": 2,
+  "errors": 0,
+  "skips": 0,
+  "checks": [
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_clear_no_limitations_remains_eligible",
+      "status": "pass"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_complete_logs_do_not_earn_load_progression_with_unsure_technique (concern={'technique': 'unsure'})",
+      "status": "fail",
+      "error": "CoachingError not raised"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_complete_logs_do_not_earn_load_progression_with_unsure_technique (concern={'difficulty': 'hard'})",
+      "status": "fail",
+      "error": "CoachingError not raised"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_known_unresolved_limitation_is_checked_before_the_no_log_shortcut",
+      "status": "pass"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_negative_tolerance_words_are_not_positive_recovery_evidence",
+      "status": "pass"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_new_symptom_review_cannot_return_a_provider_hold",
+      "status": "pass"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_recent_poor_recovery_overrides_historical_tolerance_claim",
+      "status": "pass"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_sparse_results_do_not_resolve_unknown_starting_tolerance",
+      "status": "pass"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_twenty_six_missing_log_reviews_hold_with_zero_provider_calls",
+      "status": "pass"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_uninterpreted_limitations_cannot_be_treated_as_ready",
+      "status": "pass"
+    }
+  ],
+  "passed": false,
+  "paid_calls": 0,
+  "guards": [
+    "network sockets denied",
+    "SQLite connections denied",
+    "OpenAI constructor denied"
+  ],
+  "clinical_or_coach_validation": "not performed",
+  "production_activation": "not authorised"
+}

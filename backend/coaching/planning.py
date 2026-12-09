@@ -117,10 +117,16 @@ class PlanningService:
         current=self.repository.current(owner)
         if not current: raise CoachingError('not_found','No active roadmap exists.')
         module=self.registry.resolve(current['discipline_id'],generation=False)
+        request=Request(current['discipline_id'],context,owner)
+        preflight=getattr(module,'review_readiness',None)
+        if callable(preflight):
+            concern=preflight(request,feedback)
+            if concern is not None:
+                return self.repository.record_review(owner,current['id'],concern,context,current['revision'])
         # Evidence gating belongs to shared lifecycle, not a sport-specific branch.
         from training_review_policy import hold_without_evidence
         held=hold_without_evidence({**context,'feedback':feedback})
         if held:
             return {'status':'hold','assessment':held['assessment'],'changes':[]}
-        decision=module.review_performance(Request(current['discipline_id'],context,owner),current,feedback,provider)
+        decision=module.review_performance(request,current,feedback,provider)
         return self.repository.record_review(owner,current['id'],decision,context,current['revision'])

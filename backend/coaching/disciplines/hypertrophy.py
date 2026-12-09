@@ -8,7 +8,7 @@ import training_audit
 
 
 class Hypertrophy:
-    manifest=Manifest('hypertrophy','2.0.0-c',('build_muscle',),('resistance.sets.v1','legacy.targets'),
+    manifest=Manifest('hypertrophy','2.0.1-stage4',('build_muscle',),('resistance.sets.v1','legacy.targets'),
         {'type':'object','properties':{'baseline':{'type':'string'},'specific_focus':{'type':'string'}}},
         'hypertrophy-evidence-2026-12-08.1')
 
@@ -25,11 +25,9 @@ class Hypertrophy:
             raise CoachingError('unsupported_goal','This module supports resistance hypertrophy.')
         if set(goal['parameters'])-{'focus'} or (goal['parameters'].get('focus') not in (None,p.get('specific_focus',''))):
             raise CoachingError('invalid_input','Match the optional goal focus to your saved assessment before planning.')
-        import re
-        report=' '.join(str(v) for v in (p.get('limitations',''),request.context.get('feedback',''))).lower()
-        if re.search(r'\b(new sharp pain|unassessed pain|chest pain|fainting)\b',report):
-            return {'status':'needs_information','assessment':'This reported concern needs assessment before prescribing further training.',
-                    'questions':['What is the reported symptom, and has an appropriate professional assessed it?']}
+        from .hypertrophy_readiness import readiness_concern
+        concern=readiness_concern(request.context)
+        if concern:return concern
         if p.get('secondary_goal','').strip():
             return {'status':'needs_information','assessment':'This preview module supports one ongoing hypertrophy objective; keep the legacy plan until combined-goal scheduling is available.',
                     'questions':['Would you like to test a single muscle-development objective without replacing your combined-goal plan?']}
@@ -45,7 +43,8 @@ class Hypertrophy:
 
     def constraints(self,request):
         planning_input=deepcopy(dict(request.context))
-        if not planning_input['profile'].get('baseline','').strip() and not any(r.get('is_complete') for r in planning_input.get('recent_results',[])):
+        from training_review_policy import sufficient_results
+        if not planning_input['profile'].get('baseline','').strip() and not sufficient_results(request.context):
             planning_input['profile']['baseline']='not sure'
         context=training_audit.planning_context(planning_input)
         context['_knowledge']=self.knowledge
@@ -57,8 +56,8 @@ class Hypertrophy:
             budget['anchor_from']=old.get('anchor_from')
             for group,spec in budget['groups'].items():
                 anchor=old['anchor_groups'].get(group,0)
-                from training_review_policy import sufficient_results
-                factor=1.2 if sufficient_results(request.context) and budget['phase']=='build' else 1.0
+                from .hypertrophy_readiness import progression_evidence_available
+                factor=1.2 if progression_evidence_available(request.context) and budget['phase']=='build' else 1.0
                 if anchor: spec['max_sets']=round(min(spec['max_sets'],anchor*factor),1)
                 spec['target_sets']=min(spec['target_sets'],spec['max_sets'])
                 spec['source']+=';persistent_envelope_guard'
@@ -127,7 +126,14 @@ class Hypertrophy:
         for issue in result['issues']: require_text(issue,'review issue',10,400)
         return result
 
+    def review_readiness(self,request,feedback):
+        from .hypertrophy_readiness import readiness_concern
+        concern=readiness_concern(request.context,feedback)
+        return {**concern,'changes':[]} if concern else None
+
     def review_performance(self,request,current,feedback,provider):
+        concern=self.review_readiness(request,feedback)
+        if concern:return concern
         schema=object_schema({'decision':{'type':'string','enum':['hold','clarify','revise_future_phases']},
             'assessment':text_schema(20,500),'questions':{'type':'array','items':text_schema(10,200),'maxItems':3},
             'changes':{'type':'array','maxItems':4,'items':object_schema({'phase_id':text_schema(1,50),

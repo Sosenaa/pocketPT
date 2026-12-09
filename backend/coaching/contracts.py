@@ -64,6 +64,11 @@ class Provider(Protocol):
     def complete(self, task: ProviderTask) -> Mapping[str, Any]: ...
 
 
+class ReviewReadinessCapability(Protocol):
+    """Optional deterministic review preflight, before any no-evidence shortcut."""
+    def review_readiness(self, request: Request, feedback: str) -> Mapping[str, Any] | None: ...
+
+
 class GenerationCapability(Protocol):
     manifest: Manifest
     def generate(self, request: Request, provider: Any) -> Outcome: ...

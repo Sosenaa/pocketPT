@@ -1,6 +1,14 @@
 # Coaching corrective implementation roadmap
 
-Proposed staged plan, 8 December 2026. This increment delivers the audit/design requested before broad implementation; it does not implement the new coaching engine. The [master specification](POCKETPT_MASTER_SPECIFICATION.txt) remains authoritative. Each future slice needs a bounded change set, actual verification and preserved history.
+Audit/design established 8 December 2026; subsequent A–D implementation and its verification are recorded below. The [master specification](POCKETPT_MASTER_SPECIFICATION.txt) remains authoritative, with the owner's [9 December Stage 4 strategy](POCKETPT_STAGE_4_QUALITY_FIRST_DEVELOPMENT_STRATEGY.txt) setting current development priority. Each future slice needs a bounded change set, actual verification and preserved history.
+
+## Current priority — 9 December 2026
+
+Independent A–D quality verification and bounded repairs are on `codex/stage4-quality-verification`; no merge to main or production activation is approved. The existing 292-test suite passed before new adversarial checks exposed additional readiness, tolerance and progression-evidence defects. See [Stage 4 verification and retained failures](STAGE4_QUALITY_VERIFICATION_2026-12-09.md). The historical A–D results below describe their original tested scope, not a claim of professional validation or that all edge cases were covered.
+
+Current subsequent sequence is **hypertrophy quality → general strength → powerlifting → adaptive coaching/athlete intelligence → training/nutrition integration**. New endurance development waits for resistance-quality evidence, qualified-coach assessment and real-world testing; working legacy endurance features remain intact. This priority supersedes the running/concurrent ordering in the original increment table retained below. Saving the strategy is not permission to start every later feature or make paid calls.
+
+Stage 4 verification/repair result: **303 backend tests passed in 81.332 s**, including nine new adversarial methods and two additional API checks. Initial failures are retained. Readiness runs before the no-log optimisation through an optional generic capability; the hypertrophy specialist rejects contradictory tolerance evidence, preserves calibration for sparse unknown baselines, and prevents unsupported load increases when technique/difficulty reports are concerning. All 16 legacy variants and eight retained controlled examples remain unchanged. This closes the bounded software repair, **not** the qualified-coach/live-programme/real-world acceptance gate. Review branch only; no merge, activation, paid calls or release.
 
 ## Implementation status — 8 December 2026
 

@@ -258,10 +258,11 @@ def validate_exceptions(block,context,issues):
                limitation=='time' and scope in GROUPS and 'profile.session_minutes' in refs and not useful_set_fits(block,context,scope) or
                limitation=='equipment' and scope in GROUPS and 'profile.equipment' in refs and not any(credits(k)[scope]==1 for k in allowed))
         if issue['id'].startswith(('fatigue:','adjacent:')):
+            from .hypertrophy_readiness import positive_reported_tolerance
             baseline=context['profile'].get('baseline','').lower()
             keys=issue['exercise_keys']
             valid=(limitation=='established_tolerance' and 'profile.baseline' in refs and
-                   'sets' in baseline and 'week' in baseline and ('recover' in baseline or 'tolerat' in baseline) and
+                   'sets' in baseline and 'week' in baseline and positive_reported_tolerance(context) and
                    all(any(term.lower() in baseline for term in (key.replace('_',' '),BY_KEY[key]['name'],*BY_KEY[key]['aliases'])) for key in keys))
         if not valid:
             unresolved.append({**issue,'message':issue['message']+' The supplied limitation is not supported or another useful set fits.'})
@@ -274,8 +275,8 @@ def validate_exceptions(block,context,issues):
 def validate(request,roadmap,context,block):
     import training_coach
     training_coach.validate_programme(block,{**context,'_block_horizon_weeks':roadmap['phases'][0]['horizon_weeks']})
-    from training_review_policy import sufficient_results
-    if not sufficient_results(request.context) or context['workload_budget']['phase']=='recovery':
+    from .hypertrophy_readiness import progression_evidence_available
+    if not progression_evidence_available(request.context) or context['workload_budget']['phase']=='recovery':
         from exercise_catalogue import resolve
         for session in block['weeks'][0]['workouts']:
             for exercise in session['exercises']:
@@ -284,7 +285,7 @@ def validate(request,roadmap,context,block):
                 latest=max(rows,key=lambda r:r.get('date',''),default={})
                 loads=[s['weight'] for s in latest.get('sets',[]) if s.get('completed') and s.get('weight') is not None]
                 if loads and any(t['load_kg'] is not None and t['load_kg']>max(loads) for t in exercise['targets']):
-                    raise CoachingError('validation_failed','Incomplete results or poor recovery cannot justify a load increase.')
+                    raise CoachingError('validation_failed','Incomplete results, poor recovery or unsure technique cannot justify a load increase.')
     audit,issues=quality_issues(block,context)
     accepted=validate_exceptions(block,context,issues)
     block['strategy']['quality_report']={'schema_version':1,'issues':issues,'accepted_exceptions':accepted,

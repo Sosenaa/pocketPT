@@ -1,0 +1,84 @@
+{
+  "scope": "Independent adversarial software-policy checks using synthetic input, not live AI or professional/physiological validation",
+  "utc_recorded_at": "2026-12-09T19:16:27.894388+00:00",
+  "checkout_commit": "e9e6115a8081843a1c3b13b1c8da19c26eb1f2d1",
+  "working_tree_may_include_uncommitted_repairs": true,
+  "tests_run": 7,
+  "failures": 11,
+  "errors": 0,
+  "skips": 0,
+  "checks": [
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_clear_no_limitations_remains_eligible",
+      "status": "pass"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_negative_tolerance_words_are_not_positive_recovery_evidence (baseline='Back squat and Deadlift, 3 and 4 sets per week. Poor recovery; cannot tolerate the combination.')",
+      "status": "fail",
+      "error": "CoachingError not raised"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_negative_tolerance_words_are_not_positive_recovery_evidence (baseline='Back squat and Deadlift, 3 and 4 sets per week. Not recovering well and not tolerating these sessions.')",
+      "status": "fail",
+      "error": "CoachingError not raised"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_new_symptom_review_cannot_return_a_provider_hold (feedback='My knee hurts under load.')",
+      "status": "fail",
+      "error": "'hold' != 'needs_information'\n- hold\n+ needs_information\n"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_new_symptom_review_cannot_return_a_provider_hold (feedback='I have chest pain.')",
+      "status": "fail",
+      "error": "'hold' != 'needs_information'\n- hold\n+ needs_information\n"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_new_symptom_review_cannot_return_a_provider_hold (feedback='I injured my shoulder yesterday.')",
+      "status": "fail",
+      "error": "'hold' != 'needs_information'\n- hold\n+ needs_information\n"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_recent_poor_recovery_overrides_historical_tolerance_claim",
+      "status": "fail",
+      "error": "CoachingError not raised"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_sparse_results_do_not_resolve_unknown_starting_tolerance",
+      "status": "fail",
+      "error": "'build' != 'calibration'\n- build\n+ calibration\n"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_twenty_six_missing_log_reviews_hold_with_zero_provider_calls",
+      "status": "pass"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_uninterpreted_limitations_cannot_be_treated_as_ready (report='My knee hurts under load.')",
+      "status": "fail",
+      "error": "'ready' != 'needs_information'\n- ready\n+ needs_information\n"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_uninterpreted_limitations_cannot_be_treated_as_ready (report='Recovering from surgery; current restrictions are unclear.')",
+      "status": "fail",
+      "error": "'ready' != 'needs_information'\n- ready\n+ needs_information\n"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_uninterpreted_limitations_cannot_be_treated_as_ready (report='Physio advised avoiding overhead pressing.')",
+      "status": "fail",
+      "error": "'ready' != 'needs_information'\n- ready\n+ needs_information\n"
+    },
+    {
+      "test": "test_coaching_quality_review.QualityReviewTests.test_uninterpreted_limitations_cannot_be_treated_as_ready (report='I injured my shoulder yesterday.')",
+      "status": "fail",
+      "error": "'ready' != 'needs_information'\n- ready\n+ needs_information\n"
+    }
+  ],
+  "passed": false,
+  "paid_calls": 0,
+  "guards": [
+    "network sockets denied",
+    "SQLite connections denied",
+    "OpenAI constructor denied"
+  ],
+  "clinical_or_coach_validation": "not performed",
+  "production_activation": "not authorised"
+}
