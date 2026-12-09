@@ -6,7 +6,7 @@ physiology or specialist certification. They guide comparison, never a blanket b
 from copy import deepcopy
 from exercise_catalogue import available, BY_KEY, resolve
 
-VERSION='hypertrophy-candidates-2026-12-08.1'
+VERSION='hypertrophy-candidates-2026-12-09.1'
 COMPOUNDS={'squat','hinge','horizontal_push','horizontal_pull','vertical_push','vertical_pull','hip_extension'}
 LUMBAR_HIGH={'back_squat','front_squat','deadlift','barbell_rdl','barbell_row'}
 
@@ -34,11 +34,13 @@ def enrich(entry):
 
 def candidates(context):
     profile=context['profile']; focus=profile.get('specific_focus','').lower()
+    preferences=context.get('exercise_preferences') or context.get('review_report',{}).get('preferences',{})
+    avoid=set(preferences.get('avoid',[]));prefer=set(preferences.get('prefer',[]))
     known={r.get('prescription',{}).get('exercise_key') or (resolve(r.get('name','')) or {}).get('key')
            for r in context.get('recent_results',[])}
-    entries=[enrich(e) for e in available(context)]
+    entries=[enrich(e) for e in available(context) if e['key'] not in avoid]
     def rank(e):
-        requested=e['name'].lower() in focus or e['key'].replace('_',' ') in focus
+        requested=e['key'] in prefer or e['name'].lower() in focus or e['key'].replace('_',' ') in focus
         novice=profile['experience']=='beginner'
         return (not requested,e['key'] not in known,
                 e['key']=='deadlift',novice and e['skill']=='higher',
@@ -49,7 +51,7 @@ def candidates(context):
     seen=set(); selected=[]
     for e in entries:
         signature=(e['pattern'],tuple(e['equipment']),e['angle'],e['stability'],e['unilateral'],e['grip'],e['systemic_demand'])
-        if signature in seen and e['key'] not in known and e['name'].lower() not in focus: continue
+        if signature in seen and e['key'] not in known and e['key'] not in prefer and e['name'].lower() not in focus: continue
         seen.add(signature); selected.append(e)
     return selected
 

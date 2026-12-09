@@ -7,6 +7,7 @@ from ..feature import require_new_creation
 from ..planning import PlanningService
 from .bootstrap import default_registry
 from .sqlite_store import SQLiteCoachingRepository
+from .lifecycle_store import LifecycleRepository
 
 
 class ConfiguredProvider:
@@ -24,6 +25,7 @@ class ConfiguredProvider:
 
 def install(app,login_required):
     app.config.setdefault('COACHING_V2_ENABLED',False)
+    app.config.setdefault('COACHING_LIFECYCLE_ENABLED',False)
     bp=Blueprint('coaching_v1',__name__,url_prefix='/api/coaching/v1')
 
     def service():
@@ -31,7 +33,7 @@ def install(app,login_required):
         registry=current_app.config.get('COACHING_V2_REGISTRY')
         if registry is None:
             registry=default_registry()
-        return PlanningService(registry,SQLiteCoachingRepository(database.get_db_connection))
+        return PlanningService(registry,LifecycleRepository(database.get_db_connection))
 
     def endpoint(fn,creation=True):
         @wraps(fn)
@@ -57,6 +59,7 @@ def install(app,login_required):
     def disciplines():
         from dataclasses import asdict
         return jsonify({'schema_version':1,'creation_enabled':current_app.config.get('COACHING_V2_ENABLED') is True,
+                        'lifecycle_enabled':current_app.config.get('COACHING_LIFECYCLE_ENABLED') is True,
                         'disciplines':[asdict(m) for m in service().registry.manifests()]})
 
     @bp.post('/roadmap-proposals')
@@ -75,6 +78,8 @@ def install(app,login_required):
         body=getUserData()
         if not body: raise CoachingError('invalid_input','Save your athlete assessment first.')
         context=training_coach.build_context(session['id'],body,start)
+        context=service().repository.augment_context(Owner(session['id']),context)
+        context['_lifecycle_enabled']=current_app.config.get('COACHING_LIFECYCLE_ENABLED') is True
         context.update(discipline_assessment=payload.get('assessment',{}),assessment_version=payload.get('assessment_version',1))
         result=service().propose(Owner(session['id']),payload.get('request_key'),payload.get('discipline_id'),
                                  payload.get('goal'),context,ConfiguredProvider())
@@ -102,7 +107,33 @@ def install(app,login_required):
         payload=request.get_json(silent=True)
         if not isinstance(payload,dict) or set(payload)!={'expected_revision'}:
             raise CoachingError('invalid_input','Provide the expected roadmap revision.')
-        return jsonify(service().repository.accept_review(Owner(session['id']),decision_id,payload['expected_revision']))
+        from progress_storage import current_day
+        return jsonify(service().repository.accept_review(Owner(session['id']),decision_id,payload['expected_revision'],current_day(),
+            allow_lifecycle=current_app.config.get('COACHING_LIFECYCLE_ENABLED') is True))
+
+    @bp.post('/review-reports')
+    @endpoint
+    def review_report():
+        from progress_storage import current_day
+        from ..resistance.assessment import validate_report
+        if current_app.config.get('COACHING_LIFECYCLE_ENABLED') is not True:
+            raise CoachingError('engine_disabled','Lifecycle development is disabled pending review.')
+        payload=request.get_json(silent=True)
+        if not isinstance(payload,dict) or set(payload)-{'request_key','report','supersedes_id'}:
+            raise CoachingError('invalid_input','Provide a structured report and immutable request key.')
+        report=validate_report(payload.get('report'),current_day())
+        return jsonify(service().repository.save_report(Owner(session['id']),payload.get('request_key'),report,payload.get('supersedes_id'))),201
+
+    @bp.get('/review-reports/current')
+    @read_endpoint
+    def current_report():
+        from progress_storage import current_day
+        return jsonify({'current':service().repository.latest_report(Owner(session['id']),current_day())})
+
+    @bp.get('/decisions')
+    @read_endpoint
+    def decisions():
+        return jsonify({'schema_version':1,'decisions':service().repository.history(Owner(session['id']))})
 
     @bp.post('/reviews')
     @endpoint
@@ -113,7 +144,12 @@ def install(app,login_required):
         payload=request.get_json(silent=True)
         if not isinstance(payload,dict) or set(payload)-{'feedback'} or not isinstance(payload.get('feedback',''),str) or len(payload.get('feedback',''))>2000:
             raise CoachingError('invalid_input','Provide concise review feedback.')
-        context=training_coach.build_context(session['id'],getUserData(),current_day()+timedelta(days=1),payload.get('feedback',''))
+        enabled=current_app.config.get('COACHING_LIFECYCLE_ENABLED') is True
+        body=getUserData()
+        if not body:raise CoachingError('invalid_input','Complete your saved profile before reviewing training.')
+        context=training_coach.build_context(session['id'],body,current_day()+timedelta(days=1),payload.get('feedback',''),history_days=56 if enabled else 28)
+        context=service().repository.augment_context(Owner(session['id']),context)
+        context['_lifecycle_enabled']=enabled
         return jsonify(service().review(Owner(session['id']),context,payload.get('feedback',''),ConfiguredProvider()))
 
     app.register_blueprint(bp)

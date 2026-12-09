@@ -23,6 +23,7 @@ class Exposure:
     planned_max: tuple
     rpe: tuple
     quality: str
+    phase_id: str|None=None
 
     def as_dict(self):return asdict(self)
 
@@ -61,7 +62,7 @@ def exposures(context,days=42):
         result.append(Exposure(ref,key,observed.isoformat(),complete,len(working),
             tuple(x[0] for x in working),tuple(x[1] for x in working),tuple(x[2] for x in working),
             tuple(x[3] for x in working),tuple(x[4] for x in working),
-            'recorded_working_sets' if complete else 'incomplete_or_invalid_measurement'))
+            'recorded_working_sets' if complete else 'incomplete_or_invalid_measurement',p.get('lifecycle_phase_id')))
     return sorted(result,key=lambda e:(e.observed_on,e.reference))
 
 
@@ -70,6 +71,7 @@ def comparable(rows):
     if not rows:return []
     latest=rows[-1]
     return [r for r in rows if r.complete and r.exercise_key==latest.exercise_key
+        and r.phase_id==latest.phase_id
         and r.working_sets==latest.working_sets and r.loads_kg==latest.loads_kg
         and r.planned_min==latest.planned_min and r.planned_max==latest.planned_max]
 

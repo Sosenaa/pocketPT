@@ -69,6 +69,10 @@ class ReviewReadinessCapability(Protocol):
     def review_readiness(self, request: Request, feedback: str) -> Mapping[str, Any] | None: ...
 
 
+class AdaptiveReviewCapability(Protocol):
+    def review_lifecycle(self,request:Request,current:Mapping[str,Any])->Mapping[str,Any]: ...
+
+
 class GenerationCapability(Protocol):
     manifest: Manifest
     def generate(self, request: Request, provider: Any) -> Outcome: ...

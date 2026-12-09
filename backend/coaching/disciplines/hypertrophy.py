@@ -8,7 +8,7 @@ import training_audit
 
 
 class Hypertrophy:
-    manifest=Manifest('hypertrophy','2.0.1-stage4',('build_muscle',),('resistance.sets.v1','legacy.targets'),
+    manifest=Manifest('hypertrophy','2.1.0-lifecycle',('build_muscle',),('resistance.sets.v1','legacy.targets'),
         {'type':'object','properties':{'baseline':{'type':'string'},'specific_focus':{'type':'string'}}},
         'hypertrophy-evidence-2026-12-08.1')
 
@@ -80,10 +80,18 @@ class Hypertrophy:
 
     def validate_roadmap(self,request,goal,constraints,roadmap):
         validate_roadmap(roadmap)
+        if request.context.get('_lifecycle_enabled') is True:
+            from .hypertrophy_lifecycle import initial_phase_policy
+            initial_phase_policy({'strategy':{'phase':constraints['workload_budget']['phase']}},roadmap)
 
     def propose_block(self,request,roadmap,constraints,provider,draft=None,issues=None):
         from .hypertrophy_programming import propose
-        return propose(request,roadmap,constraints,provider,draft,issues)
+        block=propose(request,roadmap,constraints,provider,draft,issues)
+        if request.context.get('_lifecycle_enabled') is True:
+            for w in block['weeks']:
+                for s in w['workouts']:
+                    for e in s['exercises']:e['lifecycle_phase_id']=roadmap['current_phase_id']
+        return block
 
     def validate_block(self,request,roadmap,constraints,block):
         from .hypertrophy_programming import validate
@@ -91,6 +99,7 @@ class Hypertrophy:
 
     def review_block(self,request,roadmap,constraints,block,provider):
         from .hypertrophy_programming import observations
+        from .hypertrophy_catalogue import VERSION as candidate_version
         # Independent structured judgement receives the actual roadmap AND block.
         schema=object_schema({'decision':{'type':'string','enum':['approve','revise']},
             'assessment':text_schema(20,500),'issues':{'type':'array','items':text_schema(10,400),'maxItems':8}})
@@ -117,7 +126,7 @@ class Hypertrophy:
              'quality_report':{k:v for k,v in block['strategy'].get('quality_report',{}).items() if k!='regional_and_group_ledger'},
              'actuals':observations(request.context),
              'rubric':self.rubric,'knowledge':self.knowledge,
-             'candidate_metadata_version':'hypertrophy-candidates-2026-12-08.1'},schema,1600))
+             'candidate_metadata_version':candidate_version},schema,1600))
         if (not isinstance(result,dict) or set(result)!=set(schema['properties']) or
                 result['decision'] not in ('approve','revise') or not isinstance(result['issues'],list) or
                 len(result['issues'])>8 or bool(result['issues'])!=(result['decision']=='revise')):
@@ -129,7 +138,15 @@ class Hypertrophy:
     def review_readiness(self,request,feedback):
         from .hypertrophy_readiness import readiness_concern
         concern=readiness_concern(request.context,feedback)
+        report=request.context.get('review_report') or {}
+        if report.get('limitations',{}).get('status')=='active':
+            concern={'status':'needs_information','assessment':'The current reported limitation needs assessed prescription constraints.',
+                'questions':['What assessed movement restrictions currently apply?']}
         return {**concern,'changes':[]} if concern else None
+
+    def review_lifecycle(self,request,current):
+        from .hypertrophy_lifecycle import HypertrophyLifecycle
+        return HypertrophyLifecycle(self).review(request,current)
 
     def review_performance(self,request,current,feedback,provider):
         concern=self.review_readiness(request,feedback)

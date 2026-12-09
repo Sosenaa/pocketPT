@@ -56,8 +56,11 @@ def validate_assessment(raw,schema,version=1):
 
 
 class PlanningService:
-    def __init__(self, registry, repository: ProposalRepository):
-        self.registry=registry; self.repository=repository
+    def __init__(self, registry, repository: ProposalRepository,observer=None):
+        self.registry=registry; self.repository=repository;self.observer=observer
+
+    def event(self,name,payload):
+        if self.observer is not None:self.observer(name,deepcopy(payload))
 
     def propose(self, owner, key, discipline_id, goal, context, provider):
         if not isinstance(owner,Owner): raise CoachingError('forbidden','An authenticated owner is required.')
@@ -75,11 +78,14 @@ class PlanningService:
         request_id=claim['id']
         try:
             assessment=module.assess(request,goal)
+            self.event('assessment',{'result':assessment})
             if assessment['status']!='ready':
                 return self.repository.finish(owner,request_id,assessment)
             constraints=module.constraints(request)
+            self.event('independent_constraints',{'constraints':constraints})
             roadmap=module.propose_roadmap(request,goal,constraints,provider)
             module.validate_roadmap(request,goal,constraints,roadmap)
+            self.event('roadmap_validated',{'roadmap':roadmap})
             if roadmap['feasibility']!='supported':
                 return self.repository.finish(owner,request_id,{'status':'needs_information',
                     'assessment':roadmap['assessment'],'questions':roadmap['questions']})
@@ -89,16 +95,21 @@ class PlanningService:
             for attempt in range(3):
                 try:
                     block=module.propose_block(request,roadmap,constraints,provider,draft=block,issues=issues)
+                    self.event('block_proposed',{'attempt':attempt+1,'block':block})
                 except CoachingError as error:
                     if error.code not in ('invalid_block','invalid_exception','validation_failed'): raise
                     issues=getattr(error,'issues',[str(error)])
+                    self.event('block_contract_failed',{'attempt':attempt+1,'issues':issues,'code':error.code})
                     continue
                 try:
                     module.validate_block(request,roadmap,constraints,block)
                 except ValueError as error:
                     issues=getattr(error,'issues',[str(error)])
+                    self.event('block_validation_failed',{'attempt':attempt+1,'issues':issues,'code':getattr(error,'code','invalid_block')})
                     continue
+                self.event('block_validation_passed',{'attempt':attempt+1})
                 critique=module.review_block(request,roadmap,constraints,block,provider)
+                self.event('independent_review',{'attempt':attempt+1,'review':critique})
                 if critique['decision']=='approve': approved=True; break
                 issues=critique['issues']
             if not approved:
@@ -123,6 +134,10 @@ class PlanningService:
             concern=preflight(request,feedback)
             if concern is not None:
                 return self.repository.record_review(owner,current['id'],concern,context,current['revision'])
+        adaptive=getattr(module,'review_lifecycle',None)
+        if context.get('_lifecycle_enabled') is True and callable(adaptive):
+            decision=adaptive(request,current)
+            return self.repository.record_review(owner,current['id'],decision,context,current['revision'])
         # Evidence gating belongs to shared lifecycle, not a sport-specific branch.
         from training_review_policy import hold_without_evidence
         held=hold_without_evidence({**context,'feedback':feedback})

@@ -211,7 +211,9 @@ def save_profile(user_id, raw):
     return profile
 
 
-def build_context(user_id, body, start, feedback=''):
+def build_context(user_id, body, start, feedback='', *, history_days=28):
+    if type(history_days) is not int or not 28<=history_days<=84:
+        raise ValueError('Choose a bounded history window.')
     con = database.get_db_connection()
     try:
         con.execute('BEGIN')
@@ -222,14 +224,14 @@ def build_context(user_id, body, start, feedback=''):
         profile = validate_profile(json.loads(stored[0])) if stored else default_profile(body)
         records = [{**json.loads(r['snapshot_json']), 'date': r['entry_date'], 'exercise_id': r['exercise_id']} for r in con.execute(
             'SELECT entry_date,exercise_id,snapshot_json FROM exercise_completions WHERE user_id=? AND entry_date BETWEEN ? AND ? ORDER BY entry_date,exercise_id',
-            (user_id, (start-timedelta(days=28)).isoformat(), start.isoformat()))]
+            (user_id, (start-timedelta(days=history_days)).isoformat(), start.isoformat()))]
         checkins = [{'week_end': r['week_end'], **json.loads(r['feedback_json'])} for r in con.execute('SELECT * FROM weekly_checkins WHERE user_id=? ORDER BY week_end DESC LIMIT 4', (user_id,))]
         latest = con.execute('SELECT id,coaching_json,effective_from FROM training_plans WHERE user_id=? ORDER BY id DESC LIMIT 1', (user_id,)).fetchone()
         substitutions = [{'date': r['entry_date'], 'exercise_id': r['exercise_id'], **json.loads(r['replacement_json'])}
                          for r in con.execute('SELECT * FROM exercise_replacements WHERE user_id=? AND entry_date BETWEEN ? AND ? ORDER BY entry_date,exercise_id',
                                               (user_id, (start-timedelta(days=28)).isoformat(), (start+timedelta(days=28)).isoformat()))]
         schedule = []
-        for offset in range(28, 0, -1):
+        for offset in range(history_days, 0, -1):
             day = start-timedelta(days=offset)
             plan = con.execute('SELECT * FROM training_plans WHERE user_id=? AND (effective_from IS NULL OR effective_from<=?) ORDER BY id DESC LIMIT 1', (user_id, day.isoformat())).fetchone()
             if plan is None:

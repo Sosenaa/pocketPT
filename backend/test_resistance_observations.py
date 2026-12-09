@@ -42,5 +42,24 @@ class ObservationTests(unittest.TestCase):
             {'exercise_feedback':[{'exercise_key':'barbell_bench','load_increment_kg':float('nan')}]}):
             with self.assertRaises(CoachingError):validate_report({'schema_version':1,'observed_on':'2026-12-08',**change},date(2026,12,9))
 
+    def test_preferences_are_explicit_unique_and_cannot_conflict(self):
+        from coaching.disciplines.hypertrophy_catalogue import candidates
+        report=validate_report({'schema_version':1,'observed_on':'2026-12-08',
+            'preferences':{'avoid':['barbell_bench'],'prefer':['dumbbell_bench']}},date(2026,12,9))
+        ctx={'profile':{'equipment':'','experience':'intermediate'},'body_details':{'trainingEnvironment':'full_gym'},'exercise_preferences':report['preferences']}
+        keys=[e['key'] for e in candidates(ctx)]
+        self.assertNotIn('barbell_bench',keys);self.assertEqual(keys[0],'dumbbell_bench')
+        for prefs in ({'avoid':['barbell_bench']*2,'prefer':[]},{'avoid':['barbell_bench'],'prefer':['barbell_bench']}):
+            with self.assertRaises(CoachingError):validate_report({'schema_version':1,'observed_on':'2026-12-08','preferences':prefs},date(2026,12,9))
+
+    def test_regrouping_sets_preserves_each_sets_effort_instead_of_copying_last_group(self):
+        from coaching.resistance.prescriptions import sync_typed
+        target={'repeat':1,'reps_min':8,'reps_max':10,'load_kg':None,'rest_seconds':90,'set_type':'working'}
+        exercise={'targets':[{**target,'effort':'Leave 3 reps in reserve. Controlled first set.'},
+            {**target,'effort':'Leave 1 reps in reserve. Controlled final set.'}]}
+        sync_typed(exercise)
+        self.assertEqual([t['rir'] for t in exercise['typed_prescription']['sets']],[3,1])
+        self.assertEqual(exercise['typed_prescription']['sets'][1]['effort'],'Controlled final set.')
+
 
 if __name__=='__main__':unittest.main()

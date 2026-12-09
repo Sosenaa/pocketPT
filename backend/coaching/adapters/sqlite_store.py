@@ -49,6 +49,10 @@ def migrate(con):
 class SQLiteCoachingRepository:
     def __init__(self,connection_factory): self.connect=connection_factory
 
+    def _state_token(self,con,user_id):
+        from training_coach import state_token
+        return state_token(con,user_id)
+
     def installed(self):
         with closing(self.connect()) as con:
             return bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='coaching_schema_migrations'").fetchone())
@@ -73,7 +77,7 @@ class SQLiteCoachingRepository:
                 if old['request_hash']!=digest: raise CoachingError('idempotency_conflict','This request key belongs to different inputs.')
                 result=json.loads(old['outcome_json']) if old['outcome_json'] else {'status':old['state'],'request_id':old['id'],'error_code':old['error_code']}
                 return {'existing':True,'result':result}
-            token=state_token(con,owner.user_id)
+            token=self._state_token(con,owner.user_id)
             if token!=context.get('_state_token'):
                 raise CoachingError('stale_revision','Athlete data changed; refresh before requesting a proposal.')
             active=con.execute('SELECT COALESCE(MAX(revision),0) FROM coaching_roadmaps WHERE user_id=? AND status="active"',(owner.user_id,)).fetchone()[0]
@@ -129,7 +133,7 @@ class SQLiteCoachingRepository:
             request=self._request(con,owner,row['request_id'])
             active=con.execute('SELECT COALESCE(MAX(revision),0) FROM coaching_roadmaps WHERE user_id=? AND status="active"',(owner.user_id,)).fetchone()[0]
             if (type(expected_revision) is not int or expected_revision!=request['active_revision'] or active!=expected_revision
-                    or state_token(con,owner.user_id)!=request['context_token']):
+                    or self._state_token(con,owner.user_id)!=request['context_token']):
                 raise CoachingError('stale_revision','The proposal is stale; request a review of the latest results.')
             if request['state']!='proposal': raise CoachingError('invalid_state','Only a validated block proposal can be accepted.')
             result=json.loads(request['outcome_json']); snapshot=json.loads(request['assessment_json'])
@@ -163,7 +167,7 @@ class SQLiteCoachingRepository:
             con.execute('BEGIN IMMEDIATE')
             row=con.execute('SELECT * FROM coaching_roadmaps WHERE id=? AND user_id=? AND status="active"',(roadmap_id,owner.user_id)).fetchone()
             if not row: raise CoachingError('not_found','Roadmap not found.')
-            if row['revision']!=expected_revision or state_token(con,owner.user_id)!=context['_state_token']:
+            if row['revision']!=expected_revision or self._state_token(con,owner.user_id)!=context['_state_token']:
                 raise CoachingError('stale_revision','The roadmap or actual results changed during review.')
             recorded={**decision,'expected_revision':row['revision'],'context_token':context['_state_token'],
                       'applied':False,'before_roadmap':json.loads(row['roadmap_json'])}
@@ -182,7 +186,7 @@ class SQLiteCoachingRepository:
             row=con.execute('SELECT * FROM coaching_roadmaps WHERE id=? AND user_id=? AND status="active"',
                             (saved['roadmap_id'],owner.user_id)).fetchone()
             if (not row or type(expected_revision) is not int or expected_revision!=decision['expected_revision'] or
-                    row['revision']!=expected_revision or state_token(con,owner.user_id)!=decision['context_token']):
+                    row['revision']!=expected_revision or self._state_token(con,owner.user_id)!=decision['context_token']):
                 raise CoachingError('stale_revision','The strategy review is stale.')
             if decision['status']!='revision_proposal': raise CoachingError('invalid_state','Only proposed phase revisions may be accepted.')
             body=decision['proposed_roadmap']; revision=row['revision']+1

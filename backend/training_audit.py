@@ -57,7 +57,7 @@ def continuity_reference(context):
     substitutions = context.get('exercise_substitutions', [])
     for offset in range(7):
         day = start + timedelta(days=offset)
-        week_index = min(3, max(0, (day-old_start).days//7))
+        week_index = min(len(previous['weeks'])-1, max(0, (day-old_start).days//7))
         old = next((w for w in previous['weeks'][week_index]['workouts'] if w['day_name'] == day.strftime('%A')), None)
         if old:
             keys_for_day = []
@@ -101,7 +101,7 @@ def check_other_sport_continuity(programme, context):
     for week in programme['weeks']:
         for session in week['workouts']:
             day = start+timedelta(days=(week['week']-1)*7+(list(('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')).index(session['day_name'])-start.weekday())%7)
-            old_week = previous['weeks'][min(3,max(0,(day-old_start).days//7))]
+            old_week = previous['weeks'][min(len(previous['weeks'])-1,max(0,(day-old_start).days//7))]
             reference = next(w for w in old_week['workouts'] if w['day_name'] == session['day_name'])
             if signature(session) != signature(reference):
                 raise ValueError(f"{session['day_name']}: retain previous main activity names and order on a routine check-in. Adjust targets and recovery, not the activity structure, unless constraints, goals or event phase require it.")

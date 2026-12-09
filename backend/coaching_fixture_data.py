@@ -63,6 +63,35 @@ def prescription_fixture(payload):
                 t['repeat']-=1
             if changed: break
         if not changed: break
+    # Wider Stage 3 profiles expose deficits not represented by the original
+    # fixture slots. Add an available direct option when it truly fits, rather
+    # than manufacturing a time exception. This remains OFFLINE fixture code.
+    for _ in range(100):
+        _,counts=validate_budget(workouts,budget)
+        short=[g for g,c in counts.items() if c['equivalent_sets']+.5<budget['groups'][g]['target_sets']]
+        if not short:break
+        added=False
+        for group in short:
+            for session in workouts:
+                if session['day_name'] not in profile['available_days']:continue
+                present={e['exercise_key'] for e in session['exercises']}
+                for key in sorted(allowed):
+                    if key in present or credits(key)[group]!=1 or len(session['exercises'])>=10:continue
+                    meta=enrich(BY_KEY[key]);prefs=meta['prescription_preferences']
+                    e={'exercise_key':key,'name':meta['name'],'kind':'resistance','optional':False,
+                        'instructions':'Controlled offline coverage option; no live coaching judgement.',
+                        'targets':[{'repeat':1,'reps_min':prefs['rep_examples'][0],'reps_max':prefs['rep_examples'][1],
+                            'load_kg':None,'seconds':None,'distance_m':None,'rest_seconds':prefs['rest_example_seconds'],
+                            'effort':'Use manageable controlled technique.','set_type':'working'}]}
+                    session['exercises'].append(e)
+                    if session_seconds(session)<=profile['session_minutes']*60 and not validate_budget(workouts,budget)[0]:
+                        added=True
+                        if session['focus']=='Rest':session['focus']='Manageable available-day coverage'
+                        break
+                    session['exercises'].pop()
+                if added:break
+            if added:break
+        if not added:break
     raw={'assessment':'Deterministic offline prescription fixture; no live AI judgement or measured adaptation is claimed.',
          'split_rationale':'Use complementary supported and free-weight options with a manageable recoverable dose for this synthetic context.',
          'workouts':{},'exceptions':[]}

@@ -1,14 +1,28 @@
 """Pure bounded edits preserving canonical identity, effort and target provenance."""
 from copy import deepcopy
+import re
+from exercise_catalogue import BY_KEY
+
+
+def external_load_supported(key):
+    """Legacy kg cannot describe assistance, band tension or bodyweight setup.
+
+    Until those units/directions have an explicit contract, no automated kg
+    calibration or increment is inferred for those variants.
+    """
+    entry=BY_KEY.get(key,{})
+    if key=='assisted_pull_up':return False
+    gear=entry.get('equipment',[])
+    return bool(set(gear)&{'barbell','dumbbells','ez_bar','cable'} or any(g.endswith('_machine') for g in gear))
 
 
 def sync_typed(exercise):
-    old=exercise.get('typed_prescription',{}).get('sets',[])
     rows=[]
     for index,t in enumerate(exercise['targets']):
-        prior=old[min(index,len(old)-1)] if old else {}
+        cue=t.get('effort','Use manageable controlled technique.')
+        matched=re.fullmatch(r'Leave (10|[0-9]) reps in reserve\. (.*)',cue,flags=re.DOTALL)
         rows.append({k:t[k] for k in ('repeat','reps_min','reps_max','load_kg','rest_seconds','set_type')}|
-            {'rir':prior.get('rir'),'effort':prior.get('effort',t.get('effort','Use manageable controlled technique.'))})
+            {'rir':int(matched[1]) if matched else None,'effort':matched[2] if matched else cue})
     exercise['typed_prescription']={'schema':'resistance.sets','version':1,'sets':rows}
 
 
