@@ -219,45 +219,45 @@
     },
     {
       "file": "stage5-baseline-tests.txt",
-      "sha256": "c2d5225a627db3a7c7ea493533a042265e10277e199c2794fa99cec66bc06e39",
-      "bytes": 2493,
+      "sha256": "0b6d6f64aea4b09d508d76421a0d891ec948613c0ab5b1b7d2a556a17890b89c",
+      "bytes": 2465,
       "source_sha256": "6873413f1b4b67e133b70539f73c5fd6c4745ead875af6db407bb5ec02d355b7",
-      "text_normalisation": "terminal empty lines only; original retained in ignored results"
+      "text_normalisation": "LF line endings and one terminal newline; original retained in ignored results"
     },
     {
       "file": "stage5-backend-verified.txt",
-      "sha256": "2e64c8104241f2c45ea8c7397e44bab0aa75ef1fdc56e9f9c2d639befea9b747",
-      "bytes": 3395,
+      "sha256": "53c1bb734d4a45d822d299b88a94c66a4162784909309a8e40f9c192f5a2b4b7",
+      "bytes": 3355,
       "source_sha256": "e99554ee75982c7969ba2df3b9db1e0b2b39a560ffb28ce5663fc0b9aaebd001",
-      "text_normalisation": "terminal empty lines only; original retained in ignored results"
+      "text_normalisation": "LF line endings and one terminal newline; original retained in ignored results"
     },
     {
       "file": "stage5-mobile-tests.txt",
-      "sha256": "f1a2517d6cd1967f36e660e6425a9e9c379b63f52a7e3468ac49011290d798d2",
-      "bytes": 3141,
+      "sha256": "a7796b77b1339acf9ad16e789e8354d158e6482de2fafd29fd10caba81d7f627",
+      "bytes": 3082,
       "source_sha256": "08d5e825632c17a73dd345a1828df9fb0991a84c6ae23d4a76e085946df5ea13",
-      "text_normalisation": "terminal empty lines only; original retained in ignored results"
+      "text_normalisation": "LF line endings and one terminal newline; original retained in ignored results"
     },
     {
       "file": "stage5-mobile-typecheck.txt",
-      "sha256": "12ad6e2133f3f361958fc9b8add1b675707d0ac51083313e31bfb12efde2a832",
-      "bytes": 52,
+      "sha256": "f04924221c5e51004a751701b1a5e39e103b372315ff291e5e9305205d56de62",
+      "bytes": 50,
       "source_sha256": "fb49802060ec4798eed607a3cb101ff5373308dbc1d7000d7c280b0ba0110083",
-      "text_normalisation": "terminal empty lines only; original retained in ignored results"
+      "text_normalisation": "LF line endings and one terminal newline; original retained in ignored results"
     },
     {
       "file": "stage5-web-build-final.txt",
-      "sha256": "eb63cdc132ab6294a3918d5540fa88ce80838bfa825f1b74c2dcf6cca577791d",
-      "bytes": 537,
+      "sha256": "161fcf88a2273b4e970ef65fe0fe4c40a5210c6fe4150a0bbd00e3e5995d58db",
+      "bytes": 523,
       "source_sha256": "c151fa9c1d1a7a3aac37b6e9240546f10d92bc144e3dd68b319b3b6c44cc48a5",
-      "text_normalisation": "terminal empty lines only; original retained in ignored results"
+      "text_normalisation": "LF line endings and one terminal newline; original retained in ignored results"
     },
     {
       "file": "stage5-rowing-verified.txt",
-      "sha256": "202e298fdf91412e9d479d72dd11d2a0bc7abe56ce17d47fe1b874850e2afac6",
-      "bytes": 1175,
+      "sha256": "d87d2e69d18a89ca42bfe575f194e0da719d523a812a8f3dff62c019ad7cea35",
+      "bytes": 1166,
       "source_sha256": "95ec9c4fff9c03b142f14494040b21cd150517d1f380204be0e55de77a0769d0",
-      "text_normalisation": "terminal empty lines only; original retained in ignored results"
+      "text_normalisation": "LF line endings and one terminal newline; original retained in ignored results"
     },
     {
       "file": "stage5-quality-adversarial.json.gz",
@@ -275,10 +275,10 @@
     },
     {
       "file": "stage5-comparisons.md",
-      "sha256": "3d4a7fc07f939b4d278a993d5f9a139ccfa48e738d4bfeb72a869d0ab7d1b882",
-      "bytes": 59877,
+      "sha256": "4ae61a84ffcd45012f72d05e7735b5b17ecdc2e3c079deb22da13d683bedeb60",
+      "bytes": 58958,
       "source_sha256": "85315fae5793a40bab76dad1925117a76040887226bbdce5246cf92081feee8c",
-      "text_normalisation": "terminal empty lines only; original retained in ignored results"
+      "text_normalisation": "LF line endings and one terminal newline; original retained in ignored results"
     },
     {
       "file": "stage5-dry-matrix-verified.json.gz",
@@ -296,24 +296,24 @@
     },
     {
       "file": "stage5-policy-first.txt",
-      "sha256": "bde06991dc5dec8d9dff9253932f6c442f9b67b92325e235531c4feb1c26a955",
-      "bytes": 9508,
+      "sha256": "7f4c895e20da0be97f401d6d6f23d41630a49a72093bb7d119d75704dba9bbef",
+      "bytes": 9403,
       "source_sha256": "2b9b2823515a763079c79b093fa2d6dc3fd75ad7918492e88912547ebb506b50",
-      "text_normalisation": "terminal empty lines only; original retained in ignored results"
+      "text_normalisation": "LF line endings and one terminal newline; original retained in ignored results"
     },
     {
       "file": "stage5-policy-third.txt",
-      "sha256": "8c035fdc240ae88727a220abddc9e1dc2a71e861d2401694912ac60c1afec6f7",
-      "bytes": 3567,
+      "sha256": "dbf3245ed5fd394e413f6fcb82ec68f2771f55dd7e5190cd7ac05be9377b966d",
+      "bytes": 3539,
       "source_sha256": "0b57a611223415648f64bfddb9a5c80ab88589ae19b89b505acac6c6ce3fd8b4",
-      "text_normalisation": "terminal empty lines only; original retained in ignored results"
+      "text_normalisation": "LF line endings and one terminal newline; original retained in ignored results"
     },
     {
       "file": "stage5-full-manifest-first.txt",
-      "sha256": "5e738cca2415387f03bc2cbc2444bd884b92d52cad3ea7f362371cdca51d771c",
-      "bytes": 1044,
+      "sha256": "e6cf6e08fc7ef3f1f78c1794a2d70d7188bcc5ad05e66446cd4d10ce4f5c1340",
+      "bytes": 1033,
       "source_sha256": "f12ef4a440dbdfcae1ebf9259442fb6746d6147c869290fa0d64b02a6e5c6cbc",
-      "text_normalisation": "terminal empty lines only; original retained in ignored results"
+      "text_normalisation": "LF line endings and one terminal newline; original retained in ignored results"
     },
     {
       "file": "stage5-availability-debug2.json.gz",

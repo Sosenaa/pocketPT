@@ -18,11 +18,11 @@ def package(simulation,output):
         target=output/(name or path.name)
         raw=path.read_bytes()
         source_hash=hashlib.sha256(raw).hexdigest()
-        if path.suffix in ('.md','.txt'):raw=raw.rstrip(b'\r\n')+b'\n'
+        if path.suffix in ('.md','.txt'):raw=raw.replace(b'\r\n',b'\n').replace(b'\r',b'\n').rstrip(b'\n')+b'\n'
         if path.suffix=='.json':target=target.with_suffix('.json.gz');target.write_bytes(gzip.compress(raw,mtime=0))
         else:target.write_bytes(raw)
         artifacts.append({'file':target.name,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'bytes':target.stat().st_size,
-            'source_sha256':source_hash,'text_normalisation':'terminal empty lines only; original retained in ignored results' if path.suffix in ('.md','.txt') else 'none'})
+            'source_sha256':source_hash,'text_normalisation':'LF line endings and one terminal newline; original retained in ignored results' if path.suffix in ('.md','.txt') else 'none'})
     for path in sorted((ROOT/'.training-evaluation').glob('stage5-attempt-*.json')):retain(path)
     retain(simulation,'longitudinal-complete.json')
     if not data['passed'] or len(data['athletes'])!=12 or data['weeks_per_athlete']<24:

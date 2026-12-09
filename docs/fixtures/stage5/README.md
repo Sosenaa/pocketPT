@@ -13,7 +13,7 @@ All athlete inputs, measurements and programmes here are **synthetic software fi
 
 Large JSON is gzip-compressed to keep the repository reviewable. This is ordinary lossless JSON, not a custom format.
 
-Text artifacts normalise only terminal empty lines to one final newline for Git whitespace checks; original raw stdout remains in the ignored results directory. The summary records original source hashes as well as archived artifact hashes. No test result or error content is removed.
+Text artifacts normalise line endings to LF and terminal empty lines to one final newline for portable Git hash/whitespace checks; original raw stdout remains in the ignored results directory. Scoped Git attributes preserve LF on fresh Windows checkouts. The summary records original source hashes as well as archived artifact hashes. No test result or error content is removed.
 
 Recreate the package after a complete successful run with:
 
