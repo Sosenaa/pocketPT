@@ -109,3 +109,11 @@ The next bounded code change should be **A: a contract/legacy-adapter seam**. It
 No owner input is required to finish this audit/design. An exact authorised plan/profile export would improve reproduction fidelity. The first user-facing roadmap presentation, handling of mixed priorities and independent coach-reviewed specialist policy should be reviewed at their corresponding slice, using concrete examples rather than a long speculative settings questionnaire.
 
 No new paid tests, model changes, production migrations or APK release are authorised merely by saving this roadmap. Subsequent implementation should continue under explicit task scope and established model/data safeguards.
+
+## Implemented status — bounded Stage 5, 9 December 2026
+
+The proposed increments above remain the original design record. A–D implementation and retained measurements are indexed in [A–D handover](COACHING_IMPLEMENTATION_A_D.md); Stage 4 readiness/quality repairs are in [its verification report](STAGE4_QUALITY_VERIFICATION_2026-12-09.md). Later changes do not rewrite the original measured baseline.
+
+The owner subsequently authorised bounded **adaptive hypertrophy Stage 5**, before strength/powerlifting or new endurance development. [Lifecycle implementation](STAGE5_HYPERTROPHY_LIFECYCLE.md) adds comparable measured progression, workload reduction, assessed plateaus, explicit phase reviews, earned anchor revisions, structured feedback, immutable owned decisions/future blocks and an isolated longitudinal simulator. [Stage 5 verification](COACHING_V2_VERIFICATION.md) records actual regression/simulation results and retained failures. [Stage 3 evaluation preparation](COACHING_V2_EVALUATION_PLAN.md) provides 17 synthetic profiles and a separately approval-gated mini-only pilot; [local testing](COACHING_V2_TESTING_GUIDE.md) requires disposable data.
+
+New engine and lifecycle production flags remain off. No paid pilot, production migration, activation, merge, deployment or Expo release is authorised by these local milestones. Qualified-coach review, live programme/adaptive-behaviour assessment and consented real-world testing remain outstanding. Slices E–H and additional sports are not started by Stage 5.

@@ -1,0 +1,10 @@
+test_complete_extension_discovery_roadmap_schedule_api_actual_metrics_and_review (backend.test_rowing_extension.RowingExtensionTests.test_complete_extension_discovery_roadmap_schedule_api_actual_metrics_and_review) ... ok
+test_disable_generation_retains_readers_logging_and_current_history (backend.test_rowing_extension.RowingExtensionTests.test_disable_generation_retains_readers_logging_and_current_history) ... ok
+test_invalid_assessment_objective_access_or_unknown_distance_never_activates (backend.test_rowing_extension.RowingExtensionTests.test_invalid_assessment_objective_access_or_unknown_distance_never_activates) ... ok
+test_rowing_not_registered_by_default_and_existing_render_contract_already_handles_it (backend.test_rowing_extension.RowingExtensionTests.test_rowing_not_registered_by_default_and_existing_render_contract_already_handles_it) ... ok
+test_stale_and_cross_owner_publication_leave_original_history_unchanged (backend.test_rowing_extension.RowingExtensionTests.test_stale_and_cross_owner_publication_leave_original_history_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.284s
+
+OK

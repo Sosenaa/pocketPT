@@ -1,0 +1,29 @@
+...................................[2026-12-09 19:32:46,252] WARNING in http: Coaching proposal failed; existing programme retained.
+.....................................................[2026-12-09 19:32:59,634] WARNING in app: Rejected generated training plan: Invalid programme correction.
+..............................................[2026-12-09 19:33:12,894] WARNING in app: Initial plan preparation failed (ValueError)
+..[2026-12-09 19:33:13,566] WARNING in app: Initial plan preparation failed (RuntimeError)
+.....[2026-12-09 19:33:15,925] WARNING in app: Rejected generated training plan: Generated exercise sets must be between 1 and 10.
+[2026-12-09 19:33:15,935] WARNING in app: Rejected generated training plan: Generated exercise sets must be between 1 and 10.
+[2026-12-09 19:33:15,947] WARNING in app: Rejected generated training plan: Generated exercise sets must be between 1 and 10.
+[2026-12-09 19:33:15,957] WARNING in app: Rejected generated training plan: the JSON object must be str, bytes or bytearray, not MagicMock
+.............................................................[2026-12-09 19:33:41,744] WARNING in app: AI adjustment request failed (OpenAIError)
+......................................[2026-12-09 19:33:47,263] WARNING in app: Rejected generated training plan: Your review needs further corrections. Your existing routine is unchanged. Poor recovery, uncertain technique or incomplete results cannot trigger increases in sets, reps, load or endurance dose on this routine review.
+...............................................................
+----------------------------------------------------------------------
+Ran 303 tests in 87.498s
+
+OK
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan

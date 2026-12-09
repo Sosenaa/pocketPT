@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\scripts\evaluate_coaching_lifecycle.py", line 122, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\scripts\evaluate_coaching_lifecycle.py", line 91, in main
+    data=estimate(args.max_cases,args.cases);args.output.parent.mkdir(parents=True,exist_ok=True)
+  File "C:\Users\Kryst\OneDrive\pocketPT\scripts\evaluate_coaching_lifecycle.py", line 63, in estimate
+    else:service.propose(Owner(1),'estimate-request-0001','hypertrophy',{'objective':'build_muscle'},ctx,MockProvider(fixture))
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\planning.py", line 105, in propose
+    raise CoachingError('validation_failed','The proposal still needs coaching corrections.')
+coaching.contracts.CoachingError: The proposal still needs coaching corrections.

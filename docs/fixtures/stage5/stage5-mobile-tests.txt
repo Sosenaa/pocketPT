@@ -1,0 +1,60 @@
+
+> pocketpt-mobile@0.4.0 test
+> jest --runInBand
+
+PASS __tests__/redesign-flows.test.tsx (23.648 s)
+  ● Console
+
+    console.warn
+      expo-notifications: Android Push notifications (remote notifications) functionality provided by expo-notifications was removed from Expo Go with the release of SDK 53. Use a development build instead of Expo Go. Read more at https://docs.expo.dev/develop/development-builds/introduction/.
+
+      1 | import { Platform } from 'react-native';
+    > 2 | import * as Notifications from 'expo-notifications';
+        | ^
+      3 | import * as TaskManager from 'expo-task-manager';
+      4 | import * as SecureStore from 'expo-secure-store';
+      5 | import { randomUUID } from 'expo-crypto';
+
+      at warn (node_modules/expo-notifications/src/warnOfExpoGoPushUsage.ts:14:15)
+      at addPushTokenListener (node_modules/expo-notifications/src/TokenEmitter.ts:44:24)
+      at Object.<anonymous> (node_modules/expo-notifications/src/DevicePushTokenAutoRegistration.fx.ts:104:23)
+      at Object.require (node_modules/expo-notifications/src/getExpoPushTokenAsync.ts:5:1)
+      at Object.require (node_modules/expo-notifications/src/index.ts:16:1)
+      at Object.require (src/workoutNotifications.ts:2:1)
+      at Object.require (src/ExerciseSets.tsx:7:1)
+      at Object.require (__tests__/redesign-flows.test.tsx:8:1)
+
+PASS __tests__/setup-navigation.test.tsx (7.895 s)
+  ● Console
+
+    console.warn
+      expo-notifications: Android Push notifications (remote notifications) functionality provided by expo-notifications was removed from Expo Go with the release of SDK 53. Use a development build instead of Expo Go. Read more at https://docs.expo.dev/develop/development-builds/introduction/.
+
+      1 | import { Platform } from 'react-native';
+      2 | import * as SecureStore from 'expo-secure-store';
+    > 3 | import * as Notifications from 'expo-notifications';
+        | ^
+      4 | import { api } from './api';
+      5 | import type { TrackingPreferences, TrainingPlan } from './types';
+      6 | import { notificationPermission, stopWorkoutControls } from './workoutNotifications';
+
+      at warn (node_modules/expo-notifications/src/warnOfExpoGoPushUsage.ts:14:15)
+      at addPushTokenListener (node_modules/expo-notifications/src/TokenEmitter.ts:44:24)
+      at Object.<anonymous> (node_modules/expo-notifications/src/DevicePushTokenAutoRegistration.fx.ts:104:23)
+      at Object.require (node_modules/expo-notifications/src/getExpoPushTokenAsync.ts:5:1)
+      at Object.require (node_modules/expo-notifications/src/index.ts:16:1)
+      at Object.require (src/reminders.ts:3:1)
+      at Object.require (src/screens/NotificationSettings.tsx:5:1)
+      at Object.require (App.tsx:20:1)
+      at Object.require (__tests__/setup-navigation.test.tsx:10:1)
+
+PASS __tests__/workout-notifications.test.tsx
+PASS __tests__/plan-generation.test.tsx
+PASS __tests__/scanner.test.tsx
+PASS __tests__/reminders.test.tsx
+
+Test Suites: 6 passed, 6 total
+Tests:       40 passed, 40 total
+Snapshots:   0 total
+Time:        35.922 s
+Ran all test suites.

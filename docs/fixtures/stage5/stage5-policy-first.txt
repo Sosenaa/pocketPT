@@ -1,0 +1,106 @@
+E..EEE
+======================================================================
+ERROR: test_incomplete_actuals_do_not_progress_even_with_positive_report (test_hypertrophy_lifecycle.LifecycleTests.test_incomplete_actuals_do_not_progress_even_with_positive_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_lifecycle.py", line 56, in test_incomplete_actuals_do_not_progress_even_with_positive_report
+    result=self.review(ctx,current)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_lifecycle.py", line 39, in review
+    def review(self,ctx,current):return HypertrophyLifecycle(default_registry().resolve('hypertrophy')).review(Request('hypertrophy',ctx),current)
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 96, in review
+    return self.continue_or_hold(request,current,ctx,base,roadmap,evidence,
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'Maintain: missing measurements or uncertain recovery/technique do not earn progression.')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 153, in continue_or_hold
+    return self.proposal(request,current,ctx,block,roadmap,'maintain',reason+' Continue the same prescription after explicit acceptance.',[],evidence)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 227, in proposal
+    constraints=self.specialist.constraints(Request(request.discipline_id,ctx,request.owner))
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy.py", line 49, in constraints
+    context=training_audit.planning_context(planning_input)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\training_audit.py", line 115, in planning_context
+    'continuity_reference': continuity_reference(context),
+                            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\training_audit.py", line 61, in continuity_reference
+    old = next((w for w in previous['weeks'][week_index]['workouts'] if w['day_name'] == day.strftime('%A')), None)
+                           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_reported_break_recalibrates_but_missing_logs_alone_does_not (test_hypertrophy_lifecycle.LifecycleTests.test_reported_break_recalibrates_but_missing_logs_alone_does_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_lifecycle.py", line 68, in test_reported_break_recalibrates_but_missing_logs_alone_does_not
+    result=self.review(ctx,current)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_lifecycle.py", line 39, in review
+    def review(self,ctx,current):return HypertrophyLifecycle(default_registry().resolve('hypertrophy')).review(Request('hypertrophy',ctx),current)
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 138, in review
+    return self.proposal(request,current,ctx,block,roadmap,action,reason,changes,evidence,phase)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 227, in proposal
+    constraints=self.specialist.constraints(Request(request.discipline_id,ctx,request.owner))
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy.py", line 49, in constraints
+    context=training_audit.planning_context(planning_input)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\training_audit.py", line 115, in planning_context
+    'continuity_reference': continuity_reference(context),
+                            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\training_audit.py", line 61, in continuity_reference
+    old = next((w for w in previous['weeks'][week_index]['workouts'] if w['day_name'] == day.strftime('%A')), None)
+                           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_reported_recovery_problem_reduces_not_progresses (test_hypertrophy_lifecycle.LifecycleTests.test_reported_recovery_problem_reduces_not_progresses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_lifecycle.py", line 62, in test_reported_recovery_problem_reduces_not_progresses
+    result=self.review(ctx,current)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_lifecycle.py", line 39, in review
+    def review(self,ctx,current):return HypertrophyLifecycle(default_registry().resolve('hypertrophy')).review(Request('hypertrophy',ctx),current)
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 138, in review
+    return self.proposal(request,current,ctx,block,roadmap,action,reason,changes,evidence,phase)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 227, in proposal
+    constraints=self.specialist.constraints(Request(request.discipline_id,ctx,request.owner))
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy.py", line 49, in constraints
+    context=training_audit.planning_context(planning_input)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\training_audit.py", line 115, in planning_context
+    'continuity_reference': continuity_reference(context),
+                            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\training_audit.py", line 61, in continuity_reference
+    old = next((w for w in previous['weeks'][week_index]['workouts'] if w['day_name'] == day.strftime('%A')), None)
+                           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_success_uses_exact_actuals_and_declared_increment_without_replacing_exercises (test_hypertrophy_lifecycle.LifecycleTests.test_success_uses_exact_actuals_and_declared_increment_without_replacing_exercises)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_lifecycle.py", line 43, in test_success_uses_exact_actuals_and_declared_increment_without_replacing_exercises
+    result=self.review(ctx,current)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_lifecycle.py", line 39, in review
+    def review(self,ctx,current):return HypertrophyLifecycle(default_registry().resolve('hypertrophy')).review(Request('hypertrophy',ctx),current)
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 138, in review
+    return self.proposal(request,current,ctx,block,roadmap,action,reason,changes,evidence,phase)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_lifecycle.py", line 227, in proposal
+    constraints=self.specialist.constraints(Request(request.discipline_id,ctx,request.owner))
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy.py", line 49, in constraints
+    context=training_audit.planning_context(planning_input)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\training_audit.py", line 115, in planning_context
+    'continuity_reference': continuity_reference(context),
+                            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\training_audit.py", line 61, in continuity_reference
+    old = next((w for w in previous['weeks'][week_index]['workouts'] if w['day_name'] == day.strftime('%A')), None)
+                           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+IndexError: list index out of range
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.689s
+
+FAILED (errors=4)
