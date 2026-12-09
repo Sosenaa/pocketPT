@@ -22,7 +22,7 @@ Comparable measurements require the same canonical variant, phase, working-set c
 
 Workload-anchor revision requires complete positively reported, non-overlapping measured windows in the current phase, with no contradictory report or high-effort measurement. The new anchor is the **minimum work actually demonstrated** across those windows, never the proposed next trial. References and the before/after anchor are retained. Calendar expiry, phase labels and increased available time do not reset an allowance. Existing hard workload and duration checks still run against every proposed block.
 
-The two/three-exposure gates, three tolerance windows, 21-day interruption review and effort thresholds are **explicit engineering review heuristics**, awaiting qualified calibration. They are not research-derived universal schedules or proof of an optimal training dose. Evidence provenance, applicability and limitations remain in [Slice C](COACHING_SLICE_C.md), `backend/coaching/knowledge/hypertrophy_evidence.json` and the [coach worksheet](COACHING_COACH_REVIEW_WORKSHEET.md). No new numeric claim of physiological effectiveness is introduced.
+The two/three-exposure gates, three tolerance windows, 21-day interruption review and effort thresholds are **explicit engineering review heuristics**, awaiting qualified calibration. They are not research-derived universal schedules or proof of an optimal training dose. Evidence provenance, applicability and limitations remain in [Slice C](COACHING_SLICE_C.md), `backend/coaching/disciplines/hypertrophy_evidence.json` and the [coach worksheet](COACHING_COACH_REVIEW_WORKSHEET.md). No new numeric claim of physiological effectiveness is introduced.
 
 ## Persistence, compatibility and publication
 

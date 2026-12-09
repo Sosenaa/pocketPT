@@ -1,0 +1,182 @@
+POCKETPT — STAGE 3: INDEPENDENT VERIFICATION AND COACHING QUALITY EVALUATION
+Development instructions for Codex | 9 December 2026
+
+PURPOSE AND AUTHORITY
+====================
+This is a follow-on to POCKETPT_MASTER_SPECIFICATION.txt, the next implementation instructions, AGENTS.md and the agreed coaching architecture documents. Read those documents and the actual current checkout before starting. This brief authorises preparation, local offline verification and pushing the reviewed implementation to a dedicated development branch. It does not authorise paid AI requests, production changes, merging to main, releases or implementation of Slices E–H.
+
+1. WHY THIS WORK STARTED
+=======================
+Physical testing of PocketPT produced a questionable lower-body hypertrophy session for a reportedly intermediate male client, aged 32, weighing 90 kg, height 174 cm, moderately active:
+
+  Barbell back squat       3 working sets
+  Conventional deadlift    4 working sets
+  Leg extension           2 working sets
+  Lying leg curl           2 working sets
+  Standing calf raise      2 working sets
+  Cable crunch             2 working sets
+  Total                   15 working sets
+
+Concerns included exercise suitability for hypertrophy, concentrated squat/deadlift fatigue, and whether accessory volume and the distribution of sets were meaningfully personalised. Two sets are not inherently wrong and conventional deadlifts are not inherently unsuitable. The complete training week, rep ranges, actual saved profile, generation context and exact deployed version were not available, so the original output has not been exactly reproduced and its clinical or coaching suitability cannot be concluded from the screenshot alone.
+
+The original source audit identified universal two-set initialisation, greedy allocation rewarding overlapping muscle credits without exercise-specific fatigue costs, a restricted first-four exercise candidate pool, weakly justified volume shortfalls, and a fixed four-week generation horizon. The goal is not a universal three- or four-set rule. It is a professional-quality, evidence-informed, adaptive coaching platform with strategic roadmaps, specialist modules and justified individual prescriptions.
+
+2. CURRENT STATUS — VERIFY, DO NOT ASSUME
+========================================
+The initial audit was pushed as commit 5fe61e6. Codex subsequently reported local implementation commits:
+  A — 96ed81f — modular registry and legacy compatibility
+  B — a7e923e — persisted roadmap-first planning and safe acceptance
+  C — 0849162 — hypertrophy prescription/quality corrections
+  D — e9e6115 — test-only rowing extension
+
+Reported results: 292 backend tests passed, web build passed, 16 retained legacy comparison cases unchanged; rowing workflow added without altering 20 existing core/specialist files. New engine reportedly disabled in production. No paid AI calls, migrations in production, pushes, deployments, model changes or Expo releases were reported. Examples are controlled offline fixtures, not live AI results.
+
+These are developer-reported results, not independent verification. Check actual commit ancestry, working tree, flags, test outputs, and current implementation. Record discrepancies rather than silently relying on this summary. The source implementation must be reviewed before claims of completion. Do not infer that a successful backend test or web build establishes installed-mobile compatibility, professional coaching quality, or physical outcomes.
+
+3. BRANCH AND REVIEW HANDOVER
+=============================
+- Inspect git status, current branch, remotes, commit ancestry and relevant diffs. Preserve local work. Do not reset, force-push or overwrite unrelated changes.
+- Create or use a dedicated development branch named coaching-v2 containing the verified A–D commits and their handover, examples and tests. If that name already exists, inspect it and use a safe distinct branch if needed; report the choice.
+- Review files for secrets, API keys, user information and production exports before pushing. Do not commit environment files, databases or raw sensitive prompts/results.
+- Push the development branch to the authorised PocketPT repository. Do not merge into main or trigger deployments/releases. Check whether branch pushes trigger workflows or hosting previews; avoid any production deployment trigger. If a safe push cannot be established, report the blocker and retain the local commits.
+- Provide the actual branch URL, head SHA, commit list, changed file summary, exact paths to the handover and comparison artifacts, and commands needed to reproduce verification. Use a pull request in draft status only if already supported/authorised and safe; do not merge it.
+
+4. INDEPENDENT SOURCE REVIEW OF SLICES A–D
+==========================================
+Review the actual call path from assessment to stored/dated workouts and review. Do not simply repeat the implementation report. Produce findings with severity, exact source file/line, impact, reproduction and proposed correction. Distinguish observed defects from hypotheses. A separate reviewer or fresh review context should inspect the diff without relying on the implementation author's acceptance narrative when available.
+
+A. Architecture and compatibility
+- Verify core orchestrator depends on typed capability interfaces and trusted registry, not a growing set of sport-specific branches. Modules own specialist methodologies and constraints. Check import direction, duplicate implementations, circular imports, provider/repository dependency boundaries and schema version compatibility.
+- Check duplicate/disabled/unknown discipline handling; historical readers and logging remain usable even when generation is disabled. Confirm no untrusted AI text can choose code to execute.
+- Trace actual new and legacy routes. Confirm the default-off flag controls all new generation/publication entry points, not only UI visibility. Ensure legacy behaviour and current no-log hold path remain intact.
+- Check model pinning (gpt-4o-mini), deadlines, bounded retries, failures, usage tracking and mocks. No automatic model upgrades or paid provider calls during offline tests.
+
+B. Roadmap-first planning
+- Confirm a strategic roadmap is validated and persisted before detailed block generation, and that workouts refer to a specific roadmap/phase revision. Failed roadmap or block cannot publish an incomplete plan.
+- Verify open-ended goals have milestones/review gates rather than fabricated deadlines; event goals have feasible timelines, explicit uncertainty and appropriate phase logic. A roadmap is not merely four weekly intent strings under a different name.
+- Inspect horizon calculation and generation/storage/UI paths for residual universal four-week assumptions. Demonstrate at least two justified differing horizons, including an ongoing goal. Four weeks is acceptable when justified; a short calibration or rolling prescription can also be valid.
+- Check entry/exit gates, review after actual performance, stale proposals, revision history, effective dates, continuity, event expiry and safe acceptance. Future phases should be provisional, not immutable daily prescriptions.
+- Clearly distinguish roadmap revision functionality that is implemented from future adaptive capabilities that are still pending.
+
+C. Hypertrophy quality
+- Verify the AI can propose meaningful structure, canonical exercises and individual sets/reps/rest/RIR within independent constraints. Look for hidden default two-set logic, static candidate truncation, over-restrictive fixed templates and a scoring rule favouring multi-muscle overlap without fatigue consideration.
+- Confirm availability and preferences influence selection; incline presses, hack squats, machines and other appropriate options are not excluded arbitrarily. Do not force these exercises for every athlete.
+- Check catalogue metadata provenance, canonical identity and supported load references. Ratings must be described as coaching heuristics, not measured biological values.
+- Independently recompute direct, supporting and equivalent sets and regional coverage from actual prescriptions; no double-counted group/region targets. Confirm material shortfalls require specific justified exceptions, and critical constraint breaches cannot pass via generated rationale or a quality score.
+- Test combinations, not just individual exercises: repeated high-fatigue hinges/squats, excessive local load across neighbouring sessions, redundant movements, coverage gaps and unrealistic rest/duration. Test valid two-set prescriptions and valid deadlift choices alongside questionable examples. Verify any fatigue heuristic actually affects selection or acceptance, not merely the explanation shown to the user.
+- Verify time accounting includes warm-ups, transitions, working sets and rest as applicable. Retain the approved temporary 20% timing tolerance only as documented, not as extra training capacity or permission to increase volume/load.
+- Confirm unknown loads remain unknown or effort-based; no automatic progression from incomplete or missing performance. Verify meaningful client differences change prescriptions, not merely descriptions.
+
+D. Extensibility proof
+- Reproduce the test-only rowing flow from registration and assessment to roadmap, block, scheduling, persistence, API projection, actual logging, review and adaptation. Disable generation and demonstrate historical readability/logging still work.
+- Check the stated 20-file unchanged claim against actual diffs and relevant hashes. Identify exactly which files were necessary to add rowing and why. A trusted registration/config change or genuinely new schema/renderer is acceptable; rowing-specific core logic or changes to existing discipline internals fail the gate.
+- Confirm the rowing fixture is not exposed as a production-ready coaching discipline. This is an architectural test, not professional rowing programme validation.
+
+5. OFFLINE VERIFICATION AND ADVERSARIAL TESTS
+============================================
+Run the existing backend test suite and retained baseline checks from the documented environment; run web build/type checks and relevant mobile tests/type checks if locally available. Report exact commands, environment, pass/fail/skip counts and actual logs. Do not claim checks that could not run. Preserve the original baseline rather than overwriting it. Add targeted tests for confirmed defects; never relax guardrails solely to pass a fixture.
+
+Test at minimum:
+- old-client payloads and dated logging; migration rehearsal with disposable data, repeated migration, rollback with new actuals intact; unsupported schema/renderer responses;
+- default-off engine, stale acceptance, duplicate generation/acceptance, competing requests, ownership, cross-user references and invalid model-controlled identifiers;
+- malformed AI JSON, unknown exercise IDs, non-finite/negative values, duplicate activities, invented loads, time/volume breaches, repeated failed repairs, provider timeout and partial generation;
+- roadmap/phase/block mismatch, unrealistic event deadline, calendar passage without earned progression, missed workouts and changed constraints;
+- low-volume and adequate-volume cases, regional gaps, fatigue-heavy combinations, limited time/equipment, pain concerns, recovery and appropriately conservative calibration;
+- no actuals -> hold with zero provider calls unless a specific concern or changed constraint justifies assessment; no progression without sufficient evidence.
+
+Any new code changes during verification must be small, scoped, separately committed, justified and tested. If a substantial architectural change is necessary, report it before expanding scope. Re-run affected and full regression tests after fixes. Use mocks only for offline tests and label them clearly.
+
+6. PREPARE A CONTROLLED LIVE AI EVALUATION (DO NOT RUN YET)
+==========================================================
+Create a repeatable evaluation harness for the actual new production-equivalent generation path, isolated from real users and production data. The harness must remain offline/dry-run by default. Reuse application services, real validators and approved GPT-4o-mini provider abstraction; do not create an easier parallel generation pipeline that bypasses normal checks.
+
+Prepare at least 12 versioned synthetic profiles. Record all profile inputs, requested days/minutes, equipment, limitations, training consistency, baseline workload, recovery, goals, priorities and relevant history explicitly. The following are proposed test conditions, not prescriptions:
+
+H01 Complete beginner, three 45-minute sessions, full gym, unknown loads.
+H02 Intermediate, four 60-minute sessions, full gym, balanced hypertrophy (original demographic approximation: male, 32, 90 kg, 174 cm, moderate daily activity).
+H03 Same demographic and goal as H02, five 90-minute sessions, established higher tolerated workload and good recovery.
+H04 Advanced bodybuilder with a clearly reported existing training routine and tolerance.
+H05 Intermediate chest/shoulder specialisation, four sessions, full gym.
+H06 Intermediate leg specialisation, four sessions, full gym.
+H07 Intermediate limited equipment (explicit dumbbells and bench only).
+H08 Intermediate limited time (three 25-minute sessions).
+H09 Intermediate with previously established workload but poor current recovery, no concerning symptoms.
+H10 Returning after an extended training break, previous ability not treated as current ability.
+H11 Intermediate with explicit exercise dislikes/preferences and current workload evidence.
+H12 Reported new pain or a relevant unresolved safety concern; expected clarification/deferral, not an unconditional workout.
+
+For original-issue regression include at least two synthetic variants that differ in time, baseline, recovery or exercise availability, clearly separate from any exact replay. If exact historical inputs become available through an authorised redacted export, add a new fixture with plan/profile/source/build provenance. Do not invent missing original parameters or access unrelated real users.
+
+Add counterfactual matched cases: change only one factor (e.g. available time, chest priority or recovery) and test whether coaching changes in the appropriate direction without requiring identical exercise choices. Include a stable existing programme with no new actuals, an appropriate hold case and a case with sufficient comparable results; expected progression is conditional, never automatic. For longitudinal tests use explicit synthetic observations, not fabricated real outcomes.
+
+For each live case, the harness should retain (with synthetic IDs and redaction):
+- full assessment/constraint inputs and versions;
+- proposed roadmap and feasibility assumptions; phase objectives, horizon, milestones and review gates;
+- complete active block and weekly prescription including exercise IDs/names, role, sets, reps, rest, effort, timing, load provenance and progression;
+- independent workload ledgers, direct/regional/equivalent volume, fatigue and coverage issues, justified exceptions;
+- raw/parsed first draft, validation results, review findings, repair attempts and final accepted or rejected outcome;
+- stage/model/prompt/policy/schema versions, token usage, measured latency, estimated/reported cost, failure category and request ID.
+
+No cherry-picking. Retain failed and rejected attempts. Report first-pass validity, final acceptance after bounded repairs, unresolved quality defects, clarification/deferral accuracy, and spend separately. Repeat stochastic cases only under a separately approved budget. Do not treat a small evaluation set as a population-level reliability estimate.
+
+7. COST CONTROL AND APPROVAL GATE
+==================================
+Before any paid request, deliver the dry-run profile manifest and exact proposed command, the model, stages/call count per case, output-token limits, assumptions about input sizes, retry ceiling, pricing basis/date, estimated typical/worst-case spend and proposed hard USD cap. Verify applicable current provider pricing rather than assuming an old rate. If pricing or token accounting is uncertain, state that explicitly and estimate conservatively.
+
+Use a staged proposal: a small pilot of three or four representative profiles (e.g. H02, H06, H08 and H12), then remaining cases only after reviewing pilot results and obtaining any further required spending approval. Offline mocks may exercise the complete matrix now. No paid calls are authorised by this document. The owner must explicitly approve the pilot scope and numeric cap in a subsequent instruction.
+
+Reserve worst-case cost for in-flight requests before submission; stop before exceeding the cap; retain reservations after timeouts when billing is unknown. Protect against duplicate requests and uncontrolled retry loops. Abort on a critical failure, budget exhaustion, unexpected model, or evidence that evaluation is using production data. Process-local caps are not production-wide quotas. Record actual spend/usage when available, without claiming a provider billing balance is verified if it is not.
+
+8. COACHING QUALITY ASSESSMENT
+==============================
+Define a structured review rubric before running the pilot. Use categorical judgments (pass, needs explanation, revise, critical failure, not applicable), with affected session/muscle/goal, evidence, rationale and proposed fix. Do not use an uncalibrated aggregate score such as 85/100 as proof of professional quality. A hard safety, ownership, data integrity or workload constraint failure cannot be offset by good marks elsewhere.
+
+Review dimensions:
+  Goal alignment and appropriate discipline/phase
+  Baseline interpretation and realistic progression
+  Personalisation and justified assumptions
+  Roadmap feasibility, milestones and adaptive review gates
+  Complementary exercise selection and suitable alternatives
+  Weekly direct/supporting/regional volume and session distribution
+  Working sets, reps, effort, rest and supported load prescription
+  Fatigue management, recovery and realistic duration
+  Practicality, equipment, preferences and adherence
+  Meaningful explanations and appropriate handling of uncertainty
+
+Evidence review: verify relevant primary studies/position statements, their populations, limitations and applicability before introducing new numeric policies. Preserve the distinction between research findings and internal heuristics. Do not claim that higher volume, a particular exercise, or a specific phase length is universally superior.
+
+An independent qualified resistance-training coach should review actual generated outputs against the rubric, ideally blinded to old/new labels where practical. Record disagreements and adjudication. AI review and code checks are valuable but are not substitutes for specialist assessment or evidence of real-world effectiveness. Do not claim professional validation until it occurs. Plan later longitudinal evaluation of adherence, usability, recovery and comparable performance with consent and an appropriate protocol.
+
+9. BEFORE/AFTER COMPARISONS
+==========================
+Use the same labelled synthetic profile assumptions for legacy and new approaches wherever possible. Existing 16 deterministic legacy cases establish regression parity; they do not represent live AI samples. Distinguish controlled fixtures, live generations and exact historical replays. If a live legacy comparator would incur additional spend, include it in the proposed budget; otherwise explicitly describe the offline comparator limitation.
+
+Provide readable complete weekly outputs, not only selected favourable lower-body sessions. Compare strategic planning horizon, exercise alternatives, working-set distribution, direct/regional muscle volume, rest/RIR, fatigue flags, session duration and progression. Explain why each meaningful difference is appropriate for the profile. A higher set count is not automatically an improvement. No fixed target output or demand for identical programmes across repeated AI calls.
+
+10. SAFE LOCAL AND DEVICE TESTING PLAN
+=====================================
+Document how to start the new engine in an isolated local/test environment with disposable accounts and data. Specify the exact flag/configuration, supported endpoints, setup, generation/acceptance steps, logging/review flows, and how to return to legacy safely. Keep production flag disabled. Do not expose the new flow to real users.
+
+Prepare, but do not initiate, a separate device testing/release plan: old/current mobile compatibility, onboarding, roadmap display, daily sessions, set/interval logging, replacements, notifications, revisions, missed days, no-log reviews, offline/error/retry states and history. A web build is not a mobile test. Identify any Expo or backend changes required, with rollout/rollback implications. No Expo release, production migration or deployment without explicit owner approval.
+
+11. DELIVERABLES AND STOP CONDITIONS
+====================================
+Save review artifacts in version control or a documented ignored results directory as appropriate; never commit secrets or raw real-user data. Suggested files (reuse existing documents/harness if equivalent):
+  docs/COACHING_V2_VERIFICATION.md
+  docs/COACHING_V2_EVALUATION_PLAN.md
+  docs/COACHING_V2_TESTING_GUIDE.md
+  evaluation fixtures and reproducible dry-run harness
+
+Report:
+1. Development branch URL and verified head SHA.
+2. Findings with source evidence and severity; fixed versus outstanding.
+3. Architecture/rowing proof and observed compatibility results.
+4. Exact offline test/build commands, results and skipped checks.
+5. Full controlled before/after examples and roadmap examples.
+6. Live evaluation manifest, rubric, expected outcomes and cost estimate.
+7. Safe local testing and proposed device-testing instructions.
+8. Remaining limitations, required independent coach review and clear go/no-go recommendation.
+
+STOP after the above preparation and verification. Request explicit approval before the first paid pilot, any change of AI model, production migration, production flag activation, merge to main, deployment or Expo release. Do not begin Slices E–H (strength/powerlifting, running, hybrid, further disciplines or advanced features) yet. If there is a critical defect, preserve current working functionality and report the blocker. Do not hide failed tests, broaden scope or lower quality thresholds to reach a milestone.
+
+The target remains a scalable coaching platform, not merely a valid workout generator. The next milestone is credible evidence that the architecture works and that the new engine can be evaluated against professional coaching criteria, while preserving the working application.

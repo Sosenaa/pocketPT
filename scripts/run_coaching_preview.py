@@ -5,7 +5,7 @@ socket connections are permitted. Stop with Ctrl+C; demo data is disposable.
 """
 import argparse
 from contextlib import closing
-from datetime import timedelta
+from datetime import timedelta,date
 from pathlib import Path
 import sqlite3
 import sys
@@ -36,8 +36,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port',type=int,default=5188)
     parser.add_argument('--discipline',choices=['hypertrophy','rowing'],default='hypertrophy')
+    parser.add_argument('--lifecycle',action='store_true',help='Seed synthetic past actuals for adaptive review UI.')
     args=parser.parse_args()
     if not 1024<=args.port<=65535: parser.error('Choose a non-system local port.')
+    if args.lifecycle and args.discipline!='hypertrophy':parser.error('Lifecycle preview is hypertrophy only.')
     preview_root=ROOT/'.training-evaluation'; preview_root.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='coaching-preview-',dir=preview_root) as directory:
         database_path=Path(directory)/'fixture.db'
@@ -47,6 +49,7 @@ def main():
         with patch.object(database,'get_db_connection',side_effect=connect),patch('socket.socket.connect',side_effect=RuntimeError('Outbound network disabled in fixture preview')):
             import app as host
             from coaching.adapters.sqlite_store import migrate
+            from coaching.adapters.lifecycle_store import migrate_lifecycle
             from coaching.adapters.provider import MockProvider
             from progress_storage import current_day
             from werkzeug.security import generate_password_hash
@@ -55,6 +58,7 @@ def main():
             database.create_tables()
             with closing(connect()) as con,con:
                 migrate(con)
+                if args.lifecycle:migrate_lifecycle(con)
                 con.execute('INSERT INTO users(id,username,name,lastname,email,password) VALUES (1,?,?,?, ?,?)',
                     ('coaching-demo','Demo','Fixture','fixture@example.invalid',generate_password_hash('demo-only-local')))
                 con.execute('''INSERT INTO user_details(user_id,age,weight,height,gender,goal,trainingEnvironment,activity)
@@ -70,9 +74,15 @@ def main():
                 registry.register(TestRowing())
                 coach.save_profile(1,{**profile,'primary_goal':'endurance','sport':'other','specific_focus':'',
                     'baseline':'Self-reported comfortable ten-minute indoor rowing; no race pace.'})
+            def preview_response(task):
+                if args.lifecycle and task.name=='coaching_roadmap_v1':
+                    from test_coaching_roadmap import roadmap_fixture
+                    return roadmap_fixture(3)
+                return fixture_response(task)
             host.app.config.update(TESTING=False,SECRET_KEY='disposable-loopback-fixture-only',
                 COACHING_V2_ENABLED=True,COACHING_V2_REGISTRY=registry,
-                COACHING_V2_PROVIDER_FACTORY=lambda:MockProvider(fixture_response))
+                COACHING_LIFECYCLE_ENABLED=args.lifecycle,
+                COACHING_V2_PROVIDER_FACTORY=lambda:MockProvider(preview_response))
             # Both constructor guards and socket denial prevent accidental live use
             # through other existing routes in this isolated development process.
             host.OpenAI=lambda **kwargs: (_ for _ in ()).throw(RuntimeError('Live providers disabled in fixture preview'))
@@ -87,15 +97,31 @@ def main():
             def frontend(): return send_from_directory(ROOT/'dist','index.html')
             with host.app.test_client() as client:
                 with client.session_transaction() as session: session['id']=1
-                proposed=client.post('/api/coaching/v1/roadmap-proposals',json={
+                today=current_day();start=today+timedelta(days=1)
+                if args.lifecycle:start=today-timedelta(days=14+today.weekday())
+                seed_clock=start-timedelta(days=1) if args.lifecycle else today
+                with patch('app.current_day',return_value=seed_clock),patch('progress_storage.current_day',return_value=seed_clock):
+                    proposed=client.post('/api/coaching/v1/roadmap-proposals',json={
                     'discipline_id':'test-rowing' if args.discipline=='rowing' else 'hypertrophy',
                     'goal':{'objective':'comfortable_indoor_rowing' if args.discipline=='rowing' else 'build_muscle'},
                     'assessment':{'erg_available':True,'comfortable_seconds':600} if args.discipline=='rowing' else {},
                     'request_key':'disposable-preview-request',
-                    'start_date':(current_day()+timedelta(days=1)).isoformat()})
-                if proposed.status_code!=201: raise RuntimeError(proposed.get_json())
-                accepted=client.post(f'/api/coaching/v1/proposals/{proposed.get_json()["roadmap_id"]}/accept',json={'expected_revision':0})
-                if accepted.status_code!=200: raise RuntimeError(accepted.get_json())
+                        'start_date':start.isoformat()})
+                    if proposed.status_code!=201: raise RuntimeError(proposed.get_json())
+                    accepted=client.post(f'/api/coaching/v1/proposals/{proposed.get_json()["roadmap_id"]}/accept',json={'expected_revision':0})
+                    if accepted.status_code!=200: raise RuntimeError(accepted.get_json())
+                if args.lifecycle:
+                    from coaching.resistance.prescriptions import external_load_supported
+                    for offset in range((today-start).days):
+                        day=start+timedelta(days=offset)
+                        with patch('app.current_day',return_value=day),patch('progress_storage.current_day',return_value=day):
+                            plan=client.get('/api/getTrainingPlan?date='+day.isoformat()).get_json()
+                            session=next((s for s in plan['workouts'] if s['day_name']==day.strftime('%A')),None)
+                            for e in (session or {}).get('exercises',[]):
+                                rows=[{'id':str(i),'weight':25 if external_load_supported(e['prescription']['exercise_key']) else 0,
+                                    'reps':t['reps_max'],'rpe':7,'completed':True} for i,t in enumerate(e['prescription']['targets'])]
+                                logged=client.put(f'/api/trainingDiary/exercises/{e["exercise_id"]}',json={'date':day.isoformat(),'expected_revision':0,'sets':rows})
+                                if logged.status_code!=200:raise RuntimeError(logged.get_json())
             print(f'FIXTURE ONLY: http://127.0.0.1:{args.port}/Login')
             print('Disposable login: coaching-demo / demo-only-local')
             print('Then open /CoachingPreview. New engine is enabled ONLY in this isolated process.')
