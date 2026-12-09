@@ -37,6 +37,7 @@ def needs_baseline(context):
 
 
 def continuity_reference(context):
+    from training_review_policy import exercise_preferences_changed
     previous = context.get('previous_programme')
     if not previous or not previous.get('weeks'):
         return None
@@ -48,7 +49,7 @@ def continuity_reference(context):
     redesign = re.search(r'\b(?:new|different|change|redesign)\s+(?:the |my |a )?(?:split|routine|programme|program|exercises)\b', text)
     # A report of an unavailable exercise is a legitimate request for a targeted substitution.
     constraint_report = re.search(r'\b(unavailable|no longer available|cannot access|can\x27t access|new equipment|injured|sharp pain|new pain)\b', text)
-    if changed or redesign or constraint_report:
+    if changed or redesign or constraint_report or exercise_preferences_changed(context):
         return None
     start = date.fromisoformat(context['effective_from'])
     old_start = context.get('previous_programme_start') or previous.get('coaching_metadata', {}).get('effective_from')

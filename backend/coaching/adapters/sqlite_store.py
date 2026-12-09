@@ -83,7 +83,8 @@ class SQLiteCoachingRepository:
             active=con.execute('SELECT COALESCE(MAX(revision),0) FROM coaching_roadmaps WHERE user_id=? AND status="active"',(owner.user_id,)).fetchone()[0]
             snapshot={'schema_version':1,'profile':context['profile'],'training_environment':context['body_details'].get('trainingEnvironment'),
                       'effective_from':context['effective_from'],'discipline_assessment':context.get('discipline_assessment',{}),
-                      'assessment_version':context.get('assessment_version',1)}
+                      'assessment_version':context.get('assessment_version',1),
+                      'exercise_preferences':deepcopy(context.get('exercise_preferences',{}))}
             cursor=con.execute('''INSERT INTO coaching_requests(user_id,request_key,request_hash,discipline_id,state,
                 context_token,active_revision,assessment_json) VALUES (?,?,?,?,'pending',?,?,?)''',
                 (owner.user_id,key,digest,module_id,token,active,json.dumps(snapshot)))
@@ -145,6 +146,7 @@ class SQLiteCoachingRepository:
                 'knowledge_version':result['knowledge_version'],'model_policy':'gpt-4o-mini-only',
                 'prompt_versions':result['prompt_versions'],'provider_mode':result['provider_mode'],
                 'profile':snapshot['profile'],'training_environment':snapshot['training_environment'],
+                'exercise_preferences':snapshot.get('exercise_preferences',{}),
                 'effective_from':snapshot['effective_from'],'block_horizon_weeks':len(block['weeks']),
                 'repeat_stable_template':False}
             plan_id=save_programme(con,owner.user_id,block,snapshot['effective_from'])
@@ -157,9 +159,10 @@ class SQLiteCoachingRepository:
             self._ready(con)
             row=con.execute('SELECT * FROM coaching_roadmaps WHERE user_id=? AND status="active"',(owner.user_id,)).fetchone()
             if not row: return None
+            plan=con.execute('SELECT effective_from FROM training_plans WHERE user_id=? AND id=?',(owner.user_id,row['plan_id'])).fetchone()
             return {'id':row['id'],'revision':row['revision'],'discipline_id':row['discipline_id'],
                     'status':row['status'],'goal':json.loads(row['goal_json']), 'roadmap':json.loads(row['roadmap_json']),
-                    'plan_id':row['plan_id']}
+                    'plan_id':row['plan_id'],'block_effective_from':plan[0] if plan else None}
 
     def record_review(self,owner,roadmap_id,decision,context,expected_revision):
         from training_coach import state_token

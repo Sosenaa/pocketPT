@@ -50,12 +50,19 @@ def sufficient_results(context):
     return True
 
 
+def exercise_preferences_changed(context):
+    current=context.get('exercise_preferences')
+    if current is None:return False
+    before=(context.get('previous_programme') or {}).get('coaching_metadata',{}).get('exercise_preferences') or {}
+    return any(set(current.get(k,[]))!=set(before.get(k,[])) for k in ('avoid','prefer'))
+
+
 def constraints_changed(context):
     previous = context.get('previous_programme') or {}
     metadata = previous.get('coaching_metadata', {})
     snapshot = metadata.get('profile')
     # Legacy plans without a snapshot may still be repeated; do not invent changes.
-    return bool(snapshot and (snapshot != context['profile'] or
+    return exercise_preferences_changed(context) or bool(snapshot and (snapshot != context['profile'] or
                 metadata.get('training_environment') != context.get('body_details', {}).get('trainingEnvironment')))
 
 

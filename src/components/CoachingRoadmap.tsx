@@ -6,6 +6,7 @@ import CoachingLifecycle from './CoachingLifecycle';
 type Phase = {id: string; purpose: string; horizon_weeks: number; horizon_reason: string;
   entry_criteria: string[]; exit_criteria: string[]; milestones: string[]};
 type Roadmap = {revision: number; goal: {objective: string; target_date: string | null};
+  block_effective_from?:string;
   roadmap: {assessment: string; effective_from?:string;current_phase_id: string; phases: Phase[]; assumptions: string[];
     lifecycle?:{phase_history:{phase_id:string;status:string}[]}}};
 
@@ -32,6 +33,6 @@ export default function CoachingRoadmap() {
         <p>{phase.purpose}</p><p>{phase.horizon_weeks} week review horizon · {phase.horizon_reason}</p>
         <h3>Milestones</h3><ul>{phase.milestones.map(item => <li key={item}>{item}</li>)}</ul>
         <details><summary>When we review this phase</summary><ul>{phase.exit_criteria.map(item => <li key={item}>{item}</li>)}</ul></details>
-      </section>)}<a href="/TrainingPlan">View your scheduled workouts</a><CoachingLifecycle effectiveFrom={data.roadmap.effective_from} onAccepted={()=>setRevision(v=>v+1)}/></>}
+      </section>)}<a href={`/TrainingPlan${data.block_effective_from?`?date=${data.block_effective_from}`:''}`}>View your scheduled workouts</a><CoachingLifecycle effectiveFrom={data.block_effective_from||data.roadmap.effective_from} onAccepted={()=>setRevision(v=>v+1)}/></>}
   </main>;
 }

@@ -15,9 +15,9 @@ from .hypertrophy_programming import quality_issues,validate_exceptions,useful_s
 from exercise_catalogue import BY_KEY
 from resistance_policy import count_groups,credits,GROUPS,validate_budget
 from resistance_structure import session_seconds
-from training_review_policy import sufficient_results
+from training_review_policy import sufficient_results,exercise_preferences_changed
 
-VERSION='hypertrophy-lifecycle-2'
+VERSION='hypertrophy-lifecycle-2.1'
 RULES={'progress_exposures':2,'plateau_exposures':3,'tolerance_weeks':3,'reported_break_days':21}
 DAYS=('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')
 
@@ -58,6 +58,7 @@ class HypertrophyLifecycle:
         for row in rows:by_key[row.exercise_key].append(row)
         evidence={'source':'recorded_actuals_and_user_reports','coverage_complete':complete,
             'report_reference':ctx.get('review_report_reference'),'references':[r.reference for r in rows],
+            'preferences_reference':ctx.get('exercise_preferences_reference'),
             'trends':{k:trend(v) for k,v in by_key.items()},'physiological_effectiveness':'not inferred'}
         tolerance=self.demonstrated_tolerance(ctx,base,roadmap)
         if tolerance:
@@ -85,7 +86,7 @@ class HypertrophyLifecycle:
         else:
             changed=any(previous.get(k)!=ctx['profile'].get(k) for k in ('available_days','session_minutes','equipment'))
             environment_changed=base.get('coaching_metadata',{}).get('training_environment')!=ctx['body_details'].get('trainingEnvironment')
-            preferences_changed=bool(ctx.get('exercise_preferences') is not None and ctx['exercise_preferences']!=base.get('coaching_metadata',{}).get('exercise_preferences',{}))
+            preferences_changed=exercise_preferences_changed(ctx)
             if changed or environment_changed or preferences_changed:
                 changes=self.fit_changed_constraints(block,ctx)
                 action='substitute' if any(c.get('replacement_key') for c in changes) else 'revise_roadmap'
@@ -215,12 +216,21 @@ class HypertrophyLifecycle:
             for e in s['exercises']:
                 if e['exercise_key'] in allowed:continue
                 old_key=e['exercise_key'];old=deepcopy(e['targets']);entry=BY_KEY[old_key]
-                options=[a for a in allowed.values() if a['pattern']==entry['pattern'] and set(a['primary'])&set(entry['primary'])]
+                occupied={other['exercise_key'] for other in s['exercises'] if other is not e}
+                options=[a for a in allowed.values() if a['key'] not in occupied
+                    and a['pattern']==entry['pattern'] and set(a['primary'])&set(entry['primary'])]
                 if not options:raise CoachingError('needs_information',f'No suitable available replacement for {e["name"]}.')
                 chosen=options[0];e.update(exercise_key=chosen['key'],name=chosen['name'],load_reference=None,role=chosen['role_options'][0],
                     selection_reason='Unavailable variant replaced by a compatible available pattern; load is unknown.')
                 for t in e['targets']:t['load_kg']=None
                 sync_typed(e);changes.append(self.change(e,old,'Equipment changed; do not transfer another variant\'s load.',[])|{'replaces_key':old_key,'replacement_key':chosen['key']})
+        previous=ctx['previous_programme'].get('coaching_metadata',{}).get('profile',{})
+        if (previous.get('available_days')==ctx['profile']['available_days']
+            and previous.get('session_minutes')==ctx['profile']['session_minutes']):
+            # A targeted alternative is not permission to rebuild the split.
+            # Retain placement/dose; the complete independent validator still
+            # checks the replacement's timing, coverage and adjacent fatigue.
+            return changes
         sessions=[s for s in block['weeks'][0]['workouts'] if s['exercises']]
         days=ctx['profile']['available_days'];assigned=[{'day_name':day,'focus':'Adjusted available-day training',
             'duration_minutes':0,'optional':False,'session_type':'training','exercises':[]} for day in days]

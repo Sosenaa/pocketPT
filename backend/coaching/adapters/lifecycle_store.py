@@ -79,8 +79,16 @@ class LifecycleRepository(SQLiteCoachingRepository):
             if reports:
                 result.update(review_report=reports[-1],review_report_reference=reports[-1]['reference'])
                 result['checkins']=[{**reports[-1],'week_end':reports[-1]['observed_on']},*context.get('checkins',[])]
-                preferences=next((r['preferences'] for r in reversed(reports) if 'preferences' in r),None)
-                if preferences is not None:result['exercise_preferences']=preferences
+            # Preferences are durable constraints, not recovery observations.
+            # Do not expire them with the bounded performance-report window.
+            preference_rows=con.execute('''SELECT r.id,r.body_json FROM coaching_review_reports r WHERE r.user_id=? AND r.observed_on<?
+                AND NOT EXISTS(SELECT 1 FROM coaching_review_reports c WHERE c.user_id=r.user_id AND c.supersedes_id=r.id)
+                ORDER BY r.observed_on DESC,r.id DESC''',(owner.user_id,context['effective_from']))
+            for row in preference_rows:
+                saved=json.loads(row['body_json'])
+                if 'preferences' in saved:
+                    result['exercise_preferences']=saved['preferences'];result['exercise_preferences_reference']=f'review_report:{row["id"]}'
+                    break
             return result
 
     def record_review(self,owner,roadmap_id,decision,context,expected_revision):

@@ -10,6 +10,14 @@ from coaching.resistance.prescriptions import change_working_set
 
 
 class Stage6ReviewTests(unittest.TestCase):
+    def test_explicit_alternative_preference_can_change_an_otherwise_stable_routine(self):
+        module,ctx,current=lifecycle_context()
+        ctx['exercise_preferences']={'avoid':['barbell_overhead_press'],'prefer':[]}
+        result=HypertrophyLifecycle(module).review(Request('hypertrophy',ctx),current)
+        self.assertEqual(result['action'],'substitute')
+        for s in result['proposed_block']['weeks'][0]['workouts']:
+            self.assertNotIn('barbell_overhead_press',[e['exercise_key'] for e in s['exercises']])
+
     def test_reviewed_plateau_at_existing_envelope_returns_a_coaching_decision(self):
         module,ctx,current=lifecycle_context('plateau')
         ctx['previous_programme']['coaching_metadata']['effective_from']='2026-12-01'

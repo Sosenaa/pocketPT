@@ -111,5 +111,29 @@ class LifecycleWorkflowTests(unittest.TestCase):
         self.assertTrue(all(r['action']=='maintain' and not r['changes'] for r in results))
         self.assertEqual(len(self.tasks),calls)
 
+    def test_initial_acceptance_preserves_preferences_and_current_block_start(self):
+        prefs={'avoid':['back_squat','deadlift'],'prefer':['hack_squat']}
+        with patch('app.current_day',return_value=date(2026,12,1)),patch('progress_storage.current_day',return_value=date(2026,12,1)):
+            saved=self.report('initial-preferences-0001',observed_on='2026-12-01',preferences=prefs)
+            self.assertEqual(saved.status_code,201,saved.get_json())
+            initial=self.propose().get_json();self.assertEqual(self.accept(initial).status_code,200)
+            current=self.client.get('/api/coaching/v1/roadmaps/current').get_json()['current']
+            self.assertEqual(current['block_effective_from'],'2026-12-02')
+            with closing(self.connection()) as con:
+                block=json.loads(con.execute('SELECT coaching_json FROM training_plans WHERE id=?',(current['plan_id'],)).fetchone()[0])
+            self.assertEqual(block['coaching_metadata']['exercise_preferences'],prefs)
+
+    def test_preferences_survive_beyond_the_performance_report_window(self):
+        prefs={'avoid':['back_squat'],'prefer':['hack_squat']}
+        with patch('app.current_day',return_value=date(2026,12,1)),patch('progress_storage.current_day',return_value=date(2026,12,1)):
+            self.assertEqual(self.report('durable-preferences-001',observed_on='2026-12-01',preferences=prefs).status_code,201)
+        with patch('app.current_day',return_value=date(2027,3,1)),patch('progress_storage.current_day',return_value=date(2027,3,1)):
+            initial=self.propose(start_date='2027-03-02').get_json()
+            response=self.accept(initial);self.assertEqual(response.status_code,200,response.get_json())
+            current=self.client.get('/api/coaching/v1/roadmaps/current').get_json()['current']
+            with closing(self.connection()) as con:
+                block=json.loads(con.execute('SELECT coaching_json FROM training_plans WHERE id=?',(current['plan_id'],)).fetchone()[0])
+            self.assertEqual(block['coaching_metadata']['exercise_preferences'],prefs)
+
 
 if __name__=='__main__':unittest.main()
