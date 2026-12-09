@@ -1,0 +1,101 @@
+POCKETPT — STAGE 4: QUALITY-FIRST DEVELOPMENT STRATEGY
+====================================================
+Reconstructed from the agreed quality-first instructions in the conversation.
+This document supplements the previous three specifications.
+Suggested location: docs/POCKETPT_STAGE_4_QUALITY_FIRST_DEVELOPMENT_STRATEGY.txt
+
+STRATEGIC DIRECTION
+-------------------
+PocketPT does not need to become an industry-leading application across every sporting discipline.
+
+The primary objective is to deliver a consistently high-quality, reliable, personalised and commercially viable coaching product.
+
+The modular architecture must remain extensible, but future-proofing must not be confused with implementing every possible capability immediately.
+
+DEVELOPMENT PRIORITY
+--------------------
+Concentrate development on mastering resistance training before expanding into endurance disciplines.
+
+The initial supported specialist methodologies should be:
+
+1. Hypertrophy and bodybuilding.
+2. General strength development.
+3. Powerlifting.
+
+Develop these disciplines to a high standard before introducing additional sporting modules.
+
+Reuse shared resistance-training infrastructure while maintaining independent goal-specific programming policies.
+
+REQUIRED QUALITY
+----------------
+Focus on:
+- Professional exercise selection.
+- Individualised working-set allocation.
+- Appropriate repetitions, intensity and rest periods.
+- Long-term roadmap planning.
+- Muscle-specific and lift-specific workload management.
+- Fatigue and recovery management.
+- Progressive overload.
+- Performance-based adaptation.
+- Exercise substitutions.
+- Personal athlete intelligence.
+- Meaningful coaching explanations.
+- Training and nutrition integration.
+
+Do not prioritise the number of supported disciplines over coaching quality.
+
+LONGITUDINAL TESTING
+--------------------
+Develop an offline athlete simulation environment capable of testing the coaching lifecycle over extended periods.
+
+Include simulated scenarios involving:
+- Successful progression.
+- Training plateaus.
+- Poor recovery.
+- Missed sessions.
+- Changes in availability.
+- Equipment changes.
+- Changes in training objectives.
+- Training interruptions.
+- Incomplete performance data.
+- Conflicting athlete feedback.
+
+Evaluate the appropriateness of individual coaching decisions and the continuity of the long-term roadmap.
+
+Clearly distinguish synthetic performance data from real athlete observations.
+
+Do not claim physiological effectiveness based on simulations alone.
+
+ACCEPTANCE GATE
+---------------
+Before expanding into endurance training, demonstrate:
+- Consistent resistance programme quality across diverse client profiles.
+- Appropriate personalisation.
+- Reliable roadmap-first programming.
+- Meaningful performance-based adaptations.
+- Robust regression and lifecycle testing.
+- Independent qualified-coach assessment.
+- Successful real-world application testing.
+
+Once these requirements have been satisfied, begin developing independent endurance methodologies using the existing modular architecture.
+
+Reuse shared athlete intelligence, scheduling, persistence, roadmap, validation and performance infrastructure.
+
+Do not apply resistance-training programming rules directly to endurance sports.
+
+Preserve all previously agreed architectural, compatibility, safety and API spending requirements.
+
+Do not interrupt the current verification of Slices A–D. Apply this revised development strategy to subsequent implementation stages.
+
+AGREED DEVELOPMENT PRIORITIES
+-----------------------------
+- Modular architecture — Slices A–D: reported complete, subject to verification.
+- Independent verification and evaluation: current stage.
+- Priority 1: Master hypertrophy programming.
+- Priority 2: Master strength programming.
+- Priority 3: Master powerlifting programming.
+- Priority 4: Adaptive coaching and athlete intelligence.
+- Priority 5: Integrated training and nutrition.
+- Future expansion: running and endurance training, hybrid training and additional sporting disciplines.
+
+The long-term vision remains unchanged. Prioritise coaching quality over the number of features and disciplines PocketPT supports. The existing authorisation boundaries remain in effect: no paid AI calls, model changes, production migrations, production activation, merging to main, deployments or Expo releases without explicit owner approval. This strategy does not itself authorise starting subsequent implementation before the current verification gate is completed and approved.
