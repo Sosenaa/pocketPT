@@ -39,6 +39,9 @@ def build(details,estimate,output):
             'athlete':{'body_details':case['input']['body_details'],'profile':case['input']['profile'],
                 'reported_checkins':case['input'].get('checkins',[]),'exercise_preferences':case['input'].get('exercise_preferences',{})},
             'outcome':deepcopy(outcome),'coaching_reviews':[]}
+        packet['initial_review_evidence']={key:deepcopy(case['input'].get(key)) for key in
+            ('previous_programme','recent_results','scheduled_history','review_report','review_report_history')}
+        packet['prior_roadmap']=deepcopy(case.get('current',{}).get('roadmap'))
         packet['outcome'].pop('provider_mode',None)
         block=packet['outcome'].get('block') or packet['outcome'].get('proposed_block')
         roadmap=outcome.get('roadmap') or outcome.get('proposed_roadmap') or case.get('current',{}).get('roadmap')

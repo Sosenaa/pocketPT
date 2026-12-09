@@ -53,6 +53,7 @@ class Stage6EvaluationTests(unittest.TestCase):
             packet=json.loads((destination/'reviewer/P001.json').read_text())
             assessment=json.loads((destination/'reviewer/P001-assessment.json').read_text())
             self.assertEqual(packet['generation_kind'],'offline fixture')
+            self.assertIn('recent_results',packet['initial_review_evidence'])
             self.assertEqual(len(packet['outcome']['block']['weeks']),2)
             self.assertEqual(len(packet['coaching_reviews']),7)
             self.assertTrue(all(f['judgement'] is None for f in assessment['findings']))
