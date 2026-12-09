@@ -27,13 +27,15 @@ class EvaluationTests(unittest.TestCase):
 
     def test_usage_raw_response_and_latency_preserved_with_fixed_model(self):
         with TemporaryDirectory() as directory:
-            def response(**kwargs):return SimpleNamespace(output_text='{"ok":true}',usage={'input_tokens':20,'output_tokens':5},status='completed')
+            def response(**kwargs):return SimpleNamespace(output_text='{"ok":true}',usage={'input_tokens':20,'output_tokens':5},status='completed',
+                model='gpt-4o-mini-2024-07-18',id='resp_synthetic',_request_id='req_synthetic')
             budget=EvaluationBudget(.02);path=Path(directory)/'attempts.json'
             provider=MiniProvider(EvaluationTransport(SimpleNamespace(responses=SimpleNamespace(create=response)),budget,path))
             self.assertEqual(provider.complete(ProviderTask('fixture','Synthetic only.',{}, {'type':'object'},100)),{'ok':True})
             saved=json.loads(path.read_text())
             self.assertEqual(saved['attempts'][0]['raw_output'],'{"ok":true}')
             self.assertIn('latency_seconds',saved['attempts'][0])
+            self.assertEqual(saved['attempts'][0]['request_id'],'req_synthetic')
             self.assertEqual(saved['budget']['pending_reservations_usd'],0)
             with self.assertRaises(ValueError):provider.client.create(model='unapproved',max_output_tokens=100)
 
@@ -75,6 +77,17 @@ class EvaluationTests(unittest.TestCase):
         result=evaluation_metrics({'status':'proposal'},events,[{}, {}, {}])
         self.assertFalse(result['first_pass_validated']);self.assertEqual(result['repair_count'],1)
         self.assertIsNone(evaluation_metrics({'status':'needs_information'},[],[])['first_pass_validated'])
+
+    def test_unexpected_response_model_retains_attempt_and_blocks_further_dispatch(self):
+        with TemporaryDirectory() as directory:
+            client=SimpleNamespace(responses=SimpleNamespace(create=lambda **kw:SimpleNamespace(
+                model='unapproved-model',output_text='{}',usage={'input_tokens':2,'output_tokens':2},id='resp_synthetic')))
+            budget=EvaluationBudget(.02);path=Path(directory)/'attempts.json';transport=EvaluationTransport(client,budget,path)
+            options={'model':'gpt-4o-mini','max_output_tokens':100,'input':'synthetic'}
+            with self.assertRaisesRegex(ValueError,'Unexpected provider response model'):transport.create(**options)
+            result=json.loads(path.read_text());self.assertEqual(result['attempts'][0]['status'],'failed')
+            self.assertEqual(budget.spent,result['attempts'][0]['reserved_usd'])
+            with self.assertRaises(BudgetExceeded):transport.create(**options)
 
 
 if __name__=='__main__':unittest.main()

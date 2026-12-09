@@ -30,5 +30,20 @@ class BudgetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'gpt-4o-mini only'):
             budget.reserve({**options,'model':'gpt-4.1'})
 
+    def test_malformed_usage_cannot_release_unaccounted_credit(self):
+        for usage in ({},{'input_tokens':True,'output_tokens':1},{'input_tokens':-1,'output_tokens':2},
+            {'input_tokens':10,'output_tokens':2,'input_tokens_details':{'cached_tokens':11}}):
+            budget=EvaluationBudget(.02);options={'model':'gpt-4o-mini','max_output_tokens':100,'input':'synthetic'}
+            reserved=budget.reserve(options);budget.finish(reserved,usage=usage)
+            self.assertEqual(budget.spent,reserved);self.assertTrue(budget.summary()['accounting_issues'])
+            with self.assertRaises(BudgetExceeded):budget.reserve(options)
+
+    def test_invalid_token_limits_and_duplicate_finish_fail_closed(self):
+        budget=EvaluationBudget(.02);options={'model':'gpt-4o-mini','input':'synthetic'}
+        for value in (-10,0,True,16001,None):
+            with self.assertRaises(ValueError):budget.reserve({**options,'max_output_tokens':value})
+        reserved=budget.reserve({**options,'max_output_tokens':100});budget.finish(reserved)
+        with self.assertRaises(ValueError):budget.finish(reserved)
+
 
 if __name__=='__main__': unittest.main()

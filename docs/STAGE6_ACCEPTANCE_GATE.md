@@ -1,0 +1,45 @@
+# Hypertrophy acceptance gate — evidence register, not certification
+
+**Current decision: gate remains CLOSED. General strength implementation is NOT authorised.** Offline correctness is necessary, but cannot substitute for paid live programme evaluation, qualified review or owner-controlled application acceptance. No overall quality score is used.
+
+## Required evidence and measurable decisions
+
+| Gate | Measurement / acceptance condition | Current evidence / remaining work |
+|---|---|---|
+| Historical integrity and hard safeguards | Zero unresolved safety/ownership/history/identity/workload violations in the evaluated cases; every confirmed defect gets an adversarial regression. A hard failure always blocks use. | Stage 5 retained; Stage 6 baseline 337 passed and bounded repairs 340 passed. Final expanded results must be recorded, not inferred. |
+| Initial live programme quality | Complete generated weeks, raw first drafts, failures, repairs, first-pass/final denominators and categorical material findings. No unresolved critical or material issue in the accepted reference cases. | No Stage 6 live run authorised/performed. A small pilot cannot establish a population reliability rate. |
+| Meaningful individualisation | Matched profile differences produce justified changes in dose, selection, distribution, feasibility or explicit trade-off, rather than only wording. Preserve equivalent constraints across comparisons. | Offline manifest/counterfactuals and descriptive ledgers available. Actual live output and qualified judgement pending. |
+| Longitudinal decisions | Missing/partial actuals do not progress or call AI; concerns/constraints receive an appropriate scoped response; preserved useful routines and explicit justified transitions. | A new 13-scenario × 26-week replay is recorded separately. Scripted observations are not physiological outcomes. |
+| Stochastic consistency and costs | Repeat selected identical profiles under separately authorised scope; compare material violations, rationale, dose/coverage/time distributions, repair counts, token cost and latency. Identical exercise lists are not required. | Repeated offline runs verify the harness only. Live first-pass/repaired quality and cost distributions pending; no invented 95% success target. |
+| Qualified resistance-training assessment | Named/pseudonymous accountable reviewer with qualifications verified by the owner assesses complete programmes and changes using the common categorical rubric. All material findings resolved/re-reviewed; disagreements/adjudication retained. | Prepared neutral packet and blank forms; **zero qualified assessments**. AI critique/developer self-review does not satisfy this gate. |
+| Controlled application acceptance | Exercise registration, assessment, proposal/acceptance, roadmap, actual sets, substitution, weekly review, stale/error/retry and history; owner records task outcomes and remaining usability defects. | Developer browser smoke is distinct from owner acceptance. Owner walkthrough/sign-off pending. |
+| Approval for next discipline | Owner reviews all evidence/limitations and explicitly authorises the next stage. | **Not granted**. No strength specialist or new endurance module is implemented. |
+
+Zero-tolerance hard failures above are product requirements, not scientific statements of zero risk. Continuous measures (first-pass validity, costs/latency, observed duration, repeat variation) must be reported with sample sizes and limitations. Set any service/reliability targets using the pilot's actual distributions, reviewer findings and owner cost/UX requirements; do not invent a threshold and call it professional certification. Actual athletic effectiveness still needs an appropriate consented real-world protocol.
+
+## Fault attribution before another exception
+
+For every failed case retain original input/source hash, output/drafts, phase, canonical catalogue keys, independent constraints, actual ledgers, raw provider status/usage and pipeline stage. Classify only when evidence supports it:
+
+- **Assessment:** missing/contradictory facts or a wrongly normalised preference/constraint.
+- **Catalogue:** a suitable available movement was filtered out or identity/units/credits were wrong.
+- **Specialist policy:** phase, evidence comparability, dose, progression or recovery decision was wrong.
+- **Validation:** a breach passed, or a valid justified case was rejected; never relax a check to fit one output.
+- **Orchestration/persistence:** wrong context, stale revision, duplicate spend/publication, lost preference/history or skipped review.
+- **Prompt/model:** only assess after retained live requests and drafts show correct inputs/constraints were supplied. No such live evidence currently exists; do not blame the model for a fixture/constructor defect.
+
+Correct the shared root and test contrasting cases (valid versus invalid, adequate versus insufficient stimulus, stable versus changed constraints). Retain failed attempts and do not repeatedly repair only the visible symptom.
+
+## General strength reuse inventory (preliminary, no implementation)
+
+| Reusable seam | Existing location / constraint |
+|---|---|
+| Athlete assessment and observations | Versioned context/report storage and `coaching/resistance/observations.py`; preserve source/units/unknowns and current-prescription comparability. |
+| Exercise catalogue | Canonical identities/aliases/equipment; hypertrophy-specific ranking/heuristics remain in its own overlay. Future strength may add its own overlay without rewriting IDs/history. |
+| Resistance prescription contracts | `resistance.sets.v1`, compatible legacy targets, per-set actual logging, effort and load provenance. Assistance/bodyweight units still need richer contracts. |
+| Performance/recovery history | Dated actual snapshots, immutable report corrections and owner-scoped reads; do not infer a 1RM from unsupported measurements. |
+| Roadmap/scheduling | Registry, `PlanningService`, versioned roadmaps and dated compatible block publication with future explicit acceptance. |
+| Decision history | Owned immutable evidence/rationale/revision links, context fingerprints, stale/idempotency guards and preserved old actuals. |
+| Validation/provider infrastructure | Typed errors, independent validation stages, bounded repair/critique, fixed mini-only injected provider and opt-in evaluation caps. |
+
+Strength-specific exercise specificity, intensity/percentage loading, lift progression, 1RM estimates/uncertainty, heavy/light exposures, rest/fatigue trade-offs and outcome metrics must be owned by an independently reviewed strength specialist. Hypertrophy set targets, phase/plateau thresholds or fatigue labels must not become universal rules in the shared core. This inventory supports a later design review **after** the gate and owner approval; it does not satisfy either prerequisite.

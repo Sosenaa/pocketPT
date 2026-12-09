@@ -41,15 +41,24 @@ class EvaluationTransport:
         usage=None;error=None
         try:
             response=self.client.responses.create(**options)
-            usage=getattr(response,'usage',None)
-            if hasattr(usage,'model_dump'):usage=usage.model_dump()
+            reported_usage=getattr(response,'usage',None)
+            if hasattr(reported_usage,'model_dump'):reported_usage=reported_usage.model_dump()
+            response_model=getattr(response,'model',None)
             with self.state['lock']:
-                record.update(status='response_received',usage=usage,
+                record.update(status='response_received',usage=reported_usage,response_model=response_model,
+                    response_id=getattr(response,'id',None),request_id=getattr(response,'_request_id',None),
                     raw_output=getattr(response,'output_text',None),provider_status=getattr(response,'status',None))
+            # The approved alias may report its documented mini snapshot; it
+            # never authorises another family or an automatic fallback.
+            if response_model not in ('gpt-4o-mini','gpt-4o-mini-2024-07-18'):
+                self.budget.stop('Unexpected response model; billing is uncertain, reservation retained and further dispatch blocked.')
+                raise ValueError('Unexpected provider response model; evaluation stopped without fallback.')
+            usage=reported_usage
             return response
         except Exception as caught:
             error=caught
-            with self.state['lock']:record.update(status='failed',error_type=type(caught).__name__)
+            with self.state['lock']:record.update(status='failed',error_type=type(caught).__name__,
+                status_code=getattr(caught,'status_code',None),request_id=record.get('request_id') or getattr(caught,'request_id',None))
             raise
         finally:
             self.budget.finish(reservation,usage=usage,error=error)
