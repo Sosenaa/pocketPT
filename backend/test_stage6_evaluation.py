@@ -7,6 +7,13 @@ from scripts.evaluate_coaching_lifecycle import repeat_cases,cases,estimate
 
 
 class Stage6EvaluationTests(unittest.TestCase):
+    def test_default_estimate_helpers_keep_distinct_attempt_directories(self):
+        first=estimate(1,['H12']);second=estimate(1,['H12'])
+        self.assertNotEqual(first['artifact_root'],second['artifact_root'])
+        for result in (first,second):
+            self.assertTrue((Path(result['artifact_root'])/'H12-r01/outcome.json').exists())
+            self.assertEqual(result['cases'][0]['fixture_tasks'],0)
+
     def test_provider_initialisation_failure_is_retained_without_dispatch(self):
         from scripts.evaluate_coaching_lifecycle import main
         with (TemporaryDirectory() as directory,

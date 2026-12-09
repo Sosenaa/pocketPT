@@ -89,6 +89,8 @@ def repeat_cases(selected,repeats):
 
 
 def estimate(limit,selected=None,repeats=1,review_generated=False,artifact_root=None):
+    if artifact_root is None:
+        artifact_root=ROOT/'.training-evaluation'/('cost-estimate-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f'))
     from coaching_fixture_data import prescription_fixture
     from test_coaching_roadmap import roadmap_fixture
     result=[]
