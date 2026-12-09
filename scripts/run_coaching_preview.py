@@ -37,9 +37,11 @@ def main():
     parser.add_argument('--port',type=int,default=5188)
     parser.add_argument('--discipline',choices=['hypertrophy','rowing'],default='hypertrophy')
     parser.add_argument('--lifecycle',action='store_true',help='Seed synthetic past actuals for adaptive review UI.')
+    parser.add_argument('--sandbox',action='store_true',help='Start the owner onboarding/assessment journey with disposable accounts and an explicit test clock.')
     args=parser.parse_args()
     if not 1024<=args.port<=65535: parser.error('Choose a non-system local port.')
     if args.lifecycle and args.discipline!='hypertrophy':parser.error('Lifecycle preview is hypertrophy only.')
+    if args.sandbox and (args.lifecycle or args.discipline!='hypertrophy'):parser.error('Sandbox is a separate hypertrophy journey.')
     preview_root=ROOT/'.training-evaluation'; preview_root.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='coaching-preview-',dir=preview_root) as directory:
         database_path=Path(directory)/'fixture.db'
@@ -58,7 +60,7 @@ def main():
             database.create_tables()
             with closing(connect()) as con,con:
                 migrate(con)
-                if args.lifecycle:migrate_lifecycle(con)
+                if args.lifecycle or args.sandbox:migrate_lifecycle(con)
                 con.execute('INSERT INTO users(id,username,name,lastname,email,password) VALUES (1,?,?,?, ?,?)',
                     ('coaching-demo','Demo','Fixture','fixture@example.invalid',generate_password_hash('demo-only-local')))
                 con.execute('''INSERT INTO user_details(user_id,age,weight,height,gender,goal,trainingEnvironment,activity)
@@ -75,13 +77,13 @@ def main():
                 coach.save_profile(1,{**profile,'primary_goal':'endurance','sport':'other','specific_focus':'',
                     'baseline':'Self-reported comfortable ten-minute indoor rowing; no race pace.'})
             def preview_response(task):
-                if args.lifecycle and task.name=='coaching_roadmap_v1':
+                if (args.lifecycle or args.sandbox) and task.name=='coaching_roadmap_v1':
                     from test_coaching_roadmap import roadmap_fixture
                     return roadmap_fixture(3)
                 return fixture_response(task)
             host.app.config.update(TESTING=False,SECRET_KEY='disposable-loopback-fixture-only',
                 COACHING_V2_ENABLED=True,COACHING_V2_REGISTRY=registry,
-                COACHING_LIFECYCLE_ENABLED=args.lifecycle,
+                COACHING_LIFECYCLE_ENABLED=args.lifecycle or args.sandbox,
                 COACHING_V2_PROVIDER_FACTORY=lambda:MockProvider(preview_response))
             # Both constructor guards and socket denial prevent accidental live use
             # through other existing routes in this isolated development process.
@@ -94,7 +96,18 @@ def main():
             @host.app.get('/Login')
             @host.app.get('/Dashboard')
             @host.app.get('/TrainingPlan')
+            @host.app.get('/CoachingSandbox')
             def frontend(): return send_from_directory(ROOT/'dist','index.html')
+            if args.sandbox:
+                from coaching_sandbox_preview import install_sandbox
+                from flask import session,jsonify
+                real_today=date.today();clock=[real_today-timedelta(days=15)]
+                install_sandbox(host.app,connect,clock,real_today)
+                print(f'FIXTURE-ONLY OWNER JOURNEY: http://127.0.0.1:{args.port}/CoachingSandbox')
+                print('Create a disposable account in that screen. No paid requests; do not use production credentials.')
+                with patch('app.current_day',side_effect=lambda:clock[0]),patch('progress_storage.current_day',side_effect=lambda:clock[0]):
+                    host.app.run(host='127.0.0.1',port=args.port,debug=False,use_reloader=False)
+                return
             with host.app.test_client() as client:
                 with client.session_transaction() as session: session['id']=1
                 today=current_day();start=today+timedelta(days=1)
