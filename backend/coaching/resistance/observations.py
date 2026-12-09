@@ -76,6 +76,13 @@ def comparable(rows):
         and r.planned_min==latest.planned_min and r.planned_max==latest.planned_max]
 
 
+def matches_prescription(exercise,row):
+    targets=[t for t in exercise['targets'] for _ in range(t['repeat']) if t.get('set_type','working')=='working']
+    return bool(row.complete and len(targets)==row.working_sets and all(
+        (t['reps_min'],t['reps_max'])==(lo,hi) and (t['load_kg'] is None or t['load_kg']==load)
+        for t,lo,hi,load in zip(targets,row.planned_min,row.planned_max,row.loads_kg)))
+
+
 def trend(rows):
     same=comparable(rows)
     if len(same)<2:return {'status':'insufficient','references':[r.reference for r in same]}

@@ -8,7 +8,7 @@ import training_audit
 
 
 class Hypertrophy:
-    manifest=Manifest('hypertrophy','2.1.0-lifecycle',('build_muscle',),('resistance.sets.v1','legacy.targets'),
+    manifest=Manifest('hypertrophy','2.1.1-stage6-review',('build_muscle',),('resistance.sets.v1','legacy.targets'),
         {'type':'object','properties':{'baseline':{'type':'string'},'specific_focus':{'type':'string'}}},
         'hypertrophy-evidence-2026-12-08.1')
 

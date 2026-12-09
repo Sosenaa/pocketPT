@@ -8,7 +8,7 @@ from copy import deepcopy
 from datetime import date,timedelta
 import math
 from ..contracts import CoachingError,Request
-from ..resistance.observations import exposures,comparable,trend
+from ..resistance.observations import exposures,comparable,trend,matches_prescription
 from ..resistance.prescriptions import sync_typed,working_sets,change_working_set,clone_block,expand_template,external_load_supported
 from .hypertrophy_catalogue import candidates,enrich
 from .hypertrophy_programming import quality_issues,validate_exceptions,useful_set_fits
@@ -17,7 +17,7 @@ from resistance_policy import count_groups,credits,GROUPS,validate_budget
 from resistance_structure import session_seconds
 from training_review_policy import sufficient_results
 
-VERSION='hypertrophy-lifecycle-1'
+VERSION='hypertrophy-lifecycle-2'
 RULES={'progress_exposures':2,'plateau_exposures':3,'tolerance_weeks':3,'reported_break_days':21}
 DAYS=('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')
 
@@ -111,6 +111,10 @@ class HypertrophyLifecycle:
                 return self.decision('needs_information','assess_conflict',
                     'High recorded effort conflicts with the reassuring report; hold targets until the report is clarified.',evidence,
                     questions=['Were the recorded effort ratings or the exercise effort report inaccurate, and how did technique/recovery feel?'])
+            elif self.repeated_target_decline(block,by_key):
+                return self.decision('needs_information','assess_performance',
+                    'Repeated comparable performance declined below current targets despite reassuring recovery feedback; retain targets and clarify before changing demand.',evidence,
+                    questions=['Did loading, technique, illness, sleep or session conditions change, and are the recorded reps accurate?'])
             elif self.phase_ready(ctx,roadmap,block,by_key,report,tolerance):
                 before_phase=roadmap['current_phase_id'];self.complete_phase(roadmap,by_key,
                     'Comparable actual performance and reported recovery meet this phase\'s evidence-review milestone.')
@@ -131,10 +135,7 @@ class HypertrophyLifecycle:
                         # Prior evidence cannot repeatedly earn edits after a new
                         # prescription is accepted. Different day/set contexts
                         # also must not inherit another exposure's progression.
-                        targets=[t for t in e['targets'] for _ in range(t['repeat']) if t.get('set_type','working')=='working']
-                        if len(targets)!=latest[-1].working_sets or any(
-                            (t['reps_min'],t['reps_max'])!=(lo,hi) or t['load_kg'] is not None and t['load_kg']!=load
-                            for t,lo,hi,load in zip(targets,latest[-1].planned_min,latest[-1].planned_max,latest[-1].loads_kg)):continue
+                        if not matches_prescription(e,latest[-1]):continue
                         if not any(r.reference not in e.get('progression_evidence_refs',[]) for r in latest):continue
                         confident_effort=(f.get('effort') in ('too_easy','appropriate') or
                             all(r.rpe and all(v is not None and v<=8 for v in r.rpe) for r in latest))
@@ -184,6 +185,14 @@ class HypertrophyLifecycle:
         feedback={f['exercise_key']:f for f in report['exercise_feedback']}
         return any(v and any(x is not None and x>=9 for x in v[-1].rpe)
             and feedback.get(k,{}).get('effort') in ('too_easy','appropriate') for k,v in by_key.items())
+
+    def repeated_target_decline(self,block,by_key):
+        for session in block['weeks'][0]['workouts']:
+            for exercise in session['exercises']:
+                rows=comparable([r for r in by_key.get(exercise['exercise_key'],[]) if matches_prescription(exercise,r)])[-3:]
+                if len(rows)==3 and sum(rows[0].reps)>sum(rows[1].reps)>sum(rows[2].reps) and any(
+                    rep<minimum for rep,minimum in zip(rows[-1].reps,rows[-1].planned_min)):return True
+        return False
 
     def change(self,e,old,reason,refs):
         return {'exercise_key':e['exercise_key'],'before_targets':old,'after_targets':deepcopy(e['targets']),
@@ -280,11 +289,34 @@ class HypertrophyLifecycle:
                 for t in e['targets']:
                     if t.get('set_type')=='working' and t['reps_min']<t['reps_max']:t['reps_min']+=1
                 if e['targets']!=old:
-                    sync_typed(e);return 'progress','Reported insufficient challenge supports a small rep-target trial, not blanket volume.',[self.change(e,old,'Comparable plateau with explicitly reported easy effort.',[r.reference for r in history[-3:]])]
+                    sync_typed(e)
+                    if self.trial_fits(block,ctx):return 'progress','Reported insufficient challenge supports a small rep-target trial, not blanket volume.',[self.change(e,old,'Comparable plateau with explicitly reported easy effort.',[r.reference for r in history[-3:]])]
+                    e['targets']=old;sync_typed(e)
             if f.get('plateau_reviewed') and f.get('effort')=='appropriate':
                 old=deepcopy(e['targets'])
-                if change_working_set(e,1):return 'progress','After explicit plateau assessment, trial one scoped working set within the independent envelope.',[self.change(e,old,'Reviewed plateau; retain exercise and monitor the bounded workload trial.',[r.reference for r in history[-3:]])]
+                if change_working_set(e,1):
+                    if self.trial_fits(block,ctx):return 'progress','After explicit plateau assessment, trial one scoped working set within the independent envelope.',[self.change(e,old,'Reviewed plateau; retain exercise and monitor the bounded workload trial.',[r.reference for r in history[-3:]])]
+                    e['targets']=old;sync_typed(e)
         return 'assess_plateau','Comparable performance plateau needs assessment; more work is not assumed to solve it.',[]
+
+    def trial_fits(self,block,ctx):
+        constraint_context,_=self.anchor_context(ctx)
+        constraints=self.specialist.constraints(Request('hypertrophy',constraint_context))
+        workouts=block['weeks'][0]['workouts']
+        return not validate_budget(workouts,constraints['workload_budget'])[0] and all(
+            session_seconds(s)<=ctx['profile']['session_minutes']*60 for s in workouts)
+
+    def anchor_context(self,ctx):
+        tolerance=ctx.get('_earned_tolerance')
+        if not tolerance:return ctx,None
+        prior=ctx['previous_programme']['strategy']['workload_budget']['anchor_groups']
+        revised={g:(tolerance['groups'][g] if tolerance['groups'][g]>0 else prior[g]) for g in prior}
+        if revised==prior:return ctx,None
+        revision={'before':deepcopy(prior),'after':revised,'evidence':deepcopy(tolerance),
+            'reason':'Revised only to sustained measured workload, never to proposed future work.'}
+        result=deepcopy(ctx);result['previous_programme']['strategy']['workload_budget']['anchor_groups']=revised
+        result['_review_has_evidence']=sufficient_results(result)
+        return result,revision
 
     def demonstrated_tolerance(self,ctx,base,roadmap):
         if not good_report(fresh_report(ctx)):return None
@@ -314,6 +346,7 @@ class HypertrophyLifecycle:
                     if p.get('lifecycle_phase_id')!=roadmap['current_phase_id']:return None
                     measured=lookup.get((s['date'],str(exercise_id),key))
                     if not measured or not measured.complete:return None
+                    if any(rep<minimum for rep,minimum in zip(measured.reps,measured.planned_min)):return None
                     if any(r is not None and r>=9 for r in measured.rpe):return None
                     actual.append({'exercises':[{'kind':'resistance','exercise_key':key,'targets':[{'repeat':measured.working_sets,'set_type':'working'}]}]})
                     refs.append(measured.reference)
@@ -325,16 +358,17 @@ class HypertrophyLifecycle:
     def phase_ready(self,ctx,roadmap,block,by_key,report,tolerance):
         kind=roadmap['lifecycle']['current_kind']
         if kind=='build':return bool(report.get('phase_review_requested') and tolerance)
-        keys={e['exercise_key'] for s in block['weeks'][0]['workouts'] for e in s['exercises']}
-        for key in keys:
-            rows=comparable([r for r in by_key.get(key,[]) if r.phase_id==roadmap['current_phase_id']])[-RULES['progress_exposures']:]
+        activities=[e for s in block['weeks'][0]['workouts'] for e in s['exercises']]
+        for exercise in activities:
+            key=exercise['exercise_key']
+            rows=comparable([r for r in by_key.get(key,[]) if r.phase_id==roadmap['current_phase_id'] and matches_prescription(exercise,r)])[-RULES['progress_exposures']:]
             if len(rows)<RULES['progress_exposures'] or trend(by_key[key])['status']=='declining':return False
             if any(not all(rep>=lo for rep,lo in zip(r.reps,r.planned_min)) or any(v is None or v>8 for v in r.rpe) for r in rows):return False
         if kind=='recovery':
             started=roadmap['lifecycle'].get('phase_started_on',roadmap.get('effective_from',''))
             positives={r['observed_on'] for r in ctx.get('review_report_history',[]) if r['observed_on']>=started and good_report(r)}
             if len(positives)<2:return False
-        return bool(keys)
+        return bool(activities)
 
     def add_development_phase(self,roadmap,revision,horizon):
         new=f'develop-{revision+1}'
@@ -384,15 +418,7 @@ class HypertrophyLifecycle:
                     sync_typed(exercise)
                     changes.append(self.change(exercise,old,'The latest exact-variant measurement no longer supports the old suggested load; recalibrate this context.',[row.reference]))
                     if action=='maintain':action='recalibrate'
-        tolerance=ctx.get('_earned_tolerance');anchor_revision=None
-        if tolerance:
-            prior=ctx['previous_programme']['strategy']['workload_budget']['anchor_groups']
-            revised={g:(tolerance['groups'][g] if tolerance['groups'][g]>0 else prior[g]) for g in prior}
-            if revised!=prior:
-                anchor_revision={'before':deepcopy(prior),'after':revised,'evidence':deepcopy(tolerance),
-                    'reason':'Revised only to sustained measured workload, never to proposed future work.'}
-                ctx=deepcopy(ctx);ctx['previous_programme']['strategy']['workload_budget']['anchor_groups']=revised
-                ctx['_review_has_evidence']=sufficient_results(ctx)
+        ctx,anchor_revision=self.anchor_context(ctx)
         constraints=self.specialist.constraints(Request(request.discipline_id,ctx,request.owner))
         if phase:
             old_phase=constraints['workload_budget']['phase']

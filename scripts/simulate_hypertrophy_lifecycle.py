@@ -26,7 +26,8 @@ CASES=[('successful_progression','intermediate',4,60),('performance_plateau','ad
     ('missed_sessions','beginner',3,45),('reduced_availability','intermediate',4,60),
     ('equipment_change','intermediate',4,60),('muscle_priority','advanced',4,60),
     ('extended_interruption','intermediate',4,60),('conflicting_evidence','intermediate',3,60),
-    ('incomplete_logs','intermediate',4,60),('phase_transitions','beginner',3,45)]
+    ('incomplete_logs','intermediate',4,60),('phase_transitions','beginner',3,45),
+    ('declining_performance','intermediate',4,60)]
 
 
 def run(weeks,selected=None):
@@ -137,11 +138,12 @@ def run(weeks,selected=None):
                             conflict=name=='conflicting_evidence' and 9<=week<=12
                             poor=name=='poor_recovery' and 5<=week<=8
                             partial=name=='incomplete_logs' and 9<=week<=12
+                            decline=name=='declining_performance' and 9<=week<=11
                             rows=[]
                             for index,t in enumerate(e['prescription']['targets']):
                                 complete=not (partial and index==len(e['prescription']['targets'])-1)
                                 rows.append({'id':str(index),'weight':(t['load_kg'] if t['load_kg'] is not None else 25 if external_load_supported(e['prescription']['exercise_key']) else 0) if complete else None,
-                                    'reps':(t['reps_min'] if plateau or poor else t['reps_max']) if complete else None,
+                                    'reps':(max(1,t['reps_min']-1-(week-9)*2-day_offset//3) if decline else t['reps_min'] if plateau or poor else t['reps_max']) if complete else None,
                                     'seconds':None,'rpe':9.5 if conflict else 9 if poor else 5 if name=='insufficient_stimulus' and week>=4 else 8 if plateau else 7,
                                     'completed':complete})
                             require(client.put(f'/api/trainingDiary/exercises/{e["exercise_id"]}',json={'date':day,'expected_revision':0,'sets':rows}))
@@ -171,6 +173,8 @@ def run(weeks,selected=None):
                         assert decision.get('action') in ('assess_conflict','maintain'), 'Conflicting effort cannot earn progression.'
                     if name=='poor_recovery' and 5<=week<=8:
                         assert decision.get('action') in ('reduce','maintain'), 'Poor recovery must not increase demand.'
+                    if name=='declining_performance' and 9<=week<=11:
+                        assert decision.get('action') in ('assess_performance','maintain','assess_plateau'), 'Below-target decline must not earn progression.'
                     athlete['reviews'].append({k:deepcopy(v) for k,v in decision.items() if k not in
                         ('proposed_block','proposed_roadmap','before_roadmap','context_token','profile_snapshot')})
                     assert len(provider_tasks)==start_tasks,'Adaptive reviews must not call the initial/model provider.'
@@ -186,7 +190,8 @@ def run(weeks,selected=None):
                 required={'successful_progression':'progress','performance_plateau':'assess_plateau','poor_recovery':'reduce',
                     'insufficient_stimulus':'progress','missed_sessions':'maintain','reduced_availability':'revise_roadmap',
                     'equipment_change':'substitute','muscle_priority':'revise_roadmap','extended_interruption':'recalibrate',
-                    'conflicting_evidence':'assess_conflict','incomplete_logs':'maintain','phase_transitions':'transition'}[name]
+                    'conflicting_evidence':'assess_conflict','incomplete_logs':'maintain','phase_transitions':'transition',
+                    'declining_performance':'assess_performance'}[name]
                 assert required in athlete['actions'],f'The intended {required} behaviour was not demonstrated.'
                 athlete['decision_count']=len(require(client.get('/api/coaching/v1/decisions'))['decisions'])
             except Exception as error:
@@ -205,11 +210,12 @@ def run(weeks,selected=None):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--weeks',type=int,default=26)
     parser.add_argument('--cases',nargs='+',choices=[c[0] for c in CASES],help='Replay selected synthetic cases; default runs the complete matrix.')
+    parser.add_argument('--attempt-prefix',choices=['stage5','stage6'],default='stage5')
     parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
     if not 24<=args.weeks<=52:parser.error('Use 24–52 synthetic weeks per athlete.')
     data=run(args.weeks,args.cases);args.output.parent.mkdir(parents=True,exist_ok=True)
     # Always retain an immutable attempt alongside the requested latest report.
-    attempt=ROOT/'.training-evaluation'/('stage5-attempt-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f')+'.json')
+    attempt=ROOT/'.training-evaluation'/(args.attempt_prefix+'-attempt-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f')+'.json')
     attempt.parent.mkdir(exist_ok=True);body=json.dumps(data,indent=2)+'\n'
     attempt.write_text(body,encoding='utf-8');args.output.write_text(body,encoding='utf-8')
     print(json.dumps({'passed':data['passed'],'athletes':len(data['athletes']),'review_points':data['review_points'],
