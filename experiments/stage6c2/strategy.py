@@ -52,7 +52,7 @@ def validate(raw,context,entries):
     singles=raw.get('single_sessions',{})
     if not isinstance(singles,dict) or set(singles)-set(days):raise ValueError('Invalid single-session context.')
     for day,item in singles.items():
-        if not isinstance(item,dict) or set(item)!={'exercise_key','purpose','evidence_ref'} or item.get('exercise_key') not in eligible or item.get('purpose')!='exact_variant_calibration':raise ValueError('Single session needs typed exact-variant calibration context, not prose.')
+        if not isinstance(item,dict) or set(item)!={'exercise_key','purpose','evidence_ref'} or not isinstance(item.get('exercise_key'),str) or item['exercise_key'] not in eligible or item.get('purpose')!='exact_variant_calibration':raise ValueError('Single session needs typed exact-variant calibration context, not prose.')
         h=history(context,item['exercise_key'])
         if h['status']!='recent_exact' or h['reference']!=item['evidence_ref'] or times[day]['hard_minutes']>20 or len(days)<3:raise ValueError('Single-session evidence or actual short appointment is unsupported.')
     purposes=raw.get('session_purposes',{})

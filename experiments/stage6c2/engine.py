@@ -59,7 +59,7 @@ def build(context,entries,strategy,*,preparation='sequenced',options='standard')
         m.add({**{v:1 for v in local},active[day]:-1},lo=0,hi=0)
         lumbar={s:1 for (d,key,k),(s,z,o,w) in choices.items() if d==day and by_key[key]['lumbar_demand']=='higher'}
         m.add(lumbar,hi=4 if context['workload_budget']['phase'] in ('calibration','recovery') else 6)
-        m.add({z:1 for (d,key,k),(s,z,o,w) in choices.items() if d==day},hi=policy.change_limit(times[day]['target_minutes']))
+        m.add({z:1 for (d,key,k),(s,z,o,w) in choices.items() if d==day},hi=policy.change_limit(min(times[day]['target_minutes'],times[day]['hard_minutes'])))
         for pattern in {e['pattern'] for e in entries if e['pattern'].startswith('core') or e['pattern']=='calf_raise'}:
             m.add({z:1 for (d,key,k),(s,z,o,w) in choices.items() if d==day and by_key[key]['pattern']==pattern},hi=1)
     def compatible(key,purpose,day):
@@ -81,7 +81,7 @@ def build(context,entries,strategy,*,preparation='sequenced',options='standard')
     obj += [0]*(len(m.names)-len(obj))
     return m,choices,obj,{'old_template_rows_removed':removed,'old_template_variables_disabled':sorted(template),
         'quality_policy':policy.VERSION,'envelopes':envelopes,'purpose_variables':[(d,p,v) for (d,p),v in purposes.items()],
-        'time_contract':times,'preparation':preparation,'option_domain':options,'option_changes':option_changes,
+        'time_contract':times,'preparation':preparation,'option_domain':options,'option_changes':option_changes,'weekly_quality_requirements':policy.weekly_requirements(context,strategy,entries),
         'objective':'Unchanged Stage6C.1 weighted coefficients; validated strategy ranks only. No weight search.'}
 
 

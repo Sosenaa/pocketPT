@@ -1,6 +1,8 @@
 """Conservative exact-variant evidence reuse, not inferred starting strength."""
 from datetime import date
 from coaching.resistance.observations import exposures,comparable
+from coaching.resistance.prescriptions import external_load_supported
+from exercise_catalogue import resolve
 
 
 def history(context,key):
@@ -8,8 +10,13 @@ def history(context,key):
     latest=rows[-1] if rows else None
     source=[r for r in context.get('recent_results',[]) if r.get('prescription',{}).get('exercise_key')==key]
     result={'status':'unknown','reference':None,'guidance':'Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test.'}
+    if any(resolve(r.get('name','')) and resolve(r['name'])['key']!=key for r in source):
+        return {**result,'status':'identity_conflict','guidance':'Recorded name and canonical identity disagree; confirm the exact variant before using this load. History is preserved.'}
     if not latest:
-        if source:result.update(status='incomplete',guidance='Exact identity is recorded, but complete typed targets and actual sets are missing; calibrate before suggesting kg.')
+        if source:
+            try:old=all((date.fromisoformat(context['effective_from'])-date.fromisoformat(r.get('date',''))).days>14 for r in source)
+            except (ValueError,TypeError):old=False
+            result.update(status='outdated' if old else 'incomplete',guidance='Exact identity is recorded, but current complete typed targets and actual sets are missing; calibrate before suggesting kg.')
         elif context.get('recent_results'):result['status']='related_or_unmatched_only'
         return result
     age=(date.fromisoformat(context['effective_from'])-date.fromisoformat(latest.observed_on)).days
@@ -30,15 +37,20 @@ def reuse(raw,context):
         for e in s['exercises']:
             h=history(context,e['exercise_key']);working=[t for t in e['sets'] if t['set_type']=='working']
             actual=h.get('exposure',{});n=sum(t['repeat'] for t in working)
-            eligible=(h['status']=='recent_exact' and context['workload_budget']['phase']!='recovery'
+            e['load_reference']=None
+            for t in working:t['load_kg']=None
+            brackets=[(t['reps_min'],t['reps_max']) for t in working for _ in range(t['repeat'])]
+            eligible=(external_load_supported(e['exercise_key']) and h['status']=='recent_exact' and context['workload_budget']['phase']!='recovery'
                 and len(set(actual['loads_kg']))==1 and actual['loads_kg'][0]>0
-                and n<=actual['working_sets'] and all((t['reps_min'],t['reps_max'])==(actual['planned_min'][0],actual['planned_max'][0]) for t in working)
+                and n<=actual['working_sets'] and brackets==list(zip(actual['planned_min'],actual['planned_max']))[:n]
                 and all(t['rir']>=10-min(actual['rpe']) for t in working))
             if eligible:
                 load=actual['loads_kg'][0]
                 for t in working:t['load_kg']=load
                 e['load_reference']=next(r['name'] for r in context['recent_results'] if r.get('prescription',{}).get('exercise_key')==e['exercise_key'] and r.get('date')==actual['observed_on'])
                 h.update(status='reused_exact',suggested_kg=load,guidance='Repeat the supported exact-variant load without increment; stop/reassess if technique, effort or recovery differs.')
-            else:h['guidance']+=' No numeric load transfer or automatic progression.'
+            else:
+                h['guidance']+=' No numeric load transfer or automatic progression.'
+                if not external_load_supported(e['exercise_key']):h.update(status='unsupported_load_units',guidance='Assistance, band tension and bodyweight setup need explicit unit contracts; do not treat this record as lifted external kg.')
             report.append({'day':day,'exercise_key':e['exercise_key'],**h})
     return report

@@ -7,6 +7,8 @@ They are intentionally independent of the mathematical objective weights.
 from experiments.stage6c1.focus import regional_findings
 from coaching.disciplines.hypertrophy_catalogue import COMPOUNDS
 from .calibration import history
+from .calibration import reuse
+from copy import deepcopy
 
 VERSION='hypertrophy-quality-experimental-6c2.1'
 MAJOR_PUSH={'horizontal_push','vertical_push'}
@@ -34,7 +36,8 @@ def dose_envelope(entry,context,option):
     h=history(context,entry['key'])
     if h['status']=='recent_exact':
         observed=h['exposure']['working_sets']
-        if phase=='build' and h.get('comparable_exposures',0)>=2 and entry['lumbar_demand']!='higher' and entry['systemic_demand']!='higher' and observed<=limit+2 and all(v<=8 for v in h['exposure']['rpe']):
+        compatible=all((lo,hi)==b for b in zip(h['exposure']['planned_min'],h['exposure']['planned_max'])) and rir>=10-min(h['exposure']['rpe'])
+        if phase=='build' and compatible and h.get('comparable_exposures',0)>=2 and entry['lumbar_demand']!='higher' and entry['systemic_demand']!='higher' and observed<=limit+2 and all(v<=8 for v in h['exposure']['rpe']):
             limit=max(limit,observed);reasons.append('Repeated comparable manageable actuals permit retaining the demonstrated dose, never a new increment.')
         limit=min(limit,observed)
         reasons.append('Recent exact-variant actual dose is an anchor, not permission to add sets.')
@@ -70,12 +73,14 @@ def weekly_requirements(context,strategy,entries):
 
 def findings(raw,block,context,strategy,entries,purposes,time_contract):
     by_key={e['key']:e for e in entries};issues=[];doses=[]
+    expected=deepcopy(raw);reuse(expected,context)
     from resistance_structure import session_seconds
     from experiments.stage6c.optimizer import BY_KEY
     for day,s in raw['workouts'].items():
         if not s['exercises']:continue
         patterns={by_key[e['exercise_key']]['pattern'] for e in s['exercises']};purpose=purposes.get(day)
-        if len(s['exercises'])>change_limit(time_contract[day]['target_minutes']):issues.append({'id':'practical_changes:'+day,'reason':'Exercise changes exceed the practical review band for this appointment.','actual':len(s['exercises']),'review_limit':change_limit(time_contract[day]['target_minutes'])})
+        practical_minutes=min(time_contract[day]['target_minutes'],time_contract[day]['hard_minutes'])
+        if len(s['exercises'])>change_limit(practical_minutes):issues.append({'id':'practical_changes:'+day,'reason':'Exercise changes exceed the practical review band for this appointment.','actual':len(s['exercises']),'review_limit':change_limit(practical_minutes)})
         for p in patterns:
             if (p.startswith('core') or p=='calf_raise') and sum(by_key[e['exercise_key']]['pattern']==p for e in s['exercises'])>1:issues.append({'id':'redundant_setup:'+day+':'+p,'reason':'Repeated same core/calf pattern needs contextual support; consolidate the working prescription.'})
         if purpose not in PURPOSES:issues.append({'id':'missing_purpose:'+day,'reason':'Actual session needs a supported structured purpose.'});continue
@@ -85,7 +90,10 @@ def findings(raw,block,context,strategy,entries,purposes,time_contract):
         if purpose=='regional':
             if not any(set(by_key[e['exercise_key']]['primary'])&set(strategy['focus']['regions']) for e in s['exercises']) or not patterns&(MAJOR_PUSH|MAJOR_PULL|MAJOR_LOWER):issues.append({'id':'regional_purpose:'+day,'reason':'Regional purpose requires requested primary coverage and a complementary major activity.'})
         if purpose=='calibration' and (len(s['exercises'])!=1 or s['exercises'][0]['exercise_key']!=strategy['single_sessions'].get(day,{}).get('exercise_key')):issues.append({'id':'calibration_purpose:'+day,'reason':'Calibration must match the supported exact-variant context.'})
-        for e in s['exercises']:
+        for index,e in enumerate(s['exercises']):
+            predicted=expected['workouts'][day]['exercises'][index]
+            if any(t['load_kg'] is not None and t['load_kg']!=p['load_kg'] for t,p in zip(e['sets'],predicted['sets']) if t['set_type']=='working'):
+                issues.append({'id':'unsupported_numeric_load:'+day+':'+e['exercise_key'],'reason':'Current exact-variant units, evidence, rep bracket or effort do not support this numeric suggestion.'})
             n=sum(t['repeat'] for t in e['sets'] if t['set_type']=='working')
             for t in (t for t in e['sets'] if t['set_type']=='working'):
                 envelope=dose_envelope(by_key[e['exercise_key']],context,(t['reps_min'],t['reps_max'],t['rest_seconds'],t['rir']))

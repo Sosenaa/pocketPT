@@ -131,6 +131,30 @@ class PolicyTests(unittest.TestCase):
             if change=='effort':c['recent_results'][0]['sets'][0]['rpe']=None
             self.assertEqual(history(c,'barbell_bench')['status'],expected)
 
+    def test_assistance_units_are_not_external_kg(self):
+        c=measured_context(self.input);c['recent_results'][0]['prescription']['exercise_key']='assisted_pull_up';c['recent_results'][0]['name']=BY_KEY['assisted_pull_up']['name'];ctx=self.module.constraints(Request('hypertrophy',c))
+        raw={'workouts':{'Monday':{'exercises':[{'exercise_key':'assisted_pull_up','load_reference':None,'sets':[{'repeat':3,'reps_min':6,'reps_max':10,'rir':2,'set_type':'working','load_kg':35}]}]}}}
+        r=reuse(raw,ctx);self.assertIsNone(raw['workouts']['Monday']['exercises'][0]['sets'][0]['load_kg']);self.assertEqual(r[0]['status'],'unsupported_load_units')
+
+    def test_conflicting_name_and_id_do_not_transfer_loads(self):
+        c=measured_context(self.input);c['recent_results'][0]['prescription']['exercise_key']='dumbbell_bench'
+        self.assertEqual(history(c,'dumbbell_bench')['status'],'identity_conflict')
+
+    def test_demonstrated_extension_requires_matching_reps_and_effort(self):
+        c=measured_context(self.input);c['profile']['experience']='advanced';row=c['recent_results'][0];row['prescription']['targets'][0]['repeat']=6;row['sets']=row['sets']*2
+        other=deepcopy(row);other['date']='2026-12-03';c['recent_results'].append(other);ctx=self.module.constraints(Request('hypertrophy',c));ctx['workload_budget']['phase']='build';entry=enrich(BY_KEY['barbell_bench'])
+        self.assertEqual(policy.dose_envelope(entry,ctx,(6,10,120,2))['routine_upper'],6)
+        self.assertLess(policy.dose_envelope(entry,ctx,(6,10,120,0))['routine_upper'],6)
+        self.assertLess(policy.dose_envelope(entry,ctx,(8,12,120,2))['routine_upper'],6)
+
+    def test_mixed_actual_rep_brackets_cannot_use_only_the_first(self):
+        c=measured_context(self.input);c['recent_results'][0]['prescription']['targets']=[{'repeat':1,'reps_min':6,'reps_max':10,'set_type':'working'},{'repeat':2,'reps_min':8,'reps_max':12,'set_type':'working'}];ctx=self.module.constraints(Request('hypertrophy',c))
+        raw={'workouts':{'Monday':{'exercises':[{'exercise_key':'barbell_bench','load_reference':None,'sets':[{'repeat':3,'reps_min':6,'reps_max':10,'rir':2,'set_type':'working','load_kg':None}]}]}}}
+        reuse(raw,ctx);self.assertIsNone(raw['workouts']['Monday']['exercises'][0]['sets'][0]['load_kg'])
+
+    def test_malformed_single_key_is_rejected_as_input(self):
+        with self.assertRaises(ValueError):validate({'version':2,'objective':'hypertrophy','single_sessions':{'Monday':{'exercise_key':[],'purpose':'exact_variant_calibration','evidence_ref':'x'}}},self.ctx,self.pool)
+
     def test_full_purpose_needs_major_lower_push_and_pull(self):
         needed=policy.purpose_requirements('full',{})
         self.assertFalse(all(g&{'calf_raise','elbow_flexion','core_flexion'} for g in needed))
