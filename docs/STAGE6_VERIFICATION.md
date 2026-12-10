@@ -1,5 +1,7 @@
 # Stage 6 hypertrophy validation — offline milestone
 
+**Subsequent 10 December update:** the owner approved the separately capped live pilot. [Actual results](STAGE6_LIVE_PILOT_2026-12-10.md): H02 clarified, H06 rejected, H08/H12 not run after the stop; usage-derived cost $0.0037134. The 9 December offline results below remain unchanged historical evidence. The gate remains closed.
+
 **Acceptance gate CLOSED.** Stage 5 lifecycle review, scoped repairs and offline evaluation/application infrastructure are implemented; live programme quality, stochastic consistency, independent professional assessment and owner acceptance are not established. No strength/endurance expansion, paid AI call, production migration/activation, merge, deploy or Expo release occurred.
 
 ## Scope, architecture and source review

@@ -1,0 +1,14 @@
+# Approved live pilot evidence — 10 December 2026
+
+[Report](../../STAGE6_LIVE_PILOT_2026-12-10.md). Synthetic athletes; **real GPT-4o-mini initial-generation calls**. Offline replay/control and unit tests are labelled separately. No qualified review, real athlete outcomes, programme acceptance or production activation.
+
+- `summary.json`: actual scope/stop, token counts, usage-derived $0.0037134 cost, test counts and nine artifact byte hashes. This is not an account-balance/invoice reconciliation.
+- `exact-live-attempts-and-approval.tar.gz`: exact retained startup, continuation, requests, raw responses, validated roadmap, rejected expanded programme/events, failures, token/cache usage, response/request IDs, latencies and approval ledger. First startup dispatched zero requests; its unspent continuation used the same approved four-profile $0.25 total cap. The paid execution stopped after H06 rejection, without a paid retry. H08/H12 were not run.
+- `offline-rejection-replay-and-fixture-control.tar.gz`: network/SDK/SQLite-denied replay of the exact live rejection and feasible fixture control with the same profile/roadmap/constraints. **Not a second live attempt**, repaired live result or physiological evidence.
+- `reviewer-packet.tar.gz`: both attempted profiles, including live clarification and the rejected full block, with original draft/validation history and blank independent-assessment forms. No rejected case is silently omitted. Unavailable accepted-programme ledgers remain empty; the original validation findings are retained.
+- `mapping-do-not-send-to-blinded-reviewer.json`: separate audit mapping, source and exact hashes. Do not send it with the neutral reviewer packet. `descriptive-metrics.json` contains bookkeeping, not a professional score. `status.json` reports two live attempted profiles and zero independent assessments, not two accepted programmes.
+- Three `.txt` files: actual focused and complete regression logs. The final full check passed 355 tests in 104.811s; seven focused tests passed in 3.297s. A preceding exporter-only full run passed 355 tests in 104.013s.
+
+Archives preserve exact original bytes and relative member paths. Plain logs are LF-normalised with a single terminal newline; scoped Git attributes preserve that representation. No environment files, databases, credentials, production exports or owner attachments are included. Extract only into a fresh ignored directory. Do not overwrite the frozen 9 December evidence or any completed independent human assessments.
+
+The original one-use approval and continuation references are consumed. Keeping unused budget below $0.25 does not authorise an automatic paid rerun after the validation stop. Prepare and review corrections offline; obtain explicit authorisation for a new paid verification scope/cap. Keep **gpt-4o-mini only**, no fallback. The hypertrophy gate remains closed.

@@ -1,0 +1,83 @@
+{
+  "synthetic_athletes": true,
+  "initial_generation": "live GPT-4o-mini responses",
+  "executed_harness_commit": "46ca2e604742f31b877c285fa667c573ede7a240",
+  "owner_approved_total_cap_usd": 0.25,
+  "startup_failure_dispatches": 0,
+  "requested_cases": [
+    "H02",
+    "H06",
+    "H08",
+    "H12"
+  ],
+  "attempted_cases": [
+    "H02",
+    "H06"
+  ],
+  "not_run": [
+    "H08",
+    "H12"
+  ],
+  "api_calls": 3,
+  "request_model": "gpt-4o-mini",
+  "response_model": "gpt-4o-mini-2024-07-18",
+  "input_tokens": 12052,
+  "output_tokens": 3176,
+  "cached_input_tokens": 0,
+  "reported_usage_derived_cost_usd": 0.0037134,
+  "provider_invoice_reconciled": false,
+  "pending_reservations_usd": 0,
+  "detailed_drafts": 1,
+  "first_pass_validated_drafts": 0,
+  "accepted_programmes": 0,
+  "repairs": 0,
+  "model_critiques": 0,
+  "adaptive_probes": 0,
+  "qualified_assessments": 0,
+  "gate_passed": false,
+  "stopped_after_first_validation_failure": true,
+  "handover_tests": {
+    "backend_passed": 355,
+    "seconds": 104.811,
+    "focused_passed": 7,
+    "focused_seconds": 3.297
+  },
+  "files": {
+    "exact-live-attempts-and-approval.tar.gz": {
+      "sha256": "5d576ba2a4dec29212631a52b783b798b0c9181f5fc5c6b8fcceb4623be3d08b",
+      "bytes": 37206
+    },
+    "offline-rejection-replay-and-fixture-control.tar.gz": {
+      "sha256": "4ba27c85a663afebecc360c90a4f6fda0ea038a01ffc42b5d871c20c7d6244b9",
+      "bytes": 35468
+    },
+    "reviewer-packet.tar.gz": {
+      "sha256": "41bcf685b27f87e23248f8d28bce2aa758dd94cd0d58cfac28f9f3d8c71fffb0",
+      "bytes": 31847
+    },
+    "mapping-do-not-send-to-blinded-reviewer.json": {
+      "sha256": "f6db6b0440c8acf490b53c92ad84050ace80162d278e87d08e7f83dece5d9c4b",
+      "bytes": 730
+    },
+    "descriptive-metrics.json": {
+      "sha256": "30fe05cd90f51e702de605008d23c2812e1e8b36038996b8a6fe8f4c3059c2be",
+      "bytes": 971
+    },
+    "status.json": {
+      "sha256": "e81478affebbe9594b5ab22675f2ab523ad60bb6da3ce4387c647140321f9ad0",
+      "bytes": 153
+    },
+    "stage6-live-packet-tests-2026-12-10.txt": {
+      "sha256": "83a05c09e5756257f37bd3f50bc4bb9a3d3b69dfe9ce7cbeeba2270cb3160ff3",
+      "bytes": 282
+    },
+    "stage6-live-handover-backend-2026-12-10.txt": {
+      "sha256": "7115079d8dc31a38fe577c8a544786767c1e65465359c7948c7ce44a5c7cf661",
+      "bytes": 3721
+    },
+    "stage6-live-final-backend-2026-12-10.txt": {
+      "sha256": "d2ac430b402391d176df121971224dacb7356226d8d21fb554c83711e75ba76a",
+      "bytes": 3721
+    }
+  }
+}

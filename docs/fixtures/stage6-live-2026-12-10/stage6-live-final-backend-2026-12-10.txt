@@ -1,0 +1,47 @@
+...................................[2026-12-10 04:45:38,095] WARNING in http: Coaching proposal failed; existing programme retained.
+.........................................................[2026-12-10 04:45:53,416] WARNING in app: Rejected generated training plan: Invalid programme correction.
+..................................................usage: evaluate [-h] [--live] [--approval-id APPROVAL_ID]
+                [--max-cost-usd MAX_COST_USD] [--max-cases MAX_CASES]
+                [--cases CASES [CASES ...]] [--repeats REPEATS]
+                [--review-generated] --output OUTPUT
+evaluate: error: Live requires a new owner approval reference AND explicit process spending cap.
+usage: evaluate [-h] [--live] [--approval-id APPROVAL_ID]
+                [--max-cost-usd MAX_COST_USD] [--max-cases MAX_CASES]
+                [--cases CASES [CASES ...]] [--repeats REPEATS]
+                [--review-generated] --output OUTPUT
+evaluate: error: Live requires a new owner approval reference AND explicit process spending cap.
+usage: evaluate [-h] [--live] [--approval-id APPROVAL_ID]
+                [--max-cost-usd MAX_COST_USD] [--max-cases MAX_CASES]
+                [--cases CASES [CASES ...]] [--repeats REPEATS]
+                [--review-generated] --output OUTPUT
+evaluate: error: Live requires a new owner approval reference AND explicit process spending cap.
+............................[2026-12-10 04:46:16,728] WARNING in app: Initial plan preparation failed (ValueError)
+..[2026-12-10 04:46:17,444] WARNING in app: Initial plan preparation failed (RuntimeError)
+.....[2026-12-10 04:46:19,897] WARNING in app: Rejected generated training plan: Generated exercise sets must be between 1 and 10.
+[2026-12-10 04:46:19,910] WARNING in app: Rejected generated training plan: Generated exercise sets must be between 1 and 10.
+[2026-12-10 04:46:19,929] WARNING in app: Rejected generated training plan: Generated exercise sets must be between 1 and 10.
+[2026-12-10 04:46:19,944] WARNING in app: Rejected generated training plan: the JSON object must be str, bytes or bytearray, not MagicMock
+.............................................................................[2026-12-10 04:46:48,537] WARNING in app: AI adjustment request failed (OpenAIError)
+......................................[2026-12-10 04:46:53,974] WARNING in app: Rejected generated training plan: Your review needs further corrections. Your existing routine is unchanged. Poor recovery, uncertain technique or incomplete results cannot trigger increases in sets, reps, load or endurance dose on this routine review.
+...............................................................
+----------------------------------------------------------------------
+Ran 355 tests in 104.811s
+
+OK
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+{"packets": 1, "professional_reviews": 0, "paid_calls": 0}
+{"packets": 1, "professional_reviews": 0, "paid_calls": 0}
+{"packets": 1, "professional_reviews": 0, "paid_calls": 0}
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan
+Generating training plan and catalogue weekly meal plan

@@ -1,0 +1,33 @@
+{
+  "method": "Software bookkeeping from retained synthetic evaluation outputs; generation kind is labelled per packet. Not quality ratings or biological outcomes.",
+  "runs": [
+    {
+      "packet": "P001",
+      "case": "H06",
+      "replicate": 1,
+      "input_sha256": "55bb6163ba66988823e50cfa03bc45b5c7e96fb38bd5b340e50ac2551d826842",
+      "status": "failed",
+      "working_sets": 48,
+      "phase": "build",
+      "horizon": 4,
+      "group_ledger": {},
+      "session_minutes": {
+        "Monday": 60,
+        "Tuesday": 60,
+        "Wednesday": 0,
+        "Thursday": 60,
+        "Friday": 60,
+        "Saturday": 0,
+        "Sunday": 0
+      },
+      "prescription_sha256": "8c399eb804195802f0d53b8309625771111229c9ce75b417db856664bb287829"
+    },
+    {
+      "packet": "P002",
+      "case": "H02",
+      "replicate": 1,
+      "input_sha256": "e760b46458ec922762d11c3aae3b5bbbc4b159c5e6d33579b03e67d3cc47e208",
+      "status": "needs_information"
+    }
+  ]
+}

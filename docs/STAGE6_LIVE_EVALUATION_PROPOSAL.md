@@ -1,6 +1,6 @@
-# Stage 6 controlled live evaluation — NOT AUTHORISED
+# Stage 6 controlled live evaluation — original proposal and execution record
 
-The owner requires a separate numeric spending authorisation. Historical permissions and this prepared command do not grant it. No Stage 6 paid calls have run. Use **gpt-4o-mini only**, no fallback; stop if unavailable. The [official model page](https://developers.openai.com/api/docs/models/gpt-4o-mini) marks it deprecated; availability for this project's account has not been tested with a paid request. Its listed input/output prices remain $0.15/$0.60 per million tokens ([pricing](https://developers.openai.com/api/docs/pricing), checked 9 December 2026); cached input $0.075. Reverify before an authorised run if the date changes.
+The owner requires a separate numeric spending authorisation. **On 10 December the owner approved this four-profile $0.25 pilot. It stopped after H06's first rejected draft; reported usage cost was $0.0037134. H08/H12 were not run.** See the [actual execution report](STAGE6_LIVE_PILOT_2026-12-10.md), including the zero-dispatch configuration failure and its unspent continuation. This does not approve a further paid run after the stop condition. The original proposed scope/estimates below remain an audit record, not actual results. Use **gpt-4o-mini only**, no fallback; stop if unavailable. The [official model page](https://developers.openai.com/api/docs/models/gpt-4o-mini) marks it deprecated; these three responses used its documented snapshot. Listed rates were rechecked 10 December: input/output $0.15/$0.60 per million, cached input $0.075.
 
 ## Concrete first pilot
 

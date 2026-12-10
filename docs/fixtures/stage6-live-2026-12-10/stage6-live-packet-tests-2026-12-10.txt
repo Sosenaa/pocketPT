@@ -1,0 +1,8 @@
+{"packets": 1, "professional_reviews": 0, "paid_calls": 0}
+{"packets": 1, "professional_reviews": 0, "paid_calls": 0}
+{"packets": 1, "professional_reviews": 0, "paid_calls": 0}
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 3.297s
+
+OK

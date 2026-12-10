@@ -1,0 +1,20 @@
+[
+  {
+    "packet_id": "P001",
+    "case": "H06",
+    "replicate": 1,
+    "input_sha256": "55bb6163ba66988823e50cfa03bc45b5c7e96fb38bd5b340e50ac2551d826842",
+    "source": "H06-r01/events.json",
+    "original_outcome_sha256": null,
+    "original_source_sha256": "3e087a0566695de6521bed89aef22ae8d2fea204ce37b9cf9c052dfc34dc1c37"
+  },
+  {
+    "packet_id": "P002",
+    "case": "H02",
+    "replicate": 1,
+    "input_sha256": "e760b46458ec922762d11c3aae3b5bbbc4b159c5e6d33579b03e67d3cc47e208",
+    "source": "H02-r01/outcome.json",
+    "original_outcome_sha256": "ae44d179f5d01be95bbbfd55ce69390061e48749fbab8535824c1fa456902db2",
+    "original_source_sha256": "ae44d179f5d01be95bbbfd55ce69390061e48749fbab8535824c1fa456902db2"
+  }
+]
