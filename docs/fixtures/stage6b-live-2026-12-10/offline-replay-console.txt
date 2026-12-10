@@ -1,0 +1,143 @@
+{
+  "replay": {
+    "code": "invalid_block",
+    "message": "Use an available canonical exercise with an appropriate role.",
+    "accepted": false
+  },
+  "stage6b_counts": {
+    "chest": {
+      "direct_sets": 6,
+      "supporting_sets": 0,
+      "equivalent_sets": 6,
+      "frequency": 1
+    },
+    "back": {
+      "direct_sets": 3,
+      "supporting_sets": 0,
+      "equivalent_sets": 3,
+      "frequency": 1
+    },
+    "shoulders": {
+      "direct_sets": 3,
+      "supporting_sets": 6,
+      "equivalent_sets": 6.0,
+      "frequency": 1
+    },
+    "quads": {
+      "direct_sets": 18,
+      "supporting_sets": 0,
+      "equivalent_sets": 18,
+      "frequency": 3
+    },
+    "hamstrings": {
+      "direct_sets": 10,
+      "supporting_sets": 0,
+      "equivalent_sets": 10,
+      "frequency": 3
+    },
+    "glutes": {
+      "direct_sets": 25,
+      "supporting_sets": 0,
+      "equivalent_sets": 25,
+      "frequency": 3
+    },
+    "biceps": {
+      "direct_sets": 0,
+      "supporting_sets": 3,
+      "equivalent_sets": 1.5,
+      "frequency": 0
+    },
+    "triceps": {
+      "direct_sets": 0,
+      "supporting_sets": 6,
+      "equivalent_sets": 3.0,
+      "frequency": 0
+    },
+    "calves": {
+      "direct_sets": 4,
+      "supporting_sets": 0,
+      "equivalent_sets": 4,
+      "frequency": 2
+    },
+    "core": {
+      "direct_sets": 0,
+      "supporting_sets": 0,
+      "equivalent_sets": 0,
+      "frequency": 0
+    }
+  },
+  "stage6b_ceiling_findings": [
+    "glutes: 25 equivalent weekly sets exceeds the preselected 20-set workload budget."
+  ],
+  "stage6b_minutes": {
+    "Monday": 28.25,
+    "Tuesday": 33.5,
+    "Wednesday": 0.0,
+    "Thursday": 29.0,
+    "Friday": 23.5,
+    "Saturday": 0.0,
+    "Sunday": 0.0
+  },
+  "role_errors": [
+    {
+      "day": "Monday",
+      "key": "seated_calf_raise",
+      "proposed_role": "isolation",
+      "permitted_roles": [
+        "accessory"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "key": "standing_calf_raise",
+      "proposed_role": "isolation",
+      "permitted_roles": [
+        "accessory"
+      ]
+    }
+  ],
+  "old_metrics": [
+    {
+      "task": "coaching_roadmap_v1",
+      "input_tokens": 1557,
+      "cached_input_tokens": 0,
+      "output_tokens": 397,
+      "latency_seconds": 7.7882,
+      "provider_status": "completed",
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "cost_usd": 0.00047175
+    },
+    {
+      "task": "hypertrophy_prescription_v1",
+      "input_tokens": 8941,
+      "cached_input_tokens": 0,
+      "output_tokens": 2228,
+      "latency_seconds": 20.7368,
+      "provider_status": "completed",
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "cost_usd": 0.0026779499999999997
+    }
+  ],
+  "new_metrics": [
+    {
+      "task": "coaching_roadmap_v1",
+      "input_tokens": 1774,
+      "cached_input_tokens": 0,
+      "output_tokens": 430,
+      "latency_seconds": 11.1572,
+      "provider_status": "completed",
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "cost_usd": 0.0005240999999999999
+    },
+    {
+      "task": "hypertrophy_prescription_v1",
+      "input_tokens": 9258,
+      "cached_input_tokens": 0,
+      "output_tokens": 1710,
+      "latency_seconds": 37.7755,
+      "provider_status": "completed",
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "cost_usd": 0.0024146999999999997
+    }
+  ]
+}

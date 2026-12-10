@@ -1,5 +1,7 @@
 # Stage 6B controlled live protocol — awaiting owner approval
 
+**Subsequent status:** the owner explicitly approved the scope below; [execution stopped on H06's first prescription contract failure](STAGE6B_LIVE_RESULTS_2026-12-10.md). This is the retained proposed protocol, not permission to reuse the stopped approval or run the remaining cases.
+
 Authority: [Stage 6B brief](POCKETPT_STAGE_6B_INSTRUCTIONS.txt). Read the [completed preflight](STAGE6B_PRE_EXECUTION.md) before execution. **This proposal is not paid authorisation. Historical approvals and unused allowances do not apply.**
 
 ## Proposed approval scope

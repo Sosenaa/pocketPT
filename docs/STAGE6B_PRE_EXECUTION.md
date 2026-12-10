@@ -1,5 +1,7 @@
 # Stage 6B pre-execution verification — 10 December 2026
 
+**Historical preflight record.** The owner subsequently approved this scope/cap. The [actual pilot](STAGE6B_LIVE_RESULTS_2026-12-10.md) stopped on H06's first prescription contract failure. Its approval is consumed/stopped; the proposal below does not authorise a paid continuation.
+
 **Ready to request paid-execution approval; no live Stage 6B request has been sent.** This is preparation and evidence verification, not a programme-quality pass. The [owner's Stage 6B brief](POCKETPT_STAGE_6B_INSTRUCTIONS.txt) explicitly requires separate approval of scope and spending. The hypertrophy gate remains **CLOSED**.
 
 ## Source and authority

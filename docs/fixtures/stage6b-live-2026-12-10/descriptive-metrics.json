@@ -1,0 +1,12 @@
+{
+  "method": "Software bookkeeping from retained synthetic evaluation outputs; generation kind is labelled per packet. Not quality ratings or biological outcomes.",
+  "runs": [
+    {
+      "packet": "P001",
+      "case": "H06",
+      "replicate": 1,
+      "input_sha256": "55bb6163ba66988823e50cfa03bc45b5c7e96fb38bd5b340e50ac2551d826842",
+      "status": "failed"
+    }
+  ]
+}

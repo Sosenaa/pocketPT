@@ -1,0 +1,4 @@
+Evidence verifier diagnostic, not a programme or paid run:
+All preceding artifact/source/mapping/supplement checks completed. The first link-check invocation used Windows default cp1252 instead of explicit UTF-8 and stopped while reading the UTF-8 Markdown report.
+UnicodeDecodeError: charmap codec cannot decode byte 0x9d in position 5272.
+Correct the reader encoding and repeat the same checks; do not alter artifact/hash criteria.

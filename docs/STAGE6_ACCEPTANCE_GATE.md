@@ -2,6 +2,8 @@
 
 **Current decision: gate remains CLOSED. General strength implementation is NOT authorised.** Offline correctness is necessary, but cannot substitute for paid live programme evaluation, qualified review or owner-controlled application acceptance. No overall quality score is used.
 
+**10 December, approved Stage 6B:** [Actual pilot](STAGE6B_LIVE_RESULTS_2026-12-10.md) stopped on H06's first prescription role-contract failure after two mini requests ($0.0029388 usage-derived). No full programme validation, critique, repair or accepted programme; H02/H08/H12 unrun. Offline unmodified replay reproduces failure; read-only raw bookkeeping additionally finds glute-ceiling excess and unresolved/worsened coverage. Variable sets and broader hamstring exposure do not establish overall quality. One complete neutral rejected-draft packet, zero qualified assessments. No automatic paid continuation or corrective implementation is authorised; the gate remains closed.
+
 **10 December, Stage 6A:** [Offline prescription/allocation correction](STAGE6A_VERIFICATION.md) passed 368 backend tests, 34 frozen-profile fixture runs and 196 derived reviews. The original H06 dose still fails the same five independent checks; H02's old uncertain response is not rewritten. Zero new paid calls and zero qualified assessments. New live prompt compliance and programme quality remain unverified. The [proposed follow-up pilot](STAGE6A_LIVE_VERIFICATION_PROPOSAL.md) requires separate approval. This supplement does not replace earlier measured baselines or satisfy the gates below.
 
 ## Required evidence and measurable decisions

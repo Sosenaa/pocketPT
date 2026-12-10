@@ -1,0 +1,8 @@
+{
+  "packet_id": "P001",
+  "supplement": "P001-RAW-REJECTED-PRESCRIPTION.json",
+  "source": "H06-r01/attempts.json",
+  "attempt": 2,
+  "source_file_sha256": "354c2a6388eb3d434db981da37f230bfa5417a6e372b76de5e301b6be064bdde",
+  "raw_output_utf8_sha256": "2f0bed86257ab320ede7d03af76cff1d7ef766168b307774dc488d15a4c3dedf"
+}
