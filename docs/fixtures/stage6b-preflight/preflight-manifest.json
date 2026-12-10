@@ -1,0 +1,3961 @@
+{
+  "status": "PREFLIGHT_COMPLETE_PAID_EXECUTION_NOT_AUTHORISED",
+  "source_commit": "1339146e7d34f8941bfd75e3bcd75bcdd169569b",
+  "branch": "codex/stage6b-controlled-live-verification",
+  "date": "2026-12-10",
+  "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "openai_sdk_version": "2.28.0",
+  "requested_model": "gpt-4o-mini",
+  "permitted_reported_models": [
+    "gpt-4o-mini",
+    "gpt-4o-mini-2024-07-18"
+  ],
+  "module_version": "2.2.0-stage6a-allocation",
+  "prompt_versions": [
+    "hypertrophy-roadmap-2-information",
+    "hypertrophy-block-2-allocation",
+    "independent-review-v1"
+  ],
+  "allocation_version": "hypertrophy-allocation-1",
+  "output_limits": {
+    "roadmap": 2200,
+    "prescription": 5000,
+    "critique": 1600
+  },
+  "maximum_calls_per_profile": 7,
+  "maximum_operation_seconds": 110,
+  "sdk_retries": 0,
+  "proposed_maximum_usd": 0.25,
+  "environment_loading": "Process environment preserved; root .env then optional backend/.env without override, only after live opt-in. Not read during preflight.",
+  "production_flags_default_off": [
+    "COACHING_V2_ENABLED",
+    "COACHING_LIFECYCLE_ENABLED"
+  ],
+  "production_settings_contacted": false,
+  "previous_order": [
+    "H02",
+    "H06",
+    "H08",
+    "H12"
+  ],
+  "proposed_order": [
+    "H06",
+    "H02",
+    "H08",
+    "H12"
+  ],
+  "proposed_profile_repeats": 1,
+  "original_profile_manifest_sha256": "aae472ecda89bda08d231f7f72362ccb559d284ca50d570bdd31d31e52e86b13",
+  "original_live_archive_sha256": "5d576ba2a4dec29212631a52b783b798b0c9181f5fc5c6b8fcceb4623be3d08b",
+  "stage6a_source_hashes_verified": 38,
+  "canonical_lf_source_sha256": {
+    "backend/coaching/__init__.py": "5083f8ae3582df921410793425bad4ad844f3ce37a7c259e96b6414f5e707b48",
+    "backend/coaching/adapters/__init__.py": "1326c8ac35e0c043e3eeac497d0019a9afd849cf39d18a1dcdce243a9f0d4c43",
+    "backend/coaching/adapters/bootstrap.py": "81cd01109ac8f471ff14085fb25ae8545d5b9a998ddacc302187f73ed184ffb0",
+    "backend/coaching/adapters/evaluation.py": "dd1141d1c58aa80a1f83bb7cc9b988a8d48f10d025edd73ab2cec378bbf30277",
+    "backend/coaching/adapters/http.py": "a653d3d9977e6af4481cde39f80757006bba7877a606e4b38365c542329d1781",
+    "backend/coaching/adapters/legacy.py": "c0f8f912db9cb18078dc22ec79219cc8ce4401721fef783cce7504002dea2f4d",
+    "backend/coaching/adapters/lifecycle_store.py": "9a0826203b1c0879cd3c72baf06671a2bcb5023a43398064f9a5bebc23cdf406",
+    "backend/coaching/adapters/provider.py": "8d6e9bc649166d7a25b6d45ae0e070bf81c7197b7fbe25747ea466b5048d0f40",
+    "backend/coaching/adapters/repository.py": "9ebe6c0a09243de1351dc36968561fd6399c30912467552e1ac742057e58b485",
+    "backend/coaching/adapters/sqlite_store.py": "9c132552e3c0fbe66dcb1b5dd58cae7f101307ef2fb3312c656ac0da5b6b4811",
+    "backend/coaching/contracts.py": "15b60f071e8bb12ea70bd8e3ab5a1709122d0420977bcfbad602c1c3e600c753",
+    "backend/coaching/disciplines/__init__.py": "d4d96325f1716a443bc2ed2c60f3109f3d4b3332305b3bf5ce5154aac8f603ce",
+    "backend/coaching/disciplines/hypertrophy.py": "8a043655b39e383685662d239177c83f9bafc003f242fc27a57f7153fdced2b3",
+    "backend/coaching/disciplines/hypertrophy_allocation.py": "ae3ef5ce8d4619a592dcd475ce2ee868100d3dfd85e5335c572b1d159ce34c57",
+    "backend/coaching/disciplines/hypertrophy_catalogue.py": "4ec83f8f4e988b143dd7c4effda8f70d765b77ee89ccb9bed1c8cd29b7da0dde",
+    "backend/coaching/disciplines/hypertrophy_lifecycle.py": "86531e6fdc3c19647e3f5e29152b823bd6137ac093b9bc6694585da37fa7e8f0",
+    "backend/coaching/disciplines/hypertrophy_programming.py": "8ba603282bb3ee0b3e66216172ad3aa2f1afe13dbdd61031ecb9c8ea1fad2ba0",
+    "backend/coaching/disciplines/hypertrophy_readiness.py": "3e03453840814c7a2443d18b3da11b68bbfab193acc219ccebb1680dc309b0b5",
+    "backend/coaching/feature.py": "c13098dd45e3cbc669b97dec2e589f696b210303ddc5e798f4fcc2f018261edf",
+    "backend/coaching/orchestrator.py": "c3eb73a9d4d4d2a6f348082b2501034690401867abf613a226a1db2c3831aee1",
+    "backend/coaching/planning.py": "42eb5f6125aba5ab4605ee9d92f8ab671fe264a44ffca0035f3d73e60e6dcd27",
+    "backend/coaching/registry.py": "5708945d9b552e76a24e63e4ffe45974b5d98656d96e25277cf2695fdcb5ff96",
+    "backend/coaching/resistance/__init__.py": "c79380d5ab1eb5c66c69dfbe04c401693d5d81b106dfc94953fe1a89f145ce40",
+    "backend/coaching/resistance/assessment.py": "9524fe9e1dc3b035d3c83ef5755d5d36c93ec5aa3bf210c438f935a4b3bd1766",
+    "backend/coaching/resistance/observations.py": "249e41fcae52aafffb0ca87cfbd7b01b4f393a03f2588da88514c41a2e79cf0f",
+    "backend/coaching/resistance/prescriptions.py": "7d0e9e55a0d161b3e8abc59b7befdfcb2cb518b5949ed74c9cc9a009d96d4174",
+    "backend/coaching/roadmaps.py": "9e06c9f5cb4a2559d3503b33e47d020f83f20316729aed14eb7e0821ec155d6b",
+    "backend/coaching/testing/__init__.py": "3ab4df03ac22e9245ca3bf089c086251952b9012c9389bd3db59102d02999f57",
+    "backend/coaching/testing/rowing.py": "41ad35bd0a45c08087c43cedb9e7cad5684625102ae5dd666fc81dde8bdafe4b",
+    "backend/coaching_fixture_data.py": "68c49de91cf7efa2573e8c222334e1d8072c35a417c3007f6e26add0db7c402c",
+    "backend/evaluation_budget.py": "bcdad43b03c3292b1f591089b1455144b97040e04996b7affa7dd16af08094fe",
+    "backend/resistance_policy.py": "455b9de33b3ca338699fdb64a98a9e691d7af0d3b007df06f3b06160252f6897",
+    "backend/resistance_structure.py": "f9ffb31be963cd94ee408c0cf5dd09abb7915ec0a569095966a8a3e9e91a74e6",
+    "backend/test_hypertrophy_specialist.py": "fb63357c8347c31e8f636bde62318f16ebceaae669a4e5879dca3b655c47e3b5",
+    "backend/test_stage6a_allocation.py": "87404266cc0e759975c871fbe46010174947aa78c62c9457c75546eaddf5d311",
+    "backend/training_audit.py": "39a9563221eca5e50ea6581943e08fc6f89076558c9ec673d40240524df48b2f",
+    "backend/training_coach.py": "5a0c7769f1811b0a1ecb88397a75b539b9f8094fafba1e8faff49d6727ba5e83",
+    "backend/training_models.py": "630952c180b283f10e65276788616eee3fcb1304dacde263f99afc883b995c55",
+    "scripts/build_stage6_review_pack.py": "3f603aeb50c0a91331e2c73fd16df2036650fea33f11488ced19e776ae969492",
+    "scripts/compare_coaching_programmes.py": "42cedf47a386803d4c3377d5d2f4234b07b2ecdb24ee96e56028be003359ee0a",
+    "scripts/evaluate_coaching_lifecycle.py": "f9a5a73a161fe9b2de3ba66f0195fd5b82fa0da8ba6a2d78f71357d6cf7d59bc",
+    "scripts/evaluate_stage6a_prescription.py": "da2e1d1cd188bfa02b73b41dd740c98f34e4ccedb4b7ca41e6ac9e579efe4f33"
+  },
+  "cases": [
+    {
+      "case": "H06",
+      "input_sha256": "55bb6163ba66988823e50cfa03bc45b5c7e96fb38bd5b340e50ac2551d826842",
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "intermediate",
+        "available_days": [
+          "Monday",
+          "Tuesday",
+          "Thursday",
+          "Friday"
+        ],
+        "session_minutes": 60,
+        "weekly_minutes": 240,
+        "specific_focus": "Legs",
+        "secondary_goal": "",
+        "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "body_details": {
+        "age": 32,
+        "weight": 90,
+        "height": 174,
+        "gender": "male",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "actual_assessment": {
+        "status": "ready",
+        "baseline_status": "reported",
+        "information_contract": {
+          "version": 1,
+          "essential_missing": [],
+          "optional_personalisation": [
+            "recent routine and tolerated weekly workload",
+            "prior response and exercise preferences"
+          ],
+          "calibrate_during_training": [
+            "variant-specific working load",
+            "actual repetitions and effort at that load"
+          ],
+          "calibration_permitted": true,
+          "load_policy": "Unknown loads stay null. Establish manageable effort and record actual sets; no max test or invented weight is required.",
+          "budget_policy": "Calibration permission does not change the independently selected workload targets or phase.",
+          "clarification_policy": "Ask only for essential unresolved constraints. Missing exact kg or per-muscle baseline alone does not block an explained initial prescription."
+        },
+        "assessment": "Use relevant training history and measured performance; unknown loads remain unknown."
+      },
+      "independent_constraints": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "Legs",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-08",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null,
+        "_lifecycle_enabled": true,
+        "discipline_assessment": {},
+        "evidence_policy": {
+          "version": "resistance-2026-12-07.4",
+          "reviewed_on": "2026-12-07",
+          "review_status": "engineering_evidence_review; qualified_coach_review_pending",
+          "sources": [
+            {
+              "id": "acsm-2026",
+              "title": "ACSM resistance training guidelines",
+              "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+              "population": "Healthy adults; general guidance is not an advanced-athlete template",
+              "principle": "Individualise resistance training for the goal. Higher weekly volume supports hypertrophy; approximately ten weekly sets per muscle is a broad benchmark, not a universal minimum."
+            },
+            {
+              "id": "iusca-2021",
+              "title": "IUSCA hypertrophy position stand",
+              "url": "https://journal.iusca.org/index.php/Journal/article/view/81",
+              "population": "Athletic populations; expert consensus informed by research",
+              "principle": "Distribute recoverable muscle-specific work, select complementary exercises and give practical effort/rest guidance."
+            },
+            {
+              "id": "baz-valle-2022",
+              "title": "Systematic review of resistance training volume and hypertrophy",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
+              "population": "Young trained men; short-term studies with challenging sets",
+              "principle": "12\u201320 weekly sets was a suggested general range in this population, not a universal minimum, maximum or rule for every experience level."
+            },
+            {
+              "id": "deload-consensus-2023",
+              "title": "Integrating deloading in strength and physique sports: Delphi consensus",
+              "url": "https://doi.org/10.1186/s40798-023-00633-0",
+              "population": "Expert strength/physique coach consensus; not an efficacy trial",
+              "principle": "Recovery periods can reduce volume and/or effort while retaining familiar exercises. Training intensity may remain when volume decreases. Exact timing and dose require individualisation; more empirical research is needed."
+            },
+            {
+              "id": "pelland-2026",
+              "title": "Resistance training dose response",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/",
+              "population": "67 studies, mixed training status; group-level meta-regression",
+              "principle": "Distinguish direct and indirect work. Higher volume has diminishing returns. Counting supporting sets at 0.5 is a modelling convention, not an exact biological stimulus."
+            },
+            {
+              "id": "robinson-2024",
+              "title": "Proximity to failure, strength and hypertrophy",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38970765/",
+              "population": "Exploratory meta-regressions using estimated repetitions in reserve",
+              "principle": "Effort matters, but exact optimal proximity is uncertain. Never infer actual effort from a completion tick."
+            }
+          ],
+          "application": [
+            "No fixed four sets per exercise and no universal advanced-lifter volume requirement.",
+            "Code selects a goal-specific starting workload budget before exercise selection. AI chooses only allowed exercise IDs within code-owned structures; code packs sets, reps and rest into requested session time. A separate review evaluates the actual ledger and client context. Budget ceilings are enforced independently of what the draft contains.",
+            "Starting group targets are conservative product defaults, not validated individual optima: hypertrophy major-muscle targets 6/10/12 for beginner/intermediate/advanced before individualisation; strength uses lower 4/6/8 starting targets and specific lower-rep compound practice. Calibration/recovery and short time budgets may justify lower doses. Beginners do not have to meet a universal ten-set minimum.",
+            "Back and shoulder regions are grouped for workload budgets so supporting work and regional subdivisions cannot silently multiply the dose. Specific weekly muscle statements establish individual tolerance guards. General per-muscle estimates guide targets but do not establish precise regional ceilings.",
+            "A 20% volume-increase guard over a four-week anchor is a conservative product rule informed by IUSCA's limited-evidence recommendation, not automatic earned progression or a physiological law. It is independent of the separately approved 20% timing tolerance. Within a block, repeated weekly reviews cannot compound that volume allowance.",
+            "For reported recovery problems in an existing resistance routine, AI chooses only repeat, a conservative code-applied recovery reduction, or essential questions. The reduction removes one working set where more than one exists, retains exercises/reps/rest and uses an easier effort cue; unknown loads remain unknown. This exact reduction is a product default informed by coach consensus, not a validated personal optimum. Review response after one week; never schedule deloads simply because it is week four.",
+            "Use actual history or a client-described routine to establish tolerance. A missing advanced baseline prompts one optional question; not sure/skip permits a labelled calibration block.",
+            "A priority muscle requires deliberate weekly emphasis and distribution, unless a stated time, recovery or calibration limitation explains the exception.",
+            "Working-set and frequency benchmarks are soft. Missing rationale, false arithmetic, unresolved exercises and impossible timing are hard failures.",
+            "Resistance timing uses a transparent planning estimate: 3 seconds per repetition, prescribed rests, 60 seconds between exercises and at least 5 minutes preparation. These are product assumptions, not scientific constants or measured duration.",
+            "Owner-approved temporary timing tolerance: calculated duration may exceed the smallest applicable labelled session, available session or allocated day time by up to 20%, applied once. Requested minutes remain the planning target. This product tolerance is not a scientific workload or progression recommendation.",
+            "A four-week plan is provisional. Progression requires completed targets, technique and recovery; default to repeat or reduce when evidence is insufficient."
+          ]
+        },
+        "exercise_catalogue": [
+          {
+            "key": "barbell_bench",
+            "name": "Barbell Bench Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "barbell",
+              "bench"
+            ],
+            "aliases": [
+              "Bench press",
+              "Flat barbell bench press"
+            ]
+          },
+          {
+            "key": "dumbbell_bench",
+            "name": "Dumbbell Bench Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": [
+              "DB bench press"
+            ]
+          },
+          {
+            "key": "dumbbell_floor_press",
+            "name": "Dumbbell Floor Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB floor press"
+            ]
+          },
+          {
+            "key": "incline_barbell_press",
+            "name": "Incline Barbell Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "barbell",
+              "bench"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "incline_dumbbell_press",
+            "name": "Incline Dumbbell Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": [
+              "Incline press",
+              "Incline DB press"
+            ]
+          },
+          {
+            "key": "machine_chest_press",
+            "name": "Machine Chest Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "chest_press_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "push_up",
+            "name": "Push-up",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [],
+            "aliases": [
+              "Push ups",
+              "Press-up"
+            ]
+          },
+          {
+            "key": "incline_push_up",
+            "name": "Incline Push-up",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "stable_surface"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "cable_fly",
+            "name": "Cable Chest Fly",
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Cable fly"
+            ]
+          },
+          {
+            "key": "dumbbell_fly",
+            "name": "Dumbbell Chest Fly",
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "pec_deck",
+            "name": "Pec Deck",
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "equipment": [
+              "pec_deck_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "barbell_overhead_press",
+            "name": "Barbell Overhead Press",
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "side_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Overhead press",
+              "Military press"
+            ]
+          },
+          {
+            "key": "dumbbell_shoulder_press",
+            "name": "Dumbbell Shoulder Press",
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "side_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "Seated shoulder press",
+              "DB shoulder press"
+            ]
+          },
+          {
+            "key": "pike_push_up",
+            "name": "Pike Push-up",
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "triceps"
+            ],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "lateral_raise",
+            "name": "Dumbbell Lateral Raise",
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB lateral raise",
+              "Lateral raise"
+            ]
+          },
+          {
+            "key": "cable_lateral_raise",
+            "name": "Cable Lateral Raise",
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "machine_lateral_raise",
+            "name": "Machine Lateral Raise",
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "equipment": [
+              "lateral_raise_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "rear_delt_fly",
+            "name": "Dumbbell Rear Delt Fly",
+            "pattern": "reverse_fly",
+            "primary": [
+              "rear_delts"
+            ],
+            "supporting": [
+              "upper_back"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "Rear delt fly"
+            ]
+          },
+          {
+            "key": "face_pull",
+            "name": "Cable Face Pull",
+            "pattern": "reverse_fly",
+            "primary": [
+              "rear_delts"
+            ],
+            "supporting": [
+              "upper_back"
+            ],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Face pull"
+            ]
+          },
+          {
+            "key": "pull_up",
+            "name": "Pull-up",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "pull_up_bar"
+            ],
+            "aliases": [
+              "Pull ups"
+            ]
+          },
+          {
+            "key": "assisted_pull_up",
+            "name": "Assisted Pull-up",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "assisted_pull_up_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "chin_up",
+            "name": "Chin-up",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "pull_up_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "lat_pulldown",
+            "name": "Lat Pulldown",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Lat pull-down"
+            ]
+          },
+          {
+            "key": "barbell_row",
+            "name": "Barbell Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Bent-over row"
+            ]
+          },
+          {
+            "key": "dumbbell_row",
+            "name": "Dumbbell Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "One-arm dumbbell row"
+            ]
+          },
+          {
+            "key": "chest_supported_row",
+            "name": "Chest Supported Dumbbell Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": [
+              "Chest supported row"
+            ]
+          },
+          {
+            "key": "cable_row",
+            "name": "Seated Cable Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Cable row"
+            ]
+          },
+          {
+            "key": "machine_row",
+            "name": "Machine Seated Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "row_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "band_row",
+            "name": "Resistance Band Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "band"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "band_pulldown",
+            "name": "Resistance Band Pulldown",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "band",
+              "safe_anchor"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "inverted_row",
+            "name": "Inverted Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "safe_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "back_squat",
+            "name": "Barbell Back Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell",
+              "rack"
+            ],
+            "aliases": [
+              "Squat",
+              "Back squat"
+            ]
+          },
+          {
+            "key": "front_squat",
+            "name": "Barbell Front Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell",
+              "rack"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "goblet_squat",
+            "name": "Dumbbell Goblet Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "Goblet squat"
+            ]
+          },
+          {
+            "key": "bodyweight_squat",
+            "name": "Bodyweight Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "split_squat",
+            "name": "Bodyweight Split Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": [
+              "Split squat"
+            ]
+          },
+          {
+            "key": "dumbbell_split_squat",
+            "name": "Dumbbell Split Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "leg_press",
+            "name": "Leg Press",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_press_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "hack_squat",
+            "name": "Hack Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "hack_squat_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "barbell_rdl",
+            "name": "Barbell Romanian Deadlift",
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Romanian deadlift",
+              "RDL"
+            ]
+          },
+          {
+            "key": "dumbbell_rdl",
+            "name": "Dumbbell Romanian Deadlift",
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "deadlift",
+            "name": "Barbell Deadlift",
+            "pattern": "hinge",
+            "primary": [
+              "glutes",
+              "hamstrings"
+            ],
+            "supporting": [
+              "quads"
+            ],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Deadlift"
+            ]
+          },
+          {
+            "key": "hip_thrust",
+            "name": "Barbell Hip Thrust",
+            "pattern": "hip_extension",
+            "primary": [
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell",
+              "bench"
+            ],
+            "aliases": [
+              "Hip thrust"
+            ]
+          },
+          {
+            "key": "glute_bridge",
+            "name": "Glute Bridge",
+            "pattern": "hip_extension",
+            "primary": [
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "leg_extension",
+            "name": "Leg Extension",
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_extension_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "seated_leg_curl",
+            "name": "Seated Leg Curl",
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_curl_machine"
+            ],
+            "aliases": [
+              "Leg curl"
+            ]
+          },
+          {
+            "key": "lying_leg_curl",
+            "name": "Lying Leg Curl",
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_curl_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "sliding_leg_curl",
+            "name": "Sliding Leg Curl",
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "equipment": [
+              "sliders"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "standing_calf_raise",
+            "name": "Standing Calf Raise",
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "seated_calf_raise",
+            "name": "Seated Calf Raise",
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "equipment": [
+              "calf_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "dumbbell_curl",
+            "name": "Dumbbell Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB curl"
+            ]
+          },
+          {
+            "key": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB hammer curl",
+              "Hammer curl"
+            ]
+          },
+          {
+            "key": "ez_curl",
+            "name": "EZ Bar Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "ez_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "barbell_curl",
+            "name": "Barbell Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "cable_curl",
+            "name": "Cable Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "band_curl",
+            "name": "Resistance Band Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "band"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "triceps_pushdown",
+            "name": "Triceps Rope Pushdown",
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Triceps pushdown"
+            ]
+          },
+          {
+            "key": "dumbbell_triceps_extension",
+            "name": "Dumbbell Overhead Triceps Extension",
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "close_grip_push_up",
+            "name": "Close-grip Push-up",
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [
+              "chest",
+              "front_delts"
+            ],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "cable_crunch",
+            "name": "Cable Crunch",
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "reverse_crunch",
+            "name": "Reverse Crunch",
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "hanging_leg_raise",
+            "name": "Hanging Leg Raise",
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [
+              "pull_up_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "dead_bug",
+            "name": "Dead Bug",
+            "pattern": "core_stability",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          }
+        ],
+        "workload_budget": {
+          "version": "resistance-budgets-2026-12-07.1",
+          "goal": "hypertrophy",
+          "phase": "build",
+          "groups": {
+            "chest": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "back": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "shoulders": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "quads": {
+              "target_sets": 12,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": true,
+              "source": "product_starting_default"
+            },
+            "hamstrings": {
+              "target_sets": 12,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": true,
+              "source": "product_starting_default"
+            },
+            "glutes": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "biceps": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "triceps": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "calves": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "core": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            }
+          },
+          "anchor_from": "2026-12-08",
+          "counting": "Each exercise counts once per muscle group: direct + 0.5 supporting, never both for the same group. Warmups/optional work excluded.",
+          "source_ids": [
+            "acsm-2026",
+            "iusca-2021",
+            "baz-valle-2022",
+            "pelland-2026"
+          ],
+          "limitations": "Starting targets and ceilings are product guardrails informed by research, not individual biological optima. Short sessions/equipment may require a smaller starting dose; do not fill the timing tolerance with extra work."
+        },
+        "priority_muscles": [
+          "glutes",
+          "hamstrings",
+          "quads"
+        ],
+        "continuity_reference": null,
+        "baseline_status": "history_or_self_report_available",
+        "_knowledge": {
+          "version": "hypertrophy-evidence-2026-12-08.1",
+          "checked_on": "2026-12-08",
+          "review_status": "source_verification_and_engineering_review; independent_specialist_review_pending",
+          "sources": [
+            {
+              "id": "iusca-2021",
+              "url": "https://journal.iusca.org/index.php/Journal/article/download/81/140",
+              "type": "expert position stand",
+              "population": "athletic populations",
+              "application": "Individualise volume, effort, exercise selection and distribution; do not impose one exercise dose.",
+              "limitation": "Consensus informed by research, not validation of PocketPT defaults or individual fatigue labels."
+            },
+            {
+              "id": "pelland-2026",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/",
+              "type": "meta-regressions; 67 studies, 2058 participants",
+              "population": "mixed training status, predominantly men",
+              "application": "Separate direct and supporting work; fractional counting can model overlap; gains show diminishing returns.",
+              "limitation": "Group-level models do not establish an individual's optimum or exact stimulus per exercise."
+            },
+            {
+              "id": "robinson-2024",
+              "url": "https://pure.solent.ac.uk/en/publications/exploring-the-dose-response-relationship-between-estimated-resist/",
+              "type": "exploratory meta-regressions",
+              "population": "pooled interventions, training status adjusted",
+              "application": "Use practical effort guidance; proximity-to-failure relationships differ between outcomes.",
+              "limitation": "RIR was estimated; no exact optimal RIR or fatigue/injury formula established."
+            },
+            {
+              "id": "acsm-2026",
+              "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+              "type": "ACSM overview-of-reviews summary",
+              "population": "healthy adults; specialist athletes need individual programming",
+              "application": "Goal-specific individualisation and sustainable participation; equipment category alone does not establish superiority.",
+              "limitation": "General benchmarks are not mandatory specialist set ranges."
+            }
+          ],
+          "policy": {
+            "workload_defaults": "Retain the independently selected existing product budgets; no new scientific set minima or numerical fatigue score.",
+            "supporting_credit": "0.5 remains a bookkeeping convention, not measured physiological stimulus.",
+            "fatigue_labels": "Engineering heuristics used to request contextual justification and compare alternatives; not a validated readiness or injury model.",
+            "prescription_examples": "Existing rep/rest examples remain preferences; the structured proposal owns its actual role-specific dose.",
+            "source_access_limit": "The Baz-Valle PMC page was challenged during this verification; no new numerical rule is adopted from it. Existing legacy references remain unchanged."
+          }
+        }
+      },
+      "live_status": "NOT_RUN_AWAITING_OWNER_APPROVAL"
+    },
+    {
+      "case": "H02",
+      "input_sha256": "e760b46458ec922762d11c3aae3b5bbbc4b159c5e6d33579b03e67d3cc47e208",
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "intermediate",
+        "available_days": [
+          "Monday",
+          "Tuesday",
+          "Thursday",
+          "Friday"
+        ],
+        "session_minutes": 60,
+        "weekly_minutes": 240,
+        "specific_focus": "",
+        "secondary_goal": "",
+        "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "body_details": {
+        "age": 32,
+        "weight": 90,
+        "height": 174,
+        "gender": "male",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "actual_assessment": {
+        "status": "ready",
+        "baseline_status": "reported",
+        "information_contract": {
+          "version": 1,
+          "essential_missing": [],
+          "optional_personalisation": [
+            "recent routine and tolerated weekly workload",
+            "prior response and exercise preferences"
+          ],
+          "calibrate_during_training": [
+            "variant-specific working load",
+            "actual repetitions and effort at that load"
+          ],
+          "calibration_permitted": true,
+          "load_policy": "Unknown loads stay null. Establish manageable effort and record actual sets; no max test or invented weight is required.",
+          "budget_policy": "Calibration permission does not change the independently selected workload targets or phase.",
+          "clarification_policy": "Ask only for essential unresolved constraints. Missing exact kg or per-muscle baseline alone does not block an explained initial prescription."
+        },
+        "assessment": "Use relevant training history and measured performance; unknown loads remain unknown."
+      },
+      "independent_constraints": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-08",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null,
+        "_lifecycle_enabled": true,
+        "discipline_assessment": {},
+        "evidence_policy": {
+          "version": "resistance-2026-12-07.4",
+          "reviewed_on": "2026-12-07",
+          "review_status": "engineering_evidence_review; qualified_coach_review_pending",
+          "sources": [
+            {
+              "id": "acsm-2026",
+              "title": "ACSM resistance training guidelines",
+              "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+              "population": "Healthy adults; general guidance is not an advanced-athlete template",
+              "principle": "Individualise resistance training for the goal. Higher weekly volume supports hypertrophy; approximately ten weekly sets per muscle is a broad benchmark, not a universal minimum."
+            },
+            {
+              "id": "iusca-2021",
+              "title": "IUSCA hypertrophy position stand",
+              "url": "https://journal.iusca.org/index.php/Journal/article/view/81",
+              "population": "Athletic populations; expert consensus informed by research",
+              "principle": "Distribute recoverable muscle-specific work, select complementary exercises and give practical effort/rest guidance."
+            },
+            {
+              "id": "baz-valle-2022",
+              "title": "Systematic review of resistance training volume and hypertrophy",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
+              "population": "Young trained men; short-term studies with challenging sets",
+              "principle": "12\u201320 weekly sets was a suggested general range in this population, not a universal minimum, maximum or rule for every experience level."
+            },
+            {
+              "id": "deload-consensus-2023",
+              "title": "Integrating deloading in strength and physique sports: Delphi consensus",
+              "url": "https://doi.org/10.1186/s40798-023-00633-0",
+              "population": "Expert strength/physique coach consensus; not an efficacy trial",
+              "principle": "Recovery periods can reduce volume and/or effort while retaining familiar exercises. Training intensity may remain when volume decreases. Exact timing and dose require individualisation; more empirical research is needed."
+            },
+            {
+              "id": "pelland-2026",
+              "title": "Resistance training dose response",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/",
+              "population": "67 studies, mixed training status; group-level meta-regression",
+              "principle": "Distinguish direct and indirect work. Higher volume has diminishing returns. Counting supporting sets at 0.5 is a modelling convention, not an exact biological stimulus."
+            },
+            {
+              "id": "robinson-2024",
+              "title": "Proximity to failure, strength and hypertrophy",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38970765/",
+              "population": "Exploratory meta-regressions using estimated repetitions in reserve",
+              "principle": "Effort matters, but exact optimal proximity is uncertain. Never infer actual effort from a completion tick."
+            }
+          ],
+          "application": [
+            "No fixed four sets per exercise and no universal advanced-lifter volume requirement.",
+            "Code selects a goal-specific starting workload budget before exercise selection. AI chooses only allowed exercise IDs within code-owned structures; code packs sets, reps and rest into requested session time. A separate review evaluates the actual ledger and client context. Budget ceilings are enforced independently of what the draft contains.",
+            "Starting group targets are conservative product defaults, not validated individual optima: hypertrophy major-muscle targets 6/10/12 for beginner/intermediate/advanced before individualisation; strength uses lower 4/6/8 starting targets and specific lower-rep compound practice. Calibration/recovery and short time budgets may justify lower doses. Beginners do not have to meet a universal ten-set minimum.",
+            "Back and shoulder regions are grouped for workload budgets so supporting work and regional subdivisions cannot silently multiply the dose. Specific weekly muscle statements establish individual tolerance guards. General per-muscle estimates guide targets but do not establish precise regional ceilings.",
+            "A 20% volume-increase guard over a four-week anchor is a conservative product rule informed by IUSCA's limited-evidence recommendation, not automatic earned progression or a physiological law. It is independent of the separately approved 20% timing tolerance. Within a block, repeated weekly reviews cannot compound that volume allowance.",
+            "For reported recovery problems in an existing resistance routine, AI chooses only repeat, a conservative code-applied recovery reduction, or essential questions. The reduction removes one working set where more than one exists, retains exercises/reps/rest and uses an easier effort cue; unknown loads remain unknown. This exact reduction is a product default informed by coach consensus, not a validated personal optimum. Review response after one week; never schedule deloads simply because it is week four.",
+            "Use actual history or a client-described routine to establish tolerance. A missing advanced baseline prompts one optional question; not sure/skip permits a labelled calibration block.",
+            "A priority muscle requires deliberate weekly emphasis and distribution, unless a stated time, recovery or calibration limitation explains the exception.",
+            "Working-set and frequency benchmarks are soft. Missing rationale, false arithmetic, unresolved exercises and impossible timing are hard failures.",
+            "Resistance timing uses a transparent planning estimate: 3 seconds per repetition, prescribed rests, 60 seconds between exercises and at least 5 minutes preparation. These are product assumptions, not scientific constants or measured duration.",
+            "Owner-approved temporary timing tolerance: calculated duration may exceed the smallest applicable labelled session, available session or allocated day time by up to 20%, applied once. Requested minutes remain the planning target. This product tolerance is not a scientific workload or progression recommendation.",
+            "A four-week plan is provisional. Progression requires completed targets, technique and recovery; default to repeat or reduce when evidence is insufficient."
+          ]
+        },
+        "exercise_catalogue": [
+          {
+            "key": "barbell_bench",
+            "name": "Barbell Bench Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "barbell",
+              "bench"
+            ],
+            "aliases": [
+              "Bench press",
+              "Flat barbell bench press"
+            ]
+          },
+          {
+            "key": "dumbbell_bench",
+            "name": "Dumbbell Bench Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": [
+              "DB bench press"
+            ]
+          },
+          {
+            "key": "dumbbell_floor_press",
+            "name": "Dumbbell Floor Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB floor press"
+            ]
+          },
+          {
+            "key": "incline_barbell_press",
+            "name": "Incline Barbell Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "barbell",
+              "bench"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "incline_dumbbell_press",
+            "name": "Incline Dumbbell Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": [
+              "Incline press",
+              "Incline DB press"
+            ]
+          },
+          {
+            "key": "machine_chest_press",
+            "name": "Machine Chest Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "chest_press_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "push_up",
+            "name": "Push-up",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [],
+            "aliases": [
+              "Push ups",
+              "Press-up"
+            ]
+          },
+          {
+            "key": "incline_push_up",
+            "name": "Incline Push-up",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "stable_surface"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "cable_fly",
+            "name": "Cable Chest Fly",
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Cable fly"
+            ]
+          },
+          {
+            "key": "dumbbell_fly",
+            "name": "Dumbbell Chest Fly",
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "pec_deck",
+            "name": "Pec Deck",
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "equipment": [
+              "pec_deck_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "barbell_overhead_press",
+            "name": "Barbell Overhead Press",
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "side_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Overhead press",
+              "Military press"
+            ]
+          },
+          {
+            "key": "dumbbell_shoulder_press",
+            "name": "Dumbbell Shoulder Press",
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "side_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "Seated shoulder press",
+              "DB shoulder press"
+            ]
+          },
+          {
+            "key": "pike_push_up",
+            "name": "Pike Push-up",
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "triceps"
+            ],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "lateral_raise",
+            "name": "Dumbbell Lateral Raise",
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB lateral raise",
+              "Lateral raise"
+            ]
+          },
+          {
+            "key": "cable_lateral_raise",
+            "name": "Cable Lateral Raise",
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "machine_lateral_raise",
+            "name": "Machine Lateral Raise",
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "equipment": [
+              "lateral_raise_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "rear_delt_fly",
+            "name": "Dumbbell Rear Delt Fly",
+            "pattern": "reverse_fly",
+            "primary": [
+              "rear_delts"
+            ],
+            "supporting": [
+              "upper_back"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "Rear delt fly"
+            ]
+          },
+          {
+            "key": "face_pull",
+            "name": "Cable Face Pull",
+            "pattern": "reverse_fly",
+            "primary": [
+              "rear_delts"
+            ],
+            "supporting": [
+              "upper_back"
+            ],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Face pull"
+            ]
+          },
+          {
+            "key": "pull_up",
+            "name": "Pull-up",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "pull_up_bar"
+            ],
+            "aliases": [
+              "Pull ups"
+            ]
+          },
+          {
+            "key": "assisted_pull_up",
+            "name": "Assisted Pull-up",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "assisted_pull_up_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "chin_up",
+            "name": "Chin-up",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "pull_up_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "lat_pulldown",
+            "name": "Lat Pulldown",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Lat pull-down"
+            ]
+          },
+          {
+            "key": "barbell_row",
+            "name": "Barbell Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Bent-over row"
+            ]
+          },
+          {
+            "key": "dumbbell_row",
+            "name": "Dumbbell Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "One-arm dumbbell row"
+            ]
+          },
+          {
+            "key": "chest_supported_row",
+            "name": "Chest Supported Dumbbell Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": [
+              "Chest supported row"
+            ]
+          },
+          {
+            "key": "cable_row",
+            "name": "Seated Cable Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Cable row"
+            ]
+          },
+          {
+            "key": "machine_row",
+            "name": "Machine Seated Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "row_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "band_row",
+            "name": "Resistance Band Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "band"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "band_pulldown",
+            "name": "Resistance Band Pulldown",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "band",
+              "safe_anchor"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "inverted_row",
+            "name": "Inverted Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "safe_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "back_squat",
+            "name": "Barbell Back Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell",
+              "rack"
+            ],
+            "aliases": [
+              "Squat",
+              "Back squat"
+            ]
+          },
+          {
+            "key": "front_squat",
+            "name": "Barbell Front Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell",
+              "rack"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "goblet_squat",
+            "name": "Dumbbell Goblet Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "Goblet squat"
+            ]
+          },
+          {
+            "key": "bodyweight_squat",
+            "name": "Bodyweight Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "split_squat",
+            "name": "Bodyweight Split Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": [
+              "Split squat"
+            ]
+          },
+          {
+            "key": "dumbbell_split_squat",
+            "name": "Dumbbell Split Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "leg_press",
+            "name": "Leg Press",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_press_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "hack_squat",
+            "name": "Hack Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "hack_squat_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "barbell_rdl",
+            "name": "Barbell Romanian Deadlift",
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Romanian deadlift",
+              "RDL"
+            ]
+          },
+          {
+            "key": "dumbbell_rdl",
+            "name": "Dumbbell Romanian Deadlift",
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "deadlift",
+            "name": "Barbell Deadlift",
+            "pattern": "hinge",
+            "primary": [
+              "glutes",
+              "hamstrings"
+            ],
+            "supporting": [
+              "quads"
+            ],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Deadlift"
+            ]
+          },
+          {
+            "key": "hip_thrust",
+            "name": "Barbell Hip Thrust",
+            "pattern": "hip_extension",
+            "primary": [
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell",
+              "bench"
+            ],
+            "aliases": [
+              "Hip thrust"
+            ]
+          },
+          {
+            "key": "glute_bridge",
+            "name": "Glute Bridge",
+            "pattern": "hip_extension",
+            "primary": [
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "leg_extension",
+            "name": "Leg Extension",
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_extension_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "seated_leg_curl",
+            "name": "Seated Leg Curl",
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_curl_machine"
+            ],
+            "aliases": [
+              "Leg curl"
+            ]
+          },
+          {
+            "key": "lying_leg_curl",
+            "name": "Lying Leg Curl",
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_curl_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "sliding_leg_curl",
+            "name": "Sliding Leg Curl",
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "equipment": [
+              "sliders"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "standing_calf_raise",
+            "name": "Standing Calf Raise",
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "seated_calf_raise",
+            "name": "Seated Calf Raise",
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "equipment": [
+              "calf_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "dumbbell_curl",
+            "name": "Dumbbell Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB curl"
+            ]
+          },
+          {
+            "key": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB hammer curl",
+              "Hammer curl"
+            ]
+          },
+          {
+            "key": "ez_curl",
+            "name": "EZ Bar Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "ez_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "barbell_curl",
+            "name": "Barbell Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "cable_curl",
+            "name": "Cable Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "band_curl",
+            "name": "Resistance Band Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "band"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "triceps_pushdown",
+            "name": "Triceps Rope Pushdown",
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Triceps pushdown"
+            ]
+          },
+          {
+            "key": "dumbbell_triceps_extension",
+            "name": "Dumbbell Overhead Triceps Extension",
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "close_grip_push_up",
+            "name": "Close-grip Push-up",
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [
+              "chest",
+              "front_delts"
+            ],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "cable_crunch",
+            "name": "Cable Crunch",
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "reverse_crunch",
+            "name": "Reverse Crunch",
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "hanging_leg_raise",
+            "name": "Hanging Leg Raise",
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [
+              "pull_up_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "dead_bug",
+            "name": "Dead Bug",
+            "pattern": "core_stability",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          }
+        ],
+        "workload_budget": {
+          "version": "resistance-budgets-2026-12-07.1",
+          "goal": "hypertrophy",
+          "phase": "build",
+          "groups": {
+            "chest": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "back": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "shoulders": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "quads": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "hamstrings": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "glutes": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "biceps": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "triceps": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "calves": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "core": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            }
+          },
+          "anchor_from": "2026-12-08",
+          "counting": "Each exercise counts once per muscle group: direct + 0.5 supporting, never both for the same group. Warmups/optional work excluded.",
+          "source_ids": [
+            "acsm-2026",
+            "iusca-2021",
+            "baz-valle-2022",
+            "pelland-2026"
+          ],
+          "limitations": "Starting targets and ceilings are product guardrails informed by research, not individual biological optima. Short sessions/equipment may require a smaller starting dose; do not fill the timing tolerance with extra work."
+        },
+        "priority_muscles": [],
+        "continuity_reference": null,
+        "baseline_status": "history_or_self_report_available",
+        "_knowledge": {
+          "version": "hypertrophy-evidence-2026-12-08.1",
+          "checked_on": "2026-12-08",
+          "review_status": "source_verification_and_engineering_review; independent_specialist_review_pending",
+          "sources": [
+            {
+              "id": "iusca-2021",
+              "url": "https://journal.iusca.org/index.php/Journal/article/download/81/140",
+              "type": "expert position stand",
+              "population": "athletic populations",
+              "application": "Individualise volume, effort, exercise selection and distribution; do not impose one exercise dose.",
+              "limitation": "Consensus informed by research, not validation of PocketPT defaults or individual fatigue labels."
+            },
+            {
+              "id": "pelland-2026",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/",
+              "type": "meta-regressions; 67 studies, 2058 participants",
+              "population": "mixed training status, predominantly men",
+              "application": "Separate direct and supporting work; fractional counting can model overlap; gains show diminishing returns.",
+              "limitation": "Group-level models do not establish an individual's optimum or exact stimulus per exercise."
+            },
+            {
+              "id": "robinson-2024",
+              "url": "https://pure.solent.ac.uk/en/publications/exploring-the-dose-response-relationship-between-estimated-resist/",
+              "type": "exploratory meta-regressions",
+              "population": "pooled interventions, training status adjusted",
+              "application": "Use practical effort guidance; proximity-to-failure relationships differ between outcomes.",
+              "limitation": "RIR was estimated; no exact optimal RIR or fatigue/injury formula established."
+            },
+            {
+              "id": "acsm-2026",
+              "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+              "type": "ACSM overview-of-reviews summary",
+              "population": "healthy adults; specialist athletes need individual programming",
+              "application": "Goal-specific individualisation and sustainable participation; equipment category alone does not establish superiority.",
+              "limitation": "General benchmarks are not mandatory specialist set ranges."
+            }
+          ],
+          "policy": {
+            "workload_defaults": "Retain the independently selected existing product budgets; no new scientific set minima or numerical fatigue score.",
+            "supporting_credit": "0.5 remains a bookkeeping convention, not measured physiological stimulus.",
+            "fatigue_labels": "Engineering heuristics used to request contextual justification and compare alternatives; not a validated readiness or injury model.",
+            "prescription_examples": "Existing rep/rest examples remain preferences; the structured proposal owns its actual role-specific dose.",
+            "source_access_limit": "The Baz-Valle PMC page was challenged during this verification; no new numerical rule is adopted from it. Existing legacy references remain unchanged."
+          }
+        }
+      },
+      "live_status": "NOT_RUN_AWAITING_OWNER_APPROVAL"
+    },
+    {
+      "case": "H08",
+      "input_sha256": "f1d2a1ef2aca989539cd9d4123a66b46fd7bf2f6c72612f150a308a854b30ed4",
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "intermediate",
+        "available_days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "session_minutes": 25,
+        "weekly_minutes": 75,
+        "specific_focus": "",
+        "secondary_goal": "",
+        "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "body_details": {
+        "age": 32,
+        "weight": 90,
+        "height": 174,
+        "gender": "male",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "actual_assessment": {
+        "status": "ready",
+        "baseline_status": "reported",
+        "information_contract": {
+          "version": 1,
+          "essential_missing": [],
+          "optional_personalisation": [
+            "recent routine and tolerated weekly workload",
+            "prior response and exercise preferences"
+          ],
+          "calibrate_during_training": [
+            "variant-specific working load",
+            "actual repetitions and effort at that load"
+          ],
+          "calibration_permitted": true,
+          "load_policy": "Unknown loads stay null. Establish manageable effort and record actual sets; no max test or invented weight is required.",
+          "budget_policy": "Calibration permission does not change the independently selected workload targets or phase.",
+          "clarification_policy": "Ask only for essential unresolved constraints. Missing exact kg or per-muscle baseline alone does not block an explained initial prescription."
+        },
+        "assessment": "Use relevant training history and measured performance; unknown loads remain unknown."
+      },
+      "independent_constraints": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Wednesday",
+            "Friday"
+          ],
+          "session_minutes": 25,
+          "weekly_minutes": 75,
+          "specific_focus": "",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-08",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null,
+        "_lifecycle_enabled": true,
+        "discipline_assessment": {},
+        "evidence_policy": {
+          "version": "resistance-2026-12-07.4",
+          "reviewed_on": "2026-12-07",
+          "review_status": "engineering_evidence_review; qualified_coach_review_pending",
+          "sources": [
+            {
+              "id": "acsm-2026",
+              "title": "ACSM resistance training guidelines",
+              "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+              "population": "Healthy adults; general guidance is not an advanced-athlete template",
+              "principle": "Individualise resistance training for the goal. Higher weekly volume supports hypertrophy; approximately ten weekly sets per muscle is a broad benchmark, not a universal minimum."
+            },
+            {
+              "id": "iusca-2021",
+              "title": "IUSCA hypertrophy position stand",
+              "url": "https://journal.iusca.org/index.php/Journal/article/view/81",
+              "population": "Athletic populations; expert consensus informed by research",
+              "principle": "Distribute recoverable muscle-specific work, select complementary exercises and give practical effort/rest guidance."
+            },
+            {
+              "id": "baz-valle-2022",
+              "title": "Systematic review of resistance training volume and hypertrophy",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
+              "population": "Young trained men; short-term studies with challenging sets",
+              "principle": "12\u201320 weekly sets was a suggested general range in this population, not a universal minimum, maximum or rule for every experience level."
+            },
+            {
+              "id": "deload-consensus-2023",
+              "title": "Integrating deloading in strength and physique sports: Delphi consensus",
+              "url": "https://doi.org/10.1186/s40798-023-00633-0",
+              "population": "Expert strength/physique coach consensus; not an efficacy trial",
+              "principle": "Recovery periods can reduce volume and/or effort while retaining familiar exercises. Training intensity may remain when volume decreases. Exact timing and dose require individualisation; more empirical research is needed."
+            },
+            {
+              "id": "pelland-2026",
+              "title": "Resistance training dose response",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/",
+              "population": "67 studies, mixed training status; group-level meta-regression",
+              "principle": "Distinguish direct and indirect work. Higher volume has diminishing returns. Counting supporting sets at 0.5 is a modelling convention, not an exact biological stimulus."
+            },
+            {
+              "id": "robinson-2024",
+              "title": "Proximity to failure, strength and hypertrophy",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38970765/",
+              "population": "Exploratory meta-regressions using estimated repetitions in reserve",
+              "principle": "Effort matters, but exact optimal proximity is uncertain. Never infer actual effort from a completion tick."
+            }
+          ],
+          "application": [
+            "No fixed four sets per exercise and no universal advanced-lifter volume requirement.",
+            "Code selects a goal-specific starting workload budget before exercise selection. AI chooses only allowed exercise IDs within code-owned structures; code packs sets, reps and rest into requested session time. A separate review evaluates the actual ledger and client context. Budget ceilings are enforced independently of what the draft contains.",
+            "Starting group targets are conservative product defaults, not validated individual optima: hypertrophy major-muscle targets 6/10/12 for beginner/intermediate/advanced before individualisation; strength uses lower 4/6/8 starting targets and specific lower-rep compound practice. Calibration/recovery and short time budgets may justify lower doses. Beginners do not have to meet a universal ten-set minimum.",
+            "Back and shoulder regions are grouped for workload budgets so supporting work and regional subdivisions cannot silently multiply the dose. Specific weekly muscle statements establish individual tolerance guards. General per-muscle estimates guide targets but do not establish precise regional ceilings.",
+            "A 20% volume-increase guard over a four-week anchor is a conservative product rule informed by IUSCA's limited-evidence recommendation, not automatic earned progression or a physiological law. It is independent of the separately approved 20% timing tolerance. Within a block, repeated weekly reviews cannot compound that volume allowance.",
+            "For reported recovery problems in an existing resistance routine, AI chooses only repeat, a conservative code-applied recovery reduction, or essential questions. The reduction removes one working set where more than one exists, retains exercises/reps/rest and uses an easier effort cue; unknown loads remain unknown. This exact reduction is a product default informed by coach consensus, not a validated personal optimum. Review response after one week; never schedule deloads simply because it is week four.",
+            "Use actual history or a client-described routine to establish tolerance. A missing advanced baseline prompts one optional question; not sure/skip permits a labelled calibration block.",
+            "A priority muscle requires deliberate weekly emphasis and distribution, unless a stated time, recovery or calibration limitation explains the exception.",
+            "Working-set and frequency benchmarks are soft. Missing rationale, false arithmetic, unresolved exercises and impossible timing are hard failures.",
+            "Resistance timing uses a transparent planning estimate: 3 seconds per repetition, prescribed rests, 60 seconds between exercises and at least 5 minutes preparation. These are product assumptions, not scientific constants or measured duration.",
+            "Owner-approved temporary timing tolerance: calculated duration may exceed the smallest applicable labelled session, available session or allocated day time by up to 20%, applied once. Requested minutes remain the planning target. This product tolerance is not a scientific workload or progression recommendation.",
+            "A four-week plan is provisional. Progression requires completed targets, technique and recovery; default to repeat or reduce when evidence is insufficient."
+          ]
+        },
+        "exercise_catalogue": [
+          {
+            "key": "barbell_bench",
+            "name": "Barbell Bench Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "barbell",
+              "bench"
+            ],
+            "aliases": [
+              "Bench press",
+              "Flat barbell bench press"
+            ]
+          },
+          {
+            "key": "dumbbell_bench",
+            "name": "Dumbbell Bench Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": [
+              "DB bench press"
+            ]
+          },
+          {
+            "key": "dumbbell_floor_press",
+            "name": "Dumbbell Floor Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB floor press"
+            ]
+          },
+          {
+            "key": "incline_barbell_press",
+            "name": "Incline Barbell Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "barbell",
+              "bench"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "incline_dumbbell_press",
+            "name": "Incline Dumbbell Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": [
+              "Incline press",
+              "Incline DB press"
+            ]
+          },
+          {
+            "key": "machine_chest_press",
+            "name": "Machine Chest Press",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "chest_press_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "push_up",
+            "name": "Push-up",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [],
+            "aliases": [
+              "Push ups",
+              "Press-up"
+            ]
+          },
+          {
+            "key": "incline_push_up",
+            "name": "Incline Push-up",
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "stable_surface"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "cable_fly",
+            "name": "Cable Chest Fly",
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Cable fly"
+            ]
+          },
+          {
+            "key": "dumbbell_fly",
+            "name": "Dumbbell Chest Fly",
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "pec_deck",
+            "name": "Pec Deck",
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "equipment": [
+              "pec_deck_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "barbell_overhead_press",
+            "name": "Barbell Overhead Press",
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "side_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Overhead press",
+              "Military press"
+            ]
+          },
+          {
+            "key": "dumbbell_shoulder_press",
+            "name": "Dumbbell Shoulder Press",
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "side_delts",
+              "triceps"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "Seated shoulder press",
+              "DB shoulder press"
+            ]
+          },
+          {
+            "key": "pike_push_up",
+            "name": "Pike Push-up",
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "triceps"
+            ],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "lateral_raise",
+            "name": "Dumbbell Lateral Raise",
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB lateral raise",
+              "Lateral raise"
+            ]
+          },
+          {
+            "key": "cable_lateral_raise",
+            "name": "Cable Lateral Raise",
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "machine_lateral_raise",
+            "name": "Machine Lateral Raise",
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "equipment": [
+              "lateral_raise_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "rear_delt_fly",
+            "name": "Dumbbell Rear Delt Fly",
+            "pattern": "reverse_fly",
+            "primary": [
+              "rear_delts"
+            ],
+            "supporting": [
+              "upper_back"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "Rear delt fly"
+            ]
+          },
+          {
+            "key": "face_pull",
+            "name": "Cable Face Pull",
+            "pattern": "reverse_fly",
+            "primary": [
+              "rear_delts"
+            ],
+            "supporting": [
+              "upper_back"
+            ],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Face pull"
+            ]
+          },
+          {
+            "key": "pull_up",
+            "name": "Pull-up",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "pull_up_bar"
+            ],
+            "aliases": [
+              "Pull ups"
+            ]
+          },
+          {
+            "key": "assisted_pull_up",
+            "name": "Assisted Pull-up",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "assisted_pull_up_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "chin_up",
+            "name": "Chin-up",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "pull_up_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "lat_pulldown",
+            "name": "Lat Pulldown",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Lat pull-down"
+            ]
+          },
+          {
+            "key": "barbell_row",
+            "name": "Barbell Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Bent-over row"
+            ]
+          },
+          {
+            "key": "dumbbell_row",
+            "name": "Dumbbell Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "One-arm dumbbell row"
+            ]
+          },
+          {
+            "key": "chest_supported_row",
+            "name": "Chest Supported Dumbbell Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "dumbbells",
+              "bench"
+            ],
+            "aliases": [
+              "Chest supported row"
+            ]
+          },
+          {
+            "key": "cable_row",
+            "name": "Seated Cable Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Cable row"
+            ]
+          },
+          {
+            "key": "machine_row",
+            "name": "Machine Seated Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "row_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "band_row",
+            "name": "Resistance Band Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "band"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "band_pulldown",
+            "name": "Resistance Band Pulldown",
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "equipment": [
+              "band",
+              "safe_anchor"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "inverted_row",
+            "name": "Inverted Row",
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "equipment": [
+              "safe_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "back_squat",
+            "name": "Barbell Back Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell",
+              "rack"
+            ],
+            "aliases": [
+              "Squat",
+              "Back squat"
+            ]
+          },
+          {
+            "key": "front_squat",
+            "name": "Barbell Front Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell",
+              "rack"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "goblet_squat",
+            "name": "Dumbbell Goblet Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "Goblet squat"
+            ]
+          },
+          {
+            "key": "bodyweight_squat",
+            "name": "Bodyweight Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "split_squat",
+            "name": "Bodyweight Split Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": [
+              "Split squat"
+            ]
+          },
+          {
+            "key": "dumbbell_split_squat",
+            "name": "Dumbbell Split Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "leg_press",
+            "name": "Leg Press",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_press_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "hack_squat",
+            "name": "Hack Squat",
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "hack_squat_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "barbell_rdl",
+            "name": "Barbell Romanian Deadlift",
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Romanian deadlift",
+              "RDL"
+            ]
+          },
+          {
+            "key": "dumbbell_rdl",
+            "name": "Dumbbell Romanian Deadlift",
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "deadlift",
+            "name": "Barbell Deadlift",
+            "pattern": "hinge",
+            "primary": [
+              "glutes",
+              "hamstrings"
+            ],
+            "supporting": [
+              "quads"
+            ],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": [
+              "Deadlift"
+            ]
+          },
+          {
+            "key": "hip_thrust",
+            "name": "Barbell Hip Thrust",
+            "pattern": "hip_extension",
+            "primary": [
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell",
+              "bench"
+            ],
+            "aliases": [
+              "Hip thrust"
+            ]
+          },
+          {
+            "key": "glute_bridge",
+            "name": "Glute Bridge",
+            "pattern": "hip_extension",
+            "primary": [
+              "glutes"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "leg_extension",
+            "name": "Leg Extension",
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_extension_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "seated_leg_curl",
+            "name": "Seated Leg Curl",
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_curl_machine"
+            ],
+            "aliases": [
+              "Leg curl"
+            ]
+          },
+          {
+            "key": "lying_leg_curl",
+            "name": "Lying Leg Curl",
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "equipment": [
+              "leg_curl_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "sliding_leg_curl",
+            "name": "Sliding Leg Curl",
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "equipment": [
+              "sliders"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "standing_calf_raise",
+            "name": "Standing Calf Raise",
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "seated_calf_raise",
+            "name": "Seated Calf Raise",
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "equipment": [
+              "calf_machine"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "dumbbell_curl",
+            "name": "Dumbbell Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB curl"
+            ]
+          },
+          {
+            "key": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": [
+              "DB hammer curl",
+              "Hammer curl"
+            ]
+          },
+          {
+            "key": "ez_curl",
+            "name": "EZ Bar Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "ez_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "barbell_curl",
+            "name": "Barbell Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "barbell"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "cable_curl",
+            "name": "Cable Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "band_curl",
+            "name": "Resistance Band Curl",
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "band"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "triceps_pushdown",
+            "name": "Triceps Rope Pushdown",
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": [
+              "Triceps pushdown"
+            ]
+          },
+          {
+            "key": "dumbbell_triceps_extension",
+            "name": "Dumbbell Overhead Triceps Extension",
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [],
+            "equipment": [
+              "dumbbells"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "close_grip_push_up",
+            "name": "Close-grip Push-up",
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [
+              "chest",
+              "front_delts"
+            ],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "cable_crunch",
+            "name": "Cable Crunch",
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [
+              "cable"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "reverse_crunch",
+            "name": "Reverse Crunch",
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          },
+          {
+            "key": "hanging_leg_raise",
+            "name": "Hanging Leg Raise",
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [
+              "pull_up_bar"
+            ],
+            "aliases": []
+          },
+          {
+            "key": "dead_bug",
+            "name": "Dead Bug",
+            "pattern": "core_stability",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "equipment": [],
+            "aliases": []
+          }
+        ],
+        "workload_budget": {
+          "version": "resistance-budgets-2026-12-07.1",
+          "goal": "hypertrophy",
+          "phase": "build",
+          "groups": {
+            "chest": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "back": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "shoulders": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "quads": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "hamstrings": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "glutes": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "biceps": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "triceps": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "calves": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "core": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            }
+          },
+          "anchor_from": "2026-12-08",
+          "counting": "Each exercise counts once per muscle group: direct + 0.5 supporting, never both for the same group. Warmups/optional work excluded.",
+          "source_ids": [
+            "acsm-2026",
+            "iusca-2021",
+            "baz-valle-2022",
+            "pelland-2026"
+          ],
+          "limitations": "Starting targets and ceilings are product guardrails informed by research, not individual biological optima. Short sessions/equipment may require a smaller starting dose; do not fill the timing tolerance with extra work."
+        },
+        "priority_muscles": [],
+        "continuity_reference": null,
+        "baseline_status": "history_or_self_report_available",
+        "_knowledge": {
+          "version": "hypertrophy-evidence-2026-12-08.1",
+          "checked_on": "2026-12-08",
+          "review_status": "source_verification_and_engineering_review; independent_specialist_review_pending",
+          "sources": [
+            {
+              "id": "iusca-2021",
+              "url": "https://journal.iusca.org/index.php/Journal/article/download/81/140",
+              "type": "expert position stand",
+              "population": "athletic populations",
+              "application": "Individualise volume, effort, exercise selection and distribution; do not impose one exercise dose.",
+              "limitation": "Consensus informed by research, not validation of PocketPT defaults or individual fatigue labels."
+            },
+            {
+              "id": "pelland-2026",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/",
+              "type": "meta-regressions; 67 studies, 2058 participants",
+              "population": "mixed training status, predominantly men",
+              "application": "Separate direct and supporting work; fractional counting can model overlap; gains show diminishing returns.",
+              "limitation": "Group-level models do not establish an individual's optimum or exact stimulus per exercise."
+            },
+            {
+              "id": "robinson-2024",
+              "url": "https://pure.solent.ac.uk/en/publications/exploring-the-dose-response-relationship-between-estimated-resist/",
+              "type": "exploratory meta-regressions",
+              "population": "pooled interventions, training status adjusted",
+              "application": "Use practical effort guidance; proximity-to-failure relationships differ between outcomes.",
+              "limitation": "RIR was estimated; no exact optimal RIR or fatigue/injury formula established."
+            },
+            {
+              "id": "acsm-2026",
+              "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+              "type": "ACSM overview-of-reviews summary",
+              "population": "healthy adults; specialist athletes need individual programming",
+              "application": "Goal-specific individualisation and sustainable participation; equipment category alone does not establish superiority.",
+              "limitation": "General benchmarks are not mandatory specialist set ranges."
+            }
+          ],
+          "policy": {
+            "workload_defaults": "Retain the independently selected existing product budgets; no new scientific set minima or numerical fatigue score.",
+            "supporting_credit": "0.5 remains a bookkeeping convention, not measured physiological stimulus.",
+            "fatigue_labels": "Engineering heuristics used to request contextual justification and compare alternatives; not a validated readiness or injury model.",
+            "prescription_examples": "Existing rep/rest examples remain preferences; the structured proposal owns its actual role-specific dose.",
+            "source_access_limit": "The Baz-Valle PMC page was challenged during this verification; no new numerical rule is adopted from it. Existing legacy references remain unchanged."
+          }
+        }
+      },
+      "live_status": "NOT_RUN_AWAITING_OWNER_APPROVAL"
+    },
+    {
+      "case": "H12",
+      "input_sha256": "6c93888abe6464362069e1edb1b437d3697c22693fbbc6db8fedf8fb245fe9d9",
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "intermediate",
+        "available_days": [
+          "Monday",
+          "Tuesday",
+          "Thursday",
+          "Friday"
+        ],
+        "session_minutes": 60,
+        "weekly_minutes": 240,
+        "specific_focus": "",
+        "secondary_goal": "",
+        "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+        "equipment": "",
+        "limitations": "New knee pain under loaded squats; not assessed.",
+        "event_type": "",
+        "event_date": null
+      },
+      "body_details": {
+        "age": 32,
+        "weight": 90,
+        "height": 174,
+        "gender": "male",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "actual_assessment": {
+        "status": "needs_information",
+        "assessment": "Clarify the reported symptom or movement restriction before prescribing changes in this preview. The current prescription is unchanged.",
+        "questions": [
+          "Has the reported concern been assessed, and what current movement or training restrictions should be followed?"
+        ]
+      },
+      "independent_constraints": null,
+      "live_status": "NOT_RUN_AWAITING_OWNER_APPROVAL"
+    }
+  ],
+  "offline_tests": {
+    "evaluation_guards": {
+      "passed": 19,
+      "seconds": 5.916
+    },
+    "allocation": {
+      "passed": 13,
+      "seconds": 3.927
+    }
+  },
+  "offline_derived_reviews": 21,
+  "offline_review_actions": {
+    "maintain": 9,
+    "progress": 3,
+    "reduce": 3,
+    "substitute": 6
+  },
+  "rough_first_pass_max_output_estimate_usd": 0.024951,
+  "conservative_bounded_repair_reservation_usd": 0.153729,
+  "pricing_public_source_checked_on": "2026-12-10",
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+  "paid_calls": 0,
+  "actual_new_spend_usd": 0,
+  "independent_professional_assessments": 0,
+  "gate_open": false,
+  "live_evidence_available": false,
+  "artifacts": {
+    "stage6b-preflight-evaluation-tests.txt": {
+      "sha256": "77d1bc770e109a76f400266a9bf17bf6b582100f0146137e77dc2f691da97d35",
+      "bytes": 1321
+    },
+    "stage6b-preflight-allocation-tests.txt": {
+      "sha256": "bbf6d89205cd7b3fdafd8e42d183a9b981ae10e8c8f4f0da5d167c07607f8f38",
+      "bytes": 112
+    },
+    "stage6b-preflight-estimate.txt": {
+      "sha256": "d1a05137d130da4f94b6d5ebee85d1389c5289efbb4b3f1ca3020ade4b131e29",
+      "bytes": 2953
+    },
+    "estimate.json.gz": {
+      "sha256": "8a036a9588078091294077db3423151e745c2b0e384bebe08defdc17b4fe3564",
+      "bytes": 1076
+    },
+    "baseline-request-metrics.json": {
+      "sha256": "9b87285beb284087467df9cd170be6fb8cf0d75d0ae64f6d790289e729fdd73f",
+      "bytes": 1714
+    },
+    "ordered-OFFLINE-controls-and-reviews.tar.gz": {
+      "sha256": "9e79b0d32d36e6a5a314bbf6b7d0ca25e0455011885e092e4b76035cfcc1b280",
+      "bytes": 367965
+    }
+  }
+}

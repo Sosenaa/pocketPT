@@ -1,0 +1,169 @@
+# Stage 6B — Controlled Live Verification
+
+## Objective
+
+Verify whether the Stage 6A corrective implementation materially improves live hypertrophy programme generation.
+
+This stage is an evidence-gathering and verification stage, not an additional feature-development stage.
+
+Stage 6A offline success must not be interpreted as verified live generation quality.
+
+## 1. Pre-execution checks
+
+Review:
+
+- Stage 6A root-cause investigation.
+- Stage 6A workload allocation specification.
+- Stage 6A live verification proposal.
+- Frozen Stage 6 live evidence.
+- Existing quality-first development strategy.
+- Current independent validation and acceptance contracts.
+
+Confirm that the implementation and evaluation harness are ready for controlled live verification.
+
+Record the exact commit, configuration, model, evaluation profiles and applicable constraints.
+
+## 2. Controlled live pilot
+
+Prepare the original four-profile pilot:
+
+- H06 — previously rejected prescription.
+- H02 — previously requested additional clarification.
+- H08 — previously untested.
+- H12 — previously untested.
+
+Prioritise H06, followed by H02, to investigate the previously observed failures before spending resources on broader coverage.
+
+Document the change in execution order relative to the original pilot.
+
+Use the original frozen profile inputs and the same approved model, GPT-4o-mini.
+
+Preserve existing spending controls, request bounds, evidence retention and stop conditions.
+
+Do not perform paid execution until the owner explicitly approves the proposed scope and spending cap.
+
+## 3. Primary evaluation criteria
+
+For H06, evaluate:
+
+- Weekly workload allocation accuracy.
+- Hamstring workload and distribution.
+- Core coverage.
+- Back and biceps coverage.
+- Exercise-specific set allocation.
+- Direct and indirect stimulus accounting.
+- Session duration feasibility.
+- Exercise selection and ordering.
+- Recovery management.
+- Progression suitability.
+
+For H02, evaluate:
+
+- Whether essential information is correctly distinguished from optional measurements.
+- Whether explained calibration is used appropriately.
+- Whether unknown loads remain unknown.
+- Whether clarification is justified by genuine information requirements.
+
+For all profiles, independently assess whether the programme is appropriate for the individual athlete rather than merely compliant with arithmetic constraints.
+
+## 4. First-pass quality
+
+Record separately:
+
+- First-pass roadmap acceptance.
+- Clarification outcomes and their justification.
+- First-pass allocation acceptance.
+- First-pass detailed prescription acceptance.
+- Independent deterministic validation.
+- Independent model critique.
+- Repair attempts, where authorised and permitted.
+- Final programme acceptance.
+
+A repaired programme must not be counted as first-pass success.
+
+A clarification outcome must not be counted as a generated programme.
+
+Unexecuted profiles must not be counted as successful.
+
+Preserve the existing stop-on-validation-failure rule.
+
+## 5. Programme quality assessment
+
+Review every generated programme as a complete training prescription.
+
+Assess:
+
+- Individualisation.
+- Physiological rationale.
+- Exercise suitability.
+- Weekly training structure.
+- Workload balance.
+- Muscle prioritisation.
+- Fatigue management.
+- Recovery opportunities.
+- Progression strategy.
+- Practical execution.
+- Redundant or unnecessary exercises.
+
+Passing deterministic validation is necessary but not sufficient for establishing coaching quality.
+
+Retain neutral reviewer packets for independent qualified assessment.
+
+## 6. Comparative evidence
+
+Compare Stage 6B outcomes with the frozen Stage 6 baseline.
+
+Include:
+
+- Original versus revised workload allocation.
+- Original versus revised prescription quality.
+- Validation findings.
+- Clarification behaviour.
+- Actual provider token usage.
+- Request latency.
+- Actual calculated API cost.
+- First-pass outcomes.
+- Remaining deficiencies.
+
+Distinguish live evidence, offline evidence, human judgement and unverified hypotheses.
+
+Do not claim statistically established reliability from this limited pilot.
+
+## 7. Failure handling
+
+If a new failure occurs:
+
+- Preserve the complete failed output.
+- Identify the originating pipeline component.
+- Determine whether the failure is reproducible offline.
+- Distinguish allocation failure from prescription, roadmap, validation or critique failure.
+- Document the observed evidence before proposing corrections.
+
+Do not automatically modify the architecture or initiate another paid run.
+
+## 8. Required deliverables
+
+Produce:
+
+1. Pre-execution verification report.
+2. Proposed live execution scope and spending cap.
+3. Live pilot results following explicit approval.
+4. Stage 6 versus Stage 6B comparative report.
+5. Complete generated and rejected programme evidence.
+6. Independent reviewer packets.
+7. Remaining risks and quality limitations.
+8. Recommendation for the next development stage.
+
+## 9. Authority restrictions
+
+No automatic paid execution.
+
+No production data access, deployment, branch push, Expo release or model change.
+
+Do not weaken validation, modify frozen evaluation profiles or introduce profile-specific workarounds.
+
+Do not begin strength or endurance implementation.
+
+Do not open the hypertrophy acceptance gate based solely on successful completion of this pilot.
+
+Quality remains the primary development objective.
