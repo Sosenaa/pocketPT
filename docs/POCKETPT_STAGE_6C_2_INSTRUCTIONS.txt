@@ -1,0 +1,331 @@
+# PocketPT Stage 6C.2 — Coaching Policy and Hybrid Strategy Validation
+
+## 1. Objective
+
+Establish a defensible coaching-quality layer between athlete assessment, AI strategy and deterministic prescription optimisation.
+
+Stage 6C.1 has demonstrated substantial improvements in workload allocation, exercise suitability, session coherence and regional personalisation.
+
+However, numerically valid programmes can still contain undesirable exercise-dose concentration, superficial session structures and inadequate contextual coaching decisions.
+
+Do not continue unrestricted objective-weight tuning as the primary development approach.
+
+Remain offline.
+
+## 2. Confirmed independent review findings
+
+Review the Stage 6C.1 retained source and evidence.
+
+Material findings include:
+
+- HO_POSTERIOR_3DAY contains 10 working deadlift sets, 11 bench press sets and 10 barbell row sets concentrated in individual sessions.
+- These working sets use 6–10 repetitions, RIR 2 and 120-second rest periods.
+- Increasing solver resources did not remove these concerns under the strict formulation.
+- Complementary movement selection and exercise-dose concentration remain soft optimisation objectives.
+- Existing coaching findings can identify undesirable prescriptions, but the optimiser can still return them as numerically feasible.
+- Session structures are generated from relatively simple predefined sequences.
+- Restricted-time and full-body structures currently share the same purpose sequence.
+- The offline AI strategy contract appropriately prevents numerical prescription overrides.
+- Single-exercise justifications are predominantly validated by field shape and text length.
+- HO_LATS_HOME exposes a catalogue and regional-accounting conflict.
+- Restricted-time exception candidates can exceed requested minutes while relying on the existing tolerance.
+- Suggested loads remain null even in known-load examples.
+- Roadmaps and coaching explanations remain prototype scaffolds.
+
+Verify each finding before implementation.
+
+## 3. Coaching-quality policy
+
+Define a versioned specialist-owned coaching-quality policy.
+
+Distinguish:
+
+- Existing mandatory safety and feasibility requirements.
+- Context-dependent prescription quality requirements.
+- Athlete-specific coaching preferences.
+- Mathematical optimisation preferences.
+- Qualified-review requirements.
+
+Investigate acceptable exercise-dose ranges based on:
+
+- Exercise characteristics.
+- Movement pattern.
+- Local muscular demands.
+- Systemic and lumbar demands.
+- Repetition range.
+- Effort target.
+- Athlete experience.
+- Established workload tolerance.
+- Training frequency.
+- Calibration and recovery phase.
+- Other exercises within the session.
+
+Do not invent scientifically precise fatigue scores.
+
+Do not introduce a universal maximum set count applying to every athlete and exercise.
+
+Document the evidence and uncertainty behind proposed defaults.
+
+## 4. Coaching-quality disposition
+
+Introduce explicit outcome distinctions for:
+
+- Independently invalid prescription.
+- Numerically feasible prescription.
+- Numerically feasible but coaching revision required.
+- Feasible prescription awaiting qualitative review.
+- Essential information required.
+- Constraint or policy conflict.
+- Search exhausted.
+- Existing programme maintained.
+
+A numerically valid candidate with material coaching-quality concerns must not be presented as ready for acceptance.
+
+Retain the candidate and reasons for review.
+
+Investigate bounded, explicit re-optimisation where the quality policy identifies a correctable construction problem.
+
+Do not silently repair historical outputs.
+
+## 5. Structured hybrid strategy
+
+Extend the existing offline strategy interface where justified.
+
+Investigate structured representation of:
+
+- Athlete-specific training objective.
+- Weekly training strategy.
+- Intended session purpose.
+- Priority and maintenance muscle objectives.
+- Preferred movement families.
+- Exercise suitability and preferences.
+- Recovery considerations.
+- Calibration requirements.
+- Phase-specific objectives.
+- Justified exception review requests.
+
+The strategy must not override independent workload ceilings, eligibility, safety requirements or acceptance controls.
+
+Maintain a clear boundary between strategic recommendations and executable numerical prescriptions.
+
+Use manually authored synthetic strategy inputs to evaluate this interface offline.
+
+Do not claim these inputs represent successful live AI reasoning.
+
+## 6. Session-purpose quality
+
+Review whether every proposed training session has a defensible purpose within the entire weekly programme.
+
+Investigate:
+
+- Meaningful full-body session composition.
+- Appropriate upper-body push/pull coverage.
+- Lower-body movement balance.
+- Regional priority sessions.
+- Restricted-time sessions.
+- Appropriate training density.
+- Complementary exercise selection.
+- Recovery-aware scheduling.
+
+Do not enforce a fixed split or identical exercise count for all athletes.
+
+A session-purpose label must correspond to the actual prescription.
+
+Require structured contextual support for unusual session structures or single-exercise days.
+
+Free-text explanations alone must not override coaching-quality requirements.
+
+## 7. Extreme dose concentration
+
+Investigate the HO_POSTERIOR_3DAY failure using the exact retained input and prescription.
+
+Determine whether a coaching-aware prescription can be constructed within the original time and workload constraints.
+
+Distinguish:
+
+- Restricted repetition/rest option domains.
+- Conservative preparation reservations.
+- Exercise suitability.
+- Dose-concentration objectives.
+- Missing contextual requirements.
+- Genuine constraint conflicts.
+
+Evaluate wider legitimate prescription options where appropriate.
+
+Do not shorten necessary rest, remove required preparation or use arbitrary uniform exercise-dose limits merely to obtain a solution.
+
+If an acceptable prescription cannot be constructed, report the conflict rather than returning an undesirable programme.
+
+## 8. Regional catalogue and policy review
+
+Prepare a separate shared-policy proposal addressing regional muscle representation.
+
+Review:
+
+- Primary and supporting muscle metadata.
+- Regional emphasis.
+- Exercise biomechanics.
+- Available equipment.
+- Broad muscle-group versus regional focus.
+- Structured focus interpretation.
+
+Investigate HO_LATS_HOME without adding artificial primary-region classifications merely to make the case pass.
+
+Document whether the conflict originates in catalogue metadata, regional objective semantics or available exercise options.
+
+Do not modify production catalogue or shared policy without separate owner review.
+
+## 9. Time-constrained coaching strategy
+
+Propose explicit distinctions between:
+
+- Preferred session duration.
+- Flexible session duration.
+- Hard availability limit.
+
+A hard time limit must not be automatically exceeded through the existing timing tolerance.
+
+Investigate a separate minimum-dose or time-constrained coaching strategy.
+
+Any proposed changes to workload policy must remain a separately reviewed policy extension, not a hidden reduction in targets.
+
+Review whether programmes containing numerous approved exceptions remain practically worthwhile.
+
+Investigate CF_TIME and its independently rejected exception proposal.
+
+Do not bypass useful-work feasibility checks.
+
+## 10. Load calibration and progression
+
+Review the interaction between initial prescription construction and existing evidence-supported progression.
+
+Distinguish:
+
+- Completely unknown working loads.
+- Known recent exact-variant working loads.
+- Related but non-identical exercise history.
+- Established actual repetitions and effort.
+- Incomplete or outdated evidence.
+
+Preserve unknown loads where appropriate.
+
+Investigate using existing supported load evidence where applicable without inventing weights or bypassing progression guards.
+
+Develop a proposed interface for individual calibration guidance and phase objectives.
+
+Preserve conditional advancement and existing lifecycle holds.
+
+## 11. Offline hybrid-strategy experiments
+
+Evaluate multiple defensible manually authored strategies for the same athlete.
+
+For example:
+
+- Balanced intermediate hypertrophy.
+- Lower-body priority.
+- Regional shoulder priority.
+- Restricted-time hypertrophy.
+- Beginner calibration.
+- Established advanced training history.
+
+Determine whether meaningful strategic differences produce appropriately different prescriptions while preserving independent requirements.
+
+Test invalid, contradictory and unsupported strategy inputs.
+
+Verify that AI-style strategic inputs cannot weaken safety, workload, progression or acceptance constraints.
+
+The objective is to validate the proposed AI-to-optimiser contract before authorising live strategy calls.
+
+## 12. Evaluation and generalisation
+
+Preserve all previous evaluation evidence and frozen inputs.
+
+Re-evaluate:
+
+- Original Stage 6C matrix.
+- Stage 6C.1 holdouts as regression cases.
+- HO_POSTERIOR_3DAY.
+- HO_LATS_HOME.
+- HO_NEW_CHEST.
+- HO_SHIFT_2DAY.
+- Existing restricted-time cases.
+- Regional focus cases.
+- Known-load and calibration cases.
+- Existing programme lifecycle cases.
+
+Prepare a new independently defined synthetic holdout set before final configuration selection.
+
+Do not tune exclusively to named evaluation cases.
+
+Report numerical validity separately from coaching-quality disposition.
+
+Retain all rejected, unsolved and revision-required outcomes.
+
+## 13. Qualified review preparation
+
+Prepare concise, neutral review packets covering representative programme types and remaining difficult cases.
+
+Prioritise the programmes most informative to coaching-policy decisions rather than requiring manual review of every repeated solver configuration.
+
+Include:
+
+- Athlete profile.
+- Intended coaching strategy.
+- Complete training week.
+- Warmups and working prescriptions.
+- Workload accounting.
+- Progression and calibration guidance.
+- Practical session duration.
+- Explicit exceptions.
+- Reviewer assessment questions.
+
+Keep independent assessment forms blank.
+
+Do not represent AI review, automated tests or engineering quality flags as qualified professional approval.
+
+## 14. Deployment preparation
+
+Retain the current preferred experimental solver unless another approach demonstrates a meaningful improvement.
+
+Prepare an isolated Linux compatibility and resource-testing plan for the intended application runtime.
+
+Include process isolation, concurrency, cancellation, memory limits, timeouts and failure handling.
+
+Do not access production infrastructure or introduce production dependencies.
+
+## 15. Deliverables
+
+Produce:
+
+1. Coaching-quality policy specification.
+2. Explicit programme-quality disposition contract.
+3. Refined offline strategy interface.
+4. Session-purpose quality implementation.
+5. Extreme-dose investigation and comparative prescriptions.
+6. Regional catalogue and shared-policy proposal.
+7. Restricted-time coaching policy proposal.
+8. Evidence-supported load calibration proposal.
+9. Offline hybrid-strategy comparison.
+10. Complete regression and fresh holdout results.
+11. Neutral qualified-review packets.
+12. Deployment compatibility plan.
+13. Recommendation for controlled integration.
+14. Proposed bounded live hybrid-strategy evaluation protocol.
+
+Clearly separate implemented prototype behaviour, proposed policy and unverified coaching assumptions.
+
+## 16. Authority restrictions
+
+No paid API calls.
+
+No model changes, production integration, unapproved shared-policy modifications, database migrations, branch pushes, deployment or Expo release.
+
+Do not begin strength, powerlifting or endurance implementation.
+
+Do not open the hypertrophy acceptance gate.
+
+Preserve the independent validators, original evidence and existing owner changes.
+
+If numerical targets conflict with defensible coaching quality, retain the conflict and present it for review.
+
+Quality remains the primary objective.
