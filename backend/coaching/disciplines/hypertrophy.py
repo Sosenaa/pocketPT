@@ -8,7 +8,8 @@ import training_audit
 
 
 class Hypertrophy:
-    manifest=Manifest('hypertrophy','2.1.2-stage6-integration',('build_muscle',),('resistance.sets.v1','legacy.targets'),
+    prompt_versions=('hypertrophy-roadmap-2-information','hypertrophy-block-2-allocation','independent-review-v1')
+    manifest=Manifest('hypertrophy','2.2.0-stage6a-allocation',('build_muscle',),('resistance.sets.v1','legacy.targets'),
         {'type':'object','properties':{'baseline':{'type':'string'},'specific_focus':{'type':'string'}}},
         'hypertrophy-evidence-2026-12-08.1')
 
@@ -28,6 +29,11 @@ class Hypertrophy:
         from .hypertrophy_readiness import readiness_concern
         concern=readiness_concern(request.context)
         if concern:return concern
+        from .hypertrophy_allocation import information_contract
+        info=information_contract(request.context)
+        if info['essential_missing']:
+            return {'status':'needs_information','assessment':'Essential scheduling or facilities information is missing.',
+                'questions':['Please confirm '+', '.join(info['essential_missing'])+'.']}
         if p.get('secondary_goal','').strip():
             return {'status':'needs_information','assessment':'This preview module supports one ongoing hypertrophy objective; keep the legacy plan until combined-goal scheduling is available.',
                     'questions':['Would you like to test a single muscle-development objective without replacing your combined-goal plan?']}
@@ -38,7 +44,13 @@ class Hypertrophy:
         if goal['target_date'] or p.get('event_date'):
             return {'status':'needs_information','assessment':'This slice supports ongoing muscle development; event-specific strategy needs specialist review.',
                     'questions':['Would you like an ongoing muscle-development goal instead of an event goal?']}
+        from .hypertrophy_allocation import capacity_bounds
+        screen=capacity_bounds(self.constraints(request),candidates(request.context))
+        if screen['status']=='provably_infeasible':
+            return {'status':'needs_information','assessment':'The workload cannot fit even optimistic capacity bounds; targets were not reduced.',
+                'questions':['Can you review the workload evidence, available time or competing priorities before generating this programme?']}
         return {'status':'ready','baseline_status':'reported' if p.get('baseline') else 'unknown',
+                'information_contract':info,
                 'assessment':'Use relevant training history and measured performance; unknown loads remain unknown.'}
 
     def constraints(self,request):
@@ -65,8 +77,10 @@ class Hypertrophy:
         return context
 
     def propose_roadmap(self,request,goal,constraints,provider):
+        from .hypertrophy_allocation import information_contract
         profile=request.context['profile']
         payload={'goal':goal,'profile':profile,'budget':constraints['workload_budget'],
+                 'prompt_version':self.prompt_versions[0],'information_contract':information_contract(request.context),
                  'knowledge':self.knowledge,
                  'actual_summary':[{'date':r.get('date'),'name':r.get('name'),'complete':r.get('is_complete')}
                                    for r in request.context.get('recent_results',[])][-12:]}
@@ -75,7 +89,10 @@ class Hypertrophy:
             'Choose a justified current block horizon from one to six weeks, not an automatic four. Future phases are provisional purposes '
             'with measurable milestones and entry/exit/review criteria, never automatic progression or mandatory fourth-week deload. '
             'Respect the independent workload budget, baseline uncertainty, actual availability and recovery. Unknown baseline permits explained '
-            'calibration; no invented loads or guaranteed outcomes. Return uncertain/infeasible with essential questions when needed. '
+            'calibration; no invented loads or guaranteed outcomes. Exact starting kg, per-muscle baseline sets and prior volume response are optional '
+            'when the information contract permits calibration: state assumptions, collect actual results, and prescribe no invented loads. '
+            'Do not return uncertain solely to request these optional measurements or repeat supplied training history. '
+            'Return uncertain/infeasible with essential questions for unresolved safety, facilities, availability or conflicting requirements when needed. '
             'Supported requires questions=[]. No detailed exercises in this roadmap.',payload,ROADMAP,2200))
 
     def validate_roadmap(self,request,goal,constraints,roadmap):
@@ -106,7 +123,7 @@ class Hypertrophy:
         # The current block is one stable weekly prescription repeated until its
         # review gate. Send it once; code has validated every expanded week.
         compact_block={k:deepcopy(block[k]) for k in ('plan_name','assessment')}
-        compact_block['strategy']={k:deepcopy(v) for k,v in block['strategy'].items() if k not in ('quality_report','sessions','muscle_targets')}
+        compact_block['strategy']={k:deepcopy(v) for k,v in block['strategy'].items() if k not in ('quality_report','sessions','muscle_targets','generation_allocation')}
         compact_block['strategy']['workload_budget'].pop('achieved_groups',None)
         compact_block['weekly_template']=deepcopy(block['weeks'][0]['workouts'])
         for session in compact_block['weekly_template']:

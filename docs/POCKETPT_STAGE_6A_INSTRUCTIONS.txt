@@ -1,0 +1,146 @@
+# Stage 6A — Prescription Intelligence and Workload Allocation
+
+## Objective
+
+Improve first-pass hypertrophy programme generation quality following the failed Stage 6 live pilot on 10 December 2026.
+
+The objective is not merely to produce programmes that pass validation. The objective is to produce coherent, individualised, physiologically defensible and practically executable training programmes.
+
+The existing quality-first development strategy remains authoritative.
+
+## 1. Root-cause investigation
+
+Review the retained H02 and H06 live evidence.
+
+Investigate:
+
+- Why the generator defaulted to three working sets for every exercise.
+- Why explicit muscle workload targets were not translated into the final prescription.
+- Whether prompt complexity, planning structure, exercise selection order or insufficient intermediate reasoning contributed to the failure.
+- Whether programme duration constraints influenced workload allocation.
+- Why H02 requested additional baseline information despite calibration being permitted.
+
+Distinguish observed evidence from hypotheses.
+
+## 2. Structured workload planning
+
+Investigate introducing an explicit intermediate workload allocation representation between roadmap generation and final exercise prescription.
+
+The representation should account for:
+
+- Athlete-specific weekly muscle workload targets.
+- Priority and non-priority muscle groups.
+- Direct and indirect muscle stimulus.
+- Per-session workload allocation.
+- Muscle training frequency.
+- Exercise overlap.
+- Recovery and fatigue constraints.
+- Available training time.
+- Exercise availability and suitability.
+- Unknown baseline loads.
+
+Determine how much of this allocation should be calculated deterministically and how much should remain under AI coaching judgement.
+
+Prefer deterministic arithmetic and feasibility checks where appropriate. Preserve AI reasoning for contextual coaching decisions.
+
+Do not introduce an additional paid model call simply because a new planning layer is proposed.
+
+## 3. Prescription intelligence
+
+Improve the conversion of workload allocations into complete exercise prescriptions.
+
+The system must support:
+
+- Variable exercise-specific set counts.
+- Appropriate exercise-specific repetition ranges.
+- Priority muscle distribution.
+- Direct and indirect stimulus accounting.
+- Exercise ordering based on programme objectives.
+- Appropriate rest periods and effort targets.
+- Realistic session-duration estimates.
+- Recovery-aware weekly scheduling.
+- Justified deviations where permitted by existing policy.
+
+Avoid universal templates, blanket set counts or hardcoded prescriptions tied to individual evaluation profiles.
+
+## 4. Baseline information and calibration
+
+Distinguish between:
+
+- Essential information required for responsible programme generation.
+- Optional information that improves personalisation.
+- Information that can be established through initial training calibration.
+
+Unknown training loads must not be fabricated.
+
+Avoid unnecessary onboarding clarification when the existing policy permits safe, explained calibration.
+
+Preserve clarification behaviour where essential information is genuinely missing.
+
+## 5. Independent validation
+
+Preserve existing independent validation and acceptance mechanisms.
+
+Do not:
+
+- Lower workload targets to accommodate failed outputs.
+- Weaken validation thresholds.
+- Modify evaluation profiles to improve results.
+- Introduce profile-specific exceptions.
+- Bypass acceptance gates.
+- Automatically accept repaired programmes.
+- Change the approved model.
+
+The generator and validator must remain logically independent.
+
+## 6. Offline evaluation
+
+Use the frozen Stage 6 evidence as a regression baseline.
+
+Include tests covering:
+
+- Balanced hypertrophy.
+- Upper-body prioritisation.
+- Lower-body prioritisation.
+- Restricted session duration.
+- Limited equipment.
+- Unknown baseline loads.
+- Direct and indirect muscle coverage.
+- Excessive and insufficient workload.
+- Competing muscle priorities.
+- Infeasible workload requirements.
+- Unnecessary clarification.
+- Deterministic detection of invalid allocation arithmetic.
+
+Evaluate complete programme quality rather than isolated validation results.
+
+Do not present fixtures or deterministic controls as successful live AI generation.
+
+## 7. Required deliverables
+
+Produce:
+
+1. Root-cause investigation report.
+2. Proposed architecture and implementation rationale.
+3. Workload allocation specification.
+4. Implementation and regression tests.
+5. Offline comparison against the retained Stage 6 failure.
+6. Remaining risks and unresolved limitations.
+7. Proposed bounded live verification protocol.
+8. Updated quality-gate status.
+
+## 8. Authority restrictions
+
+No paid API requests are authorised during this stage.
+
+Do not access production data, change the approved model, deploy the application, push branches or open the acceptance gate.
+
+Do not begin dedicated strength or endurance programme implementation.
+
+Preserve the original evidence and maintain clear traceability of all modifications.
+
+A new live verification requires separate explicit owner approval.
+
+The Stage 6 acceptance gate remains CLOSED.
+
+Quality takes priority over development speed.

@@ -23,6 +23,9 @@ class SpecialistTests(unittest.TestCase):
         payload={'profile':raw['profile'],'budget':constraints['workload_budget'],
                  'roadmap':roadmap,'candidates':candidates(constraints)}
         supplied=prescription_fixture(payload)
+        # Legacy materialisation/validator mutation tests retain their original
+        # contract. New allocation generation is exercised by Stage 6A tests.
+        supplied.pop('allocation',None)
         block=materialise(supplied,request,roadmap,constraints)
         return module,request,roadmap,constraints,supplied,block
 
@@ -139,6 +142,8 @@ class SpecialistTests(unittest.TestCase):
         # A provider attempts unrelated changes while fixing one named day.
         changed=deepcopy(raw)
         for session in changed['workouts'].values(): session['focus']='Unrelated rewritten focus'
+        from coaching.disciplines.hypertrophy_allocation import from_raw
+        changed['allocation']=from_raw(changed['workouts'])
         repaired=module.propose_block(request,roadmap,constraints,MockProvider(lambda _:changed),
             draft=block,issues=[{'id':'fatigue:'+day,'scope':day,'message':'Review the lumbar combination.'}])
         for old,new in zip(block['weeks'][0]['workouts'],repaired['weeks'][0]['workouts']):

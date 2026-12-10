@@ -20,7 +20,10 @@ def prescription_fixture(payload):
     if budget['phase']=='calibration' and profile['experience']!='beginner': context['profile']['baseline']='not sure'
     design,questions=blueprint(context)
     if questions: raise AssertionError(questions)
-    allowed={e['key'] for e in payload['candidates']}
+    supplied_candidates=payload['candidates']
+    if isinstance(supplied_candidates,dict):
+        supplied_candidates=[dict(zip(supplied_candidates['columns'],row)) for row in supplied_candidates['rows']]
+    allowed={e['key'] for e in supplied_candidates}
     preferred={'horizontal_push':['incline_dumbbell_press','barbell_bench','machine_chest_press','dumbbell_floor_press'],
         'horizontal_pull':['chest_supported_row','machine_row','cable_row','dumbbell_row','band_row'],
         'squat':['hack_squat','dumbbell_split_squat','leg_press','goblet_squat','bodyweight_squat'],
@@ -120,4 +123,6 @@ def prescription_fixture(payload):
             'proposed_sets':issue['proposed_sets'],'reference_sets':issue['reference_sets'],'evidence_refs':refs,
             'reason':f'{issue["scope"]}: the {profile["session_minutes"]}-minute available sessions and {budget["phase"]} context limit this initial fixture; retain the independent ceiling and review actual response.',
             'alternatives_considered':['reallocate_sets'],'review_trigger':'Review measured results, technique and recovery before changing the dose.'})
+    from coaching.disciplines.hypertrophy_allocation import from_raw
+    raw['allocation']=from_raw(raw['workouts'])
     return raw

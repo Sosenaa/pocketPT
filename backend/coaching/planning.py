@@ -119,7 +119,7 @@ class PlanningService:
                 'assessment':assessment,'module_version':module.manifest.module_version,
                 'knowledge_version':module.manifest.knowledge_version,'contract_version':1,
                 'provider_mode':getattr(provider,'mode','injected'),
-                'prompt_versions':['roadmap-v1','block-v1','independent-review-v1']})
+                'prompt_versions':list(getattr(module,'prompt_versions',('roadmap-v1','block-v1','independent-review-v1')))})
         except Exception as error:
             self.repository.fail(owner,request_id,getattr(error,'code','generation_failed'))
             raise
