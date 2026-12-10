@@ -1,0 +1,17 @@
+{
+  ".gitattributes": "022c3c0a851f4d7f17f87c3876e0527a951c8d12ceda0a791ce6637aa33da2e9",
+  "before-after-metrics.json": "4b3cb4f1571343d0bd524d1b3b8d333547c28662ec80f21d5f4ebb45cbfada6e",
+  "complete-before-after-programmes.md": "c5583cf2db1b529bd24831e36b66c30c51233f82be71c14b05f2ad053fa81c3d",
+  "complete-evaluation-evidence.tar.gz": "41db3ad5f8b36680e349da8a3b83c3b38e28453acc9b34f2135f3d1ae99bac96",
+  "complete-holdout-programmes.md": "79accf55c02139278642dea0c47dd29650fe6dbae03746bc78329dba9900911d",
+  "exact-prototype-and-protected-dependencies.tar.gz": "0eab2a73d1a8d8c698d685746ddcaf0243ae6c6718c4f1cdf29687c2e475e8c6",
+  "frozen-before-complete-runs.tar.gz": "7d171bc0b927aff53b69e8058f616ed8e70bda3e6f3db717d883ae929a06994a",
+  "independent-revalidation.json": "c409a7882262b1e142d07942ac23653627478b0288f0a04a3cb2f300de50f2f3",
+  "mapping-keep-separate.json.gz": "191c819ad9bc7ecdd1b9983b65336f3b48db2d535dfebf1b386d980883f6ba9b",
+  "neutral-reviewer-packets.tar.gz": "68d5c8f2d5915158136fe038335dce929433eae5bad03c308fdcde810a3fac86",
+  "protected-source-proof.json": "02d2759e334dedaca5e8eb484d60c8bfdae8adbb12e78a5b856b715b44604a52",
+  "README.md": "54fd0bb4a3c7c890add5430c570b378e4c08890dfbf129f517a053f24c9b4a0f",
+  "source-and-input-proof.json": "936a5b4e6e9e359e94dcdda94e91e15598c831a2348e1e4018439556968cce9a",
+  "summary.json": "d1d36197ecbce47b80c88324c1eaab4370b1dfc7978f7aad49e95e7c909cb29b",
+  "targeted-regressions.json": "72cea41e03a33af5a66cc4630ee13f3f1c73ae38091d61d2bd7e0d2744dc36d3"
+}

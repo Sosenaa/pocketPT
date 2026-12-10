@@ -145,3 +145,25 @@ No Stage 6B live result exists yet. Separate scope/cap approval is required. Fir
 The owner's [new brief](POCKETPT_STAGE_6C_INSTRUCTIONS.txt) authorises an offline proof of concept, not production integration. [ADR](STAGE6C_ARCHITECTURE_DECISION.md), [constraint/objective specification](STAGE6C_CONSTRAINT_SPECIFICATION.md), [source findings](STAGE6C_SOURCE_INVESTIGATION.md), [verification](STAGE6C_VERIFICATION.md) and [prototype commands](../experiments/stage6c/README.md) document the joint selection/integer-dose experiment and limitations. All 368 existing backend tests and 16 final prototype tests pass. Final 29-case evaluation retains 22 fully validated candidates, strict-model infeasibility/exception/safety outcomes and existing lifecycle routes. No optimality or professional-effectiveness claim is made; qualified review and deployment/runtime questions remain.
 
 The production architecture, workload policies/anchors, catalogue, validators, profiles and prior evidence are unchanged. No production dependency or route is added. [Future live protocol](STAGE6C_FUTURE_LIVE_PROTOCOL.md) is proposed only; new owner approval is required for integration or paid verification. Gate closed; no push, deployment, mobile release or additional discipline development.
+
+## Stage 6C.1 — offline coaching-quality refinement
+
+The owner authorised the [retained brief](POCKETPT_STAGE_6C_1_INSTRUCTIONS.txt).
+[Verification](STAGE6C1_VERIFICATION.md), [root causes](STAGE6C1_ROOT_CAUSE.md),
+[experimental policy/weights](STAGE6C1_COACHING_SPECIFICATION.md),
+[solver comparisons](STAGE6C1_SOLVER_BENCHMARKS.md),
+[time/exception investigation](STAGE6C1_RESTRICTED_TIME.md),
+[architecture/strategy](STAGE6C1_ARCHITECTURE_AND_STRATEGY.md) and
+[deployment feasibility](STAGE6C1_DEPLOYMENT_FEASIBILITY.md) retain measured results.
+All 368 backend and 35 combined prototype tests pass; 48 protected source hashes
+match. The main 29-case matrix has 22 validated proposals and explicit other
+outcomes. Nine predefined holdouts produce six numerical passes, including a
+material concentration failure, and three strict-domain infeasibilities. Full
+programmes, failed attempts, independent findings and 38 neutral review forms are
+retained in the [evidence index](fixtures/stage6c1/README.md).
+
+Stage 6D integration is **not recommended yet or authorised**. Shared regional
+budget/validator changes, session-purpose limitations, holdout/catalogue/time
+conflicts, exception compromises, qualified assessment and actual Linux testing
+need review. No application/shared policy, production dependency/flag, data,
+history, model, paid usage, push, deployment, mobile or sport expansion change.

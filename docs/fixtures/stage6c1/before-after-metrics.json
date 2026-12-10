@@ -1,0 +1,5489 @@
+{
+  "H01": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        6,
+        8,
+        5
+      ],
+      "singleton_days": 0,
+      "max_rows": 8,
+      "max_exercise_working_sets": 3,
+      "weekly_working_sets": 35,
+      "keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "band_row",
+        "barbell_bench",
+        "barbell_overhead_press",
+        "bodyweight_squat",
+        "cable_fly",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "incline_push_up",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 5,
+          "supporting_sets": 2,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 4,
+          "equivalent_sets": 4.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 5,
+          "supporting_sets": 2,
+          "equivalent_sets": 6.0,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 1,
+          "supporting_sets": 6,
+          "equivalent_sets": 4.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 4,
+          "equivalent_sets": 4.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": {
+        "Monday": 36.15,
+        "Tuesday": 0.0,
+        "Wednesday": 40.75,
+        "Thursday": 0.0,
+        "Friday": 33.2,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "d5074cb2ad623b9f5a75463e6d1e033e65c2ae8f81c5ef26bfa8f4f2b364b2ba",
+      "worker_wall_seconds": 5.2054440000001705,
+      "peak_rss_bytes": 142434304
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        6,
+        6,
+        4
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 3,
+      "weekly_working_sets": 35,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_overhead_press",
+        "cable_crunch",
+        "chest_supported_row",
+        "dumbbell_floor_press",
+        "hack_squat",
+        "lying_leg_curl",
+        "seated_calf_raise",
+        "sliding_leg_curl"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 3
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 6,
+          "equivalent_sets": 5.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 8,
+          "equivalent_sets": 4.0,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": {
+        "Monday": 41.7,
+        "Tuesday": 0.0,
+        "Wednesday": 44.3,
+        "Thursday": 0.0,
+        "Friday": 29.1,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "d991272ba06014cdf963e1de135ac0afcddcdf978f8fc8ea12f7b3d6d7ca0ab3",
+      "worker_wall_seconds": 10.510336599998482,
+      "peak_rss_bytes": 147668992
+    }
+  },
+  "H02": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        5,
+        4,
+        5,
+        1
+      ],
+      "singleton_days": 1,
+      "max_rows": 5,
+      "max_exercise_working_sets": 8,
+      "weekly_working_sets": 56,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "band_row",
+        "barbell_overhead_press",
+        "bodyweight_squat",
+        "cable_crunch",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_fly",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 1
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 7,
+          "supporting_sets": 6,
+          "equivalent_sets": 10.0,
+          "frequency": 1
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 1,
+          "supporting_sets": 10,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 4,
+      "minutes": {
+        "Monday": 47.0,
+        "Tuesday": 37.0,
+        "Wednesday": 0.0,
+        "Thursday": 55.5,
+        "Friday": 13.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "089c90f479fe4136db458e004f48de51c302e718955f157fa94a92599c3f6f59",
+      "worker_wall_seconds": 7.786970400000428,
+      "peak_rss_bytes": 144084992
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        5,
+        5,
+        3,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 5,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 51,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_row",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "seated_calf_raise",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 7,
+          "supporting_sets": 5,
+          "equivalent_sets": 9.5,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 7.0,
+      "minutes": {
+        "Monday": 46.25,
+        "Tuesday": 43.0,
+        "Wednesday": 0.0,
+        "Thursday": 29.5,
+        "Friday": 32.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "6f6651d99141833d14ce58f971f928bf43d61a7e6b4b257daa675050d613d1a1",
+      "worker_wall_seconds": 10.467480400000568,
+      "peak_rss_bytes": 154923008
+    }
+  },
+  "H03": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        9,
+        1,
+        5,
+        5,
+        3
+      ],
+      "singleton_days": 1,
+      "max_rows": 9,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 70,
+      "keys": [
+        "band_pulldown",
+        "band_row",
+        "cable_crunch",
+        "cable_fly",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_bench",
+        "dumbbell_fly",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "face_pull",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "reverse_fly",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 16,
+          "supporting_sets": 0,
+          "equivalent_sets": 16,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 12,
+          "supporting_sets": 4,
+          "equivalent_sets": 14.0,
+          "frequency": 3
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 12,
+          "supporting_sets": 4,
+          "equivalent_sets": 14.0,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": {
+        "Monday": 68.25,
+        "Tuesday": 11.0,
+        "Wednesday": 50.5,
+        "Thursday": 0.0,
+        "Friday": 46.25,
+        "Saturday": 22.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "e7f53fbc0d82ce87533dde66d2c4e8389339ca81a127794406951ef714b87cb8",
+      "worker_wall_seconds": 9.117612799999733,
+      "peak_rss_bytes": 156504064
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        4,
+        5,
+        3,
+        4,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 5,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 65,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_fly",
+        "cable_row",
+        "deadlift",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 16,
+          "supporting_sets": 0,
+          "equivalent_sets": 16,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 14,
+          "supporting_sets": 0,
+          "equivalent_sets": 14,
+          "frequency": 3
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 13,
+          "supporting_sets": 2,
+          "equivalent_sets": 14.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 14,
+          "equivalent_sets": 7.0,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": {
+        "Monday": 36.75,
+        "Tuesday": 38.0,
+        "Wednesday": 39.0,
+        "Thursday": 0.0,
+        "Friday": 39.75,
+        "Saturday": 32.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "d2b5cfbadbd294ba0896a33ca131360b463fd6ee7c32630d0aee6916a92840b7",
+      "worker_wall_seconds": 10.505291999999827,
+      "peak_rss_bytes": 166002688
+    }
+  },
+  "H04": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        4,
+        6,
+        4,
+        6
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 66,
+      "keys": [
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "barbell_overhead_press",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_fly",
+        "dead_bug",
+        "dumbbell_rdl",
+        "lying_leg_curl",
+        "seated_calf_raise",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 3
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 8,
+          "equivalent_sets": 8.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 8,
+          "supporting_sets": 0,
+          "equivalent_sets": 8,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 12,
+          "equivalent_sets": 8.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 12,
+          "equivalent_sets": 8.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 8,
+          "supporting_sets": 0,
+          "equivalent_sets": 8,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 8,
+          "supporting_sets": 0,
+          "equivalent_sets": 8,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 18.5,
+      "minutes": {
+        "Monday": 44.0,
+        "Tuesday": 50.75,
+        "Wednesday": 0.0,
+        "Thursday": 44.75,
+        "Friday": 48.25,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "81a70b2f12fcef17a46a3c883e0728abebc2b5b57b4bfea1223df40bca2ffde6",
+      "worker_wall_seconds": 9.103181200000108,
+      "peak_rss_bytes": 143495168
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        4,
+        5,
+        5,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 5,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 63,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "barbell_bench",
+        "barbell_overhead_press",
+        "cable_crunch",
+        "cable_row",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "lying_leg_curl",
+        "seated_calf_raise",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 13,
+          "supporting_sets": 0,
+          "equivalent_sets": 13,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 13,
+          "equivalent_sets": 8.5,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 8,
+          "supporting_sets": 0,
+          "equivalent_sets": 8,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 12,
+          "equivalent_sets": 8.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 15,
+          "equivalent_sets": 7.5,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 8,
+          "supporting_sets": 0,
+          "equivalent_sets": 8,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 8,
+          "supporting_sets": 0,
+          "equivalent_sets": 8,
+          "frequency": 3
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 24.0,
+      "minutes": {
+        "Monday": 55.5,
+        "Tuesday": 59.0,
+        "Wednesday": 0.0,
+        "Thursday": 52.0,
+        "Friday": 15.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "0ddc6a0353321aee55deacc0108b47b2969def8b8a5af8d0444243f4c6a03806",
+      "worker_wall_seconds": 10.286675199999081,
+      "peak_rss_bytes": 145264640
+    }
+  },
+  "H05": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        8,
+        4,
+        6,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 8,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 63,
+      "keys": [
+        "band_curl",
+        "band_pulldown",
+        "barbell_rdl",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_fly",
+        "cable_lateral_raise",
+        "chest_supported_row",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_triceps_extension",
+        "face_pull",
+        "incline_dumbbell_press",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "reverse_fly",
+        "shoulder_abduction",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 6,
+          "supporting_sets": 4,
+          "equivalent_sets": 8.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 12.0,
+      "minutes": {
+        "Monday": 56.25,
+        "Tuesday": 45.0,
+        "Wednesday": 0.0,
+        "Thursday": 47.0,
+        "Friday": 22.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "f167c51841c0c5ed3036063c1752225a12242370a3625a0a72903a5721b0966b",
+      "worker_wall_seconds": 9.157586499999525,
+      "peak_rss_bytes": 153960448
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        6,
+        4,
+        6,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 60,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "face_pull",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "reverse_fly",
+        "shoulder_abduction",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 10,
+          "supporting_sets": 4,
+          "equivalent_sets": 12.0,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 8,
+          "equivalent_sets": 8.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 5.0,
+      "minutes": {
+        "Monday": 43.0,
+        "Tuesday": 33.25,
+        "Wednesday": 0.0,
+        "Thursday": 54.25,
+        "Friday": 34.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "becd1c0e2449479b634fa13d5e8cfaf338453f553ce0cefe691d144e76da67d4",
+      "worker_wall_seconds": 10.47178939999867,
+      "peak_rss_bytes": 151252992
+    }
+  },
+  "H06": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        6,
+        3,
+        5,
+        6
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 60,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "band_pulldown",
+        "barbell_bench",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_fly",
+        "close_grip_push_up",
+        "dumbbell_bench",
+        "dumbbell_split_squat",
+        "face_pull",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "elbow_extension",
+        "elbow_flexion",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "reverse_fly",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 3,
+          "equivalent_sets": 9.5,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 3,
+          "supporting_sets": 6,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 18.0,
+      "minutes": {
+        "Monday": 53.5,
+        "Tuesday": 30.0,
+        "Wednesday": 0.0,
+        "Thursday": 39.75,
+        "Friday": 45.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "680c2272259ea97313dfe5264304cee4142887f020433b35bba439a2d5e88286",
+      "worker_wall_seconds": 6.266782099999546,
+      "peak_rss_bytes": 146743296
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        2,
+        6,
+        5,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 58,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "barbell_bench",
+        "barbell_overhead_press",
+        "cable_crunch",
+        "cable_row",
+        "dead_bug",
+        "deadlift",
+        "hack_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "core_stability",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 10,
+          "equivalent_sets": 7.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 5,
+          "equivalent_sets": 12.5,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 10,
+          "equivalent_sets": 7.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 5,
+      "minutes": {
+        "Monday": 27.0,
+        "Tuesday": 59.5,
+        "Wednesday": 0.0,
+        "Thursday": 40.75,
+        "Friday": 37.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "64b005574170a289cf3a243ac2a1dad656a0c4a2093361a9e3b6f184d6ae92fd",
+      "worker_wall_seconds": 10.412950300000375,
+      "peak_rss_bytes": 158339072
+    }
+  },
+  "H07": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        4,
+        6,
+        6,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 60,
+      "keys": [
+        "bodyweight_squat",
+        "chest_supported_row",
+        "close_grip_push_up",
+        "dead_bug",
+        "dumbbell_curl",
+        "dumbbell_floor_press",
+        "dumbbell_fly",
+        "dumbbell_rdl",
+        "dumbbell_triceps_extension",
+        "rear_delt_fly",
+        "reverse_crunch",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "reverse_fly",
+        "squat"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 20,
+          "supporting_sets": 0,
+          "equivalent_sets": 20,
+          "frequency": 4
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 5,
+          "supporting_sets": 2,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 13.0,
+      "minutes": {
+        "Monday": 37.25,
+        "Tuesday": 54.25,
+        "Wednesday": 0.0,
+        "Thursday": 52.25,
+        "Friday": 25.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "6ed5fbd798de68c0e1fac09e5fcc67fa6e183859b090c27a410b4a2394b31735",
+      "worker_wall_seconds": 8.636772500000006,
+      "peak_rss_bytes": 147546112
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        2,
+        4,
+        3,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 4,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 55,
+      "keys": [
+        "bodyweight_squat",
+        "chest_supported_row",
+        "dead_bug",
+        "dumbbell_bench",
+        "dumbbell_rdl",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_stability",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "squat"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 20,
+          "supporting_sets": 0,
+          "equivalent_sets": 20,
+          "frequency": 4
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 10,
+      "minutes": {
+        "Monday": 32.0,
+        "Tuesday": 48.5,
+        "Wednesday": 0.0,
+        "Thursday": 41.5,
+        "Friday": 41.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "f4a41d9c0315221c258e727dbf63be2e2947883f492ee498dc68ba587603edca",
+      "worker_wall_seconds": 10.419021800000337,
+      "peak_rss_bytes": 142704640
+    }
+  },
+  "H08": {
+    "before": {
+      "status": "infeasible_under_model",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 1.024413000000095,
+      "peak_rss_bytes": 113827840
+    },
+    "after": {
+      "status": "infeasible_under_model",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 2.3070184999996854,
+      "peak_rss_bytes": 112173056
+    }
+  },
+  "H09": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        6,
+        2,
+        6,
+        6
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 3,
+      "weekly_working_sets": 39,
+      "keys": [
+        "assisted_pull_up",
+        "band_pulldown",
+        "cable_crunch",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_fly",
+        "dumbbell_rdl",
+        "glute_bridge",
+        "leg_extension",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "hinge",
+        "hip_extension",
+        "horizontal_pull",
+        "knee_extension",
+        "knee_flexion",
+        "shoulder_abduction",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 1
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 4,
+          "equivalent_sets": 4.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 5,
+          "supporting_sets": 3,
+          "equivalent_sets": 6.5,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 4.5,
+      "minutes": {
+        "Monday": 32.9,
+        "Tuesday": 14.0,
+        "Wednesday": 0.0,
+        "Thursday": 41.2,
+        "Friday": 27.8,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "e4cff1f7f42742500fe54b0eeeadb3ca4e48e3bb753d3e6668566cfa10e6d7e9",
+      "worker_wall_seconds": 5.947635499999706,
+      "peak_rss_bytes": 143925248
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 3,
+      "max_exercise_working_sets": 4,
+      "weekly_working_sets": 34,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_row",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 1
+        },
+        "core": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 3,
+      "minutes": {
+        "Monday": 30.2,
+        "Tuesday": 31.6,
+        "Wednesday": 0.0,
+        "Thursday": 25.3,
+        "Friday": 22.9,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "c1f0040f19febe77280be1567844c8de3816393ab3959452b3f1153162c56500",
+      "worker_wall_seconds": 10.50816870000017,
+      "peak_rss_bytes": 158105600
+    }
+  },
+  "H10": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        8,
+        2,
+        7,
+        4
+      ],
+      "singleton_days": 0,
+      "max_rows": 8,
+      "max_exercise_working_sets": 3,
+      "weekly_working_sets": 48,
+      "keys": [
+        "band_curl",
+        "band_row",
+        "cable_fly",
+        "cable_lateral_raise",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_triceps_extension",
+        "glute_bridge",
+        "hanging_leg_raise",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "hip_extension",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "shoulder_abduction"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "back": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 3,
+          "supporting_sets": 6,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 5,
+          "supporting_sets": 2,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 3,
+          "supporting_sets": 6,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 5,
+          "supporting_sets": 2,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 3,
+      "minutes": {
+        "Monday": 49.95,
+        "Tuesday": 16.0,
+        "Wednesday": 0.0,
+        "Thursday": 40.95,
+        "Friday": 28.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "db3ab13584a95de76d6a51e019ec50d122081c1eaca86f67c2485f538590278a",
+      "worker_wall_seconds": 5.739203199999793,
+      "peak_rss_bytes": 147820544
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        3,
+        3,
+        6,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 3,
+      "weekly_working_sets": 43,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "barbell_bench",
+        "barbell_overhead_press",
+        "cable_crunch",
+        "cable_row",
+        "close_grip_push_up",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 5,
+          "supporting_sets": 2,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 3,
+          "supporting_sets": 7,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 3,
+          "supporting_sets": 6,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 4.5,
+      "minutes": {
+        "Monday": 23.75,
+        "Tuesday": 27.3,
+        "Wednesday": 0.0,
+        "Thursday": 52.9,
+        "Friday": 27.3,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "e5009fac797c8a441cd4b15870a63e75a294087128a3aacc7d3329e190cce254",
+      "worker_wall_seconds": 10.458489800001189,
+      "peak_rss_bytes": 147009536
+    }
+  },
+  "H11": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        1,
+        5,
+        5,
+        3
+      ],
+      "singleton_days": 1,
+      "max_rows": 5,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 60,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "barbell_bench",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_fly",
+        "chest_supported_row",
+        "dead_bug",
+        "dumbbell_rdl",
+        "dumbbell_triceps_extension",
+        "face_pull",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "reverse_fly",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 1
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": {
+        "Monday": 18.0,
+        "Tuesday": 51.25,
+        "Wednesday": 0.0,
+        "Thursday": 56.0,
+        "Friday": 37.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "5d72ec6bf91bb90906979541c254358add4e61b16705296f8fb867877920c791",
+      "worker_wall_seconds": 7.172516000000542,
+      "peak_rss_bytes": 145829888
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 4,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 55,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch",
+        "chest_supported_row",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "hack_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 2,
+      "minutes": {
+        "Monday": 43.5,
+        "Tuesday": 39.75,
+        "Wednesday": 0.0,
+        "Thursday": 50.5,
+        "Friday": 26.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "88dbf0c3dce20edc5f70cace754127deec52960938635ff109d8b0efb5f737ba",
+      "worker_wall_seconds": 10.440356499999325,
+      "peak_rss_bytes": 158289920
+    }
+  },
+  "H12": {
+    "before": {
+      "status": "essential_information_missing",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 0.006003100000270933,
+      "peak_rss_bytes": 62750720
+    },
+    "after": {
+      "status": "readiness_review_required",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 1.3049722000014299,
+      "peak_rss_bytes": 62623744
+    }
+  },
+  "CF_TIME": {
+    "before": {
+      "status": "infeasible_under_model",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 1.0097679000000426,
+      "peak_rss_bytes": 115228672
+    },
+    "after": {
+      "status": "infeasible_under_model",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 2.3786774999989575,
+      "peak_rss_bytes": 114200576
+    }
+  },
+  "CF_PRIORITY": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        10,
+        6,
+        10,
+        6
+      ],
+      "singleton_days": 0,
+      "max_rows": 10,
+      "max_exercise_working_sets": 2,
+      "weekly_working_sets": 61,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "band_row",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_fly",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_fly",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "face_pull",
+        "glute_bridge",
+        "hanging_leg_raise",
+        "leg_extension",
+        "lying_leg_curl",
+        "rear_delt_fly",
+        "seated_calf_raise",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "hip_extension",
+        "horizontal_pull",
+        "knee_extension",
+        "knee_flexion",
+        "reverse_fly",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 10,
+          "supporting_sets": 4,
+          "equivalent_sets": 12.0,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 1
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 8.0,
+      "minutes": {
+        "Monday": 55.0,
+        "Tuesday": 30.25,
+        "Wednesday": 0.0,
+        "Thursday": 50.75,
+        "Friday": 31.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "5c2a1ddc0d5ccc8da99669315325def38a5a2f1c2da9e1b9e040434ed93872a8",
+      "worker_wall_seconds": 6.477670999999646,
+      "peak_rss_bytes": 149823488
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 4,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 53,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "barbell_bench",
+        "cable_crunch",
+        "chest_supported_row",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 7,
+          "supporting_sets": 5,
+          "equivalent_sets": 9.5,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 10,
+          "equivalent_sets": 7.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": {
+        "Monday": 32.0,
+        "Tuesday": 38.25,
+        "Wednesday": 0.0,
+        "Thursday": 52.5,
+        "Friday": 28.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "f5acd85ba8c54b3a2969ad6a14c8dfbea24e4f141d0a4ed66f1d34c4fd5cc4e5",
+      "worker_wall_seconds": 10.489874599999894,
+      "peak_rss_bytes": 146952192
+    }
+  },
+  "CF_RECOVERY": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        6,
+        2,
+        6,
+        6
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 3,
+      "weekly_working_sets": 39,
+      "keys": [
+        "assisted_pull_up",
+        "band_pulldown",
+        "cable_crunch",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_fly",
+        "dumbbell_rdl",
+        "glute_bridge",
+        "leg_extension",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "hinge",
+        "hip_extension",
+        "horizontal_pull",
+        "knee_extension",
+        "knee_flexion",
+        "shoulder_abduction",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 1
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 4,
+          "equivalent_sets": 4.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 5,
+          "supporting_sets": 3,
+          "equivalent_sets": 6.5,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 4.5,
+      "minutes": {
+        "Monday": 32.9,
+        "Tuesday": 14.0,
+        "Wednesday": 0.0,
+        "Thursday": 41.2,
+        "Friday": 27.8,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "e4cff1f7f42742500fe54b0eeeadb3ca4e48e3bb753d3e6668566cfa10e6d7e9",
+      "worker_wall_seconds": 6.003557099999853,
+      "peak_rss_bytes": 143634432
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 3,
+      "max_exercise_working_sets": 4,
+      "weekly_working_sets": 34,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_row",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 1
+        },
+        "core": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 3,
+      "minutes": {
+        "Monday": 30.2,
+        "Tuesday": 31.6,
+        "Wednesday": 0.0,
+        "Thursday": 25.3,
+        "Friday": 22.9,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "c1f0040f19febe77280be1567844c8de3816393ab3959452b3f1153162c56500",
+      "worker_wall_seconds": 10.437024000000747,
+      "peak_rss_bytes": 157757440
+    }
+  },
+  "HOLD_NO_ACTUALS": {
+    "before": {
+      "status": "existing_lifecycle_review",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 0.22046039999986533,
+      "peak_rss_bytes": 70176768
+    },
+    "after": {
+      "status": "existing_lifecycle_review",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 1.5416872999994666,
+      "peak_rss_bytes": 70754304
+    }
+  },
+  "REVIEW_COMPARABLE": {
+    "before": {
+      "status": "existing_lifecycle_review",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 0.2885280000000421,
+      "peak_rss_bytes": 70975488
+    },
+    "after": {
+      "status": "existing_lifecycle_review",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 1.6406667999999627,
+      "peak_rss_bytes": 71413760
+    }
+  },
+  "REGIONAL_REAR": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        7,
+        4,
+        6,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 7,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 58,
+      "keys": [
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "bodyweight_squat",
+        "cable_fly",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "dumbbell_bench",
+        "face_pull",
+        "lying_leg_curl",
+        "rear_delt_fly",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_flexion",
+        "reverse_fly",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 8,
+          "equivalent_sets": 8.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 5.0,
+      "minutes": {
+        "Monday": 55.75,
+        "Tuesday": 32.25,
+        "Wednesday": 0.0,
+        "Thursday": 44.75,
+        "Friday": 29.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "23ecd20264b7fcb3f66f9bba9bcd11e42f729ef151886dcc8f118207485983af",
+      "worker_wall_seconds": 9.128774400000111,
+      "peak_rss_bytes": 147574784
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        6,
+        4,
+        5,
+        6
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 3,
+      "weekly_working_sets": 54,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "cable_crunch",
+        "cable_fly",
+        "cable_row",
+        "close_grip_push_up",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "face_pull",
+        "leg_extension",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "reverse_fly",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 3,
+          "equivalent_sets": 9.5,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 8,
+          "equivalent_sets": 8.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 7,
+          "supporting_sets": 5,
+          "equivalent_sets": 9.5,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 3,
+          "supporting_sets": 5,
+          "equivalent_sets": 5.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 12.0,
+      "minutes": {
+        "Monday": 49.5,
+        "Tuesday": 31.0,
+        "Wednesday": 0.0,
+        "Thursday": 35.75,
+        "Friday": 38.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "5527ff391890024503a169826e60cd92c824d9695d0913b7617180ff70bf2e1a",
+      "worker_wall_seconds": 10.505901099999392,
+      "peak_rss_bytes": 162095104
+    }
+  },
+  "REGIONAL_SIDE": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        7,
+        4,
+        6,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 7,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 58,
+      "keys": [
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "bodyweight_squat",
+        "cable_fly",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "dumbbell_bench",
+        "face_pull",
+        "lying_leg_curl",
+        "rear_delt_fly",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_flexion",
+        "reverse_fly",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 8,
+          "equivalent_sets": 8.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 5.0,
+      "minutes": {
+        "Monday": 55.75,
+        "Tuesday": 32.25,
+        "Wednesday": 0.0,
+        "Thursday": 44.75,
+        "Friday": 29.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "23ecd20264b7fcb3f66f9bba9bcd11e42f729ef151886dcc8f118207485983af",
+      "worker_wall_seconds": 9.1508601000005,
+      "peak_rss_bytes": 147849216
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        6,
+        3,
+        6,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 58,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "shoulder_abduction",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 8,
+          "equivalent_sets": 8.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 10,
+          "equivalent_sets": 7.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 6,
+      "minutes": {
+        "Monday": 54.5,
+        "Tuesday": 31.5,
+        "Wednesday": 0.0,
+        "Thursday": 44.5,
+        "Friday": 32.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "8fc6bd527460c34a15d63c46e7780bde31a39763de55fdf0455e36b1c87f7241",
+      "worker_wall_seconds": 10.48680080000122,
+      "peak_rss_bytes": 170151936
+    }
+  },
+  "COMPETING_PRIORITIES": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        3,
+        3,
+        5,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 5,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 55,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "core_stability",
+        "hinge",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 2,
+      "minutes": {
+        "Monday": 34.0,
+        "Tuesday": 44.0,
+        "Wednesday": 0.0,
+        "Thursday": 38.0,
+        "Friday": 42.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "19c363c1431d56d8de99596e09e295d08d5427b0bf29c2e912b295e0d0dc47ec",
+      "worker_wall_seconds": 9.12198459999945,
+      "peak_rss_bytes": 154337280
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        4,
+        2,
+        2,
+        4
+      ],
+      "singleton_days": 0,
+      "max_rows": 4,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 54,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_row",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "core_stability",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 8,
+          "supporting_sets": 5,
+          "equivalent_sets": 10.5,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": {
+        "Monday": 48.5,
+        "Tuesday": 31.5,
+        "Wednesday": 0.0,
+        "Thursday": 27.5,
+        "Friday": 47.25,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "862f3acb3b137b46c62f48dc359350ab8968db1998c88b9aec41f24ce966dd09",
+      "worker_wall_seconds": 10.517007399999784,
+      "peak_rss_bytes": 156332032
+    }
+  },
+  "ADJACENT_DAYS": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        6,
+        4,
+        3,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 56,
+      "keys": [
+        "band_row",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "bodyweight_squat",
+        "cable_fly",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "dumbbell_bench",
+        "dumbbell_split_squat",
+        "hanging_leg_raise",
+        "lying_leg_curl",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 1,
+          "supporting_sets": 10,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 4,
+      "minutes": {
+        "Monday": 56.25,
+        "Tuesday": 27.75,
+        "Wednesday": 29.0,
+        "Thursday": 46.0,
+        "Friday": 0.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "d4a7f3e444423c925cb46ba3433c5a02e9ecc4e23eb27de620a1d39e951ac8a2",
+      "worker_wall_seconds": 9.130049299999882,
+      "peak_rss_bytes": 148086784
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        4,
+        3,
+        2,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 4,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 55,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_row",
+        "close_grip_push_up",
+        "dead_bug",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 1
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": {
+        "Monday": 44.25,
+        "Tuesday": 40.5,
+        "Wednesday": 32.0,
+        "Thursday": 38.5,
+        "Friday": 0.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "2be2b3980d628060faac17d61fdc23dbd87b6c502f0cdb0bb5614ce8fbc4f959",
+      "worker_wall_seconds": 10.566320100000667,
+      "peak_rss_bytes": 169152512
+    }
+  },
+  "SHORT_BUILD": {
+    "before": {
+      "status": "infeasible_under_model",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 0.9314868000001297,
+      "peak_rss_bytes": 110915584
+    },
+    "after": {
+      "status": "infeasible_under_model",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 2.2050218999993376,
+      "peak_rss_bytes": 109297664
+    }
+  },
+  "SHORT_CALIBRATION": {
+    "before": {
+      "status": "exception_required",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 0.9022340999999869,
+      "peak_rss_bytes": 110018560
+    },
+    "after": {
+      "status": "infeasible_under_model",
+      "rows": [],
+      "singleton_days": 0,
+      "max_rows": 0,
+      "max_exercise_working_sets": 0,
+      "weekly_working_sets": 0,
+      "keys": [],
+      "patterns": [],
+      "groups": null,
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": null,
+      "flags": null,
+      "programme_sha256": null,
+      "worker_wall_seconds": 2.217315099998814,
+      "peak_rss_bytes": 109182976
+    }
+  },
+  "KNOWN_TOLERANCE": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        7,
+        5,
+        6,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 7,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 61,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_fly",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "face_pull",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise",
+        "triceps_pushdown"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "reverse_fly",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 3
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 7.0,
+      "minutes": {
+        "Monday": 54.0,
+        "Tuesday": 38.75,
+        "Wednesday": 0.0,
+        "Thursday": 54.75,
+        "Friday": 20.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "b71b637d86011472838c8d5170e4970a7777a86e8f316172a128857d8d7182ab",
+      "worker_wall_seconds": 9.112461099999564,
+      "peak_rss_bytes": 148377600
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 4,
+      "max_exercise_working_sets": 6,
+      "weekly_working_sets": 56,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_row",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "seated_calf_raise",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 10,
+          "equivalent_sets": 7.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 0,
+      "minutes": {
+        "Monday": 45.5,
+        "Tuesday": 35.75,
+        "Wednesday": 0.0,
+        "Thursday": 32.0,
+        "Friday": 45.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "5cfb55dd86ca37eaa1fd6a84bff4b913116169c81a98efb45ee49ae6da4a78d5",
+      "worker_wall_seconds": 10.496337999999014,
+      "peak_rss_bytes": 161607680
+    }
+  },
+  "UNKNOWN_LOADS": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        8,
+        2,
+        7,
+        4
+      ],
+      "singleton_days": 0,
+      "max_rows": 8,
+      "max_exercise_working_sets": 3,
+      "weekly_working_sets": 48,
+      "keys": [
+        "band_curl",
+        "band_row",
+        "cable_fly",
+        "cable_lateral_raise",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_triceps_extension",
+        "glute_bridge",
+        "hanging_leg_raise",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "hip_extension",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "shoulder_abduction"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "back": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 3,
+          "supporting_sets": 6,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 5,
+          "supporting_sets": 2,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 3,
+          "supporting_sets": 6,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 5,
+          "supporting_sets": 2,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 3,
+      "minutes": {
+        "Monday": 49.95,
+        "Tuesday": 16.0,
+        "Wednesday": 0.0,
+        "Thursday": 40.95,
+        "Friday": 28.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "db3ab13584a95de76d6a51e019ec50d122081c1eaca86f67c2485f538590278a",
+      "worker_wall_seconds": 5.687772500000392,
+      "peak_rss_bytes": 147062784
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        3,
+        3,
+        6,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 3,
+      "weekly_working_sets": 43,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "barbell_bench",
+        "barbell_overhead_press",
+        "cable_crunch",
+        "cable_row",
+        "close_grip_push_up",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 5,
+          "supporting_sets": 2,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 3,
+          "supporting_sets": 7,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 3,
+          "supporting_sets": 6,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 4.5,
+      "minutes": {
+        "Monday": 23.75,
+        "Tuesday": 27.3,
+        "Wednesday": 0.0,
+        "Thursday": 52.9,
+        "Friday": 27.3,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "e5009fac797c8a441cd4b15870a63e75a294087128a3aacc7d3329e190cce254",
+      "worker_wall_seconds": 10.478568099999393,
+      "peak_rss_bytes": 146878464
+    }
+  },
+  "EXCLUSIONS": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        9,
+        7,
+        6,
+        5
+      ],
+      "singleton_days": 0,
+      "max_rows": 9,
+      "max_exercise_working_sets": 3,
+      "weekly_working_sets": 56,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "band_row",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_fly",
+        "close_grip_push_up",
+        "dead_bug",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "rear_delt_fly",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "reverse_fly",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 4
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 1,
+          "supporting_sets": 9,
+          "equivalent_sets": 5.5,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 25.0,
+      "minutes": {
+        "Monday": 51.75,
+        "Tuesday": 41.25,
+        "Wednesday": 0.0,
+        "Thursday": 39.0,
+        "Friday": 31.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "ce30b8f89ee176b036775f56fac410d2b554f8a50becebbb1adb3fe532cce033",
+      "worker_wall_seconds": 9.136820900000203,
+      "peak_rss_bytes": 148361216
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        5,
+        5,
+        3,
+        4
+      ],
+      "singleton_days": 0,
+      "max_rows": 5,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 55,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "cable_crunch",
+        "cable_row",
+        "close_grip_push_up",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 10,
+          "equivalent_sets": 7.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 13,
+      "minutes": {
+        "Monday": 52.5,
+        "Tuesday": 42.75,
+        "Wednesday": 0.0,
+        "Thursday": 34.0,
+        "Friday": 29.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "6126e61e05325d1ef01e2d7c988adc37e9131b3de188d529d7e93ee33764daa3",
+      "worker_wall_seconds": 10.506097499999669,
+      "peak_rss_bytes": 156520448
+    }
+  },
+  "DAY_LIMIT": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        2,
+        6,
+        8,
+        7
+      ],
+      "singleton_days": 0,
+      "max_rows": 8,
+      "max_exercise_working_sets": 4,
+      "weekly_working_sets": 59,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_fly",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_rdl",
+        "dumbbell_triceps_extension",
+        "face_pull",
+        "leg_extension",
+        "lying_leg_curl",
+        "rear_delt_fly",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "reverse_fly",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 3
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 6,
+          "equivalent_sets": 7.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 6,
+          "supporting_sets": 2,
+          "equivalent_sets": 7.0,
+          "frequency": 3
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 20.5,
+      "minutes": {
+        "Monday": 14.25,
+        "Tuesday": 43.0,
+        "Wednesday": 0.0,
+        "Thursday": 54.25,
+        "Friday": 54.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "f99a2d63393f66ac1299cf8cf57f6abf91ef00791638b80c115f7dbaaf86f4f2",
+      "worker_wall_seconds": 8.02739180000026,
+      "peak_rss_bytes": 166785024
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        6,
+        5,
+        3
+      ],
+      "singleton_days": 0,
+      "max_rows": 6,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 52,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "barbell_curl",
+        "cable_crunch",
+        "cable_row",
+        "close_grip_push_up",
+        "deadlift",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 1
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 7,
+          "supporting_sets": 5,
+          "equivalent_sets": 9.5,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 10,
+          "equivalent_sets": 7.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 5,
+      "minutes": {
+        "Monday": 0.0,
+        "Tuesday": 52.25,
+        "Wednesday": 0.0,
+        "Thursday": 57.0,
+        "Friday": 35.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "f7a71962c0a5b5b69a15a334da122ca52436a23cde7c05f778eb58c4a400fa4c",
+      "worker_wall_seconds": 10.470762699998886,
+      "peak_rss_bytes": 161001472
+    }
+  },
+  "DETERMINISM_0": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        5,
+        4,
+        5,
+        1
+      ],
+      "singleton_days": 1,
+      "max_rows": 5,
+      "max_exercise_working_sets": 8,
+      "weekly_working_sets": 56,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "band_row",
+        "barbell_overhead_press",
+        "bodyweight_squat",
+        "cable_crunch",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_fly",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 1
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 7,
+          "supporting_sets": 6,
+          "equivalent_sets": 10.0,
+          "frequency": 1
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 1,
+          "supporting_sets": 10,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 4,
+      "minutes": {
+        "Monday": 47.0,
+        "Tuesday": 37.0,
+        "Wednesday": 0.0,
+        "Thursday": 55.5,
+        "Friday": 13.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "089c90f479fe4136db458e004f48de51c302e718955f157fa94a92599c3f6f59",
+      "worker_wall_seconds": 5.265027299999929,
+      "peak_rss_bytes": 142860288
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        5,
+        5,
+        3,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 5,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 51,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_row",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "seated_calf_raise",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 7,
+          "supporting_sets": 5,
+          "equivalent_sets": 9.5,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 7.0,
+      "minutes": {
+        "Monday": 46.25,
+        "Tuesday": 43.0,
+        "Wednesday": 0.0,
+        "Thursday": 29.5,
+        "Friday": 32.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "6f6651d99141833d14ce58f971f928bf43d61a7e6b4b257daa675050d613d1a1",
+      "worker_wall_seconds": 10.47858190000079,
+      "peak_rss_bytes": 154869760
+    }
+  },
+  "DETERMINISM_1": {
+    "before": {
+      "status": "feasible_found",
+      "rows": [
+        5,
+        4,
+        5,
+        1
+      ],
+      "singleton_days": 1,
+      "max_rows": 5,
+      "max_exercise_working_sets": 8,
+      "weekly_working_sets": 56,
+      "keys": [
+        "assisted_pull_up",
+        "band_curl",
+        "band_row",
+        "barbell_overhead_press",
+        "bodyweight_squat",
+        "cable_crunch",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_fly",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "chest_adduction",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "elbow_flexion",
+        "hinge",
+        "horizontal_pull",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull",
+        "vertical_push"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 4,
+          "equivalent_sets": 10.0,
+          "frequency": 1
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 7,
+          "supporting_sets": 6,
+          "equivalent_sets": 10.0,
+          "frequency": 1
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 1,
+          "supporting_sets": 10,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 4,
+          "supporting_sets": 4,
+          "equivalent_sets": 6.0,
+          "frequency": 2
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 4,
+      "minutes": {
+        "Monday": 47.0,
+        "Tuesday": 37.0,
+        "Wednesday": 0.0,
+        "Thursday": 55.5,
+        "Friday": 13.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": null,
+      "programme_sha256": "089c90f479fe4136db458e004f48de51c302e718955f157fa94a92599c3f6f59",
+      "worker_wall_seconds": 5.226085899999816,
+      "peak_rss_bytes": 141877248
+    },
+    "after": {
+      "status": "feasible_found",
+      "rows": [
+        5,
+        5,
+        3,
+        2
+      ],
+      "singleton_days": 0,
+      "max_rows": 5,
+      "max_exercise_working_sets": 5,
+      "weekly_working_sets": 51,
+      "keys": [
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch",
+        "cable_row",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "seated_calf_raise",
+        "standing_calf_raise"
+      ],
+      "patterns": [
+        "calf_raise",
+        "core_flexion",
+        "core_stability",
+        "elbow_extension",
+        "hinge",
+        "horizontal_pull",
+        "horizontal_push",
+        "knee_extension",
+        "knee_flexion",
+        "squat",
+        "vertical_pull"
+      ],
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 7,
+          "supporting_sets": 5,
+          "equivalent_sets": 9.5,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "adjacent_min_credit_sum_descriptive_not_fatigue": 7.0,
+      "minutes": {
+        "Monday": 46.25,
+        "Tuesday": 43.0,
+        "Wednesday": 0.0,
+        "Thursday": 29.5,
+        "Friday": 32.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "flags": [],
+      "programme_sha256": "6f6651d99141833d14ce58f971f928bf43d61a7e6b4b257daa675050d613d1a1",
+      "worker_wall_seconds": 10.53214350000053,
+      "peak_rss_bytes": 155910144
+    }
+  }
+}

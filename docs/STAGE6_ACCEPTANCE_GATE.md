@@ -2,6 +2,15 @@
 
 **Current decision: gate remains CLOSED. General strength implementation is NOT authorised.** Offline correctness is necessary, but cannot substitute for paid live programme evaluation, qualified review or owner-controlled application acceptance. No overall quality score is used.
 
+**10 December, Stage 6C.1:** [Offline refinement](STAGE6C1_VERIFICATION.md) improves
+the named coherence, complement and regional regressions. Actual results: 368
+backend +35 combined prototype passes; 22 numerical proposals/29 frozen outcomes;
+six numerical passes/nine first holdouts, with one material concentration failure
+and three strict-domain conflicts. All 48 protected source hashes match. Thirty-eight
+neutral athlete forms remain unassessed. No shared semantic change or production
+integration; Stage 6D is not ready or authorised. Later diagnostic candidates do
+not erase first-pass failures or establish professional/physiological validation.
+
 **10 December, Stage 6C:** [Isolated offline constraint prototype](STAGE6C_VERIFICATION.md) passes 16 focused tests and retains a 29-case matrix: 22 candidates pass full independent validation, with strict-domain infeasibility/exception/safety and existing lifecycle outcomes kept separate. Existing backend regression: 368 passed. No full quality objective is proven optimal; offline arithmetic success is not live/professional/physiological validation. No production integration or dependency, paid call or activation. Complete examples and blank qualified-review packets are retained; gate remains closed.
 
 **10 December, approved Stage 6B:** [Actual pilot](STAGE6B_LIVE_RESULTS_2026-12-10.md) stopped on H06's first prescription role-contract failure after two mini requests ($0.0029388 usage-derived). No full programme validation, critique, repair or accepted programme; H02/H08/H12 unrun. Offline unmodified replay reproduces failure; read-only raw bookkeeping additionally finds glute-ceiling excess and unresolved/worsened coverage. Variable sets and broader hamstring exposure do not establish overall quality. One complete neutral rejected-draft packet, zero qualified assessments. No automatic paid continuation or corrective implementation is authorised; the gate remains closed.

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-10",
+  "offline": true,
+  "synthetic": true,
+  "paid_calls": 0,
+  "production_changes": false,
+  "counts": {
+    "frozen": {
+      "feasible_found": 22,
+      "infeasible_under_model": 4,
+      "readiness_review_required": 1,
+      "existing_lifecycle_review": 2
+    },
+    "holdouts": {
+      "feasible_found": 6,
+      "infeasible_under_model": 3
+    }
+  },
+  "metrics": {
+    "before": {
+      "count": 26,
+      "median_worker_seconds": 6.825093500000094,
+      "max_peak_rss_bytes": 166785024
+    },
+    "after": {
+      "count": 26,
+      "median_worker_seconds": 10.475178749999031,
+      "max_peak_rss_bytes": 170151936
+    },
+    "holdouts": {
+      "count": 9,
+      "median_worker_seconds": 10.28191390000029,
+      "max_peak_rss_bytes": 165945344
+    }
+  },
+  "independent_revalidation_outcomes": {
+    "passed": 97,
+    "rejected": 1
+  },
+  "targeted_regressions": 9,
+  "targeted_regressions_passed": 9,
+  "remaining_review_flags": {
+    "HO_POSTERIOR_3DAY": [
+      {
+        "issue": "contextual_complement_review",
+        "complement": "vertical_pull"
+      },
+      {
+        "issue": "contextual_complement_review",
+        "complement": "knee_flexion"
+      },
+      {
+        "issue": "concentrated_exercise_dose_review",
+        "day": "Tuesday",
+        "key": "deadlift",
+        "sets": 10
+      },
+      {
+        "issue": "concentrated_exercise_dose_review",
+        "day": "Thursday",
+        "key": "barbell_bench",
+        "sets": 11
+      },
+      {
+        "issue": "concentrated_exercise_dose_review",
+        "day": "Sunday",
+        "key": "barbell_row",
+        "sets": 10
+      }
+    ]
+  },
+  "neutral_review_forms": 38,
+  "qualified_assessments": 0,
+  "acceptance_gate": "closed",
+  "source_commit_before_export": "bc0c6f2b1245b64f5e7aa16c43f2db2e9d450079"
+}

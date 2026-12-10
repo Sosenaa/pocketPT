@@ -1,0 +1,691 @@
+[
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/CF_PRIORITY-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/CF_PRIORITY-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/CF_PRIORITY-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H02-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H02-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H02-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H03-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H03-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H03-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H06-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H06-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H06-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H11-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H11-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/H11-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/REGIONAL_SIDE-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/REGIONAL_SIDE-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-budgets/REGIONAL_SIDE-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/CF_PRIORITY-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/CF_PRIORITY-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/CF_PRIORITY-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H02-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H02-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H02-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H03-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H03-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H03-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H06-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H06-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H06-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H11-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H11-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/H11-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/REGIONAL_SIDE-20s-1000n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/REGIONAL_SIDE-2s-20n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-baseline-telemetry/REGIONAL_SIDE-8s-100n/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-deployment-local/concurrent-0/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-deployment-local/concurrent-1/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-deployment-local/recovery/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/ADJACENT_DAYS/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/CF_PRIORITY/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/CF_RECOVERY/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/COMPETING_PRIORITIES/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/DAY_LIMIT/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/DETERMINISM_0/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/DETERMINISM_1/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/EXCLUSIONS/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/H01/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/H02/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/H03/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/H04/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/H05/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/H06/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/H07/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/H09/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/H10/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/H11/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/KNOWN_TOLERANCE/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/REGIONAL_REAR/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/REGIONAL_SIDE/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-frozen/UNKNOWN_LOADS/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-holdouts/HO_BW_PREFERENCE/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-holdouts/HO_FRONT_3DAY/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-holdouts/HO_KNOWN_VARIANTS/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-holdouts/HO_POSTERIOR_3DAY/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-holdouts/HO_RECOVERY_3DAY/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-final-holdouts/HO_UPPERBACK_ADV/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-holdout-budget-only/HO_POSTERIOR_3DAY/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-holdout-diagnostics/HO_NEW_CHEST/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-holdout-diagnostics/HO_POSTERIOR_3DAY/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-regional-fix/REGIONAL_REAR/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-regional-fix/REGIONAL_SIDE/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-restricted-exceptions/CF_TIME/result.json",
+    "declared_status": "independent_validation_failed",
+    "revalidation": "rejected",
+    "failure": {
+      "type": "PrescriptionIssues",
+      "message": "back: material shortfall needs redistribution or a specific exception. The supplied limitation is not supported or another useful set fits.; quads: material shortfall needs redistribution or a specific exception. The supplied limitation is not supported or another useful set fits.; biceps: material shortfall needs redistribution or a specific exception. The supplied limitation is not supported or another useful set fits.; calves: material shortfall needs redistribution or a specific exception. The supplied limitation is not supported or another useful set fits.; core: material shortfall needs redistribution or a specific exception. The supplied limitation is not supported or another useful set fits."
+    },
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-restricted-exceptions/H08/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-restricted-exceptions/SHORT_BUILD/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-restricted-exceptions/SHORT_CALIBRATION/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-coherence_heavy/H02/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-coherence_heavy/H06/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-coherence_heavy/REGIONAL_SIDE/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-highs/H02/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-highs/H06/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-highs/REGIONAL_SIDE/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-no-reduction/H02/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-no-reduction/H06/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-no-reduction/REGIONAL_SIDE/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-rank_heavy/H02/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-rank_heavy/H06/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-rank_heavy/REGIONAL_SIDE/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-staged/H02/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-staged/H06/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-staged/REGIONAL_SIDE/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-weighted/H02/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-weighted/H06/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-sensitivity-weighted/REGIONAL_SIDE/result.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-H02-first.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-H06-first.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-REGIONAL_REAR-first.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  },
+  {
+    "path": ".training-evaluation/stage6c1-REGIONAL_SIDE-first.json",
+    "declared_status": "feasible_found",
+    "revalidation": "passed",
+    "failure": null,
+    "consistent": true
+  }
+]

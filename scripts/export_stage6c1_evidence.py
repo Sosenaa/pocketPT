@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import shutil
 import statistics
 import subprocess
 import sys
@@ -16,7 +17,7 @@ sys.path.insert(0,str(ROOT/'backend'));sys.path.insert(0,str(ROOT))
 
 
 def read(p):return json.loads(p.read_text(encoding='utf-8'))
-def save(p,data):p.write_text(json.dumps(data,indent=2,default=str)+'\n',encoding='utf-8')
+def save(p,data):p.write_text(json.dumps(data,indent=2,default=str)+'\n',encoding='utf-8',newline='\n')
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
@@ -53,7 +54,7 @@ def programme(r):
                 out.append(f"| {day} | {e['exercise_key']} / {e['role']} | {t['set_type']} | {t['repeat']} × {t['reps_min']}–{t['reps_max']} | {t['rir']} | {t['rest_seconds']} | {t['load_kg'] if t['load_kg'] is not None else 'unknown'} |")
     out += ['','Calculated minutes: '+json.dumps(r.get('actual_minutes',{})),
         '\nRoadmap and progression (complete exact representation):\n```json\n'+json.dumps(r.get('roadmap'),indent=2)+'\n```',
-        '\nWorkload distribution: \n```json\n'+json.dumps(measurements(r)['groups'],indent=2)+'\n```',
+        '\nWorkload distribution:\n```json\n'+json.dumps(measurements(r)['groups'],indent=2)+'\n```',
         '\nExceptions: '+json.dumps(r['raw'].get('exceptions',[])),
         '\nIndependent failure, if any: '+json.dumps(r.get('independent_failure'))]
     return '\n'.join(out)
@@ -89,11 +90,17 @@ def main():
     with ExitStack() as guards:
         for target in ('openai.OpenAI.__init__','socket.socket.connect','socket.socket.connect_ex','sqlite3.connect'):
             guards.enter_context(patch(target,side_effect=AssertionError('OFFLINE evidence export')))
-        for p in sorted((ROOT/'.training-evaluation').glob('stage6c1-*/**/result.json')):
+        worker_files=sorted((ROOT/'.training-evaluation').glob('stage6c1-*/**/result.json'))
+        exploratory=sorted((ROOT/'.training-evaluation').glob('stage6c1-*-first.json'))
+        for p in worker_files+exploratory:
             if 'cpsat' in p.parts or 'linux-wheels' in p.parts:continue
             r=read(p)
             if not r.get('raw') or not r.get('roadmap'):continue
-            inp=read(p.with_name('input.json'));request=Request('hypertrophy',inp['input']);ctx=module.constraints(request)
+            if p in exploratory:
+                case=p.name.removeprefix('stage6c1-').removesuffix('-first.json')
+                inp=frozen_inputs[case]
+            else:inp=read(p.with_name('input.json'))
+            request=Request('hypertrophy',inp['input']);ctx=module.constraints(request)
             error=None
             try:
                 module.validate_roadmap(request,{'schema_version':1,'objective':'build_muscle','priority':'primary','target_date':None,'parameters':{}},ctx,r['roadmap'])
@@ -122,8 +129,9 @@ def main():
     complete=['# Complete before-and-after frozen programmes\n\nSynthetic, offline. These are complete comparison outputs, not professional approval. Exact full inputs and per-run source hashes are retained in the archive.\n']
     for r in final:
         case=r['case'];complete += ['## '+case,'### Frozen Stage 6C',programme(old_by[case]),'### Stage 6C.1 frozen main configuration',programme(r)]
-    (out/'complete-before-after-programmes.md').write_text('\n\n'.join(complete)+'\n',encoding='utf-8')
-    (out/'complete-holdout-programmes.md').write_text('\n\n'.join(['# Separately defined synthetic holdouts']+['## '+r['case']+'\n\n'+programme(r) for r in hold])+'\n',encoding='utf-8')
+    (out/'complete-before-after-programmes.md').write_text('\n\n'.join(complete)+'\n',encoding='utf-8',newline='\n')
+    (out/'complete-holdout-programmes.md').write_text('\n\n'.join(['# Separately defined synthetic holdouts']+['## '+r['case']+'\n\n'+programme(r) for r in hold])+'\n',encoding='utf-8',newline='\n')
+    shutil.copyfile(ROOT/'docs/fixtures/stage6c/final-complete-runs.tar.gz',out/'frozen-before-complete-runs.tar.gz')
     # Neutral order deliberately has no algorithm names, objective scores or
     # developer judgement; mapping is kept in a distinct archive.
     neutral=ROOT/'.training-evaluation/stage6c1-neutral-packets';neutral.mkdir(exist_ok=False)
@@ -159,7 +167,7 @@ def main():
     with tarfile.open(out/'complete-evaluation-evidence.tar.gz','w:gz') as tar:
         for p in sorted(set(allowed)):tar.add(p,arcname=p.relative_to(ROOT/'.training-evaluation').as_posix())
     # Source dependencies are explicit known protected files + new research code.
-    source_paths=[ROOT/n for n in proof]+list((ROOT/'experiments/stage6c1').glob('*'))+[Path(__file__).resolve()]
+    source_paths=[ROOT/n for n in proof]+list((ROOT/'experiments/stage6c1').glob('*'))+[Path(__file__).resolve(),ROOT/'scripts/package_stage6c1_review.py']
     with tarfile.open(out/'exact-prototype-and-protected-dependencies.tar.gz','w:gz') as tar:
         for p in sorted(set(p for p in source_paths if p.is_file())):tar.add(p,arcname=p.relative_to(ROOT).as_posix())
     stage_files={p.relative_to(ROOT).as_posix():digest(p) for p in (ROOT/'experiments/stage6c1').glob('*') if p.is_file()}
