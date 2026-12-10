@@ -1,0 +1,285 @@
+{
+  "method": "Isolated OFFLINE synthetic prototype. Not live AI, professional assessment or physiological evidence.",
+  "date": "2026-12-10",
+  "base_commit": "e5f4d0bd047c25b7bf420362cecb76ed779fb2b4",
+  "implementation_commit": "c80a7fdd45388b56e9ea7af07986ab94d335cabb",
+  "backend_passed": 368,
+  "prototype_passed": 16,
+  "final_workers": 29,
+  "outcomes": {
+    "feasible_found": 22,
+    "infeasible_under_model": 3,
+    "essential_information_missing": 1,
+    "existing_lifecycle_review": 2,
+    "exception_required": 1
+  },
+  "independently_validated_programmes": 22,
+  "fixtures_revalidated": 14,
+  "tiny_oracle_cases": 12,
+  "full_quality_optima_proven": 0,
+  "determinism": {
+    "node_limit": 20,
+    "wall_guard_seconds": 30,
+    "hashes": [
+      "089c90f479fe4136db458e004f48de51c302e718955f157fa94a92599c3f6f59",
+      "089c90f479fe4136db458e004f48de51c302e718955f157fa94a92599c3f6f59"
+    ],
+    "identical_programmes": true,
+    "scope": "Observed same-machine, single-worker, canonical model, node-budget comparison; wall-clock truncation may remain nondeterministic."
+  },
+  "worker_wall_seconds": {
+    "H01": 5.2054440000001705,
+    "H02": 7.786970400000428,
+    "H03": 9.117612799999733,
+    "H04": 9.103181200000108,
+    "H05": 9.157586499999525,
+    "H06": 6.266782099999546,
+    "H07": 8.636772500000006,
+    "H08": 1.024413000000095,
+    "H09": 5.947635499999706,
+    "H10": 5.739203199999793,
+    "H11": 7.172516000000542,
+    "H12": 0.006003100000270933,
+    "CF_TIME": 1.0097679000000426,
+    "CF_PRIORITY": 6.477670999999646,
+    "CF_RECOVERY": 6.003557099999853,
+    "HOLD_NO_ACTUALS": 0.22046039999986533,
+    "REVIEW_COMPARABLE": 0.2885280000000421,
+    "REGIONAL_REAR": 9.128774400000111,
+    "REGIONAL_SIDE": 9.1508601000005,
+    "COMPETING_PRIORITIES": 9.12198459999945,
+    "ADJACENT_DAYS": 9.130049299999882,
+    "SHORT_BUILD": 0.9314868000001297,
+    "SHORT_CALIBRATION": 0.9022340999999869,
+    "KNOWN_TOLERANCE": 9.112461099999564,
+    "UNKNOWN_LOADS": 5.687772500000392,
+    "EXCLUSIONS": 9.136820900000203,
+    "DAY_LIMIT": 8.02739180000026,
+    "DETERMINISM_0": 5.265027299999929,
+    "DETERMINISM_1": 5.226085899999816
+  },
+  "peak_rss_bytes": {
+    "H01": 142434304,
+    "H02": 144084992,
+    "H03": 156504064,
+    "H04": 143495168,
+    "H05": 153960448,
+    "H06": 146743296,
+    "H07": 147546112,
+    "H08": 113827840,
+    "H09": 143925248,
+    "H10": 147820544,
+    "H11": 145829888,
+    "H12": 62750720,
+    "CF_TIME": 115228672,
+    "CF_PRIORITY": 149823488,
+    "CF_RECOVERY": 143634432,
+    "HOLD_NO_ACTUALS": 70176768,
+    "REVIEW_COMPARABLE": 70975488,
+    "REGIONAL_REAR": 147574784,
+    "REGIONAL_SIDE": 147849216,
+    "COMPETING_PRIORITIES": 154337280,
+    "ADJACENT_DAYS": 148086784,
+    "SHORT_BUILD": 110915584,
+    "SHORT_CALIBRATION": 110018560,
+    "KNOWN_TOLERANCE": 148377600,
+    "UNKNOWN_LOADS": 147062784,
+    "EXCLUSIONS": 148361216,
+    "DAY_LIMIT": 166785024,
+    "DETERMINISM_0": 142860288,
+    "DETERMINISM_1": 141877248
+  },
+  "source_proof": {
+    "full_candidates_revalidated": 22,
+    "frozen_input_hashes": 17,
+    "protected_source_hashes": 42,
+    "prototype_hashes_verified": 6,
+    "paid_calls": 0,
+    "prior_evidence_unchanged": true,
+    "no_application_integration": true,
+    "gate_open": false
+  },
+  "canonical_lf_source_sha256": {
+    "experiments/stage6c/bounded_search.py": "8d85b1b477eacf799a8edd99afc087627100b42eb3316d39837598d3b7906056",
+    "experiments/stage6c/evaluate.py": "21d78043acc224b02d62dd52e518618f85c09abdbd9fa42fdfe5dd324efcd7a9",
+    "experiments/stage6c/optimizer.py": "5c53a4cdf0c754b027e3f752f286ab2dfaaf94ec46c442e14aa18d7f4ecc09bd",
+    "experiments/stage6c/roadmap.py": "09c1cf62614b494150f9dbf412d9a32d37d9e33e70b3a27b9b6de84578d65c0f",
+    "experiments/stage6c/test_optimizer.py": "43e0c7f91745ee2cca4a9ded0969cd97040833cec3c5e3fdc296f15331aa80d3",
+    "experiments/stage6c/__init__.py": "17c30cab334007d5fdcbf469014fdfc227b2bf5c5920500fed702c59b9a045b6",
+    "backend/coaching/__init__.py": "5083f8ae3582df921410793425bad4ad844f3ce37a7c259e96b6414f5e707b48",
+    "backend/coaching/adapters/__init__.py": "1326c8ac35e0c043e3eeac497d0019a9afd849cf39d18a1dcdce243a9f0d4c43",
+    "backend/coaching/adapters/bootstrap.py": "81cd01109ac8f471ff14085fb25ae8545d5b9a998ddacc302187f73ed184ffb0",
+    "backend/coaching/adapters/evaluation.py": "dd1141d1c58aa80a1f83bb7cc9b988a8d48f10d025edd73ab2cec378bbf30277",
+    "backend/coaching/adapters/http.py": "a653d3d9977e6af4481cde39f80757006bba7877a606e4b38365c542329d1781",
+    "backend/coaching/adapters/legacy.py": "c0f8f912db9cb18078dc22ec79219cc8ce4401721fef783cce7504002dea2f4d",
+    "backend/coaching/adapters/lifecycle_store.py": "9a0826203b1c0879cd3c72baf06671a2bcb5023a43398064f9a5bebc23cdf406",
+    "backend/coaching/adapters/provider.py": "8d6e9bc649166d7a25b6d45ae0e070bf81c7197b7fbe25747ea466b5048d0f40",
+    "backend/coaching/adapters/repository.py": "9ebe6c0a09243de1351dc36968561fd6399c30912467552e1ac742057e58b485",
+    "backend/coaching/adapters/sqlite_store.py": "9c132552e3c0fbe66dcb1b5dd58cae7f101307ef2fb3312c656ac0da5b6b4811",
+    "backend/coaching/contracts.py": "15b60f071e8bb12ea70bd8e3ab5a1709122d0420977bcfbad602c1c3e600c753",
+    "backend/coaching/disciplines/__init__.py": "d4d96325f1716a443bc2ed2c60f3109f3d4b3332305b3bf5ce5154aac8f603ce",
+    "backend/coaching/disciplines/hypertrophy.py": "8a043655b39e383685662d239177c83f9bafc003f242fc27a57f7153fdced2b3",
+    "backend/coaching/disciplines/hypertrophy_allocation.py": "ae3ef5ce8d4619a592dcd475ce2ee868100d3dfd85e5335c572b1d159ce34c57",
+    "backend/coaching/disciplines/hypertrophy_catalogue.py": "4ec83f8f4e988b143dd7c4effda8f70d765b77ee89ccb9bed1c8cd29b7da0dde",
+    "backend/coaching/disciplines/hypertrophy_lifecycle.py": "86531e6fdc3c19647e3f5e29152b823bd6137ac093b9bc6694585da37fa7e8f0",
+    "backend/coaching/disciplines/hypertrophy_programming.py": "8ba603282bb3ee0b3e66216172ad3aa2f1afe13dbdd61031ecb9c8ea1fad2ba0",
+    "backend/coaching/disciplines/hypertrophy_readiness.py": "3e03453840814c7a2443d18b3da11b68bbfab193acc219ccebb1680dc309b0b5",
+    "backend/coaching/feature.py": "c13098dd45e3cbc669b97dec2e589f696b210303ddc5e798f4fcc2f018261edf",
+    "backend/coaching/orchestrator.py": "c3eb73a9d4d4d2a6f348082b2501034690401867abf613a226a1db2c3831aee1",
+    "backend/coaching/planning.py": "42eb5f6125aba5ab4605ee9d92f8ab671fe264a44ffca0035f3d73e60e6dcd27",
+    "backend/coaching/registry.py": "5708945d9b552e76a24e63e4ffe45974b5d98656d96e25277cf2695fdcb5ff96",
+    "backend/coaching/resistance/__init__.py": "c79380d5ab1eb5c66c69dfbe04c401693d5d81b106dfc94953fe1a89f145ce40",
+    "backend/coaching/resistance/assessment.py": "9524fe9e1dc3b035d3c83ef5755d5d36c93ec5aa3bf210c438f935a4b3bd1766",
+    "backend/coaching/resistance/observations.py": "249e41fcae52aafffb0ca87cfbd7b01b4f393a03f2588da88514c41a2e79cf0f",
+    "backend/coaching/resistance/prescriptions.py": "7d0e9e55a0d161b3e8abc59b7befdfcb2cb518b5949ed74c9cc9a009d96d4174",
+    "backend/coaching/roadmaps.py": "9e06c9f5cb4a2559d3503b33e47d020f83f20316729aed14eb7e0821ec155d6b",
+    "backend/coaching/testing/__init__.py": "3ab4df03ac22e9245ca3bf089c086251952b9012c9389bd3db59102d02999f57",
+    "backend/coaching/testing/rowing.py": "41ad35bd0a45c08087c43cedb9e7cad5684625102ae5dd666fc81dde8bdafe4b",
+    "backend/coaching_fixture_data.py": "68c49de91cf7efa2573e8c222334e1d8072c35a417c3007f6e26add0db7c402c",
+    "backend/evaluation_budget.py": "bcdad43b03c3292b1f591089b1455144b97040e04996b7affa7dd16af08094fe",
+    "backend/resistance_policy.py": "455b9de33b3ca338699fdb64a98a9e691d7af0d3b007df06f3b06160252f6897",
+    "backend/resistance_structure.py": "f9ffb31be963cd94ee408c0cf5dd09abb7915ec0a569095966a8a3e9e91a74e6",
+    "backend/test_hypertrophy_specialist.py": "fb63357c8347c31e8f636bde62318f16ebceaae669a4e5879dca3b655c47e3b5",
+    "backend/test_stage6a_allocation.py": "87404266cc0e759975c871fbe46010174947aa78c62c9457c75546eaddf5d311",
+    "backend/training_audit.py": "39a9563221eca5e50ea6581943e08fc6f89076558c9ec673d40240524df48b2f",
+    "backend/training_coach.py": "5a0c7769f1811b0a1ecb88397a75b539b9f8094fafba1e8faff49d6727ba5e83",
+    "backend/training_models.py": "630952c180b283f10e65276788616eee3fcb1304dacde263f99afc883b995c55",
+    "scripts/build_stage6_review_pack.py": "3f603aeb50c0a91331e2c73fd16df2036650fea33f11488ced19e776ae969492",
+    "scripts/compare_coaching_programmes.py": "42cedf47a386803d4c3377d5d2f4234b07b2ecdb24ee96e56028be003359ee0a",
+    "scripts/evaluate_coaching_lifecycle.py": "f9a5a73a161fe9b2de3ba66f0195fd5b82fa0da8ba6a2d78f71357d6cf7d59bc",
+    "scripts/evaluate_stage6a_prescription.py": "da2e1d1cd188bfa02b73b41dd740c98f34e4ccedb4b7ca41e6ac9e579efe4f33"
+  },
+  "original_frozen_input_sha256": {
+    "H01": "9a60d847d606890c1d08b82f2010117bcd4d0d81b2c0deb231789d83ddda1d93",
+    "H02": "e760b46458ec922762d11c3aae3b5bbbc4b159c5e6d33579b03e67d3cc47e208",
+    "H03": "9c8d72e0387fe7a3da7e88ef035a3562ef1db4c3204c8ad81164d02f222723ee",
+    "H04": "81d00c233d004a351b9243850e619b138fbc2eca67a1d95416d739a52c288f55",
+    "H05": "82e3625dc65e6c3265c529fd91d73d732017377f8ad46cc3f6cbc4707f2f5811",
+    "H06": "55bb6163ba66988823e50cfa03bc45b5c7e96fb38bd5b340e50ac2551d826842",
+    "H07": "6df09a7b2b3e3ff2bc0a09399cbcd4b478b3530ccae54314754a8c96abc45e4a",
+    "H08": "f1d2a1ef2aca989539cd9d4123a66b46fd7bf2f6c72612f150a308a854b30ed4",
+    "H09": "bc0f5f7b4480296a65b0a5f0fd283377746690628fd43c29924b7fb1be93c6bc",
+    "H10": "e54c2323c7078ab02e068cc807fa57ded6af66f0026822763c78b628f4b93c9c",
+    "H11": "9802998c9c92a1ac2d94e03d0abf8cfed5bb56193ed42af11a8b9bdfce693f35",
+    "H12": "6c93888abe6464362069e1edb1b437d3697c22693fbbc6db8fedf8fb245fe9d9",
+    "CF_TIME": "77959650557bd4b467b26c8a76d765d91d59f985b9416d39d2757e255d15439a",
+    "CF_PRIORITY": "ec7e4006e165a0ccafdbfbc789483ca4ed81c4bd77fc2067329c55ddd10d5d35",
+    "CF_RECOVERY": "bc0f5f7b4480296a65b0a5f0fd283377746690628fd43c29924b7fb1be93c6bc",
+    "HOLD_NO_ACTUALS": "b5316c05400659a31daf05014186b350bf8e230b3a1862c3ec80226234089e34",
+    "REVIEW_COMPARABLE": "899dda2362b70d9f1c16d0dbaaa2d907fc665d35360ed3a6691c51b0b1bfae77"
+  },
+  "professional_assessments": 0,
+  "paid_calls": 0,
+  "production_integration": false,
+  "gate_open": false,
+  "artifacts": {
+    "final-complete-runs.tar.gz": {
+      "sha256": "7d171bc0b927aff53b69e8058f616ed8e70bda3e6f3db717d883ae929a06994a",
+      "bytes": 428645
+    },
+    "earlier-complete-run.tar.gz": {
+      "sha256": "4ddc3f5d4ce5d0274768150fc2a5123d676a21b8f9baf53add3141d6e709c68a",
+      "bytes": 419028
+    },
+    "retained-failed-workers.tar.gz": {
+      "sha256": "8cdd858afcf8d86fba79ca9dd1eb50ce3bc3d34751cfa8cf0570415ac2efcd24",
+      "bytes": 19762
+    },
+    "exploratory-probes.tar.gz": {
+      "sha256": "d5889c7d74b26258f91fbd68ac2a24f138af6065dda0f59480a8f9e7fed8ff29",
+      "bytes": 43436
+    },
+    "neutral-reviewer-packets.tar.gz": {
+      "sha256": "cb123f4a56dbb47b8ba881db22326db0529937102206591020f8e0a5d6a7d2dc",
+      "bytes": 140194
+    },
+    "offline-collection-code.tar.gz": {
+      "sha256": "ffb7883a1667f14cb123f2496cc5a3760ecca686e0c9b5e5254e2e1a7afa35b7",
+      "bytes": 4038
+    },
+    "stage6c-backend-regression.txt": {
+      "sha256": "4e0ea6dce5c1e89c18e0deced4fc75c913caf25d6655eab92519f71363c4602b",
+      "bytes": 3733
+    },
+    "stage6c-collection-console.txt": {
+      "sha256": "7cd11ffab6d7ad92d4c22fcc642a568f5bf3e7b3415d293d33b67364082a7d78",
+      "bytes": 104
+    },
+    "stage6c-first-console.txt": {
+      "sha256": "52b43d47fa2e5256fb907d3318a0df22373b443d2d0a4691aaf724204ff61784",
+      "bytes": 1872
+    },
+    "stage6c-matrix-final-console.txt": {
+      "sha256": "c311117c44326cbbf926ab63a96216d836585b590cf722fae3c256ff1afff521",
+      "bytes": 1511
+    },
+    "stage6c-matrix-first-console.txt": {
+      "sha256": "c74c3762ae21cb520f07680dfe700f337702753f6a07b98479ccee0a38b6ba69",
+      "bytes": 1417
+    },
+    "stage6c-matrix-second-console.txt": {
+      "sha256": "c311117c44326cbbf926ab63a96216d836585b590cf722fae3c256ff1afff521",
+      "bytes": 1511
+    },
+    "stage6c-second-console.txt": {
+      "sha256": "744408bf1ba50134ef25a5dd84d445403ed15ebcdde1cfaa06c491b105fd20c1",
+      "bytes": 2366
+    },
+    "stage6c-tests-final.txt": {
+      "sha256": "b7e3494211d80d0e58915168d75aa5e96dbf811b996742fe916a0814a5f164fc",
+      "bytes": 115
+    },
+    "stage6c-tests-first.txt": {
+      "sha256": "5d25febad0078cdcb5723d55f83c48c445597ecc967f8ed071f4feacd624ea21",
+      "bytes": 800
+    },
+    "stage6c-tests-release.txt": {
+      "sha256": "332c51afa528b1dbfec4216fb52cbad99eb0fc7721729441463ff72fd24d61b1",
+      "bytes": 115
+    },
+    "stage6c-tests-second.txt": {
+      "sha256": "69c8d3632243e2585056a195bf5e24d8a4d1ee3c8e718e7b36e8679f0eb20a25",
+      "bytes": 114
+    },
+    "stage6c-third-console.txt": {
+      "sha256": "dbdc1c00aecb4e95ce17dc01f39d2e0a58a7b920335edf05f134fa93feb09147",
+      "bytes": 2426
+    },
+    "complete-programmes.md": {
+      "sha256": "52eeb721893262a426d8aee4b7901d8fb21da72e1cebe07bf30f1188becad90b",
+      "bytes": 380982
+    },
+    "descriptive-comparison-metrics.json.gz": {
+      "sha256": "80e718ef30658b85c16d32cb9aba3acbf7d6328c3a23f182465a87c0634db1fe",
+      "bytes": 4842
+    },
+    "complete-existing-fixture-controls.json.gz": {
+      "sha256": "5e46d98f92b14ab318b90804ab5ace8a375cdc84a039622c2c2262d8e675914a",
+      "bytes": 97011
+    },
+    "fixture-control-metrics.json.gz": {
+      "sha256": "d7db88f4710258cab739acdeec9e6a2409ba13bb70f841d8f873e3e09072098b",
+      "bytes": 1922
+    },
+    "mapping-keep-separate.json.gz": {
+      "sha256": "008d324c82beb8d4f257bfbfb0c72859c0965bc53092fc3bf665e59a8f2d3f3b",
+      "bytes": 1761
+    },
+    "tiny-oracle-benchmark.json": {
+      "sha256": "490963f3a5252d34eb451020e4ba5f353b578116f043a9cb67c5ad86a1d8620c",
+      "bytes": 6346
+    },
+    "dependency-footprint.json": {
+      "sha256": "dc0e3c91de99d1e3431268ace103a76b5b0d62fb86967985fbc356b57d664725",
+      "bytes": 389
+    },
+    "reviewer-status.json": {
+      "sha256": "a5d77a47ce54f4e7692403423371c690c7db78ec6b07097c9d0eb07c62d112fc",
+      "bytes": 113
+    },
+    "source-proof.json": {
+      "sha256": "f9386b9ad66f855ce1b4f3db328047462e5bb2b026c298b845c7e0334c46434b",
+      "bytes": 251
+    }
+  }
+}

@@ -1,0 +1,14 @@
+...........E..
+======================================================================
+ERROR: test_persistent_anchors_cannot_be_renewed_by_optimiser (test_optimizer.PrototypeTests.test_persistent_anchors_cannot_be_renewed_by_optimiser)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\experiments\stage6c\test_optimizer.py", line 154, in test_persistent_anchors_cannot_be_renewed_by_optimiser
+    old['strategy']['workload_budget']['anchor_groups']={g:3 for g in GROUPS}
+                                                                      ^^^^^^
+NameError: name 'GROUPS' is not defined
+
+----------------------------------------------------------------------
+Ran 14 tests in 11.010s
+
+FAILED (errors=1)

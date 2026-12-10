@@ -1,0 +1,253 @@
+{
+  "scope": "Two-variable finite oracle only, not full-profile comparative performance. First MILP timing includes its lazy import.",
+  "results": [
+    {
+      "id": 0,
+      "required": 12,
+      "bounded_search": {
+        "status": "infeasible_under_model",
+        "values": null,
+        "objective": null,
+        "optimality_proven": true,
+        "nodes": 11,
+        "runtime_seconds": 0.00010440000005473848,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 2,
+      "milp_values": null,
+      "milp_seconds": 0.9137567999996463
+    },
+    {
+      "id": 1,
+      "required": 1,
+      "bounded_search": {
+        "status": "feasible_found",
+        "values": [
+          1,
+          0
+        ],
+        "objective": 2,
+        "optimality_proven": true,
+        "nodes": 16,
+        "runtime_seconds": 7.210000057966681e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 0,
+      "milp_values": [
+        1,
+        0
+      ],
+      "milp_seconds": 0.016079399999398447
+    },
+    {
+      "id": 2,
+      "required": 6,
+      "bounded_search": {
+        "status": "feasible_found",
+        "values": [
+          3,
+          0
+        ],
+        "objective": 6,
+        "optimality_proven": true,
+        "nodes": 21,
+        "runtime_seconds": 7.989999994606478e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 0,
+      "milp_values": [
+        3,
+        0
+      ],
+      "milp_seconds": 0.0015634999999747379
+    },
+    {
+      "id": 3,
+      "required": 11,
+      "bounded_search": {
+        "status": "infeasible_under_model",
+        "values": null,
+        "objective": null,
+        "optimality_proven": true,
+        "nodes": 11,
+        "runtime_seconds": 3.689999994094251e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 2,
+      "milp_values": null,
+      "milp_seconds": 0.001156000000264612
+    },
+    {
+      "id": 4,
+      "required": 7,
+      "bounded_search": {
+        "status": "feasible_found",
+        "values": [
+          4,
+          0
+        ],
+        "objective": 8,
+        "optimality_proven": true,
+        "nodes": 21,
+        "runtime_seconds": 7.670000013604295e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 0,
+      "milp_values": [
+        4,
+        0
+      ],
+      "milp_seconds": 0.01555370000005496
+    },
+    {
+      "id": 5,
+      "required": 11,
+      "bounded_search": {
+        "status": "infeasible_under_model",
+        "values": null,
+        "objective": null,
+        "optimality_proven": true,
+        "nodes": 11,
+        "runtime_seconds": 3.770000057556899e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 2,
+      "milp_values": null,
+      "milp_seconds": 0.0012206999999762047
+    },
+    {
+      "id": 6,
+      "required": 6,
+      "bounded_search": {
+        "status": "feasible_found",
+        "values": [
+          3,
+          0
+        ],
+        "objective": 6,
+        "optimality_proven": true,
+        "nodes": 21,
+        "runtime_seconds": 7.790000017848797e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 0,
+      "milp_values": [
+        3,
+        0
+      ],
+      "milp_seconds": 0.0013518000005205977
+    },
+    {
+      "id": 7,
+      "required": 3,
+      "bounded_search": {
+        "status": "feasible_found",
+        "values": [
+          2,
+          0
+        ],
+        "objective": 4,
+        "optimality_proven": true,
+        "nodes": 21,
+        "runtime_seconds": 7.77000004745787e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 0,
+      "milp_values": [
+        2,
+        0
+      ],
+      "milp_seconds": 0.014299299999947834
+    },
+    {
+      "id": 8,
+      "required": 8,
+      "bounded_search": {
+        "status": "feasible_found",
+        "values": [
+          4,
+          0
+        ],
+        "objective": 8,
+        "optimality_proven": true,
+        "nodes": 21,
+        "runtime_seconds": 7.310000000870787e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 0,
+      "milp_values": [
+        4,
+        0
+      ],
+      "milp_seconds": 0.0013327000006029266
+    },
+    {
+      "id": 9,
+      "required": 8,
+      "bounded_search": {
+        "status": "feasible_found",
+        "values": [
+          4,
+          0
+        ],
+        "objective": 8,
+        "optimality_proven": true,
+        "nodes": 21,
+        "runtime_seconds": 8.150000030582305e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 0,
+      "milp_values": [
+        4,
+        0
+      ],
+      "milp_seconds": 0.0013034000003244728
+    },
+    {
+      "id": 10,
+      "required": 8,
+      "bounded_search": {
+        "status": "feasible_found",
+        "values": [
+          4,
+          0
+        ],
+        "objective": 8,
+        "optimality_proven": true,
+        "nodes": 21,
+        "runtime_seconds": 6.959999973332742e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 0,
+      "milp_values": [
+        4,
+        0
+      ],
+      "milp_seconds": 0.0013183000000935863
+    },
+    {
+      "id": 11,
+      "required": 3,
+      "bounded_search": {
+        "status": "feasible_found",
+        "values": [
+          2,
+          0
+        ],
+        "objective": 4,
+        "optimality_proven": true,
+        "nodes": 21,
+        "runtime_seconds": 7.809999988239724e-05,
+        "scope": "Finite integer model only; tiny exact test oracle, not production planner."
+      },
+      "milp_status": 0,
+      "milp_values": [
+        2,
+        0
+      ],
+      "milp_seconds": 0.014504200000374112
+    }
+  ],
+  "ortools": "not installed or benchmarked",
+  "process_peak_rss_bytes": 114077696
+}

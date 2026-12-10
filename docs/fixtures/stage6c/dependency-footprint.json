@@ -1,0 +1,12 @@
+{
+  "scipy": {
+    "version": "1.18.1",
+    "installed_file_bytes": 135586200,
+    "scope": "Installed recorded distribution files, not compressed wheel, RSS or incremental deployment cost."
+  },
+  "numpy": {
+    "version": "2.5.5",
+    "installed_file_bytes": 54547269,
+    "scope": "Installed recorded distribution files, not compressed wheel, RSS or incremental deployment cost."
+  }
+}
