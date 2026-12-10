@@ -1,0 +1,360 @@
+# PocketPT Stage 6C.1 — Coaching Quality and Optimiser Refinement
+
+## 1. Objective
+
+Refine the isolated Stage 6C hypertrophy optimiser before considering production integration.
+
+Stage 6C demonstrated successful deterministic construction of programmes that satisfy existing independent validation. However, numerical feasibility alone has not established sufficient coaching quality, personalisation or practical programme coherence.
+
+The objective of this stage is to improve the quality of feasible prescriptions without weakening existing safeguards or sacrificing individualisation.
+
+Remain entirely offline.
+
+## 2. Independent technical review findings
+
+The Stage 6C technical review archive was inspected and its integrity independently verified.
+
+Material findings include:
+
+- H06 achieves substantially improved workload coverage but selects seven bodyweight squat sets for an intermediate full-gym athlete.
+- H06 uses twelve lying leg curl sets with no hip-hinge exercise.
+- H06 contains no dedicated horizontal row.
+- H02 contains eight dumbbell fly sets in one session, six deadlift sets in another, and a Friday session consisting exclusively of four lying leg curl sets.
+- H03 contains a session consisting exclusively of three cable crunch sets.
+- H11 contains a session consisting exclusively of five bodyweight squat sets.
+- CF_PRIORITY contains two ten-exercise sessions.
+- REGIONAL_SIDE and REGIONAL_REAR produce identical prescriptions despite different regional objectives.
+- `training_audit.py::focus_muscles()` does not explicitly recognise the supplied side-delt and rear-delt focus phrases.
+- The current objective strongly favours numerical workload coverage relative to contextual exercise suitability.
+- H06 finished with a solver-reported relative objective gap of approximately 79.44%.
+- No final feasible candidate established full weighted objective optimality.
+- H08 remains infeasible under the restricted no-exception model.
+
+These findings are technical and coaching-quality concerns, not qualified professional certification or proof of physiological harm.
+
+Verify each finding against the retained source and evidence before implementation.
+
+## 3. Preserve the existing architecture
+
+Retain:
+
+- Joint deterministic exercise and workload optimisation.
+- Exact muscle-credit arithmetic.
+- Independent workload policies and ceilings.
+- Canonical exercise identities and eligibility.
+- Independent programme validation.
+- Existing readiness and safety checks.
+- Persistent workload anchors.
+- Evidence-supported progression.
+- Adaptive coaching lifecycle.
+- Explicit acceptance requirements.
+- Frozen evaluation inputs and historical evidence.
+
+Do not return to unconstrained AI workload allocation.
+
+Do not reactivate the previous greedy set allocator as a replacement.
+
+## 4. Regional personalisation
+
+Investigate and correct the regional focus recognition defect.
+
+Review:
+
+- `training_audit.py::focus_muscles()`
+- Specialist priority interpretation.
+- Independent workload budget creation.
+- Regional exercise metadata.
+- Optimiser regional constraints.
+- Independent regional validation.
+
+Distinguish broad muscle-group goals from specific regional goals.
+
+Support appropriate terminology and aliases for:
+
+- Side/lateral deltoids.
+- Rear/posterior deltoids.
+- Front/anterior deltoids.
+- Lats.
+- Upper back.
+- Other existing supported regional objectives.
+
+Investigate a canonical structured focus representation rather than relying indefinitely on substring matching.
+
+Ensure existing goals continue to work.
+
+Do not fabricate anatomical precision that the catalogue cannot support.
+
+Test that materially different regional objectives influence the resulting programme in the intended direction. Merely changing a programme hash or explanatory text is insufficient.
+
+Changes to shared policy or validator semantics must be separately proposed and reviewed before production modification.
+
+## 5. Exercise suitability and ranking
+
+Develop a contextual exercise suitability model for eligible exercises.
+
+Consider:
+
+- Athlete experience.
+- Available equipment.
+- Training objective.
+- Specific muscle priorities.
+- Progressively loadable resistance.
+- Exercise familiarity.
+- Reported preferences and exclusions.
+- Stability and technical demand.
+- Local and systemic fatigue characteristics.
+- Existing injuries or limitations.
+- Practical setup requirements.
+
+Eligibility and suitability must remain separate concepts.
+
+An exercise may be technically available but less suitable for a particular athlete.
+
+For example, an intermediate full-gym athlete should not automatically receive bodyweight squats and band pulldowns when more suitable alternatives are available, unless there is a defensible contextual reason.
+
+Do not universally exclude bodyweight, band, machine or free-weight exercises.
+
+Exercise suitability must remain individualised.
+
+Document the provenance and limitations of every heuristic.
+
+## 6. Training split and session coherence
+
+Investigate introducing a flexible session-purpose representation before or within joint optimisation.
+
+Review the existing `resistance_structure.py` templates, preferred exercise definitions and blueprint implementation as potential reusable concepts.
+
+Consider multiple candidate weekly structures, including:
+
+- Full-body.
+- Upper/lower.
+- Push/pull/legs.
+- Priority-focused hybrid structures.
+- Restricted-time structures.
+
+Do not impose one mandatory split according to training frequency.
+
+The optimiser should jointly consider feasible session structures, exercise selection, workload and recovery.
+
+Evaluate:
+
+- Coherence of each session.
+- Meaningful training purpose.
+- Complementary movement patterns.
+- Priority muscle placement.
+- Exercise ordering.
+- Practical exercise count.
+- Appropriate workload distribution.
+- Adjacent-session muscular overlap.
+- Unnecessary exercise changes.
+
+Avoid isolated one-exercise training days unless explicitly justified by the athlete's circumstances or programme strategy.
+
+Do not impose a universal minimum workout duration or fill unused time with unnecessary exercise.
+
+## 7. Complementary movement selection
+
+Investigate coaching-aware movement coverage.
+
+Examples include:
+
+- Knee flexion and hip-extension contributions to hamstring development.
+- Horizontal and vertical pulling where appropriate.
+- Appropriate pressing and chest isolation combinations.
+- Region-specific shoulder training.
+- Complementary quadriceps and glute exercise selection.
+
+These are contextual coaching preferences, not universal mandatory movement lists.
+
+Avoid prescribing every available movement pattern merely to satisfy a diversity score.
+
+Respect equipment, training experience, recovery, limitations and individual goals.
+
+## 8. Objective-function refinement
+
+Review the existing objective weights and their relative influence.
+
+Investigate separating:
+
+1. Mandatory independent constraints.
+2. Athlete-specific coaching priorities.
+3. Programme and session coherence.
+4. Exercise suitability.
+5. Workload target deviation.
+6. Recovery and practical execution.
+7. Stable tie-breaking.
+
+Compare weighted, hierarchical and staged optimisation approaches where appropriate.
+
+Do not assume that adjusting arbitrary numerical weights establishes professional quality.
+
+Perform sensitivity analysis to establish how changes affect complete programmes.
+
+Retain unsuccessful configurations and evidence.
+
+## 9. Solver benchmarking
+
+Benchmark the unchanged Stage 6C formulation before modifying its objective.
+
+Investigate whether larger search budgets produce materially better complete programmes.
+
+Compare several bounded solver-time and node-budget configurations.
+
+Consider:
+
+- SciPy/HiGHS with improved formulation.
+- OR-Tools CP-SAT as a separate experimental comparator, if practical.
+- Structured candidate reduction that preserves eligibility and meaningful diversity.
+- Session-structure decomposition.
+- Warm starts or incumbent-guided approaches where supported.
+
+Record:
+
+- Time to first feasible solution.
+- Time to preferred-quality solution.
+- Objective values and bounds.
+- Remaining optimality gap.
+- Runtime.
+- Peak memory.
+- Deterministic reproducibility.
+- Complete programme quality.
+
+Distinguish poor objective design from insufficient optimisation time.
+
+Do not require a global mathematical optimum where a sufficiently good feasible programme can be established through justified quality criteria.
+
+Do not adopt new production dependencies during this investigation.
+
+## 10. Restricted-time programming
+
+Investigate H08, CF_TIME and other bounded-time cases.
+
+Distinguish:
+
+- Infeasibility under the current restricted search domain.
+- Infeasibility under broader permitted prescription options.
+- Search exhaustion.
+- Existing evidence-supported exception eligibility.
+- Genuine conflicts requiring athlete decisions.
+
+Develop a proposed exception-aware optimisation path that preserves the existing independent exception policy.
+
+Any exception must be explicit, justified, traceable and independently validated.
+
+Do not silently reduce targets, remove appropriate preparation, shorten necessary rest or exceed available training time.
+
+Do not treat a validated historical fixture as automatically transferable evidence for another programme.
+
+## 11. Future AI strategy interface
+
+Prepare a proposed structured interface through which AI could provide:
+
+- Athlete-specific training strategy.
+- Session-purpose preferences.
+- Exercise suitability considerations.
+- Contextual exercise rankings.
+- Calibration guidance.
+- Phase objectives.
+- Justified constraint or exception review requests.
+
+The optimiser should consume validated strategy inputs rather than unrestricted model-generated prescriptions.
+
+AI must not be able to override hard constraints or silently change the solved prescription.
+
+Keep the interface offline during Stage 6C.1.
+
+## 12. Evaluation requirements
+
+Re-evaluate all frozen Stage 6C profiles, not just H06.
+
+Include targeted regressions for:
+
+- H02 session coherence.
+- H03 isolated abdominal session.
+- H06 exercise suitability and complementary movement selection.
+- H08 restricted-time programming.
+- H11 isolated squat session.
+- CF_PRIORITY exercise fragmentation.
+- REGIONAL_SIDE and REGIONAL_REAR differentiation.
+- Equipment-limited profiles.
+- Beginner, intermediate and advanced suitability.
+- Known and unknown starting loads.
+- Recovery and calibration phases.
+- Adjacent-session overlap.
+- Existing lifecycle holds.
+- Unresolved symptoms.
+- Invalid and infeasible inputs.
+
+Preserve historical Stage 6, Stage 6B and Stage 6C results.
+
+Do not tune exclusively to named evaluation cases.
+
+Add independently defined synthetic holdout profiles to assess generalisation.
+
+Report all outcomes, including rejected and unsolved candidates.
+
+## 13. Practical deployment investigation
+
+Assess compatibility with the intended Flask, Gunicorn and Render environment.
+
+Investigate:
+
+- Linux wheel availability.
+- Python version compatibility.
+- Dependency size.
+- Cold-start implications.
+- Incremental and whole-process memory.
+- Concurrent generation requests.
+- Solver isolation.
+- Timeouts and cancellation.
+- Failure recovery.
+- Worker resource limits.
+
+Separate actual measured results from estimates.
+
+Do not access or deploy to production infrastructure.
+
+## 14. Deliverables
+
+Produce:
+
+1. Verified root-cause findings.
+2. Regional personalisation investigation and proposed correction.
+3. Exercise suitability specification.
+4. Session coherence and movement-selection specification.
+5. Baseline solver-budget benchmark.
+6. Refined objective-function experiments.
+7. Optimiser architecture and implementation comparison.
+8. Restricted-time and exception-handling investigation.
+9. Complete before-and-after programmes.
+10. Full regression, holdout and independent validation results.
+11. Runtime and memory comparison.
+12. Neutral reviewer packets.
+13. Proposed structured AI strategy interface.
+14. Deployment feasibility report.
+15. Recommendation for Stage 6D integration readiness.
+
+Clearly distinguish implemented prototype behaviour from proposed architecture.
+
+## 15. Authority restrictions
+
+Stage 6C.1 authorises isolated offline prototype development, benchmarking, tests and documentation.
+
+It does not authorise:
+
+- Paid API calls.
+- Model changes.
+- Production integration.
+- Unreviewed shared policy changes.
+- Database schema changes.
+- Branch pushes.
+- Deployment.
+- Expo release.
+- Strength or endurance implementation.
+- Opening the hypertrophy acceptance gate.
+
+If significant policy changes are necessary, present their rationale, evidence and consequences for owner review.
+
+Do not weaken existing validation to improve evaluation results.
+
+Quality remains the primary development objective.

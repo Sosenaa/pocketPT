@@ -1,0 +1,421 @@
+[
+  {
+    "case": "HO_POSTERIOR_3DAY",
+    "operation": "propose",
+    "input": {
+      "body_details": {
+        "age": 41,
+        "weight": 90,
+        "height": 174,
+        "gender": "female",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "intermediate",
+        "available_days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "session_minutes": 50,
+        "weekly_minutes": 150,
+        "specific_focus": "Posterior deltoids",
+        "secondary_goal": "",
+        "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "effective_from": "2026-12-08",
+      "recent_results": [],
+      "checkins": [],
+      "feedback": "",
+      "previous_programme": null,
+      "replaces_plan_id": null
+    },
+    "synthetic_holdout": true,
+    "definition": "Fixed combinations written before refined optimiser experimentation; not population sampling."
+  },
+  {
+    "case": "HO_LATS_HOME",
+    "operation": "propose",
+    "input": {
+      "body_details": {
+        "age": 45,
+        "weight": 90,
+        "height": 174,
+        "gender": "female",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "home"
+      },
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "intermediate",
+        "available_days": [
+          "Monday",
+          "Wednesday",
+          "Friday",
+          "Sunday"
+        ],
+        "session_minutes": 35,
+        "weekly_minutes": 140,
+        "specific_focus": "Lats",
+        "secondary_goal": "",
+        "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+        "equipment": "Dumbbells and a bench only.",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "effective_from": "2026-12-08",
+      "recent_results": [],
+      "checkins": [],
+      "feedback": "",
+      "previous_programme": null,
+      "replaces_plan_id": null
+    },
+    "synthetic_holdout": true,
+    "definition": "Fixed combinations written before refined optimiser experimentation; not population sampling."
+  },
+  {
+    "case": "HO_NEW_CHEST",
+    "operation": "propose",
+    "input": {
+      "body_details": {
+        "age": 23,
+        "weight": 90,
+        "height": 174,
+        "gender": "male",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "beginner",
+        "available_days": [
+          "Tuesday",
+          "Saturday"
+        ],
+        "session_minutes": 40,
+        "weekly_minutes": 80,
+        "specific_focus": "Chest",
+        "secondary_goal": "",
+        "baseline": "New to lifting; no measured working loads.",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "effective_from": "2026-12-08",
+      "recent_results": [],
+      "checkins": [],
+      "feedback": "",
+      "previous_programme": null,
+      "replaces_plan_id": null
+    },
+    "synthetic_holdout": true,
+    "definition": "Fixed combinations written before refined optimiser experimentation; not population sampling."
+  },
+  {
+    "case": "HO_UPPERBACK_ADV",
+    "operation": "propose",
+    "input": {
+      "body_details": {
+        "age": 38,
+        "weight": 90,
+        "height": 174,
+        "gender": "female",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "advanced",
+        "available_days": [
+          "Monday",
+          "Tuesday",
+          "Thursday",
+          "Friday",
+          "Sunday"
+        ],
+        "session_minutes": 55,
+        "weekly_minutes": 275,
+        "specific_focus": "Upper back",
+        "secondary_goal": "",
+        "baseline": "14 back sets per week and 10 chest sets per week; manageable training.",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "effective_from": "2026-12-08",
+      "recent_results": [],
+      "checkins": [],
+      "feedback": "",
+      "previous_programme": null,
+      "replaces_plan_id": null
+    },
+    "synthetic_holdout": true,
+    "definition": "Fixed combinations written before refined optimiser experimentation; not population sampling."
+  },
+  {
+    "case": "HO_FRONT_3DAY",
+    "operation": "propose",
+    "input": {
+      "body_details": {
+        "age": 57,
+        "weight": 90,
+        "height": 174,
+        "gender": "male",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "beginner",
+        "available_days": [
+          "Monday",
+          "Thursday",
+          "Saturday"
+        ],
+        "session_minutes": 40,
+        "weekly_minutes": 120,
+        "specific_focus": "Anterior deltoids",
+        "secondary_goal": "",
+        "baseline": "not sure",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "effective_from": "2026-12-08",
+      "recent_results": [],
+      "checkins": [],
+      "feedback": "",
+      "previous_programme": null,
+      "replaces_plan_id": null
+    },
+    "synthetic_holdout": true,
+    "definition": "Fixed combinations written before refined optimiser experimentation; not population sampling."
+  },
+  {
+    "case": "HO_SHIFT_2DAY",
+    "operation": "propose",
+    "input": {
+      "body_details": {
+        "age": 34,
+        "weight": 90,
+        "height": 174,
+        "gender": "male",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "intermediate",
+        "available_days": [
+          "Monday",
+          "Tuesday"
+        ],
+        "session_minutes": 20,
+        "weekly_minutes": 40,
+        "specific_focus": "",
+        "secondary_goal": "",
+        "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "effective_from": "2026-12-08",
+      "recent_results": [],
+      "checkins": [],
+      "feedback": "",
+      "previous_programme": null,
+      "replaces_plan_id": null
+    },
+    "synthetic_holdout": true,
+    "definition": "Fixed combinations written before refined optimiser experimentation; not population sampling."
+  },
+  {
+    "case": "HO_KNOWN_VARIANTS",
+    "operation": "propose",
+    "input": {
+      "body_details": {
+        "age": 36,
+        "weight": 90,
+        "height": 174,
+        "gender": "female",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "intermediate",
+        "available_days": [
+          "Tuesday",
+          "Thursday",
+          "Saturday",
+          "Sunday"
+        ],
+        "session_minutes": 65,
+        "weekly_minutes": 260,
+        "specific_focus": "Chest and back",
+        "secondary_goal": "",
+        "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "effective_from": "2026-12-08",
+      "recent_results": [
+        {
+          "date": "2026-12-06",
+          "name": "Barbell Bench Press",
+          "is_complete": true,
+          "prescription": {
+            "exercise_key": "barbell_bench"
+          },
+          "sets": [
+            {
+              "weight": 35,
+              "reps": 10,
+              "completed": true
+            },
+            {
+              "weight": 35,
+              "reps": 10,
+              "completed": true
+            },
+            {
+              "weight": 35,
+              "reps": 10,
+              "completed": true
+            }
+          ]
+        }
+      ],
+      "checkins": [],
+      "feedback": "",
+      "previous_programme": null,
+      "replaces_plan_id": null
+    },
+    "synthetic_holdout": true,
+    "definition": "Fixed combinations written before refined optimiser experimentation; not population sampling."
+  },
+  {
+    "case": "HO_BW_PREFERENCE",
+    "operation": "propose",
+    "input": {
+      "body_details": {
+        "age": 30,
+        "weight": 90,
+        "height": 174,
+        "gender": "male",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "intermediate",
+        "available_days": [
+          "Monday",
+          "Wednesday",
+          "Friday",
+          "Saturday"
+        ],
+        "session_minutes": 45,
+        "weekly_minutes": 180,
+        "specific_focus": "",
+        "secondary_goal": "",
+        "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "effective_from": "2026-12-08",
+      "recent_results": [],
+      "checkins": [],
+      "feedback": "",
+      "previous_programme": null,
+      "replaces_plan_id": null,
+      "exercise_preferences": {
+        "prefer": [
+          "bodyweight_squat",
+          "push_up"
+        ],
+        "avoid": []
+      }
+    },
+    "synthetic_holdout": true,
+    "definition": "Fixed combinations written before refined optimiser experimentation; not population sampling."
+  },
+  {
+    "case": "HO_RECOVERY_3DAY",
+    "operation": "propose",
+    "input": {
+      "body_details": {
+        "age": 52,
+        "weight": 90,
+        "height": 174,
+        "gender": "male",
+        "goal": "gain_muscle",
+        "activity": "medium_activity",
+        "trainingEnvironment": "full_gym"
+      },
+      "profile": {
+        "primary_goal": "hypertrophy",
+        "sport": "resistance",
+        "experience": "intermediate",
+        "available_days": [
+          "Tuesday",
+          "Friday",
+          "Sunday"
+        ],
+        "session_minutes": 40,
+        "weekly_minutes": 120,
+        "specific_focus": "Arms",
+        "secondary_goal": "",
+        "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+        "equipment": "",
+        "limitations": "",
+        "event_type": "",
+        "event_date": null
+      },
+      "effective_from": "2026-12-08",
+      "recent_results": [],
+      "checkins": [
+        {
+          "energy": "low",
+          "recovery": "poor"
+        }
+      ],
+      "feedback": "",
+      "previous_programme": null,
+      "replaces_plan_id": null
+    },
+    "synthetic_holdout": true,
+    "definition": "Fixed combinations written before refined optimiser experimentation; not population sampling."
+  }
+]
