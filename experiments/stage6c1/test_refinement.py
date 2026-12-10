@@ -128,6 +128,33 @@ class RefinementTests(unittest.TestCase):
         ctx=deepcopy(self.input);ctx['profile']['available_days']=[]
         with patch('experiments.stage6c1.optimizer.solve',side_effect=AssertionError('No solve')):self.assertFalse(optimise(ctx)['solver_called'])
 
+    def test_unresolved_symptom_never_reaches_solver(self):
+        ctx=deepcopy(self.input);ctx['profile']['limitations']='New unexplained shoulder pain'
+        with patch('experiments.stage6c1.optimizer.solve',side_effect=AssertionError('No solve')):
+            self.assertEqual(optimise(ctx)['status'],'readiness_review_required')
+
+    def test_twenty_percent_tolerance_applied_once_to_smallest_limit(self):
+        ctx=deepcopy(self.ctx);ctx['session_time_limits']={'Monday':20};strategy=default_strategy(ctx)
+        entries,reduction=reduce_candidates(candidates(ctx),ctx,strategy['canonical_focus']);strategy['ranking_data']=reduction['rankings']
+        strict=build(ctx,entries,strategy)[0];broad=build(ctx,entries,strategy,use_tolerance=True)[0]
+        changed=[(x,y) for x,y in zip(strict.bounds,broad.bounds) if x!=y]
+        self.assertEqual(len(changed),len(ctx['profile']['available_days']))
+        self.assertIn(((-float('inf'),1200),(-float('inf'),1440)),changed)
+        self.assertEqual(ctx['profile']['session_minutes'],self.ctx['profile']['session_minutes'])
+
+    def test_shared_preparation_preserves_work_rest_coefficients(self):
+        strategy=default_strategy(self.ctx);entries,reduction=reduce_candidates(candidates(self.ctx),self.ctx,strategy['canonical_focus']);strategy['ranking_data']=reduction['rankings']
+        strict,choices,*_=build(self.ctx,entries,strategy);broader,_,*_=build(self.ctx,entries,strategy,shared_preparation=True)
+        from experiments.stage6c.optimizer import build as frozen_build
+        protected=frozen_build(self.ctx,entries)[0]
+        # New preparation rows precede new template rows. Only the original
+        # protected row prefix shares indices; do not compare unrelated rows.
+        self.assertEqual(protected.bounds,broader.bounds[:len(protected.bounds)])
+        for day in self.ctx['profile']['available_days']:
+            index=next(i for i,row in enumerate(strict.rows) if row.get(next(j for j,n in enumerate(strict.names) if n==('active',day)))==240)
+            for (d,k,o),(sets,z,opt,w) in choices.items():
+                if d==day:self.assertEqual(strict.rows[index][sets],broader.rows[index][sets])
+
     def test_timeout_not_infeasible(self):
         fake=SimpleNamespace(status=1,x=None,message='synthetic exhaustion',mip_gap=None,telemetry={})
         with patch('experiments.stage6c1.optimizer.solve',return_value=fake):self.assertEqual(optimise(self.input)['status'],'search_exhausted')

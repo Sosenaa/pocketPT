@@ -51,7 +51,7 @@ def worker(a):
             # Both frozen determinism inputs are preserved, but canonical sorted
             # construction means raw input order cannot influence this model.
             result=optimise(row['input'],seconds=a.seconds,nodes=a.nodes,engine=a.engine,configuration=a.configuration,
-                reduce=not a.no_reduction,shared_preparation=a.shared_preparation,exception_review=a.exception_review)
+                reduce=not a.no_reduction,shared_preparation=a.shared_preparation,use_tolerance=a.use_tolerance,exception_review=a.exception_review)
         result.update(case=a.worker,suite=a.suite,synthetic=True,live_ai=False,paid_calls=0,
             input_sha256=hashlib.sha256(json.dumps(row['input'],sort_keys=True).encode()).hexdigest(),
             source_sha256=hashes(),parameters=vars(a)|{'output':str(a.output)},
@@ -68,7 +68,7 @@ def main():
     p.add_argument('--suite',choices=('frozen','holdout'),default='frozen');p.add_argument('--cases',nargs='*')
     p.add_argument('--engine',choices=('highs','cpsat'),default='cpsat');p.add_argument('--configuration',choices=('weighted','staged','rank_heavy','coherence_heavy'),default='weighted')
     p.add_argument('--seconds',type=float,default=8);p.add_argument('--nodes',type=int,default=100)
-    p.add_argument('--no-reduction',action='store_true');p.add_argument('--shared-preparation',action='store_true');p.add_argument('--exception-review',action='store_true')
+    p.add_argument('--no-reduction',action='store_true');p.add_argument('--shared-preparation',action='store_true');p.add_argument('--exception-review',action='store_true');p.add_argument('--use-tolerance',action='store_true')
     a=p.parse_args()
     if a.seconds<=0 or a.nodes<1:p.error('Positive bounded resources required.')
     if a.worker:return worker(a)
@@ -79,7 +79,7 @@ def main():
         folder=a.output/case
         cmd=[sys.executable,'-B',str(Path(__file__).resolve()),'--worker',case,'--suite',a.suite,'--output',str(folder),
             '--engine',a.engine,'--configuration',a.configuration,'--seconds',str(a.seconds),'--nodes',str(a.nodes)]
-        for flag in ('no_reduction','shared_preparation','exception_review'):
+        for flag in ('no_reduction','shared_preparation','exception_review','use_tolerance'):
             if getattr(a,flag):cmd.append('--'+flag.replace('_','-'))
         try:
             r=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,encoding='utf-8',timeout=90+a.seconds*2)

@@ -23,7 +23,7 @@ CORE={'core_flexion','core_anti_extension','core_rotation'}
 def _add_cost(cost,i,v):cost[i]=cost.get(i,0)+v
 
 
-def build(context,entries,strategy,*,exception_review=False,shared_preparation=False,configuration='weighted'):
+def build(context,entries,strategy,*,exception_review=False,shared_preparation=False,use_tolerance=False,configuration='weighted'):
     m,choices,deviation=base.build(context,entries);by_key={e['key']:e for e in entries};focus=strategy['canonical_focus'];days=sorted(context['profile']['available_days'],key=DAYS.index)
     zday={d:[z for (day,k,o),(s,z,opt,w) in choices.items() if day==d] for d in days}
     active={n[1]:i for i,n in enumerate(m.names) if n[0]=='active'}
@@ -39,7 +39,7 @@ def build(context,entries,strategy,*,exception_review=False,shared_preparation=F
             m.bounds[indices[0]]=(0,hi);relaxed.append(group)
     # Optional broader domain accounts for the SAME construction preparation,
     # not less rest or omitted rehearsal. All earlier selected order is explicit.
-    if shared_preparation:
+    if shared_preparation or use_tolerance:
         order=sorted(entries,key=lambda e:(not any(base.credits(e['key'])[g]==1 and spec['priority'] for g,spec in context['workload_budget']['groups'].items()),
             e['pattern'] not in ('squat','hinge','horizontal_push','horizontal_pull','vertical_push','vertical_pull','hip_extension'),e['skill']!='higher',e['key']))
         for day in days:
@@ -48,6 +48,10 @@ def build(context,entries,strategy,*,exception_review=False,shared_preparation=F
                 if d==day:expected[s]=hi*3+rest;expected[z]=60-rest+w*75
             row_indices=[i for i,r in enumerate(m.rows) if r=={i:v for i,v in expected.items() if v}]
             if len(row_indices)!=1:raise ValueError('Timing row must be identified without changing an unrelated bound.')
+            if use_tolerance:
+                lo,hi=m.bounds[row_indices[0]]
+                m.bounds[row_indices[0]]=(lo,math.floor(hi*6/5))
+            if not shared_preparation:continue
             timing=m.rows[row_indices[0]];earlier=[]
             for e in order:
                 key=e['key'];s,z,option,w=choices[day,key,0]
@@ -135,7 +139,8 @@ def build(context,entries,strategy,*,exception_review=False,shared_preparation=F
     factors={'coherence':2 if configuration=='coherence_heavy' else 1,'suitability':2 if configuration=='rank_heavy' else 1,'target_distance':1,'recovery':1,'tie':1}
     objective=[sum(factors[k]*values[i] for k,values in components.items()) for i in range(len(m.names))]
     return m,choices,components,objective,{'templates':library,'template_variables':template,'complement_preferences':complements,
-        'relaxed_coverage_groups_for_review':relaxed,'preparation_domain':'sequencing-aware, same construction policy' if shared_preparation else 'conservative reservation'}
+        'relaxed_coverage_groups_for_review':relaxed,'preparation_domain':'sequencing-aware, same construction policy' if shared_preparation else 'conservative reservation',
+        'time_domain':'existing 20% tolerance once on smallest session/day limit; requested minutes remain target' if use_tolerance else 'strict requested target'}
 
 
 def coaching_findings(raw,block,context,focus,strategy):
@@ -160,7 +165,7 @@ def coaching_findings(raw,block,context,focus,strategy):
     return {'flags':flags,'regional':regional,'professional_validation':False,'meaning':'Experimental observable review flags, not physiological or qualified-coach approval.'}
 
 
-def optimise(input_context,*,seconds=8.,nodes=100,engine='highs',configuration='weighted',reduce=True,shared_preparation=False,exception_review=False,strategy_input=None):
+def optimise(input_context,*,seconds=8.,nodes=100,engine='highs',configuration='weighted',reduce=True,shared_preparation=False,use_tolerance=False,exception_review=False,strategy_input=None):
     started=time.perf_counter();ctx=deepcopy(input_context);module=base.default_registry().resolve('hypertrophy');request=base.Request('hypertrophy',ctx)
     goal={'schema_version':1,'objective':'build_muscle','priority':'primary','target_date':None,'parameters':{}}
     ready=module.assess(request,goal)
@@ -173,7 +178,7 @@ def optimise(input_context,*,seconds=8.,nodes=100,engine='highs',configuration='
     context=module.constraints(request);strategy=default_strategy(context) if strategy_input is None else validate_strategy(strategy_input,context)
     if strategy['canonical_focus']['unsupported_detail']:return {'status':'focus_clarification_required','assessment':strategy['canonical_focus'],'accepted':False,'solver_called':False}
     eligible=base.candidates(context);entries,reduction=reduce_candidates(eligible,context,strategy['canonical_focus'],2 if reduce else 1000)
-    strategy['ranking_data']=reduction['rankings'];m,choices,parts,objective,model_info=build(context,entries,strategy,exception_review=exception_review,shared_preparation=shared_preparation,configuration=configuration)
+    strategy['ranking_data']=reduction['rankings'];m,choices,parts,objective,model_info=build(context,entries,strategy,exception_review=exception_review,shared_preparation=shared_preparation,use_tolerance=use_tolerance,configuration=configuration)
     def preferred(v):
         # Observable engineering screen, NOT independent or professional quality.
         for day in context['profile']['available_days']:
