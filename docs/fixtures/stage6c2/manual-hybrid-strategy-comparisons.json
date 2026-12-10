@@ -1,0 +1,736 @@
+[
+  {
+    "profile": "BALANCED",
+    "same_athlete_input": true,
+    "statuses": [
+      "awaiting_qualitative_review",
+      "awaiting_qualitative_review"
+    ],
+    "different_complete_numerical_prescriptions": true,
+    "purposes": [
+      {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      {
+        "Monday": "upper",
+        "Tuesday": "lower",
+        "Thursday": "upper",
+        "Friday": "lower"
+      }
+    ],
+    "strategies": [
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "balanced",
+        "priority_muscles": [],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Tuesday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Thursday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Friday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [],
+          "regions": [],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      },
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "balanced",
+        "priority_muscles": [],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "upper"
+          ],
+          "Tuesday": [
+            "lower"
+          ],
+          "Thursday": [
+            "upper"
+          ],
+          "Friday": [
+            "lower"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [],
+          "regions": [],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      }
+    ],
+    "meaning": "Difference is not evidence of superiority; a conflict is not a successful alternative programme."
+  },
+  {
+    "profile": "LOWER",
+    "same_athlete_input": true,
+    "statuses": [
+      "awaiting_qualitative_review",
+      "awaiting_qualitative_review"
+    ],
+    "different_complete_numerical_prescriptions": true,
+    "purposes": [
+      {
+        "Monday": "lower",
+        "Tuesday": "full",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      }
+    ],
+    "strategies": [
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "lower_emphasis",
+        "priority_muscles": [
+          "hamstrings",
+          "quads"
+        ],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Tuesday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Thursday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Friday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [
+            "hamstrings",
+            "quads"
+          ],
+          "regions": [],
+          "broad_groups": [
+            "hamstrings",
+            "quads"
+          ],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      },
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "lower_emphasis",
+        "priority_muscles": [
+          "hamstrings",
+          "quads"
+        ],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "lower"
+          ],
+          "Tuesday": [
+            "upper"
+          ],
+          "Thursday": [
+            "lower"
+          ],
+          "Friday": [
+            "upper"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [
+            "hamstrings",
+            "quads"
+          ],
+          "regions": [],
+          "broad_groups": [
+            "hamstrings",
+            "quads"
+          ],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      }
+    ],
+    "meaning": "Difference is not evidence of superiority; a conflict is not a successful alternative programme."
+  },
+  {
+    "profile": "REGIONAL",
+    "same_athlete_input": true,
+    "statuses": [
+      "awaiting_qualitative_review",
+      "search_exhausted"
+    ],
+    "different_complete_numerical_prescriptions": true,
+    "purposes": [
+      {
+        "Tuesday": "lower",
+        "Thursday": "regional",
+        "Sunday": "regional"
+      },
+      null
+    ],
+    "strategies": [
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "regional_emphasis",
+        "priority_muscles": [
+          "shoulders",
+          "rear_delts"
+        ],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Tuesday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull",
+            "regional"
+          ],
+          "Thursday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull",
+            "regional"
+          ],
+          "Sunday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull",
+            "regional"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [
+            "shoulders"
+          ],
+          "regions": [
+            "rear_delts"
+          ],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      },
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "regional_emphasis",
+        "priority_muscles": [
+          "shoulders",
+          "rear_delts"
+        ],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Tuesday": [
+            "regional"
+          ],
+          "Thursday": [
+            "full"
+          ],
+          "Sunday": [
+            "regional"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [
+            "shoulders"
+          ],
+          "regions": [
+            "rear_delts"
+          ],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      }
+    ],
+    "meaning": "Difference is not evidence of superiority; a conflict is not a successful alternative programme."
+  },
+  {
+    "profile": "SHORT",
+    "same_athlete_input": true,
+    "statuses": [
+      "constraint_policy_conflict",
+      "constraint_policy_conflict"
+    ],
+    "different_complete_numerical_prescriptions": false,
+    "purposes": [
+      null,
+      null
+    ],
+    "strategies": [
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "time_constrained",
+        "priority_muscles": [],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull",
+            "restricted"
+          ],
+          "Wednesday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull",
+            "restricted"
+          ],
+          "Friday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull",
+            "restricted"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [],
+          "regions": [],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      },
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "time_constrained",
+        "priority_muscles": [],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "restricted"
+          ],
+          "Wednesday": [
+            "restricted"
+          ],
+          "Friday": [
+            "restricted"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [],
+          "regions": [],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      }
+    ],
+    "meaning": "Difference is not evidence of superiority; a conflict is not a successful alternative programme."
+  },
+  {
+    "profile": "CALIBRATION",
+    "same_athlete_input": true,
+    "statuses": [
+      "awaiting_qualitative_review",
+      "awaiting_qualitative_review"
+    ],
+    "different_complete_numerical_prescriptions": true,
+    "purposes": [
+      {
+        "Monday": "full",
+        "Wednesday": "full",
+        "Friday": "full"
+      },
+      {
+        "Monday": "full",
+        "Wednesday": "full",
+        "Friday": "full"
+      }
+    ],
+    "strategies": [
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "calibration",
+        "priority_muscles": [],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Wednesday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Friday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "establish_baseline",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [],
+          "regions": [],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      },
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "calibration",
+        "priority_muscles": [],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "full"
+          ],
+          "Wednesday": [
+            "full"
+          ],
+          "Friday": [
+            "full"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "establish_baseline",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [],
+          "regions": [],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      }
+    ],
+    "meaning": "Difference is not evidence of superiority; a conflict is not a successful alternative programme."
+  },
+  {
+    "profile": "ESTABLISHED",
+    "same_athlete_input": true,
+    "statuses": [
+      "awaiting_qualitative_review",
+      "awaiting_qualitative_review"
+    ],
+    "different_complete_numerical_prescriptions": true,
+    "purposes": [
+      {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      {
+        "Monday": "upper",
+        "Tuesday": "lower",
+        "Thursday": "upper",
+        "Friday": "lower"
+      }
+    ],
+    "strategies": [
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "established_tolerance",
+        "priority_muscles": [],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Tuesday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Thursday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ],
+          "Friday": [
+            "full",
+            "upper",
+            "lower",
+            "push",
+            "pull"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [],
+          "regions": [],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      },
+      {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "established_tolerance",
+        "priority_muscles": [],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "upper"
+          ],
+          "Tuesday": [
+            "lower"
+          ],
+          "Thursday": [
+            "upper"
+          ],
+          "Friday": [
+            "lower"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [],
+          "regions": [],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      }
+    ],
+    "meaning": "Difference is not evidence of superiority; a conflict is not a successful alternative programme."
+  }
+]

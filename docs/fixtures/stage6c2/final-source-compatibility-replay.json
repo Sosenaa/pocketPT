@@ -1,0 +1,375 @@
+[
+  {
+    "suite": "frozen",
+    "case": "H01",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "H02",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "H03",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "H04",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "H05",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "H06",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "H07",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "H09",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "H10",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "H11",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "CF_PRIORITY",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "CF_RECOVERY",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "REGIONAL_REAR",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "REGIONAL_SIDE",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "COMPETING_PRIORITIES",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "ADJACENT_DAYS",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "KNOWN_TOLERANCE",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "UNKNOWN_LOADS",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "EXCLUSIONS",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "DAY_LIMIT",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "DETERMINISM_0",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "frozen",
+    "case": "DETERMINISM_1",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "regression",
+    "case": "HO_POSTERIOR_3DAY",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "regression",
+    "case": "HO_UPPERBACK_ADV",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "regression",
+    "case": "HO_FRONT_3DAY",
+    "calibration_output_identical": true,
+    "status": "Retained existing candidate passes final independent/quality review; no new solver vector exists."
+  },
+  {
+    "suite": "regression",
+    "case": "HO_KNOWN_VARIANTS",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "regression",
+    "case": "HO_BW_PREFERENCE",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "regression",
+    "case": "HO_RECOVERY_3DAY",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "BALANCED_JOINT",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "BALANCED_AUTHORED",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "LOWER_JOINT",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "LOWER_AUTHORED",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "REGIONAL_JOINT",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "CALIBRATION_JOINT",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "CALIBRATION_AUTHORED",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "ESTABLISHED_JOINT",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "ESTABLISHED_AUTHORED",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "EXACT_SINGLE_CALIBRATION",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "LOAD_OUTDATED",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "LOAD_INCOMPLETE",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "hybrid",
+    "case": "LOAD_RELATED",
+    "calibration_output_identical": false,
+    "status": "historical_rejection_retained; defective identity must be separately regenerated",
+    "final_independent_disposition": "independently_invalid"
+  },
+  {
+    "suite": "holdout",
+    "case": "N_CALIB_2",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "holdout",
+    "case": "N_SIDE_4",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "holdout",
+    "case": "N_GLUTE_3",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "holdout",
+    "case": "N_ADV_5",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "holdout",
+    "case": "N_RECOVERY",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  },
+  {
+    "suite": "holdout",
+    "case": "N_FRONT_3",
+    "calibration_output_identical": true,
+    "exact_final_source_incumbent_constraints": "passed",
+    "contextual_envelopes_unchanged": true,
+    "interpretation": "Final-source deterministic replay, not a new stochastic/search sample."
+  }
+]

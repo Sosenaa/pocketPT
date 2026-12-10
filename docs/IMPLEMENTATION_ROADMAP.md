@@ -167,3 +167,25 @@ budget/validator changes, session-purpose limitations, holdout/catalogue/time
 conflicts, exception compromises, qualified assessment and actual Linux testing
 need review. No application/shared policy, production dependency/flag, data,
 history, model, paid usage, push, deployment, mobile or sport expansion change.
+
+## Stage 6C.2 — offline quality policy and hybrid strategy
+
+The [owner's brief](POCKETPT_STAGE_6C_2_INSTRUCTIONS.txt) authorises an isolated
+quality layer rather than further unrestricted objective tuning.
+[Verification](STAGE6C2_VERIFICATION.md), [policy](STAGE6C2_COACHING_POLICY.md),
+[strategy/dispositions](STAGE6C2_STRATEGY_AND_DISPOSITION.md),
+[comparative findings](STAGE6C2_EXTREME_DOSE_AND_HYBRID_FINDINGS.md),
+[region/time proposals](STAGE6C2_REGIONAL_AND_TIME_PROPOSALS.md),
+[load calibration](STAGE6C2_LOAD_CALIBRATION.md) and
+[retained evidence](fixtures/stage6c2/README.md) distinguish implementation,
+proposed shared semantics and unverified coaching assumptions.
+
+Actual checks: 368 backend +59 combined prototype passes. Sixty-eight first
+outcomes preserve an independent load-identity rejection, conflicts and exhaustion;
+later targeted corrections remain separate. Six of eight predeclared fresh
+holdouts await qualitative review; two conflict. Twelve neutral packets remain
+unassessed. No shared policy, catalogue, targets, validators, history or production
+behaviour is changed. Review the [Linux plan](STAGE6C2_DEPLOYMENT_PLAN.md) and
+[unapproved live protocol](STAGE6C2_PROPOSED_LIVE_PROTOCOL.md) before any next scope.
+No integration, paid call, model change, push, deployment, Expo or new sport is
+authorised by this work. The acceptance gate remains closed.

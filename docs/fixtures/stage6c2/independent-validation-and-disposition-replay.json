@@ -1,0 +1,425 @@
+[
+  {
+    "suite": "frozen",
+    "case": "H01",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "H02",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "H03",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "H04",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "H05",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "H06",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "H07",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "H09",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "H10",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "H11",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "CF_PRIORITY",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "CF_RECOVERY",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "REGIONAL_REAR",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "REGIONAL_SIDE",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "COMPETING_PRIORITIES",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "ADJACENT_DAYS",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "KNOWN_TOLERANCE",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "UNKNOWN_LOADS",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "EXCLUSIONS",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "DAY_LIMIT",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "DETERMINISM_0",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "frozen",
+    "case": "DETERMINISM_1",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "regression",
+    "case": "HO_POSTERIOR_3DAY",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "regression",
+    "case": "HO_UPPERBACK_ADV",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "regression",
+    "case": "HO_FRONT_3DAY",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "regression",
+    "case": "HO_KNOWN_VARIANTS",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "regression",
+    "case": "HO_BW_PREFERENCE",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "regression",
+    "case": "HO_RECOVERY_3DAY",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "BALANCED_JOINT",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "BALANCED_AUTHORED",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "LOWER_JOINT",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "LOWER_AUTHORED",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "REGIONAL_JOINT",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "CALIBRATION_JOINT",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "CALIBRATION_AUTHORED",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "ESTABLISHED_JOINT",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "ESTABLISHED_AUTHORED",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "EXACT_SINGLE_CALIBRATION",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "LOAD_OUTDATED",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "LOAD_INCOMPLETE",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "hybrid",
+    "case": "LOAD_RELATED",
+    "recorded": "independently_invalid",
+    "replayed": "independently_invalid",
+    "independent_valid": false,
+    "issues": null,
+    "consistent": true
+  },
+  {
+    "suite": "holdout",
+    "case": "N_CALIB_2",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "holdout",
+    "case": "N_SIDE_4",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "holdout",
+    "case": "N_GLUTE_3",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "holdout",
+    "case": "N_ADV_5",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "holdout",
+    "case": "N_RECOVERY",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  },
+  {
+    "suite": "holdout",
+    "case": "N_FRONT_3",
+    "recorded": "awaiting_qualitative_review",
+    "replayed": "awaiting_qualitative_review",
+    "independent_valid": true,
+    "issues": [],
+    "consistent": true
+  }
+]

@@ -2,6 +2,16 @@
 
 **Current decision: gate remains CLOSED. General strength implementation is NOT authorised.** Offline correctness is necessary, but cannot substitute for paid live programme evaluation, qualified review or owner-controlled application acceptance. No overall quality score is used.
 
+**10 December, Stage 6C.2:** [Offline quality/strategy verification](STAGE6C2_VERIFICATION.md)
+adds explicit revision/conflict/review dispositions and preserves rejected outputs.
+368 backend +59 prototype tests pass; 68 first evaluations include failed, held,
+conflict and exhausted outcomes. Six of eight fresh synthetic holdouts await
+qualitative review, two conflict; 12 neutral packets remain unassessed. Contextual
+quality bands, regional/time semantics, units/history support and complete weeks
+still need qualified/owner review. Later load corrections are distinct from the
+first rejected candidate. No production integration or paid execution is approved;
+the proposed $0.05 live cap is not permission to spend. Gate remains closed.
+
 **10 December, Stage 6C.1:** [Offline refinement](STAGE6C1_VERIFICATION.md) improves
 the named coherence, complement and regional regressions. Actual results: 368
 backend +35 combined prototype passes; 22 numerical proposals/29 frozen outcomes;

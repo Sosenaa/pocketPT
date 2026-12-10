@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-10",
+  "offline": true,
+  "synthetic": true,
+  "paid_calls": 0,
+  "quality_policy": "hypertrophy-quality-experimental-6c2.1",
+  "suite_counts": {
+    "frozen": {
+      "awaiting_qualitative_review": 23,
+      "constraint_policy_conflict": 4,
+      "essential_information_required": 1,
+      "existing_programme_maintained": 1
+    },
+    "regression": {
+      "awaiting_qualitative_review": 6,
+      "constraint_policy_conflict": 3
+    },
+    "hybrid": {
+      "awaiting_qualitative_review": 12,
+      "search_exhausted": 1,
+      "constraint_policy_conflict": 2,
+      "independently_invalid": 1
+    },
+    "invalid": {
+      "essential_information_required": 6
+    },
+    "holdout": {
+      "awaiting_qualitative_review": 6,
+      "constraint_policy_conflict": 2
+    }
+  },
+  "generation_runs": 68,
+  "prescription_candidates_independently_replayed": 47,
+  "replay_consistent": true,
+  "qualified_assessments": 0,
+  "neutral_reviewer_packets": 12,
+  "gate": "closed",
+  "production_changes": false,
+  "runtime": {
+    "frozen": {
+      "median_worker_seconds": 14.425864400000137,
+      "max_peak_rss_bytes": 194215936
+    },
+    "regression": {
+      "median_worker_seconds": 14.480401900000288,
+      "max_peak_rss_bytes": 184451072
+    },
+    "hybrid": {
+      "median_worker_seconds": 14.401153900000281,
+      "max_peak_rss_bytes": 184246272
+    },
+    "invalid": {
+      "median_worker_seconds": 1.2624893499996688,
+      "max_peak_rss_bytes": 63623168
+    },
+    "holdout": {
+      "median_worker_seconds": 14.434777149999718,
+      "max_peak_rss_bytes": 189112320
+    }
+  },
+  "local_source_commit_before_export": "9de6a9b8ed7f0f205a8c5cc3a603ba1af3cf8cb6",
+  "later_diagnostics_excluded_from_first_counts": {
+    "postfix-identity": [
+      {
+        "case": "ESTABLISHED_JOINT",
+        "status": "awaiting_qualitative_review"
+      },
+      {
+        "case": "EXACT_SINGLE_CALIBRATION",
+        "status": "awaiting_qualitative_review"
+      },
+      {
+        "case": "LOAD_RELATED",
+        "status": "awaiting_qualitative_review"
+      }
+    ],
+    "posterior-conservative": [
+      {
+        "case": "HO_POSTERIOR_3DAY",
+        "status": "search_exhausted"
+      }
+    ],
+    "posterior-variation": [
+      {
+        "case": "HO_POSTERIOR_3DAY",
+        "status": "awaiting_qualitative_review"
+      }
+    ],
+    "explicit-flex": [
+      {
+        "case": "H08",
+        "status": "constraint_policy_conflict"
+      },
+      {
+        "case": "HO_NEW_CHEST",
+        "status": "search_exhausted"
+      }
+    ]
+  },
+  "final_verified_source_commit": "eb7c4f9"
+}

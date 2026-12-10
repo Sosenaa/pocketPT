@@ -56,6 +56,11 @@ Recent complete exact-variant results tighten the routine proposal to the observ
 working-set count. Repeated comparable, recent, manageable supported/non-high-demand
 observations can retain a demonstrated dose within the separately bounded extension
 rule. This is retention of demonstrated work, **never a new progression increment**.
+The implemented extension requires at least two comparable observations within
+14 days, recorded effort no harder than RPE 8, matching rep brackets and no closer
+new effort target, no higher lumbar/systemic category, a build phase and an
+observed count no more than two above the applicable routine band. This exact
+extension is itself an unverified review policy, not proof of physiological tolerance.
 Evidence, rep/effort compatibility and uncertainty remain explicit; a text claim of
 being advanced or recovered cannot establish tolerance.
 

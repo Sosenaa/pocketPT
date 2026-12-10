@@ -1,0 +1,20 @@
+{
+  ".gitattributes": "022c3c0a851f4d7f17f87c3876e0527a951c8d12ceda0a791ce6637aa33da2e9",
+  "before-after-metrics.json": "d71d4445d6cfca94d6fa362010259b99040409dd02d361c7820cd7f7f66f3fe9",
+  "complete-offline-evidence.tar.gz": "cf8b98f94cc7734c6c7087ac551ae96660c29cd52d1cb9060943c783d7ff2a13",
+  "complete-programmes-and-comparisons.md": "2c4ca4df710c1e345b4e7d5bffade5dc8d9fb2e46f4839774356aa637f496b69",
+  "early-probes.tar.gz": "eec25d49eaab2201c2c8e9a7510133f48f99e2aee9197cfa0c902b5813b75a83",
+  "final-source-compatibility-replay.json": "1a3472f4ae226017c6a80443a4f3dcaa25f2168463e849a08d59a842d9baba93",
+  "independent-validation-and-disposition-replay.json": "0645433fb21108e73b9c392189fda42e87562d944fe8817ed7fcdaed4b9ac730",
+  "manual-hybrid-strategy-comparisons.json": "00c6dc6b4581442ebaca40f376be1a09d3c71c4b313bc9a9c7076bea7c05ec43",
+  "mapping-keep-separate.json.gz": "0f8e883f9980c19c57e4639238c4b449b33e646adda1b5434ccc97b897a1df59",
+  "neutral-reviewer-packets.tar.gz": "7307d5da16b5823f8715170da4213fe4786f5e6c8c990133946a37996b49bdf3",
+  "numerical-programme-metrics.json": "1452378f40770464a214ff1151ad93e4ca3455597309b3c392ae747eee33ec64",
+  "protected-history-proof.json": "f48b25bc0b1890a34e54e830cdd4836c7e6064babe866bfba5b8ccfa62015c88",
+  "prototype-and-protected-source.tar.gz": "7f1780d86236125a92efae40e461ff7d9cae9e0ea8858cddd9467a54c4eb9e4e",
+  "README.md": "451bdd812d5b29627720dfc9aa389deb1000a6c3ec946dd5076d3d87035819f3",
+  "research-environment.json": "a355bfb11b35115220a7a8424b5ebe71dd619cf607638ad89d8057e32ae0939b",
+  "source-and-input-proof.json": "dd7c65a617e0bc06e4cbb4dfcbe1fe21478de63b71cb1258046626b8beeef667",
+  "summary.json": "b93d391803293045ee96102b010e63ba6a0ad5e088a0a56bf6ed03ab03c72a92",
+  "unchanged-exception-control-replays.json": "cbf3446ec4c431e09f984a91e44366cdcec02eca232ed02ca002983681c9bcd7"
+}

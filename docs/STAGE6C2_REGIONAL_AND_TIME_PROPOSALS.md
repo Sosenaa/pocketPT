@@ -80,3 +80,9 @@ permitted proposal into a programme of little practical value. Review achieved
 work, omitted aims, sensible alternatives and the athlete's true constraints;
 the number of exceptions is not a scientific effectiveness score. Existing H08
 and ten-minute cases are separate experiments, never silent target reductions.
+
+Later explicit-flexibility probes keep the original frozen inputs intact and
+add a labelled synthetic assessment extension: H08 still has a policy conflict;
+HO_NEW_CHEST exhausts its 12s/1000-node search without an incumbent. The latter is
+not proof of infeasibility. Neither outcome licenses a hidden exception or
+automatic timing overrun. Exact extensions and results are retained separately.
