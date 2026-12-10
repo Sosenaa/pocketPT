@@ -1,0 +1,1 @@
+{"paid_calls": 0, "independent_budget_unchanged": true, "fixture_tasks": 3, "request_bytes": {"before": 39230, "after": 37115, "measurement": "Exact serialised UTF-8 request bytes, NOT measured new token usage."}, "h06_original_calculated_minutes": {"Monday": 35.2, "Tuesday": 38.0, "Wednesday": 0.0, "Thursday": 36.2, "Friday": 38.0, "Saturday": 0.0, "Sunday": 0.0}}

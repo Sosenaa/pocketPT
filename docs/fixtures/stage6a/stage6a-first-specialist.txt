@@ -1,0 +1,58 @@
+.E...EE...E...
+======================================================================
+ERROR: test_ceiling_and_unsupported_load_fail_before_any_qualitative_approval (test_hypertrophy_specialist.SpecialistTests.test_ceiling_and_unsupported_load_fail_before_any_qualitative_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_specialist.py", line 154, in test_ceiling_and_unsupported_load_fail_before_any_qualitative_approval
+    block=materialise(raw,request,roadmap,constraints)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_programming.py", line 169, in materialise
+    strategy['generation_allocation']=compile_allocation(raw['allocation'],workouts,set(allowed),context['profile']['available_days'])
+                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_allocation.py", line 102, in compile_allocation
+    raise CoachingError('invalid_block','Detailed exercise order or working sets differ from the declared allocation; warmups cannot fill working-set intent.')
+coaching.contracts.CoachingError: Detailed exercise order or working sets differ from the declared allocation; warmups cannot fill working-set intent.
+
+======================================================================
+ERROR: test_material_shortfall_cannot_use_generic_time_or_fabricated_evidence (test_hypertrophy_specialist.SpecialistTests.test_material_shortfall_cannot_use_generic_time_or_fabricated_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_specialist.py", line 110, in test_material_shortfall_cannot_use_generic_time_or_fabricated_evidence
+    raw['exceptions']=[]; block=materialise(raw,request,roadmap,constraints)
+                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_programming.py", line 169, in materialise
+    strategy['generation_allocation']=compile_allocation(raw['allocation'],workouts,set(allowed),context['profile']['available_days'])
+                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_allocation.py", line 102, in compile_allocation
+    raise CoachingError('invalid_block','Detailed exercise order or working sets differ from the declared allocation; warmups cannot fill working-set intent.')
+coaching.contracts.CoachingError: Detailed exercise order or working sets differ from the declared allocation; warmups cannot fill working-set intent.
+
+======================================================================
+ERROR: test_overlap_cannot_alone_justify_reported_deadlift_dominance (test_hypertrophy_specialist.SpecialistTests.test_overlap_cannot_alone_justify_reported_deadlift_dominance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_specialist.py", line 93, in test_overlap_cannot_alone_justify_reported_deadlift_dominance
+    block=materialise(supplied,request,roadmap,constraints)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_programming.py", line 169, in materialise
+    strategy['generation_allocation']=compile_allocation(raw['allocation'],workouts,set(allowed),context['profile']['available_days'])
+                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_allocation.py", line 102, in compile_allocation
+    raise CoachingError('invalid_block','Detailed exercise order or working sets differ from the declared allocation; warmups cannot fill working-set intent.')
+coaching.contracts.CoachingError: Detailed exercise order or working sets differ from the declared allocation; warmups cannot fill working-set intent.
+
+======================================================================
+ERROR: test_reported_tolerance_can_justify_retaining_deadlift_without_a_blanket_ban (test_hypertrophy_specialist.SpecialistTests.test_reported_tolerance_can_justify_retaining_deadlift_without_a_blanket_ban)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\test_hypertrophy_specialist.py", line 126, in test_reported_tolerance_can_justify_retaining_deadlift_without_a_blanket_ban
+    block=materialise(raw,request,roadmap,constraints)
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_programming.py", line 169, in materialise
+    strategy['generation_allocation']=compile_allocation(raw['allocation'],workouts,set(allowed),context['profile']['available_days'])
+                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\backend\coaching\disciplines\hypertrophy_allocation.py", line 102, in compile_allocation
+    raise CoachingError('invalid_block','Detailed exercise order or working sets differ from the declared allocation; warmups cannot fill working-set intent.')
+coaching.contracts.CoachingError: Detailed exercise order or working sets differ from the declared allocation; warmups cannot fill working-set intent.
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.080s
+
+FAILED (errors=4)

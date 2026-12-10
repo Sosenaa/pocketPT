@@ -2,6 +2,8 @@
 
 **Current decision: gate remains CLOSED. General strength implementation is NOT authorised.** Offline correctness is necessary, but cannot substitute for paid live programme evaluation, qualified review or owner-controlled application acceptance. No overall quality score is used.
 
+**10 December, Stage 6A:** [Offline prescription/allocation correction](STAGE6A_VERIFICATION.md) passed 368 backend tests, 34 frozen-profile fixture runs and 196 derived reviews. The original H06 dose still fails the same five independent checks; H02's old uncertain response is not rewritten. Zero new paid calls and zero qualified assessments. New live prompt compliance and programme quality remain unverified. The [proposed follow-up pilot](STAGE6A_LIVE_VERIFICATION_PROPOSAL.md) requires separate approval. This supplement does not replace earlier measured baselines or satisfy the gates below.
+
 ## Required evidence and measurable decisions
 
 | Gate | Measurement / acceptance condition | Current evidence / remaining work |
@@ -26,7 +28,7 @@ For every failed case retain original input/source hash, output/drafts, phase, c
 - **Specialist policy:** phase, evidence comparability, dose, progression or recovery decision was wrong.
 - **Validation:** a breach passed, or a valid justified case was rejected; never relax a check to fit one output.
 - **Orchestration/persistence:** wrong context, stale revision, duplicate spend/publication, lost preference/history or skipped review.
-- **Prompt/model:** only assess after retained live requests and drafts show correct inputs/constraints were supplied. No such live evidence currently exists; do not blame the model for a fixture/constructor defect.
+- **Prompt/model:** only assess after retained live requests and drafts show correct inputs/constraints were supplied. The [10 December pilot](STAGE6_LIVE_PILOT_2026-12-10.md) now supplies limited H02/H06 evidence; [Stage 6A findings](STAGE6A_ROOT_CAUSE_2026-12-10.md) distinguish observations from causal hypotheses. Do not blame the model for a fixture/constructor defect or generalise from one rejected detailed draft.
 
 Correct the shared root and test contrasting cases (valid versus invalid, adequate versus insufficient stimulus, stable versus changed constraints). Retain failed attempts and do not repeatedly repair only the visible symptom.
 

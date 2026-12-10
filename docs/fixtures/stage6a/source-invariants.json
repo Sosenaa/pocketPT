@@ -1,0 +1,24 @@
+{
+  "base": "da0da7e",
+  "validator_functions_unchanged": {
+    "validate": "f775d19e031c5ba3d8402daf2159090e399ad5310e22aa8942b1b04fe8f12a7e",
+    "quality_issues": "864006540a9fe8d3e5a0ef8ab1a93e9c8c03877a71dfe9e12b922d48ea255b63",
+    "validate_exceptions": "0cb388bf998d9ff462b7676da9facb8f0cf0c92e78991565e5e4104c18c7181c",
+    "useful_set_fits": "64746753a1aa39a75b37d148a928290ff8fec2550bc34db28408a77b6a97643e"
+  },
+  "frozen_profile_hashes_unchanged": 34,
+  "runs": 34,
+  "derived_reviews": 196,
+  "paid_calls": 0,
+  "protected_files_unchanged": [
+    "backend/resistance_policy.py",
+    "backend/resistance_structure.py",
+    "backend/training_audit.py",
+    "backend/training_coach.py",
+    "backend/coaching/adapters/provider.py",
+    "backend/coaching/registry.py",
+    "backend/coaching/roadmaps.py",
+    "docs/POCKETPT_MASTER_SPECIFICATION.txt",
+    "docs/fixtures/stage5-live-profile-manifest.json"
+  ]
+}

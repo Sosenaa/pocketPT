@@ -1,0 +1,292 @@
+{
+  "method": "OFFLINE synthetic software evidence; no new live, professional or physiological validation.",
+  "date": "2026-12-10",
+  "base_commit": "da0da7e12acc394fdf00ca479bc5d7321487f7d9",
+  "implementation_commit": "accddfef9776ade838b88caf759aa24f2800a632",
+  "branch": "codex/stage6a-prescription-intelligence",
+  "backend_tests": 368,
+  "focused_tests": 13,
+  "offline_runs": 34,
+  "outcomes": {
+    "proposal": 28,
+    "needs_information": 2,
+    "adaptation_proposal": 4
+  },
+  "derived_reviews": 196,
+  "review_actions": {
+    "maintain": 88,
+    "progress": 20,
+    "reduce": 24,
+    "substitute": 54,
+    "transition": 8,
+    "revise_roadmap": 2
+  },
+  "unchanged_frozen_input_hashes": 34,
+  "paid_calls": 0,
+  "adaptive_provider_tasks": 0,
+  "qualified_assessments": 0,
+  "frozen_h06_rejections": [
+    {
+      "kind": "legacy_raw",
+      "accepted": false,
+      "issues": [
+        {
+          "id": "coverage:back",
+          "scope": "back",
+          "proposed_sets": 9,
+          "reference_sets": 10,
+          "message": "back: material shortfall needs redistribution or a specific exception."
+        },
+        {
+          "id": "coverage:hamstrings",
+          "scope": "hamstrings",
+          "proposed_sets": 3,
+          "reference_sets": 12,
+          "message": "hamstrings: material shortfall needs redistribution or a specific exception."
+        },
+        {
+          "id": "priority:hamstrings",
+          "scope": "hamstrings",
+          "proposed_sets": 3,
+          "reference_sets": null,
+          "message": "hamstrings: review priority distribution across feasible training days."
+        },
+        {
+          "id": "coverage:biceps",
+          "scope": "biceps",
+          "proposed_sets": 4.5,
+          "reference_sets": 6,
+          "message": "biceps: material shortfall needs redistribution or a specific exception."
+        },
+        {
+          "id": "coverage:core",
+          "scope": "core",
+          "proposed_sets": 0,
+          "reference_sets": 6,
+          "message": "core: material shortfall needs redistribution or a specific exception."
+        }
+      ]
+    },
+    {
+      "kind": "same_dose_with_explicit_allocation",
+      "accepted": false,
+      "issues": [
+        {
+          "id": "coverage:back",
+          "scope": "back",
+          "proposed_sets": 9,
+          "reference_sets": 10,
+          "message": "back: material shortfall needs redistribution or a specific exception."
+        },
+        {
+          "id": "coverage:hamstrings",
+          "scope": "hamstrings",
+          "proposed_sets": 3,
+          "reference_sets": 12,
+          "message": "hamstrings: material shortfall needs redistribution or a specific exception."
+        },
+        {
+          "id": "priority:hamstrings",
+          "scope": "hamstrings",
+          "proposed_sets": 3,
+          "reference_sets": null,
+          "message": "hamstrings: review priority distribution across feasible training days."
+        },
+        {
+          "id": "coverage:biceps",
+          "scope": "biceps",
+          "proposed_sets": 4.5,
+          "reference_sets": 6,
+          "message": "biceps: material shortfall needs redistribution or a specific exception."
+        },
+        {
+          "id": "coverage:core",
+          "scope": "core",
+          "proposed_sets": 0,
+          "reference_sets": 6,
+          "message": "core: material shortfall needs redistribution or a specific exception."
+        }
+      ]
+    }
+  ],
+  "request_bytes": {
+    "before": 39230,
+    "after": 37115,
+    "measurement": "Exact serialised UTF-8 request bytes, NOT measured new token usage."
+  },
+  "gate_open": false,
+  "artifacts": {
+    "stage6a-allocation-final.txt": {
+      "sha256": "7a09c8be06a261beeab91efdccc362f2c99983f1e522525323719194dd8ae185",
+      "bytes": 111
+    },
+    "stage6a-allocation-first.txt": {
+      "sha256": "d0c3060c6307fe1a5ce6136727868f8338d64063b79f82ba72274c36decadb8a",
+      "bytes": 106
+    },
+    "stage6a-allocation-second.txt": {
+      "sha256": "6504d46cbaa5b122961d2e919d54d3d0093d92d1ace3cd34d00dded77506e26c",
+      "bytes": 107
+    },
+    "stage6a-allocation-third.txt": {
+      "sha256": "2eb313ef822a26796035fc8c95be4209ab2ad8ad581d43b620ac07ee1f465efe",
+      "bytes": 110
+    },
+    "stage6a-baseline.txt": {
+      "sha256": "812da67bc4a804b69e81cc2bb98926eb20d32115199d437c9360499caf5b14bd",
+      "bytes": 3721
+    },
+    "stage6a-comparisons.txt": {
+      "sha256": "d952c2595eb0c2be7a9c72ca65614ad31723bb52b07acb415e77713013f9a965",
+      "bytes": 67
+    },
+    "stage6a-final-backend.txt": {
+      "sha256": "02614d1804c3b86f1cfa8d2be5e3abf6483cac3898214c1cb5269367f47ecc55",
+      "bytes": 3731
+    },
+    "stage6a-final-matrix.txt": {
+      "sha256": "e3fbcd6d9b3e521114279ec7191bd7ac663ba116189b3b33180617e9bd02c1dd",
+      "bytes": 19937
+    },
+    "stage6a-first-specialist.txt": {
+      "sha256": "5d7c20d173467668f2610a7916354894be2759e83a957a635c4b03f2a1645bb3",
+      "bytes": 5938
+    },
+    "stage6a-focused-verified.txt": {
+      "sha256": "07143d4265333f91b07728d327ecae78bd766dc4de41e2f4c392fedaabebedeb",
+      "bytes": 112
+    },
+    "stage6a-frozen-comparison-final.txt": {
+      "sha256": "74e29b130a7a6d98f6c1f3d41f08ad533feb84a004355d33c32c4dfcdd751482",
+      "bytes": 368
+    },
+    "stage6a-frozen-comparison-v2.txt": {
+      "sha256": "e4bd47f5dace5382461c5381de8fb7001f7bc1f3d696ed72350cf2faa2c2f2cf",
+      "bytes": 368
+    },
+    "stage6a-frozen-comparison.txt": {
+      "sha256": "e4bd47f5dace5382461c5381de8fb7001f7bc1f3d696ed72350cf2faa2c2f2cf",
+      "bytes": 368
+    },
+    "stage6a-full-first.txt": {
+      "sha256": "b8cf5b7c0ebc3453bf8094eb1da4bec6ed024aa99fb441cc02bc47e847d7c63c",
+      "bytes": 3728
+    },
+    "stage6a-integration-first.txt": {
+      "sha256": "008c96be1907853706b72954a057eda09c0acdd1ea56bec10fa7ffa301b8b2a1",
+      "bytes": 3720
+    },
+    "stage6a-offline-matrix.txt": {
+      "sha256": "9f75808fa04f9b06706966eb4583eb1991c9184ead48981cf0190983ebc13abe",
+      "bytes": 19941
+    },
+    "stage6a-pilot-estimate.txt": {
+      "sha256": "41e9b94d41b6476aa3c051bc1f3c99668b0fb2ac807777df8cc2955c0923b716",
+      "bytes": 2948
+    },
+    "stage6a-release-backend.txt": {
+      "sha256": "78f7e02dbca3fb1c613183b6cc725066602ead9a8bbe219b903ffe635d3a53a1",
+      "bytes": 3733
+    },
+    "stage6a-release-comparisons.txt": {
+      "sha256": "d952c2595eb0c2be7a9c72ca65614ad31723bb52b07acb415e77713013f9a965",
+      "bytes": 67
+    },
+    "stage6a-release-matrix.txt": {
+      "sha256": "8e425068a4d9967fe605b0b398f9b25287fff85b3062a4c72b374dbda4935a5c",
+      "bytes": 19941
+    },
+    "stage6a-release-pilot-estimate.txt": {
+      "sha256": "aa38859f8b01608919507e1500df327c653c59390a09661318fc5285587bd8ae",
+      "bytes": 2957
+    },
+    "matrix.json.gz": {
+      "sha256": "e0aea5cb01bb4ab89cc75ca28707b666ade4a47cbdcf7172bfe8a377e2485232",
+      "bytes": 2193
+    },
+    "frozen-comparison.json.gz": {
+      "sha256": "c92c9216128da7dea23cf2ac2e8da988193c890d95ba59b370d91781ce9fe98e",
+      "bytes": 16997
+    },
+    "earlier-expanded-request-comparison.json.gz": {
+      "sha256": "dfd3a585062001f9a50d2e5c34f969ed7a529966a13c5cfe4250950ebb79fc97",
+      "bytes": 17312
+    },
+    "pilot-estimate.json.gz": {
+      "sha256": "2722e0bc44d03c1b7d2ccdf0c0f3695c8c0bf82927d7281360cf1ca5ee658ebc",
+      "bytes": 1077
+    },
+    "legacy-comparisons.json.gz": {
+      "sha256": "8fc9596fee1f21b401fdfeb05b31147e96b75bf684e965bb77dad60a5a77d3be",
+      "bytes": 30249
+    },
+    "source-invariants.json": {
+      "sha256": "df32e311db80496165e872604f9c30258a1ba91a4322308206a2adfaaf60f8a0",
+      "bytes": 921
+    },
+    "before-after-synthetic-programmes.md": {
+      "sha256": "4ae61a84ffcd45012f72d05e7735b5b17ecdc2e3c079deb22da13d683bedeb60",
+      "bytes": 58958
+    },
+    "complete-programmes-and-derived-reviews.tar.gz": {
+      "sha256": "851b0514f6cfe0d37d874471cfa0d776d4d47974110c68ae80ace52dead6ae8d",
+      "bytes": 3495886
+    },
+    "prepared-coach-review-packet.tar.gz": {
+      "sha256": "badcf8e78189bc873135efa1cb8e73911dcec117ef7bb31f144db718eca51408",
+      "bytes": 2431862
+    },
+    "coach-mapping-keep-separate.json.gz": {
+      "sha256": "b4ff48e0ba7494430172b0d719c6eec6606b5419beb47a15e7da840712ae38db",
+      "bytes": 1976
+    },
+    "descriptive-metrics.json.gz": {
+      "sha256": "48b1d5263399b8a0885792a9cb45c65101aaab5fde0ee1ed6dd688c7b1b2ea42",
+      "bytes": 3578
+    },
+    "coach-packet-status.json": {
+      "sha256": "7ad71d45dcd2ffd1f7711dce83ef21706b407165a81c5daa3ed5656c19d0b1af",
+      "bytes": 154
+    }
+  },
+  "canonical_lf_source_sha256": {
+    "backend/coaching/__init__.py": "5083f8ae3582df921410793425bad4ad844f3ce37a7c259e96b6414f5e707b48",
+    "backend/coaching/adapters/__init__.py": "1326c8ac35e0c043e3eeac497d0019a9afd849cf39d18a1dcdce243a9f0d4c43",
+    "backend/coaching/adapters/bootstrap.py": "81cd01109ac8f471ff14085fb25ae8545d5b9a998ddacc302187f73ed184ffb0",
+    "backend/coaching/adapters/evaluation.py": "dd1141d1c58aa80a1f83bb7cc9b988a8d48f10d025edd73ab2cec378bbf30277",
+    "backend/coaching/adapters/http.py": "a653d3d9977e6af4481cde39f80757006bba7877a606e4b38365c542329d1781",
+    "backend/coaching/adapters/legacy.py": "c0f8f912db9cb18078dc22ec79219cc8ce4401721fef783cce7504002dea2f4d",
+    "backend/coaching/adapters/lifecycle_store.py": "9a0826203b1c0879cd3c72baf06671a2bcb5023a43398064f9a5bebc23cdf406",
+    "backend/coaching/adapters/provider.py": "8d6e9bc649166d7a25b6d45ae0e070bf81c7197b7fbe25747ea466b5048d0f40",
+    "backend/coaching/adapters/repository.py": "9ebe6c0a09243de1351dc36968561fd6399c30912467552e1ac742057e58b485",
+    "backend/coaching/adapters/sqlite_store.py": "9c132552e3c0fbe66dcb1b5dd58cae7f101307ef2fb3312c656ac0da5b6b4811",
+    "backend/coaching/contracts.py": "15b60f071e8bb12ea70bd8e3ab5a1709122d0420977bcfbad602c1c3e600c753",
+    "backend/coaching/disciplines/__init__.py": "d4d96325f1716a443bc2ed2c60f3109f3d4b3332305b3bf5ce5154aac8f603ce",
+    "backend/coaching/disciplines/hypertrophy.py": "8a043655b39e383685662d239177c83f9bafc003f242fc27a57f7153fdced2b3",
+    "backend/coaching/disciplines/hypertrophy_allocation.py": "ae3ef5ce8d4619a592dcd475ce2ee868100d3dfd85e5335c572b1d159ce34c57",
+    "backend/coaching/disciplines/hypertrophy_catalogue.py": "4ec83f8f4e988b143dd7c4effda8f70d765b77ee89ccb9bed1c8cd29b7da0dde",
+    "backend/coaching/disciplines/hypertrophy_lifecycle.py": "86531e6fdc3c19647e3f5e29152b823bd6137ac093b9bc6694585da37fa7e8f0",
+    "backend/coaching/disciplines/hypertrophy_programming.py": "8ba603282bb3ee0b3e66216172ad3aa2f1afe13dbdd61031ecb9c8ea1fad2ba0",
+    "backend/coaching/disciplines/hypertrophy_readiness.py": "3e03453840814c7a2443d18b3da11b68bbfab193acc219ccebb1680dc309b0b5",
+    "backend/coaching/feature.py": "c13098dd45e3cbc669b97dec2e589f696b210303ddc5e798f4fcc2f018261edf",
+    "backend/coaching/orchestrator.py": "c3eb73a9d4d4d2a6f348082b2501034690401867abf613a226a1db2c3831aee1",
+    "backend/coaching/planning.py": "42eb5f6125aba5ab4605ee9d92f8ab671fe264a44ffca0035f3d73e60e6dcd27",
+    "backend/coaching/registry.py": "5708945d9b552e76a24e63e4ffe45974b5d98656d96e25277cf2695fdcb5ff96",
+    "backend/coaching/resistance/__init__.py": "c79380d5ab1eb5c66c69dfbe04c401693d5d81b106dfc94953fe1a89f145ce40",
+    "backend/coaching/resistance/assessment.py": "9524fe9e1dc3b035d3c83ef5755d5d36c93ec5aa3bf210c438f935a4b3bd1766",
+    "backend/coaching/resistance/observations.py": "249e41fcae52aafffb0ca87cfbd7b01b4f393a03f2588da88514c41a2e79cf0f",
+    "backend/coaching/resistance/prescriptions.py": "7d0e9e55a0d161b3e8abc59b7befdfcb2cb518b5949ed74c9cc9a009d96d4174",
+    "backend/coaching/roadmaps.py": "9e06c9f5cb4a2559d3503b33e47d020f83f20316729aed14eb7e0821ec155d6b",
+    "backend/coaching/testing/__init__.py": "3ab4df03ac22e9245ca3bf089c086251952b9012c9389bd3db59102d02999f57",
+    "backend/coaching/testing/rowing.py": "41ad35bd0a45c08087c43cedb9e7cad5684625102ae5dd666fc81dde8bdafe4b",
+    "backend/coaching_fixture_data.py": "68c49de91cf7efa2573e8c222334e1d8072c35a417c3007f6e26add0db7c402c",
+    "backend/resistance_policy.py": "455b9de33b3ca338699fdb64a98a9e691d7af0d3b007df06f3b06160252f6897",
+    "backend/resistance_structure.py": "f9ffb31be963cd94ee408c0cf5dd09abb7915ec0a569095966a8a3e9e91a74e6",
+    "backend/test_hypertrophy_specialist.py": "fb63357c8347c31e8f636bde62318f16ebceaae669a4e5879dca3b655c47e3b5",
+    "backend/test_stage6a_allocation.py": "87404266cc0e759975c871fbe46010174947aa78c62c9457c75546eaddf5d311",
+    "scripts/build_stage6_review_pack.py": "3f603aeb50c0a91331e2c73fd16df2036650fea33f11488ced19e776ae969492",
+    "scripts/compare_coaching_programmes.py": "42cedf47a386803d4c3377d5d2f4234b07b2ecdb24ee96e56028be003359ee0a",
+    "scripts/evaluate_coaching_lifecycle.py": "f9a5a73a161fe9b2de3ba66f0195fd5b82fa0da8ba6a2d78f71357d6cf7d59bc",
+    "scripts/evaluate_stage6a_prescription.py": "da2e1d1cd188bfa02b73b41dd740c98f34e4ccedb4b7ca41e6ac9e579efe4f33"
+  }
+}
