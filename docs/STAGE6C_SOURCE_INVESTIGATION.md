@@ -1,0 +1,20 @@
+# Stage 6C source-level findings
+
+Read against the untouched [Stage 6B results](STAGE6B_LIVE_RESULTS_2026-12-10.md), [complete live programme comparison](STAGE6B_H06_PROGRAMME_COMPARISON.md) and [Stage 6A allocation contract](STAGE6A_WORKLOAD_ALLOCATION_SPEC.md). Both live drafts remain rejected; no model capability claim follows from these two samples.
+
+| Observed source/evidence | Meaning and prototype response |
+|---|---|
+| `hypertrophy_allocation.py` computes worksheets, necessary bounds and matching intent/counts | It was not an optimiser. New joint selection/count variables live only in `experiments/stage6c/optimizer.py`; production code is untouched. |
+| `hypertrophy_programming.propose` asks for both allocation and detailed prescription in one model response | Explicit intent does not itself solve coupled constraints. The prototype constructs numeric prescriptions, while an investigated annotation contract cannot override them. No new AI call is added. |
+| H06 Stage 6B allocation exactly matches detailed working counts | Correspondence passed offline despite workload imbalance; do not confuse matching arithmetic with adequate allocation. Every new candidate must pass the independent full validator. |
+| Global schema role enum is not conditioned on key; `enrich` permits only accessory for calf raises | The model chose isolation and materialisation rejected it. Prototype construction assigns only available roles; taxonomy/rejected evidence is not altered. A role fix alone would leave the live draft's coverage/ceiling failures. |
+| Stage 6B raw work has 47 working sets, zero explicit warmups; original has 48 working and 16 warmup sets | Similar total volume does not imply similar coverage or preparation. Prototype explicitly reserves/materialises non-working preparation without credits. The original warmer programme is not automatically endorsed. |
+| Stage 6B raw glute credits 25 vs ceiling 20; core zero, back/biceps worse | Priority is a coupled allocation problem, not adding every leg exercise. Shared ceilings/non-priority coverage are hard rows in the strict model; no group is silently dropped. |
+| Current adjacent fatigue checks focus on lumbar/high-demand combinations | They do not comprehensively assess local overlap. New local exposure/concentration terms are explicitly heuristic, with no claim to measured fatigue or a complete recovery model. |
+| Roadmap structure can pass with a two-week horizon and four-week observation criterion | Prototype structured criteria check windows/readiness/max-test decisions. Historical prose parsing only flags issues; semantic coaching judgement still needs independent assessment. |
+| Candidate deduplication signature omits primary/supporting muscle coverage | This is a structural risk, not proof that H06 lost a specific suitable exercise. The audit records actual collisions per profile and an adversarial coverage-distinct example. Solver candidates remain compatible with the unchanged validator; no hidden candidate-policy patch. |
+| First constraint prototype passes validators while concentrating ten sets into exercises | Validity alone is insufficient. Retain this unfavourable output; test target distance plus distribution/setup/dose objectives, and leave qualitative gates outstanding. |
+
+The model saw relevant targets/role metadata in the actual failed request; its complete response was not truncated. Observed noncompliance does not identify the internal cause or prove that a different model/extra call would fix it. Prompt cognitive load, familiar templates and insufficient decomposition remain hypotheses, not measured causal effects.
+
+Production source and frozen profiles/evidence are hash-checked. No shared orchestration, readiness, workload policy, anchors, validation, exception mechanism, provider configuration, database schema or existing athlete history is changed. The new artefacts are an isolated proof of concept and review material. Do not describe offline solutions as live AI success, physiological effectiveness or qualified coaching validation.

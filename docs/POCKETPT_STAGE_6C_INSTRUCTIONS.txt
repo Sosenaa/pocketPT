@@ -1,0 +1,307 @@
+# PocketPT Stage 6C — Constraint-Based Prescription Optimisation
+
+## 1. Objective
+
+Investigate and prototype a deterministic constraint-based hypertrophy prescription engine following the rejected Stage 6 and Stage 6B live pilots.
+
+The objective is to construct feasible, individualised and physiologically defensible programmes rather than rely on the AI to independently solve every mathematical and scheduling constraint.
+
+The quality-first development strategy and master specification remain authoritative.
+
+Do not perform paid API execution during this stage.
+
+## 2. Confirmed findings from independent technical review
+
+The supplied technical review archive has been independently inspected.
+
+The following findings should inform this stage:
+
+- `hypertrophy_allocation.py` provides arithmetic, capacity screening and correspondence verification, not an actual allocation optimiser.
+- `hypertrophy_programming.py::propose()` requires the AI to generate allocation intent and detailed prescriptions within one response.
+- The retained Stage 6B H06 allocation matches its detailed prescription exactly despite substantial workload deficiencies.
+- Exercise-role combinations are not constrained by exercise identity within the current provider schema.
+- Calf raises have only the accessory role in the catalogue, while the model selected isolation.
+- The roadmap validator predominantly validates structural contracts rather than milestone semantics.
+- Existing fatigue heuristics do not comprehensively assess local muscular overlap between consecutive sessions.
+- Stage 6B generated 47 working sets and zero explicit warmup sets, compared with 48 working sets and 16 warmup sets in Stage 6.
+- Stage 6B prioritisation displaced necessary upper-body and core coverage.
+- Both live programmes remain rejected.
+
+Distinguish observed source behaviour from hypotheses regarding model capability.
+
+## 3. Architecture preservation
+
+Retain:
+
+- Discipline-specific coaching modules.
+- Shared orchestration and specialist boundaries.
+- Existing readiness and symptom assessments.
+- Independent workload policy.
+- Persistent workload anchors.
+- Canonical exercise catalogue identities.
+- Independent programme validation.
+- Evidence-supported exception handling.
+- Independent qualitative critique.
+- Explicit owner acceptance.
+- Existing adaptive lifecycle and progression safeguards.
+- Evaluation spending controls and evidence retention.
+
+Do not rewrite the application or replace the shared coaching architecture.
+
+Keep hypertrophy-specific optimisation policy inside the hypertrophy specialist or an appropriately isolated resistance component.
+
+## 4. Optimisation investigation
+
+Evaluate bounded constraint search, integer programming and constraint programming.
+
+Consider OR-Tools CP-SAT as a candidate, but do not assume it is automatically the preferred implementation.
+
+Assess:
+
+- Runtime and memory usage.
+- Deterministic reproducibility.
+- Ability to identify infeasible requirements.
+- Explainability.
+- Deployment compatibility.
+- Dependency size and maintenance.
+- Behaviour across different equipment and availability constraints.
+
+Implement an isolated offline proof of concept using the existing canonical catalogue, independent workload policies and frozen athlete profiles.
+
+Do not integrate a new production dependency before documenting its necessity and trade-offs.
+
+## 5. Joint exercise and workload optimisation
+
+The proposed optimiser must consider exercise selection and dose allocation jointly.
+
+Represent:
+
+- Available training days and per-day time limits.
+- Eligible exercise keys and valid role combinations.
+- Integer exercise-specific working-set counts.
+- Primary and supporting muscle credits.
+- Regional muscle exposure.
+- Priority muscle frequency.
+- Non-priority muscle coverage.
+- Weekly workload targets and independent ceilings.
+- Exercise compatibility and equipment.
+- Local muscular overlap.
+- Systemic and lumbar demands.
+- Adjacent-session recovery considerations.
+- Exercise familiarity and preferences.
+- Warmup, repetition, rest and transition time.
+- Existing workload anchors and progression constraints.
+
+Use exact integer arithmetic for fractional group credits where practical, such as multiplying direct/supporting credit values by two.
+
+Do not double-count a muscle group within an exercise.
+
+Do not prescribe arbitrary uniform set counts.
+
+Do not solve the problem by maximising total training volume.
+
+## 6. Hard constraints and optimisation objectives
+
+Separate mandatory constraints from desirable coaching characteristics.
+
+Mandatory constraints must preserve existing safety, availability, catalogue, workload ceiling, progression, duration and exception contracts.
+
+Treat workload target coverage and frequency in accordance with the existing validator and permitted exception policy. Do not silently tighten or relax that policy.
+
+Desirable characteristics may include:
+
+- Minimal unnecessary deviation from target workloads.
+- Complementary movement patterns.
+- Appropriate priority emphasis.
+- Balanced training of non-priority muscles.
+- Manageable local and systemic fatigue.
+- Appropriate exercise distribution.
+- Exercise familiarity and preference.
+- Avoidance of unnecessary redundancy.
+- Practical session execution.
+
+Document objective weights, ordering and trade-offs.
+
+Do not present heuristic optimisation scores as measured physiological fatigue, stimulus or injury probability.
+
+## 7. Infeasibility handling
+
+The optimiser must explicitly distinguish:
+
+- Feasible solution found.
+- Infeasibility established under the modelled constraints.
+- Search exhausted or timed out without establishing feasibility.
+- Existing evidence-supported exception required.
+- Essential athlete information missing.
+
+Do not interpret solver timeout as proven infeasibility.
+
+Do not automatically reduce workload targets, extend training time, remove necessary rest, omit muscle groups or generate unsupported exceptions.
+
+Where genuine conflicts exist, expose the relevant constraints and possible owner/athlete decisions.
+
+## 8. AI responsibility redesign
+
+Investigate an interface where AI provides:
+
+- Athlete-specific coaching strategy.
+- Training phase objectives.
+- Contextual exercise preferences.
+- Suitability considerations.
+- Calibration strategy.
+- Personalised explanations.
+- Independent qualitative programme critique.
+
+Python should own canonical arithmetic and feasible prescription construction.
+
+The AI must not be permitted to invalidate a previously feasible allocation by independently changing working-set counts, exercise identities or timing without re-optimisation and independent validation.
+
+Any suggested alteration must remain explicit, traceable and independently checked.
+
+Preserve existing model configuration during this investigation.
+
+## 9. Exercise-role and catalogue representation
+
+Review `hypertrophy_catalogue.py::enrich()` and `hypertrophy_programming.py::proposal_schema()`.
+
+Distinguish exercise movement classification from contextual programme role.
+
+Where a catalogue exercise has exactly one permitted programme role, investigate assigning that role deterministically by construction.
+
+Where multiple roles are permitted, expose only valid role choices.
+
+Preserve historical rejected outputs and existing validation.
+
+Investigate candidate deduplication to establish whether exercises with meaningfully different primary/supporting muscle coverage can be removed by an otherwise identical candidate signature.
+
+Do not alter catalogue taxonomy merely to convert a historical failure into a pass.
+
+## 10. Roadmap semantic consistency
+
+Investigate specialist-owned structured criteria for:
+
+- Phase horizon.
+- Evidence collection requirements.
+- Entry and exit conditions.
+- Expected review opportunities.
+- Calibration completion.
+- Recovery and technique readiness.
+- Measured progression.
+
+Detect contradictions such as a two-week phase requiring four weeks of observations without explanation.
+
+Do not require maximal strength testing for an ordinary hypertrophy calibration phase without a justified need.
+
+Preserve conditional progression and existing hold behaviour.
+
+## 11. Warmups and practical prescription
+
+Develop an explicit representation for preparation and warmup requirements.
+
+Account for exercise demands, sequencing, prior preparation, athlete experience and load uncertainty.
+
+Do not require an identical warmup set count for every exercise.
+
+Warmups must not contribute to working-set credits.
+
+Evaluate time using realistic prescription options rather than schema-minimum repetitions or zero-rest assumptions.
+
+The existing timing tolerance must not become a target for routine over-allocation.
+
+## 12. Offline evaluation
+
+Use the frozen Stage 6 and Stage 6B evidence without modifying historical outputs or acceptance results.
+
+Evaluate the prototype across all available frozen hypertrophy profiles, not only H06.
+
+Include:
+
+- Balanced hypertrophy.
+- Lower-body and upper-body prioritisation.
+- Regional muscle prioritisation.
+- Beginner, intermediate and advanced profiles.
+- Restricted session duration.
+- Limited equipment.
+- Exercise exclusions and preferences.
+- Unknown starting loads.
+- Established workload tolerance.
+- Infeasible combinations.
+- Recovery restrictions.
+- Adjacent-session workload overlap.
+- Persistent progression limits.
+- Essential clarification and unresolved pain.
+
+Include synthetic adversarial and property-based tests where appropriate.
+
+Verify that unsuitable historical drafts still fail unchanged independent validation.
+
+For each prototype-generated programme, perform complete independent validation rather than trusting the optimiser's internal feasibility result.
+
+Test mutations to ensure the independent validator detects introduced defects.
+
+Test candidate ordering changes and solver determinism.
+
+Do not represent offline optimiser outputs as live AI success or professionally validated prescriptions.
+
+## 13. Comparison metrics
+
+Compare the prototype with retained live drafts and existing fixture controls using:
+
+- Hard constraint violations.
+- Workload target deviations.
+- Direct and supporting exposure.
+- Muscle frequency.
+- Regional coverage.
+- Exercise redundancy.
+- Priority emphasis.
+- Recovery considerations.
+- Warmup suitability.
+- Calculated session duration.
+- Runtime and memory.
+- Search feasibility outcomes.
+- Complete programme quality.
+
+Retain all programmes, failed solutions and evidence, not just the best-performing examples.
+
+Use neutral reviewer packets for later qualified assessment.
+
+## 14. Required deliverables
+
+Produce:
+
+1. Architecture decision record.
+2. Source-level root-cause analysis.
+3. Constraint and objective specification.
+4. Comparison of optimisation approaches.
+5. Isolated offline proof of concept.
+6. Complete prototype-generated programmes.
+7. Independent validation results.
+8. Solver performance and feasibility report.
+9. Regression and adversarial test results.
+10. Integration proposal identifying affected modules and contracts.
+11. Remaining risks and unresolved coaching questions.
+12. Proposed future live verification protocol.
+
+Clearly distinguish prototype implementation from production integration.
+
+## 15. Authority restrictions
+
+Stage 6C authorises offline investigation, an isolated prototype, tests and documentation.
+
+It does not authorise:
+
+- Paid API execution.
+- Model changes.
+- Production integration or activation.
+- Database schema changes.
+- Branch pushes.
+- Deployment.
+- Expo release.
+- Strength or endurance implementation.
+- Opening the hypertrophy acceptance gate.
+
+Preserve frozen evidence, existing validators, workload targets and owner changes.
+
+If the prototype cannot satisfy the requirements without changing existing policy or introducing substantial architectural complexity, document the conflict and present options for owner review.
+
+Quality remains the primary objective.
