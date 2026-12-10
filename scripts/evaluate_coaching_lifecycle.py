@@ -169,7 +169,9 @@ def main():
     from openai import OpenAI
     root=args.output/('live-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f'));root.mkdir(parents=True,exist_ok=False)
     try:
-        load_dotenv(ROOT/'backend/.env');client=OpenAI(max_retries=0,timeout=110)
+        load_dotenv(ROOT/'.env')  # Same root configuration as the existing app.
+        load_dotenv(ROOT/'backend/.env')  # Optional fallback; never overrides root/process values.
+        client=OpenAI(max_retries=0,timeout=110)
     except Exception as error:
         root.joinpath('summary.json').write_text(json.dumps({'synthetic':True,'approval_id':args.approval_id,
             'model':'gpt-4o-mini','outcomes':[],'budget':budget.summary(),

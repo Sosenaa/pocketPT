@@ -29,12 +29,17 @@ def build(details,estimate,output):
     def write(path,data):path.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8',newline='\n')
     for ordinal,run in enumerate(runs,1):
         identifier=f'P{ordinal:03d}';folder=details/run['evaluation_id'];path=folder/'outcome.json'
-        if not path.exists():
-            metrics.append({'packet':identifier,'run_id':run['evaluation_id'],'status':'failed','failure':run.get('offline_failure') or run.get('error_type')});continue
-        outcome=json.loads(path.read_text());case=profiles[run['case']]
+        event_path=folder/'events.json';events=json.loads(event_path.read_text()) if event_path.exists() else []
+        if path.exists():outcome=json.loads(path.read_text())
+        else:
+            outcome={'status':'failed','assessment':'Rejected or unfinished attempt; not an accepted prescription.',
+                'block':deepcopy(next((e['block'] for e in reversed(events) if e['stage']=='block_proposed'),None)),
+                'roadmap':deepcopy(next((e['roadmap'] for e in reversed(events) if e['stage']=='roadmap_validated'),None))}
+        case=profiles[run['case']]
+        live=outcome.get('provider_mode')=='openai' or (report.get('model')=='gpt-4o-mini' and bool(run.get('usage')))
         # Only assessment facts are sent to the blinded reviewer; no contact,
         # source IDs, provider name, context fingerprint or fake reviewer rating.
-        packet={'packet_id':identifier,'synthetic':True,'generation_kind':'live AI' if outcome.get('provider_mode')=='openai' else 'offline fixture',
+        packet={'packet_id':identifier,'synthetic':True,'generation_kind':'live AI' if live else 'offline fixture',
             'run_failure':run.get('error_type') or run.get('offline_failure'),
             'athlete':{'body_details':case['input']['body_details'],'profile':case['input']['profile'],
                 'reported_checkins':case['input'].get('checkins',[]),'exercise_preferences':case['input'].get('exercise_preferences',{})},
@@ -46,8 +51,7 @@ def build(details,estimate,output):
         block=packet['outcome'].get('block') or packet['outcome'].get('proposed_block')
         roadmap=outcome.get('roadmap') or outcome.get('proposed_roadmap') or case.get('current',{}).get('roadmap')
         if block:block['plan_name']='Programme '+identifier
-        event_path=folder/'events.json'
-        packet['draft_and_validation_history']=json.loads(event_path.read_text()) if event_path.exists() else []
+        packet['draft_and_validation_history']=events
         for p in sorted((folder/'coaching-reviews').glob('*/outcome.json')):
             decision=json.loads(p.read_text());scenario=json.loads((p.parent/'input.json').read_text())
             packet['coaching_reviews'].append({'scenario':p.parent.name,'synthetic_observations':True,
@@ -60,13 +64,16 @@ def build(details,estimate,output):
                 'evidence_reference':None,'rationale':None,'proposed_correction':None} for d in DIMENSIONS],
             'disagreements':[],'adjudication':None,'professional_validation_claimed':False}
         write(reviewers/(identifier+'-assessment.json'),form)
+        source=path if path.exists() else event_path if event_path.exists() else estimate
         mapping.append({'packet_id':identifier,'case':run['case'],'replicate':run.get('replicate'),'input_sha256':run.get('input_sha256'),
-            'source':str(Path(run['evaluation_id'])/'outcome.json'),'original_outcome_sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+            'source':source.relative_to(details).as_posix() if source.is_relative_to(details) else source.name,
+            'original_outcome_sha256':hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None,
+            'original_source_sha256':hashlib.sha256(source.read_bytes()).hexdigest()})
         index += [f'## {identifier}','',f"Experience: {case['input']['profile']['experience']}; available days: {', '.join(case['input']['profile']['available_days'])}; requested minutes/day: {case['input']['profile']['session_minutes']}.",'',
             f"Outcome: {outcome['status']}. Full exact block/roadmap and review inputs: `{identifier}.json`. Categorical findings remain blank in `{identifier}-assessment.json`.",'']
         metric={'packet':identifier,'case':run['case'],'replicate':run.get('replicate'),'input_sha256':run.get('input_sha256'),'status':outcome['status']}
         if block:
-            week=block['weeks'][0];ledger=block['strategy']['quality_report']['regional_and_group_ledger']
+            week=block['weeks'][0];ledger=block['strategy'].get('quality_report',{}).get('regional_and_group_ledger',{'groups':{}})
             metric.update(working_sets=sum(t['repeat'] for s in week['workouts'] for e in s['exercises'] for t in e['targets'] if t['set_type']=='working'),
                 phase=block['strategy']['phase'],horizon=len(block['weeks']),group_ledger=ledger['groups'],
                 session_minutes={s['day_name']:s['duration_minutes'] for s in week['workouts']},
@@ -81,11 +88,11 @@ def build(details,estimate,output):
                 '| Group | Direct | Supporting | Equivalent |','|---|---:|---:|---:|']
             for group,row in ledger['groups'].items():index.append(f"| {group} | {row['direct_sets']} | {row['supporting_sets']} | {row['equivalent_sets']} |")
             index += ['','Roadmap purposes and review milestones:','']
-            for phase in roadmap['phases']:index.append(f"- {phase['purpose']} ({phase['horizon_weeks']} weeks): {'; '.join(phase['milestones'])}")
+            for phase in (roadmap or {}).get('phases',[]):index.append(f"- {phase['purpose']} ({phase['horizon_weeks']} weeks): {'; '.join(phase['milestones'])}")
         else:index += [outcome.get('assessment','No unconditional prescription.'),*outcome.get('questions',[])]
         index+=[''];metrics.append(metric)
     write(output/'mapping-do-not-send-to-blinded-reviewer.json',mapping)
-    write(output/'descriptive-metrics.json',{'method':'Software bookkeeping from offline fixtures; not quality ratings or biological outcomes.','runs':metrics})
+    write(output/'descriptive-metrics.json',{'method':'Software bookkeeping from retained synthetic evaluation outputs; generation kind is labelled per packet. Not quality ratings or biological outcomes.','runs':metrics})
     (reviewers/'PROGRAMMES.md').write_text('\n'.join(index).rstrip()+'\n',encoding='utf-8',newline='\n')
     write(output/'status.json',{'packets':len(mapping),'independent_assessments_completed':0,'live_ai_runs':sum(r.get('usage') is not None and bool(r['usage']) for r in runs),
         'gate_passed':False,'strength_implementation_authorised':False})

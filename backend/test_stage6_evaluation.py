@@ -7,6 +7,29 @@ from scripts.evaluate_coaching_lifecycle import repeat_cases,cases,estimate
 
 
 class Stage6EvaluationTests(unittest.TestCase):
+    def test_live_rejection_and_clarification_both_reach_review_packet(self):
+        from scripts.build_stage6_review_pack import build
+        with TemporaryDirectory() as directory:
+            root=Path(directory);details=root/'details';result=estimate(1,['H02'],1,False,details)
+            folder=details/'H02-r01';outcome=json.loads((folder/'outcome.json').read_text())
+            outcome['block']['strategy'].pop('quality_report',None)
+            events=[{'stage':'roadmap_validated','roadmap':outcome['roadmap']},
+                {'stage':'block_proposed','block':outcome['block']},
+                {'stage':'block_validation_failed','issues':[{'id':'coverage:hamstrings'}]}]
+            (folder/'events.json').write_text(json.dumps(events));(folder/'outcome.json').unlink()
+            # Simulated transport metadata only; no SDK/network use or actual live call.
+            run={**result['cases'][0],'status':'failed','usage':[{'model':'gpt-4o-mini'}],'error_type':'CoachingError'}
+            source=root/'summary.json';source.write_text(json.dumps({'model':'gpt-4o-mini','outcomes':[run]}))
+            output=root/'packet';build(details,source,output)
+            packet=json.loads((output/'reviewer/P001.json').read_text())
+            self.assertEqual(packet['generation_kind'],'live AI');self.assertEqual(packet['outcome']['status'],'failed')
+            self.assertEqual(len(packet['outcome']['block']['weeks']),2)
+            self.assertEqual(packet['draft_and_validation_history'][-1]['stage'],'block_validation_failed')
+            (folder/'outcome.json').write_text(json.dumps({'status':'needs_information','questions':['Clarify tolerance.']}))
+            build(details,source,root/'clarification')
+            packet=json.loads((root/'clarification/reviewer/P001.json').read_text())
+            self.assertEqual(packet['generation_kind'],'live AI');self.assertEqual(packet['outcome']['questions'],['Clarify tolerance.'])
+
     def test_default_estimate_helpers_keep_distinct_attempt_directories(self):
         first=estimate(1,['H12']);second=estimate(1,['H12'])
         self.assertNotEqual(first['artifact_root'],second['artifact_root'])
@@ -15,13 +38,14 @@ class Stage6EvaluationTests(unittest.TestCase):
             self.assertEqual(result['cases'][0]['fixture_tasks'],0)
 
     def test_provider_initialisation_failure_is_retained_without_dispatch(self):
-        from scripts.evaluate_coaching_lifecycle import main
+        from scripts.evaluate_coaching_lifecycle import main,ROOT
         with (TemporaryDirectory() as directory,
             patch('scripts.evaluate_coaching_lifecycle.claim_approval') as claim,
-            patch('dotenv.load_dotenv'),patch('openai.OpenAI',side_effect=RuntimeError('synthetic startup failure'))):
+            patch('dotenv.load_dotenv') as loader,patch('openai.OpenAI',side_effect=RuntimeError('synthetic startup failure'))):
             with patch('sys.argv',['evaluate','--live','--approval-id','SYNTHETIC_TEST_ONLY','--max-cost-usd','.01','--cases','H12','--output',directory]):
                 with self.assertRaisesRegex(RuntimeError,'synthetic startup'):main()
             claim.assert_called_once()
+            self.assertEqual([call.args[0] for call in loader.call_args_list],[ROOT/'.env',ROOT/'backend/.env'])
             saved=json.loads(next(Path(directory).glob('live-*/summary.json')).read_text())
             self.assertEqual(saved['startup_failure']['stage'],'provider_initialisation')
             self.assertEqual(saved['budget']['recorded_or_reserved_usd'],0)
