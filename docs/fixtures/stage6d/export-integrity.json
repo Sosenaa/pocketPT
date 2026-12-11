@@ -1,0 +1,15 @@
+{
+  "archive_name": "PocketPT_Stage6D_Technical_Review.zip",
+  "archive_sha256": "02d75f5e2e7956010190b8a22f36124570df43c18a9594f5277e9330e8c07ea9",
+  "archive_bytes": 21296628,
+  "manifest_entries": 507,
+  "zip_members": 508,
+  "crc_and_each_member_sha256_verified": true,
+  "excluded": [
+    "credentials",
+    "API keys",
+    "environment files",
+    "application databases",
+    "real-user information"
+  ]
+}

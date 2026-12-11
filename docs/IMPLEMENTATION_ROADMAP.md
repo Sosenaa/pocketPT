@@ -189,3 +189,20 @@ behaviour is changed. Review the [Linux plan](STAGE6C2_DEPLOYMENT_PLAN.md) and
 [unapproved live protocol](STAGE6C2_PROPOSED_LIVE_PROTOCOL.md) before any next scope.
 No integration, paid call, model change, push, deployment, Expo or new sport is
 authorised by this work. The acceptance gate remains closed.
+
+## Stage 6D — authorised isolated hybrid sandbox
+
+The [latest owner brief](POCKETPT_STAGE_6D_INSTRUCTIONS.txt) authorises experimental
+integration only, superseding older statements that this stage had no authority.
+[Architecture](STAGE6D_ARCHITECTURE.md) connects assessment/lifecycle, mocked closed
+strategy, unchanged C2 construction, independent/quality validation, explanations
+and fingerprint-bound mocked critique. All outcomes remain unaccepted/unpublished.
+[Field effectiveness](STAGE6D_FIELD_EFFECTIVENESS.md) distinguishes numerical
+influence from metadata. [Runtime investigation](STAGE6D_RUNTIME.md) preserves
+failed cleanup and launcher-only memory evidence; final Windows tree measurements
+do not establish Linux compatibility. [Verification](STAGE6D_VERIFICATION.md)
+records actual tests and review gaps. Existing neutral reviewer packets remain
+unassessed. Shared regional/minimum-dose policies remain proposals. The frozen
+[Stage 6E protocol](STAGE6E_PRE_EXECUTION_PROTOCOL.md) is prepared, not approved.
+No production integration, paid request, model change, push, deployment, release
+or sport expansion is authorised. The hypertrophy gate remains CLOSED.

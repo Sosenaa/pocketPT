@@ -1,0 +1,146 @@
+{
+  "method": "Exact matched source/model comparison, not a claim that stored metadata personalises a programme. Actual solved comparisons are separate.",
+  "results": [
+    {
+      "field": "weekly_intent",
+      "input_change": {
+        "weekly_intent": "lower_emphasis"
+      },
+      "same_athlete": true,
+      "constraints_identical": true,
+      "objective_identical": true,
+      "baseline_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "altered_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "implemented_effect": "context validation and explanation; no direct objective/constraint effect",
+      "result": "metadata/validation only in this valid matched comparison"
+    },
+    {
+      "field": "priority_muscles",
+      "input_change": {
+        "priority_muscles": []
+      },
+      "same_athlete": true,
+      "constraints_identical": true,
+      "objective_identical": true,
+      "baseline_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "altered_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "implemented_effect": "validated labels/explanation only; saved profile priorities drive independent budgets and canonical focus",
+      "result": "metadata/validation only in this valid matched comparison"
+    },
+    {
+      "field": "maintenance_muscles",
+      "input_change": {
+        "maintenance_muscles": [
+          "calves"
+        ]
+      },
+      "same_athlete": true,
+      "constraints_identical": true,
+      "objective_identical": true,
+      "baseline_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "altered_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "implemented_effect": "validated labels/explanation only; no target reduction",
+      "result": "metadata/validation only in this valid matched comparison"
+    },
+    {
+      "field": "calibration_requirements",
+      "input_change": {
+        "calibration_requirements": []
+      },
+      "same_athlete": true,
+      "constraints_identical": true,
+      "objective_identical": true,
+      "baseline_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "altered_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "implemented_effect": "recording guidance metadata only; existing evidence rules independently control kg",
+      "result": "metadata/validation only in this valid matched comparison"
+    },
+    {
+      "field": "exception_review_requests",
+      "input_change": {
+        "exception_review_requests": [
+          "time"
+        ]
+      },
+      "same_athlete": true,
+      "constraints_identical": true,
+      "objective_identical": true,
+      "baseline_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "altered_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "implemented_effect": "review metadata only; no automatic exception execution",
+      "result": "metadata/validation only in this valid matched comparison"
+    },
+    {
+      "field": "exercise_rankings",
+      "input_change": {
+        "exercise_rankings": {
+          "assisted_pull_up": 3
+        }
+      },
+      "same_athlete": true,
+      "constraints_identical": true,
+      "objective_identical": false,
+      "baseline_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "altered_model_sha256": "bf8dc2b1d2e5d09b195c734be53216fcec5b10a4c6572763f77dfce366a57e9e",
+      "implemented_effect": "direct bounded suitability/objective preferences",
+      "result": "direct model change demonstrated"
+    },
+    {
+      "field": "preferred_families",
+      "input_change": {
+        "preferred_families": [
+          "vertical_pull"
+        ]
+      },
+      "same_athlete": true,
+      "constraints_identical": true,
+      "objective_identical": false,
+      "baseline_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "altered_model_sha256": "6848ab52ce0304e50b3b486f9e259e90a61c28a4d0dd0b1160b8a5b4b40ef285",
+      "implemented_effect": "direct bounded rank offset, not a hard movement requirement",
+      "result": "direct model change demonstrated"
+    },
+    {
+      "field": "session_purposes",
+      "input_change": {
+        "session_purposes": {
+          "Monday": [
+            "upper"
+          ],
+          "Tuesday": [
+            "lower"
+          ],
+          "Thursday": [
+            "upper"
+          ],
+          "Friday": [
+            "lower"
+          ]
+        }
+      },
+      "same_athlete": true,
+      "constraints_identical": false,
+      "objective_identical": false,
+      "baseline_model_sha256": "6d0287e4936b83b0f32cca6d7f7b5e863c0162764200af2266845a15faf71ce1",
+      "altered_model_sha256": "885587574b115f1ec084d08d3f973dba99fe9cd849ed01e230eb98652c659191",
+      "implemented_effect": "direct hard day-purpose/composition constraints",
+      "result": "direct model change demonstrated"
+    }
+  ],
+  "all_field_classifications": {
+    "objective": "scope validation only",
+    "weekly_intent": "context validation and explanation; no direct objective/constraint effect",
+    "priority_muscles": "validated labels/explanation only; saved profile priorities drive independent budgets and canonical focus",
+    "maintenance_muscles": "validated labels/explanation only; no target reduction",
+    "session_purposes": "direct hard day-purpose/composition constraints",
+    "exercise_rankings": "direct bounded suitability/objective preferences",
+    "preferred_families": "direct bounded rank offset, not a hard movement requirement",
+    "recovery": "fixed preserve-assessed guard, not adjustable recovery intelligence",
+    "calibration_requirements": "recording guidance metadata only; existing evidence rules independently control kg",
+    "phase_objective": "phase-matched validation and explanation only; does not choose/advance phase",
+    "exception_review_requests": "review metadata only; no automatic exception execution",
+    "single_sessions": "evidence-gated hard identity and calibration-only structure constraints",
+    "version": "contract validation only"
+  },
+  "scope": "Version/objective/recovery/phase are fixed validation guards; singleton context is evidence-gated structural input, covered by contract tests."
+}

@@ -1,4 +1,4 @@
-# Hypertrophy acceptance gate — evidence register, not certification
+# Hypertrophy acceptance gate â€” evidence register, not certification
 
 **Current decision: gate remains CLOSED. General strength implementation is NOT authorised.** Offline correctness is necessary, but cannot substitute for paid live programme evaluation, qualified review or owner-controlled application acceptance. No overall quality score is used.
 
@@ -34,7 +34,7 @@ not erase first-pass failures or establish professional/physiological validation
 | Historical integrity and hard safeguards | Zero unresolved safety/ownership/history/identity/workload violations in the evaluated cases; every confirmed defect gets an adversarial regression. A hard failure always blocks use. | Stage 5 retained; Stage 6 final backend **354 passed**, 34 offline runs and 196 derived reviews. These checks are not live or professional validation. |
 | Initial live programme quality | Complete generated weeks, raw first drafts, failures, repairs, first-pass/final denominators and categorical material findings. No unresolved critical or material issue in the accepted reference cases. | [Approved 10 December pilot](STAGE6_LIVE_PILOT_2026-12-10.md): H02 clarified; H06's only detailed draft rejected; H08/H12 not run. Zero accepted programmes. Material generation issues remain; a small pilot cannot establish population reliability. |
 | Meaningful individualisation | Matched profile differences produce justified changes in dose, selection, distribution, feasibility or explicit trade-off, rather than only wording. Preserve equivalent constraints across comparisons. | Offline manifest/counterfactuals and descriptive ledgers available. Actual live output and qualified judgement pending. |
-| Longitudinal decisions | Missing/partial actuals do not progress or call AI; concerns/constraints receive an appropriate scoped response; preserved useful routines and explicit justified transitions. | Final **14 × 26 = 364** reviews passed; all dated history checks passed, zero adaptive provider tasks. Earlier 13 × 26 pass retained separately. Scripted observations are not physiological outcomes. |
+| Longitudinal decisions | Missing/partial actuals do not progress or call AI; concerns/constraints receive an appropriate scoped response; preserved useful routines and explicit justified transitions. | Final **14 Ã— 26 = 364** reviews passed; all dated history checks passed, zero adaptive provider tasks. Earlier 13 Ã— 26 pass retained separately. Scripted observations are not physiological outcomes. |
 | Stochastic consistency and costs | Repeat selected identical profiles under separately authorised scope; compare material violations, rationale, dose/coverage/time distributions, repair counts, token cost and latency. Identical exercise lists are not required. | Repeated offline runs verify the harness only. Live first-pass/repaired quality and cost distributions pending; no invented 95% success target. |
 | Qualified resistance-training assessment | Named/pseudonymous accountable reviewer with qualifications verified by the owner assesses complete programmes and changes using the common categorical rubric. All material findings resolved/re-reviewed; disagreements/adjudication retained. | Prepared neutral packet and blank forms; **zero qualified assessments**. AI critique/developer self-review does not satisfy this gate. |
 | Controlled application acceptance | Exercise registration, assessment, proposal/acceptance, roadmap, actual sets, substitution, weekly review, stale/error/retry and history; owner records task outcomes and remaining usability defects. | Developer browser smoke is distinct from owner acceptance. Owner walkthrough/sign-off pending. |
@@ -68,3 +68,12 @@ Correct the shared root and test contrasting cases (valid versus invalid, adequa
 | Validation/provider infrastructure | Typed errors, independent validation stages, bounded repair/critique, fixed mini-only injected provider and opt-in evaluation caps. |
 
 Strength-specific exercise specificity, intensity/percentage loading, lift progression, 1RM estimates/uncertainty, heavy/light exposures, rest/fatigue trade-offs and outcome metrics must be owned by an independently reviewed strength specialist. Hypertrophy set targets, phase/plateau thresholds or fatigue labels must not become universal rules in the shared core. This inventory supports a later design review **after** the gate and owner approval; it does not satisfy either prerequisite.
+# Stage 6D status addendum â€” 11 December 2026
+
+Owner-authorised isolated hybrid research does not open this gate. See the
+[Stage 6D verification](STAGE6D_VERIFICATION.md) for actual tests, field effects,
+mocked qualitative review and retained failures. The twelve original neutral
+review packets have no qualified-coach responses. Linux deployment, live hybrid
+strategy quality, qualified assessment and the controlled application journey
+remain outstanding. Stage 6E preparation is not paid execution approval. No
+production integration, acceptance, publication, model change or new sport begins.

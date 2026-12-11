@@ -33,6 +33,14 @@ unsuccessful outcomes. A changed prescription is not proof of improved quality;
 a bounded search may return different incumbents even where quality is similar.
 The exact model comparison is the primary field-effect evidence.
 
+All four solved BALANCED comparisons returned unaccepted candidates awaiting
+qualitative review, with distinct raw prescription hashes. A separate matched
+saved-assessment control changes only H06 `specific_focus` from `Legs` to
+`Balanced`: canonical focus, independently derived workload budget and exact
+construction model all change. The complete paired inputs/budgets are retained
+in `saved-focus-effects.json`. This demonstrates the saved-assessment pathway;
+it does not imply that changing only a strategy priority label changes targets.
+
 The strategy prompt now explicitly provides canonical focus and warns that intent,
 maintenance, phase and calibration labels do not directly alter the optimiser.
 There is no hidden translation that turns a model's arbitrary priority declaration

@@ -1,0 +1,18 @@
+{
+  ".gitattributes": "3569822945a72ea3f45929f8aa6f4c1d12d2e3ca6eaab314369ef37bc91724f4",
+  "complete-offline-evidence.tar.gz": "50921d74c0d64c87857bcd435acc183fa2065a7c76db112fc124779b9fc5df44",
+  "complete-programmes.md": "ddf8b8051c09a531df90549e18a8f4c8aebda6bf02d56db28e32be152ea83177",
+  "early-probes.tar.gz": "de2325c8dd4cc5fd0d6dc6c78fdefa97dbb87d8280801be2eaa523e077053d78",
+  "field-effects.json": "3990f367ba1a0f3234a420e4061fde127eaabfd2a07737797b83470573b8385f",
+  "final-source.tar.gz": "2ec3bd47fe5d53176ecb18ab841d6b77faee69c98376df726c14c9d27b1f4a6e",
+  "independent-replay.json": "20df208537ce235a99494da8eae6e97d1d06d409d7264683427c2b2e30ee50ff",
+  "linux-discovery.json": "246a85ea2b257cc71b669d2d56dbfe6553347a2ea6abd5c156dc6176951f936a",
+  "public-preflight.json": "727f783a5ea57735951b0b0ef17d6ac4c3bae891e507b9d05ced05aed0b6a13b",
+  "README.md": "276e27c127e864e3d190719106b25f8911dfc70338fa1f130ed4a45ada76c756",
+  "regression-results.json": "0e1aeca75fa3e54f1dd2ab54e4ba04aa6c2d5cdce660151387f0662f8a749444",
+  "research-environment.json": "4d350c4b65b4f929ab56b35932ef06017f98e770a6b5262dc9f87aa9c9d2f5f2",
+  "saved-focus-effects.json": "460feff7dae819b7abab9091c035634a16b4881940159ecbfa059f2f84622c88",
+  "source-proof.json": "2c1c05a43e9c2f95e16eb9ba15c65fdaf19e1b18a274f5189f709e5bba1bcd91",
+  "stage6e-frozen-requests.json": "d129b6e5f14edf72df079ae0b3d78827fbf047765586176cdb4173cfe8e582c0",
+  "summary.json": "9232b869f8e8f7dfde3d3ffeb741dad48fd9b63a58fe5302a09c63c4dba7ed1e"
+}

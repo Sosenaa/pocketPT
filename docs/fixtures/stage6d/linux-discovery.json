@@ -1,0 +1,9 @@
+{
+  "docker": null,
+  "podman": null,
+  "wsl": "C:\\WINDOWS\\system32\\wsl.EXE",
+  "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "wsl_exit_code": 1,
+  "wsl_stdout": "",
+  "wsl_stderr": "The file cannot be accessed by the system.\r\r\n"
+}

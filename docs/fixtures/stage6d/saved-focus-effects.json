@@ -1,0 +1,283 @@
+{
+  "synthetic": true,
+  "paid_calls": 0,
+  "method": "Only saved specific_focus changed on H06. Independently derived focus, budget and exact construction model change before provider input; no solved-result or physiological claim.",
+  "comparisons": [
+    {
+      "saved_focus": "Legs",
+      "canonical_focus": {
+        "version": 1,
+        "groups": [
+          "hamstrings",
+          "quads"
+        ],
+        "regions": [],
+        "broad_groups": [
+          "hamstrings",
+          "quads"
+        ],
+        "unsupported_detail": [],
+        "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+      },
+      "budget": {
+        "version": "resistance-budgets-2026-12-07.1",
+        "goal": "hypertrophy",
+        "phase": "build",
+        "groups": {
+          "chest": {
+            "target_sets": 10,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "back": {
+            "target_sets": 10,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "shoulders": {
+            "target_sets": 6,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "quads": {
+            "target_sets": 12,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": true,
+            "source": "product_starting_default"
+          },
+          "hamstrings": {
+            "target_sets": 12,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": true,
+            "source": "product_starting_default"
+          },
+          "glutes": {
+            "target_sets": 10,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "biceps": {
+            "target_sets": 6,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "triceps": {
+            "target_sets": 6,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "calves": {
+            "target_sets": 6,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "core": {
+            "target_sets": 6,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          }
+        },
+        "anchor_from": "2026-12-08",
+        "counting": "Each exercise counts once per muscle group: direct + 0.5 supporting, never both for the same group. Warmups/optional work excluded.",
+        "source_ids": [
+          "acsm-2026",
+          "iusca-2021",
+          "baz-valle-2022",
+          "pelland-2026"
+        ],
+        "limitations": "Starting targets and ceilings are product guardrails informed by research, not individual biological optima. Short sessions/equipment may require a smaller starting dose; do not fill the timing tolerance with extra work."
+      },
+      "model_sha256": "3949aaf16032d4224772386fd6e74a7af409026539468410fce9a5a15ed16f81",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "Legs",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-08",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      }
+    },
+    {
+      "saved_focus": "Balanced",
+      "canonical_focus": {
+        "version": 1,
+        "groups": [],
+        "regions": [],
+        "broad_groups": [],
+        "unsupported_detail": [],
+        "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+      },
+      "budget": {
+        "version": "resistance-budgets-2026-12-07.1",
+        "goal": "hypertrophy",
+        "phase": "build",
+        "groups": {
+          "chest": {
+            "target_sets": 10,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "back": {
+            "target_sets": 10,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "shoulders": {
+            "target_sets": 6,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "quads": {
+            "target_sets": 10,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "hamstrings": {
+            "target_sets": 10,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "glutes": {
+            "target_sets": 10,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "biceps": {
+            "target_sets": 6,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "triceps": {
+            "target_sets": 6,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "calves": {
+            "target_sets": 6,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          },
+          "core": {
+            "target_sets": 6,
+            "max_sets": 20,
+            "baseline_sets": null,
+            "priority": false,
+            "source": "product_starting_default"
+          }
+        },
+        "anchor_from": "2026-12-08",
+        "counting": "Each exercise counts once per muscle group: direct + 0.5 supporting, never both for the same group. Warmups/optional work excluded.",
+        "source_ids": [
+          "acsm-2026",
+          "iusca-2021",
+          "baz-valle-2022",
+          "pelland-2026"
+        ],
+        "limitations": "Starting targets and ceilings are product guardrails informed by research, not individual biological optima. Short sessions/equipment may require a smaller starting dose; do not fill the timing tolerance with extra work."
+      },
+      "model_sha256": "b2307d9784e7addbc2df64ce5c0de14726cfeb80899a7973e3c46bb5b88872a2",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "Balanced",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-08",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      }
+    }
+  ]
+}

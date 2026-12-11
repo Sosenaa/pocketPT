@@ -1,0 +1,193 @@
+{
+  "synthetic": true,
+  "live_ai": false,
+  "paid_calls": 0,
+  "tests": {
+    "backend": {
+      "tests": 368,
+      "seconds": 118.124,
+      "result": "OK",
+      "log": "stage6d-backend-tests-final.txt"
+    },
+    "combined_prototypes": {
+      "tests": 91,
+      "seconds": 13.166,
+      "result": "OK",
+      "log": "stage6d-prototype-tests-final.txt"
+    },
+    "focused": {
+      "tests": 32,
+      "seconds": 3.289,
+      "result": "OK",
+      "log": "stage6d-focused-tests-tree.txt"
+    }
+  },
+  "matrix_outcomes": 25,
+  "expected_routes_checked": 25,
+  "counts": {
+    "awaiting_qualitative_review": 9,
+    "constraint_policy_conflict": 2,
+    "essential_information_required": 1,
+    "existing_programme_maintained": 1,
+    "lifecycle_proposal_awaiting_review": 1,
+    "strategy_response_rejected": 4,
+    "strategy_provider_failure": 1,
+    "critique_response_rejected": 2,
+    "coaching_revision_required": 2,
+    "search_exhausted": 1,
+    "independently_invalid": 1
+  },
+  "actual_constructor_cases": 13,
+  "constructor_rounds_actual": 14,
+  "controlled_constructor_cases": [
+    "SEARCH_EXHAUSTION",
+    "INDEPENDENT_REJECTION",
+    "FAVOURABLE_CANNOT_OVERRIDE"
+  ],
+  "independent_replays": 15,
+  "independent_replays_consistent": true,
+  "runtime_checks": [
+    {
+      "check": "idempotent_duplicate",
+      "passed": true
+    },
+    {
+      "check": "bounded_queue",
+      "passed": true
+    },
+    {
+      "check": "duplicate_conflict",
+      "passed": true
+    },
+    {
+      "check": "concurrent_real_generation",
+      "passed": true
+    },
+    {
+      "check": "cpu_affinity",
+      "passed": true
+    },
+    {
+      "check": "worker_failure",
+      "passed": true
+    },
+    {
+      "check": "worker_recovery_real_generation",
+      "passed": true
+    },
+    {
+      "check": "cold_and_warm_real_execution",
+      "passed": true
+    },
+    {
+      "check": "outer_deadline",
+      "passed": true
+    },
+    {
+      "check": "cancellation_and_child_cleanup",
+      "passed": true,
+      "parent_pid": 9672,
+      "child_pid": 9520,
+      "parent_alive": false,
+      "child_alive": false
+    },
+    {
+      "check": "polled_memory_limit",
+      "passed": true
+    },
+    {
+      "check": "actual_tiny_solver_budget",
+      "passed": true
+    },
+    {
+      "check": "existing_state_preserved",
+      "passed": true
+    },
+    {
+      "check": "aggregate_memory_sampled_concurrently",
+      "passed": true
+    },
+    {
+      "check": "actual_python_child_memory_included",
+      "passed": true
+    }
+  ],
+  "runtime_all_passed": true,
+  "runtime_platform": "win32",
+  "linux_verified": false,
+  "qualified_coach_assessments": 0,
+  "neutral_packets_preserved": 12,
+  "hypertrophy_gate": "CLOSED",
+  "actual_constructor_worker_wall_median_seconds": 14.537887000005867,
+  "maximum_matrix_worker_peak_rss_bytes": 192917504,
+  "max_sampled_aggregate_rss_bytes": 354402304,
+  "cold_warm_probe": {
+    "cold_namespace_import_seconds": 0.16898539999965578,
+    "first_pipeline_seconds": 13.237295600003563,
+    "warm_pipeline_seconds": 12.197731599997496,
+    "warm_status": "awaiting_qualitative_review",
+    "scope": "Same fresh process; import excludes Python startup and guard imports; warm execution includes assessment and a new solver run."
+  },
+  "matched": {
+    "synthetic": true,
+    "paid_calls": 0,
+    "method": "Same saved athlete; one accepted strategy field changed. Different raw prescriptions alone do not establish superior coaching quality. Model-objective comparisons establish causal pathway; search can also vary incumbents.",
+    "runs": [
+      {
+        "field": "baseline",
+        "input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+        "change": {},
+        "status": "awaiting_qualitative_review",
+        "raw_prescription_sha256": "18e8062b1d5a42b493621761e895898b257ea4968ba24c247394a4c13c9c8ea0",
+        "source_file": "baseline.json"
+      },
+      {
+        "field": "exercise_rankings",
+        "input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+        "change": {
+          "exercise_rankings": {
+            "assisted_pull_up": 3
+          }
+        },
+        "status": "awaiting_qualitative_review",
+        "raw_prescription_sha256": "ca23337e1fa71b5616bf0dcb9c1f6ce76ac479fec34fc3f768106ee15e29e767",
+        "source_file": "exercise_rankings.json"
+      },
+      {
+        "field": "preferred_families",
+        "input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+        "change": {
+          "preferred_families": [
+            "vertical_pull"
+          ]
+        },
+        "status": "awaiting_qualitative_review",
+        "raw_prescription_sha256": "fb65af41ca8376f7be7298acb362ebade242650717a175ec34c2ff72f2449a47",
+        "source_file": "preferred_families.json"
+      },
+      {
+        "field": "session_purposes",
+        "input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+        "change": {
+          "session_purposes": {
+            "Monday": [
+              "upper"
+            ],
+            "Tuesday": [
+              "lower"
+            ],
+            "Thursday": [
+              "upper"
+            ],
+            "Friday": [
+              "lower"
+            ]
+          }
+        },
+        "status": "awaiting_qualitative_review",
+        "raw_prescription_sha256": "889079b623eaa46bcd0c3aa4e0cc6b57dfa1ce941d3cffa29312746fe39c085c",
+        "source_file": "session_purposes.json"
+      }
+    ]
+  }
+}

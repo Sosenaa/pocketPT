@@ -1,0 +1,20 @@
+{
+  "backend": {
+    "tests": 368,
+    "seconds": 118.124,
+    "result": "OK",
+    "log": "stage6d-backend-tests-final.txt"
+  },
+  "combined_prototypes": {
+    "tests": 91,
+    "seconds": 13.166,
+    "result": "OK",
+    "log": "stage6d-prototype-tests-final.txt"
+  },
+  "focused": {
+    "tests": 32,
+    "seconds": 3.289,
+    "result": "OK",
+    "log": "stage6d-focused-tests-tree.txt"
+  }
+}

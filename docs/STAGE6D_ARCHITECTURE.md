@@ -106,3 +106,9 @@ Research dependency pins are in `experiments/stage6d/research-requirements.txt`.
 No production dependency has been added. Native SciPy/HiGHS wheel compatibility,
 service RAM, CPU quotas, cancellation and deployment topology require Linux tests
 before any production proposal can be accepted.
+
+The baseline guard compares exact original working-tree bytes, including line
+endings. A checkout that rewrites line endings can therefore fail the integrity
+guard despite equivalent Python text. Reproduce with the retained byte-exact
+source archive, or investigate the checkout difference explicitly; do not silently
+skip the guard. This is an evidence-portability limitation, not a changed policy.
