@@ -77,3 +77,11 @@ review packets have no qualified-coach responses. Linux deployment, live hybrid
 strategy quality, qualified assessment and the controlled application journey
 remain outstanding. Stage 6E preparation is not paid execution approval. No
 production integration, acceptance, publication, model change or new sport begins.
+## Stage 6E readiness addendum - 11 December 2026
+
+[Readiness](STAGE6E_READINESS.md) adds a separately isolated live adapter and durable
+approval controls, tested without real API calls. 368 backend +128 prototype tests
+pass; eight final mocked slots/replays stop at qualitative-review waiting. Zero
+live quality results or qualified assessments. The proposed $0.05 pilot requires
+new explicit approval. No production integration, model change or next discipline
+is authorised; gate remains CLOSED.

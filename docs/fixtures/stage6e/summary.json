@@ -1,0 +1,56 @@
+{
+  "mode": "offline_transport_free",
+  "paid_requests": 0,
+  "actual_paid_usd": 0,
+  "tests": {
+    "backend": {
+      "tests": 368,
+      "seconds": 115.842,
+      "result": "OK",
+      "log": "stage6e-backend-regressions-final.txt"
+    },
+    "combined_prototypes": {
+      "tests": 128,
+      "seconds": 46.756,
+      "result": "OK",
+      "log": "stage6e-combined-regressions-release.txt"
+    },
+    "earlier_focused_before_transport_expiry_hardening": {
+      "tests": 33,
+      "seconds": 41.967,
+      "result": "OK",
+      "log": "stage6e-tests-second.txt"
+    },
+    "new_stage6e_subset_in_combined": {
+      "tests": 37,
+      "included_in_combined": true
+    }
+  },
+  "final_rehearsal_slots": 8,
+  "final_rehearsal_statuses": {
+    "BALANCED-r1": "awaiting_qualitative_review",
+    "BALANCED-r2": "awaiting_qualitative_review",
+    "LOWER-r1": "awaiting_qualitative_review",
+    "LOWER-r2": "awaiting_qualitative_review",
+    "REGIONAL-r1": "awaiting_qualitative_review",
+    "REGIONAL-r2": "awaiting_qualitative_review",
+    "BEGINNER-r1": "awaiting_qualitative_review",
+    "BEGINNER-r2": "awaiting_qualitative_review"
+  },
+  "independent_prescription_replays": 8,
+  "baseline_comparisons": 20,
+  "simulated_accounted_usd": 0.00672,
+  "manifest_sha256": "71266610ed979e4daa5fc722c4498cbd5b8868e0e8001803d91f6d02101cc2ab",
+  "implementation_sha256": "6ee6e4e5304e0e55e6b11301ef0b7a172705e361b24df3a9b6e918dc0c71c812",
+  "environment": {
+    "python": "3.14.8",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "openai": "2.28.0"
+  },
+  "qualified_reviews": 0,
+  "linux_verified": false,
+  "gate": "CLOSED",
+  "live_approval_granted": false,
+  "live_ledger_exists": false
+}

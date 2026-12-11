@@ -1,0 +1,74 @@
+[
+  {
+    "slot": "BALANCED-r1",
+    "request_sha256": "ee2ec2a53accf5636b39553615c42e33c70a53f22b0d2681464210aa760ed218",
+    "status": "awaiting_qualitative_review",
+    "raw_response_sha256": "1182e20baa8e780c28bad45084b1249c481861403c738a9abc31bbeec6b05a44",
+    "independent_replay_consistent": true,
+    "critique_performed": false,
+    "accepted": false
+  },
+  {
+    "slot": "BALANCED-r2",
+    "request_sha256": "ee2ec2a53accf5636b39553615c42e33c70a53f22b0d2681464210aa760ed218",
+    "status": "awaiting_qualitative_review",
+    "raw_response_sha256": "daf8ee8df96dc77020a5ad5259f0d91f6397a975e9a78b42080391646d7b9c9e",
+    "independent_replay_consistent": true,
+    "critique_performed": false,
+    "accepted": false
+  },
+  {
+    "slot": "LOWER-r1",
+    "request_sha256": "32aa9dac82ad7d52481560e4570fef0098231bfb947037e2cda9290ac18dabcf",
+    "status": "awaiting_qualitative_review",
+    "raw_response_sha256": "beb305f204dcfca90b051bf444b304b727e94d61f3a82bd580d8a9addf67a092",
+    "independent_replay_consistent": true,
+    "critique_performed": false,
+    "accepted": false
+  },
+  {
+    "slot": "LOWER-r2",
+    "request_sha256": "32aa9dac82ad7d52481560e4570fef0098231bfb947037e2cda9290ac18dabcf",
+    "status": "awaiting_qualitative_review",
+    "raw_response_sha256": "571f5c61b6e8836a4d4db0f7a145eec03589421b7b51ac5eb3cf85332fa30a3f",
+    "independent_replay_consistent": true,
+    "critique_performed": false,
+    "accepted": false
+  },
+  {
+    "slot": "REGIONAL-r1",
+    "request_sha256": "2cc266faa9df7fa99a18a3ea2f47cd0f6dbcdedc68f447a5cfc7ed3595952636",
+    "status": "awaiting_qualitative_review",
+    "raw_response_sha256": "31ce07b84090ff32e35ce65f6893834f2d76326d869c4307a5a1ce6a2e38e761",
+    "independent_replay_consistent": true,
+    "critique_performed": false,
+    "accepted": false
+  },
+  {
+    "slot": "REGIONAL-r2",
+    "request_sha256": "2cc266faa9df7fa99a18a3ea2f47cd0f6dbcdedc68f447a5cfc7ed3595952636",
+    "status": "awaiting_qualitative_review",
+    "raw_response_sha256": "8bb3219ebb87a703fbe1a2d76361ac2d5935a245cf61a3f39287282dbf075a69",
+    "independent_replay_consistent": true,
+    "critique_performed": false,
+    "accepted": false
+  },
+  {
+    "slot": "BEGINNER-r1",
+    "request_sha256": "badb951d2838b77e464bc77f9475d559ef986d1b710562f8b254fd50e1bc90ad",
+    "status": "awaiting_qualitative_review",
+    "raw_response_sha256": "35df570f10d976a104460e29217fd7cdd5875e2050d7d288d27a495e5188f568",
+    "independent_replay_consistent": true,
+    "critique_performed": false,
+    "accepted": false
+  },
+  {
+    "slot": "BEGINNER-r2",
+    "request_sha256": "badb951d2838b77e464bc77f9475d559ef986d1b710562f8b254fd50e1bc90ad",
+    "status": "awaiting_qualitative_review",
+    "raw_response_sha256": "86d35913c4a90df5cf51ca0043019313c57648ee33667dbbce73f92abf2d3ce9",
+    "independent_replay_consistent": true,
+    "critique_performed": false,
+    "accepted": false
+  }
+]

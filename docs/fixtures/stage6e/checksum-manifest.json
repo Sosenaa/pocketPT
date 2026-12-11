@@ -1,0 +1,16 @@
+{
+  ".gitattributes": "31cef24afb35c4ede8483ac7afad613a5b92037475b2dacfbec3df8323ed87c6",
+  "approval-template.UNGRANTED.json": "46a83820fc8ad61d6983295d2753b0f1fce1760b58ccc6e9cdc2b956170b45b2",
+  "complete-offline-evidence.tar.gz": "3f8c83ea7ed440ebc8d10c253897a8d48aa0a9db9292e4272b3ece8f88631fe0",
+  "complete-programmes.md": "efe7616e29796d059711539823c429004a0235cff3d3d3764dc65a691fb7ce00",
+  "execution-manifest.json": "1bef8afd0bedcd2449f88a9c5684d1829c2c5dc63cf53a9d241d04a240b4a05b",
+  "independent-replay.json": "5bf7eab3c0015d83bdb5c58064fe7680c5ac0da7683d87e0d4d48dd7d209bee6",
+  "local-preflight.json": "51f60e69c0917f52a49377babee753a695aca91dc78f18b7a2b3d05332944bed",
+  "matched-baselines.json": "919734d6c92ad1de4d7fdac895a9c8ddf2ad5b5608d961fc6b8d9a292dc11d7b",
+  "public-preflight.json": "bd0a29547dea2a446e1499a6f806f138cad066eb50b9861b33771c9a2cc8f425",
+  "README.md": "27b40266fa44c21bc291ae1e31b297a860c69cfa31f53b1b965695484200b737",
+  "regression-results.json": "de004b0d59e382eb48a0e796a59990d611cce36b0381a58a6540a6c17ae030ab",
+  "source-and-dependencies.tar.gz": "58a7d6c1a62372fdd72e0f435ab414be3892d90d8b0f3620808673446be0ddbb",
+  "source-proof.json": "fccb595eff03fe2fd5774226fe12aa970dedf665b946ed44ff9d2f2687794c3b",
+  "summary.json": "b6ecd0ca0be35f3b3fd34c7f4529b193e06a7917d921144dada0a6c66cf9cc9f"
+}

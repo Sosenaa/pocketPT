@@ -1,0 +1,24 @@
+{
+  "backend": {
+    "tests": 368,
+    "seconds": 115.842,
+    "result": "OK",
+    "log": "stage6e-backend-regressions-final.txt"
+  },
+  "combined_prototypes": {
+    "tests": 128,
+    "seconds": 46.756,
+    "result": "OK",
+    "log": "stage6e-combined-regressions-release.txt"
+  },
+  "earlier_focused_before_transport_expiry_hardening": {
+    "tests": 33,
+    "seconds": 41.967,
+    "result": "OK",
+    "log": "stage6e-tests-second.txt"
+  },
+  "new_stage6e_subset_in_combined": {
+    "tests": 37,
+    "included_in_combined": true
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "requests": [
+    {
+      "slot": "BALANCED-r1",
+      "exact_json_bytes": 17468,
+      "request_sha256": "ee2ec2a53accf5636b39553615c42e33c70a53f22b0d2681464210aa760ed218",
+      "local_schema_metrics": {
+        "properties": 21,
+        "enum_values": 195,
+        "schema_name_enum_characters": 2628,
+        "maximum_depth": 5
+      },
+      "sdk_keywords_valid": true,
+      "remote_acceptance_verified": false
+    },
+    {
+      "slot": "BALANCED-r2",
+      "exact_json_bytes": 17468,
+      "request_sha256": "ee2ec2a53accf5636b39553615c42e33c70a53f22b0d2681464210aa760ed218",
+      "local_schema_metrics": {
+        "properties": 21,
+        "enum_values": 195,
+        "schema_name_enum_characters": 2628,
+        "maximum_depth": 5
+      },
+      "sdk_keywords_valid": true,
+      "remote_acceptance_verified": false
+    },
+    {
+      "slot": "LOWER-r1",
+      "exact_json_bytes": 17518,
+      "request_sha256": "32aa9dac82ad7d52481560e4570fef0098231bfb947037e2cda9290ac18dabcf",
+      "local_schema_metrics": {
+        "properties": 21,
+        "enum_values": 195,
+        "schema_name_enum_characters": 2628,
+        "maximum_depth": 5
+      },
+      "sdk_keywords_valid": true,
+      "remote_acceptance_verified": false
+    },
+    {
+      "slot": "LOWER-r2",
+      "exact_json_bytes": 17518,
+      "request_sha256": "32aa9dac82ad7d52481560e4570fef0098231bfb947037e2cda9290ac18dabcf",
+      "local_schema_metrics": {
+        "properties": 21,
+        "enum_values": 195,
+        "schema_name_enum_characters": 2628,
+        "maximum_depth": 5
+      },
+      "sdk_keywords_valid": true,
+      "remote_acceptance_verified": false
+    },
+    {
+      "slot": "REGIONAL-r1",
+      "exact_json_bytes": 17517,
+      "request_sha256": "2cc266faa9df7fa99a18a3ea2f47cd0f6dbcdedc68f447a5cfc7ed3595952636",
+      "local_schema_metrics": {
+        "properties": 21,
+        "enum_values": 196,
+        "schema_name_enum_characters": 2638,
+        "maximum_depth": 5
+      },
+      "sdk_keywords_valid": true,
+      "remote_acceptance_verified": false
+    },
+    {
+      "slot": "REGIONAL-r2",
+      "exact_json_bytes": 17517,
+      "request_sha256": "2cc266faa9df7fa99a18a3ea2f47cd0f6dbcdedc68f447a5cfc7ed3595952636",
+      "local_schema_metrics": {
+        "properties": 21,
+        "enum_values": 196,
+        "schema_name_enum_characters": 2638,
+        "maximum_depth": 5
+      },
+      "sdk_keywords_valid": true,
+      "remote_acceptance_verified": false
+    },
+    {
+      "slot": "BEGINNER-r1",
+      "exact_json_bytes": 17239,
+      "request_sha256": "badb951d2838b77e464bc77f9475d559ef986d1b710562f8b254fd50e1bc90ad",
+      "local_schema_metrics": {
+        "properties": 21,
+        "enum_values": 193,
+        "schema_name_enum_characters": 2616,
+        "maximum_depth": 5
+      },
+      "sdk_keywords_valid": true,
+      "remote_acceptance_verified": false
+    },
+    {
+      "slot": "BEGINNER-r2",
+      "exact_json_bytes": 17239,
+      "request_sha256": "badb951d2838b77e464bc77f9475d559ef986d1b710562f8b254fd50e1bc90ad",
+      "local_schema_metrics": {
+        "properties": 21,
+        "enum_values": 193,
+        "schema_name_enum_characters": 2616,
+        "maximum_depth": 5
+      },
+      "sdk_keywords_valid": true,
+      "remote_acceptance_verified": false
+    }
+  ],
+  "sdk": "2.28.0",
+  "client_constructed": false,
+  "remote_only_unknowns": [
+    "account/model availability",
+    "remote schema acceptance",
+    "complete response in 900 tokens",
+    "billable token counts",
+    "live strategic usefulness"
+  ]
+}

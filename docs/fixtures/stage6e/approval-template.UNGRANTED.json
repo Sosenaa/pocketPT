@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "approved": false,
+  "approval_id": "OWNER-TO-PROVIDE-UNIQUE-ID",
+  "owner_attestation": "",
+  "manifest_sha256": "71266610ed979e4daa5fc722c4498cbd5b8868e0e8001803d91f6d02101cc2ab",
+  "implementation_sha256": "6ee6e4e5304e0e55e6b11301ef0b7a172705e361b24df3a9b6e918dc0c71c812",
+  "environment": {
+    "python": "3.14.8",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "openai": "2.28.0"
+  },
+  "public_preflight_sha256": "bd0a29547dea2a446e1499a6f806f138cad066eb50b9861b33771c9a2cc8f425",
+  "cap_nano": 50000000,
+  "mode": "live",
+  "preflight_reviewed_on": "2026-12-11",
+  "expires_utc": "2026-12-12T00:00:00+00:00"
+}

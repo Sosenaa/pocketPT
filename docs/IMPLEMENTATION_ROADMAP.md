@@ -206,3 +206,17 @@ unassessed. Shared regional/minimum-dose policies remain proposals. The frozen
 [Stage 6E protocol](STAGE6E_PRE_EXECUTION_PROTOCOL.md) is prepared, not approved.
 No production integration, paid request, model change, push, deployment, release
 or sport expansion is authorised. The hypertrophy gate remains CLOSED.
+## Stage 6E - live execution readiness, no paid execution
+
+The [owner brief](POCKETPT_STAGE_6E_INSTRUCTIONS.txt) authorises isolated adapter
+and durable approval/accounting preparation. [Readiness](STAGE6E_READINESS.md)
+records 368 backend +128 prototype passes (37 new controls) and a final eight-slot
+transport-free rehearsal using unchanged C2. Candidates await qualitative review;
+no favourable mock critique is attached. Stage 6D, policies, catalogue, validators,
+app/data/flags and master specification remain unchanged. [Ledger controls](STAGE6E_LEDGER_SPECIFICATION.md),
+[evaluation](STAGE6E_EVALUATION_PROTOCOL.md), [public preflight/migration](STAGE6E_MODEL_PREFLIGHT_AND_MIGRATION.md)
+and [execution guide](STAGE6E_EXECUTION_GUIDE.md) are prepared. The $0.05 mini-only
+pilot still needs separate owner approval. Remote acceptance may be tested by the
+first authorised request; do not require an unapproved success first. Linux,
+qualified review and the hypertrophy gate remain outstanding. No paid request,
+model change, production action, push, deployment, release or new sport authorised.
