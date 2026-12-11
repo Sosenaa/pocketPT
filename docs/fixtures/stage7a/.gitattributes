@@ -1,0 +1,7 @@
+* -text
+*.json -diff
+*.jsonl -diff
+*.raw -diff
+*.log -diff
+*.txt -diff
+*.gz binary

@@ -1,0 +1,340 @@
+# PocketPT Stage 7A — Hypertrophy Coaching Quality Specification
+
+## 1. Objective
+
+Stage 6E has demonstrated successful live hybrid strategy-to-prescription execution.
+
+Luna Low and Medium each produced eight first-pass independently valid programmes without retries or repairs.
+
+The next development objective is to improve actual hypertrophy coaching quality, rather than continue expanding infrastructure or evaluating reasoning configurations.
+
+Stage 7A is a focused coaching-policy investigation and offline evaluation stage.
+
+## 2. Model selection
+
+Retain GPT-6 Luna Low as the provisional primary development and evaluation configuration.
+
+Medium remains a retained experimental comparison configuration.
+
+The existing evidence does not demonstrate sufficient additional coaching value from Medium to justify preferring it.
+
+Do not change the production model configuration.
+
+No new paid requests are authorised.
+
+## 3. Preserve the verified architecture
+
+Retain:
+
+- Context-specific strategy choice domains.
+- V3 strategy compiler.
+- Independent athlete assessment.
+- Deterministic prescription construction.
+- Independent workload validation.
+- Contextual coaching-quality checks.
+- Training-day commitments.
+- Durable spending controls.
+- Existing progression safeguards.
+- Historical failed and successful evidence.
+
+Do not initiate a general optimiser rewrite.
+
+## 4. Establish a coaching-quality specification
+
+Review the complete sixteen live programmes and their retained manual baselines.
+
+Develop a structured hypertrophy coaching specification addressing:
+
+- Training experience.
+- Athlete objectives.
+- Muscle priorities.
+- Regional muscle development.
+- Direct and indirect stimulus.
+- Exercise selection.
+- Complementary movement patterns.
+- Exercise sequencing.
+- Local and systemic fatigue.
+- Exercise dosage.
+- Repetitions.
+- Rest periods.
+- Proximity to failure.
+- Warmup requirements.
+- Practical equipment use.
+- Individual recovery.
+- Progression and adaptation.
+
+Distinguish evidence-supported principles, configurable coaching preferences, engineering approximations and unresolved assumptions.
+
+Use credible exercise-science literature and recognised professional guidance where appropriate.
+
+Retain exact references and explain how each proposed principle relates to the actual implementation.
+
+Do not present engineering heuristics as established physiological laws.
+
+## 5. Regional muscle coverage investigation
+
+Investigate the repeated lack of direct lateral-delt, posterior-delt and biceps work in balanced intermediate programmes.
+
+Review:
+
+- Current broad muscle workload targets.
+- Regional exercise metadata.
+- Primary and supporting muscle credits.
+- Existing regional priority constraints.
+- Direct versus indirect stimulus accounting.
+- Exercise eligibility and candidate-pool reduction.
+- Optimisation preferences and competing objectives.
+
+Determine why the existing validator permits these recurring outcomes.
+
+Investigate context-dependent regional coverage rather than introducing universal isolation-exercise requirements.
+
+Distinguish beginner, intermediate and experienced bodybuilding objectives.
+
+Do not assume every athlete requires the same direct accessory volume.
+
+## 6. Exercise catalogue and movement quality
+
+Audit relevant catalogue entries for:
+
+- Anatomical muscle classifications.
+- Primary and supporting roles.
+- Regional muscle involvement.
+- Movement-family classifications.
+- Compound versus isolation classifications.
+- Equipment requirements.
+- Skill and stability demands.
+- Local and systemic fatigue metadata.
+- Load and measurement units.
+
+Investigate known questionable classifications, including close-grip push-ups assigned an isolation role.
+
+Do not make unreviewed shared catalogue changes during Stage 7A.
+
+Produce a traceable list of proposed corrections, supporting rationale and potential effects on existing programmes.
+
+## 7. Exercise selection and sequencing
+
+Investigate repeated overlapping exercise patterns and questionable ordering.
+
+Include:
+
+- Bench press and floor press in the same session.
+- Multiple similar supported rows.
+- Core exercises preceding higher-priority hypertrophy movements.
+- Hip hinges preceding quad-priority exercises.
+- Repeated lower-body exercise selection across multiple sessions.
+- Regional-priority exercises and their appropriate placement.
+
+Distinguish purposeful repetition from unnecessary redundancy.
+
+Do not assume variation is inherently superior.
+
+Investigate ordering rules that reflect athlete priorities, exercise complexity, fatigue and practical execution.
+
+Preserve valid exceptions.
+
+## 8. Repetition, rest and effort programming
+
+Review the existing deterministic prescription defaults:
+
+- Intermediate compounds: 6–10 repetitions, RIR 2, 120-second rest.
+- Beginner compounds: 8–12 repetitions, RIR 3, 120-second rest.
+- Accessory and isolation work: 10–15 repetitions, 75-second rest.
+
+Determine whether these options provide sufficient contextual flexibility.
+
+Investigate exercise-specific and athlete-specific requirements without imposing arbitrary rep ranges or rest periods.
+
+Review how performance deterioration, recovery and technique could justify adjustments.
+
+Do not implement unsupported automatic increases or universal failure-training requirements.
+
+## 9. Clarify AI coaching authority
+
+Investigate why valid AI responses sometimes leave optional exercise and family preferences empty.
+
+Distinguish:
+
+- Recorded client preferences.
+- Independently known exercise eligibility.
+- Evidence-supported individual requirements.
+- AI expert recommendations.
+- Unsupported invented client facts.
+
+The AI should be able to recommend a suitable eligible exercise without falsely claiming that the athlete previously expressed a preference for it.
+
+Review how actionable recommendations can be represented through the existing strategy interface.
+
+Investigate cases where explanatory rationale mentions an improvement but supplies no corresponding executable choice.
+
+Do not require artificial nonempty preference lists merely to demonstrate AI activity.
+
+Do not modify the frozen live prompt or schema during this investigation.
+
+## 10. Define qualitative coaching review
+
+Review the existing Stage 6D qualitative critique contract.
+
+Establish whether its evaluation areas sufficiently capture the programme-quality limitations exposed in Stage 6E.
+
+Prepare an explicit evaluation rubric distinguishing:
+
+- Mandatory constraint violations.
+- Material coaching concerns.
+- Context-dependent improvement opportunities.
+- Legitimate alternative programming decisions.
+- Insufficient athlete evidence.
+- Acceptable programme characteristics.
+
+A favourable qualitative assessment must never override mandatory independent validation.
+
+AI critique is not a substitute for qualified professional assessment.
+
+No paid critique execution is authorised.
+
+## 11. Calibration and progression roadmap
+
+Investigate remaining limitations involving:
+
+- Assisted exercise load units.
+- Band tension and equipment setup.
+- Bodyweight progression.
+- Beginner effort estimation.
+- Unknown working loads.
+- Practical technique instruction.
+- Exercise-specific progression.
+- Actual training-result interpretation.
+- Plateau identification.
+- Recovery-related reductions.
+- Evidence-supported phase transitions.
+
+Preserve the existing conservative hold behaviour when actual results are incomplete.
+
+Develop a prioritised proposal for moving beyond the provisional two-week evidence-review scaffold.
+
+Do not implement a new longitudinal progression engine during Stage 7A.
+
+## 12. Offline comparative evaluation
+
+Use the existing sixteen live programmes and retained manual controls as historical evidence.
+
+Prepare additional synthetic holdouts that test the generality of proposed coaching principles.
+
+Include:
+
+- Balanced intermediate bodybuilding.
+- Chest priority.
+- Back priority.
+- Lower-body priority.
+- Side-delt priority.
+- Rear-delt priority.
+- Arm priority.
+- Beginner full-body training.
+- Limited training time.
+- Restricted equipment.
+- Established exercise preferences.
+- Recovery limitations.
+
+Do not alter historical athlete profiles.
+
+Do not tune proposed rules solely to make the existing sixteen programmes look better.
+
+Identify cases where proposed principles conflict with time, recovery or workload requirements.
+
+Preserve explicit unresolved and infeasible outcomes.
+
+## 13. Qualified review material
+
+Retain the existing neutral Low/Medium comparison packets and original C2 reviewer packets.
+
+Prepare a concise qualified-coach review guide addressing the proposed coaching standard and unresolved policy decisions.
+
+Retain genuine reviewer disagreement and alternative recommendations.
+
+Do not fabricate reviewer responses, professional credentials or acceptance results.
+
+Clearly identify proposals requiring professional review before implementation.
+
+## 14. Prioritised implementation roadmap
+
+Separate proposed improvements into:
+
+A. Catalogue and metadata corrections.
+
+B. Hypertrophy workload and regional coverage.
+
+C. Exercise selection and session ordering.
+
+D. Repetitions, rest and effort programming.
+
+E. AI strategic contribution.
+
+F. Practical calibration and logging.
+
+G. Longitudinal progression and adaptation.
+
+H. Runtime and production readiness.
+
+For every proposed change identify:
+
+- Observed problem.
+- Root-cause hypothesis.
+- Existing responsible code.
+- Proposed improvement.
+- Evidence supporting the improvement.
+- Potential regression risks.
+- Required tests.
+- Dependencies.
+- Required owner or qualified-coach decisions.
+
+Recommend the smallest coherent implementation scope for Stage 7B.
+
+Do not implement all proposals simultaneously.
+
+## 15. Deliverables
+
+Produce:
+
+1. Stage 6E coaching findings summary.
+2. Hypertrophy coaching-quality specification.
+3. Evidence and reference register.
+4. Regional muscle coverage investigation.
+5. Catalogue and metadata audit.
+6. Exercise selection and ordering investigation.
+7. Repetition, rest and effort programming review.
+8. AI authority and actionable recommendation analysis.
+9. Qualitative coaching review rubric.
+10. Calibration and progression proposals.
+11. Synthetic holdout specification.
+12. Qualified-coach review guide.
+13. Prioritised Stage 7B implementation proposal.
+14. Standalone technical review ZIP with verified checksums.
+
+## 16. Authority restrictions
+
+Stage 7A authorises offline research, source investigation, evidence analysis, specification development and isolated review tooling.
+
+It does not authorise:
+
+- Paid API requests.
+- Production model changes.
+- Shared coaching-policy modifications.
+- Catalogue modifications.
+- Optimiser redesign.
+- Validator weakening.
+- Live prompt or schema changes.
+- Automatic progression implementation.
+- Production integration.
+- Branch pushes.
+- Deployment.
+- Database migrations.
+- Expo release.
+- Strength, powerlifting or endurance development.
+- Opening the hypertrophy acceptance gate.
+
+Preserve all existing source, programme and evaluation evidence.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+The priority is now demonstrably good coaching, not simply successful programme generation.

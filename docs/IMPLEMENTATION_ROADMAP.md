@@ -335,3 +335,21 @@ limits and one HiGHS solution-limit incumbent do not prove optimality.
 [Prioritised proposals](STAGE6E6_REVIEW_PROPOSALS.md) are unimplemented discussion
 items. No prompt/schema, optimiser/workload/catalogue/progression or acceptance
 threshold change, push/deployment/Expo, migration or new discipline. Gate CLOSED.
+
+## 11 December 2026 — Stage7A coaching-quality specification
+
+Offline whole-programme review covers all16 live and five authored controls
+(37 materialised weeks); eighteen primary/professional references distinguish
+evidence, preferences, approximations and unknowns. [Findings](STAGE7A_FINDINGS.md)
+trace regional omissions to broad credits/conditional gates and competing selection;
+candidate analysis separates available regional choices from lost variants.
+[Specification](STAGE7A_COACHING_SPECIFICATION.md) covers18 coaching principles
+without universal isolation quotas or false physiological constants. All16 new
+predeclared contexts retain first outcomes:11 programmes await review,3 finite-model
+conflicts,1 clarification,1 hold before strategy/solve.16 evidence tests pass;
+first import-path harness failure retained. Original application/policy/history
+files and spending journals unchanged. [Stage7B A–H proposal](STAGE7A_STAGE7B_PROPOSAL.md)
+recommends a bounded metadata/coverage-intent/necessary-selection slice, subject
+to owner and qualified decisions. It is not authorised implementation. No paid
+requests, production/model changes, pushes, deployment, release or new sports.
+Original neutral packets and blank qualified forms retained; gate CLOSED.
