@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "approved": false,
+  "approval_id": "NEW-UNIQUE-OWNER-ID",
+  "owner_attestation": "",
+  "mode": "live",
+  "manifest_sha256": "dfdddde6163f5b8637b2ad049b9e3fd0d562dd379cbe6a4960f1e812f369fbb2",
+  "scope": "stage6e2-luna-medium-v1",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "implementation_sha256": "fdc1eae1392465d1441e929b806a6d17a43a6dae858efb961111f11cb2410078",
+  "cap_nano": 500000000,
+  "preflight_sha256": "d84a29147641793fb525b8c7627df89eab2696f1a0de3c70209623e945ff65bc",
+  "preflight_reviewed_on": "2026-12-11",
+  "expires_utc": "2026-12-12T00:00:00+00:00"
+}

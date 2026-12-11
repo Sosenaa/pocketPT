@@ -1,0 +1,37 @@
+{
+  "reviewed_on": "2026-12-11",
+  "model": "gpt-6-luna",
+  "public_listing": "Latest; focused high-volume model",
+  "account_access_verified": false,
+  "responses_listed": true,
+  "structured_outputs_listed": true,
+  "reasoning_efforts": [
+    "none",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "context_limit": 1050000,
+  "max_output": 128000,
+  "standard_rates_nano": {
+    "input": 100,
+    "cached": 10,
+    "cache_write": 125,
+    "output": 500
+  },
+  "long_input_threshold": 272000,
+  "long_input_multiplier": 2,
+  "long_output_multiplier": 1.5,
+  "regional_premium": 0.1,
+  "sdk_request_fields_checked": true,
+  "remote_schema_acceptance": false,
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://developers.openai.com/api/docs/guides/reasoning",
+    "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "https://developers.openai.com/api/docs/deprecations"
+  ]
+}

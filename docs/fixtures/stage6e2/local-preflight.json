@@ -1,0 +1,19 @@
+{
+  "python": "3.14.8",
+  "sdk": "2.28.0",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "sdk_signature_fields": [
+    "max_output_tokens",
+    "reasoning",
+    "service_tier",
+    "store",
+    "text",
+    "tool_choice",
+    "tools"
+  ],
+  "sdk_constructed": false,
+  "key_read": false,
+  "paid_requests": 0,
+  "implementation_sha256": "fdc1eae1392465d1441e929b806a6d17a43a6dae858efb961111f11cb2410078"
+}

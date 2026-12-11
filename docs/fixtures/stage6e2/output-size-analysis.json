@@ -1,0 +1,973 @@
+{
+  "method": "Exact UTF-8 byte measurement, not tokenizer counts. Authored rich examples test legal interface extent, not good coaching. Hidden reasoning is unobservable offline.",
+  "proposed_limits": {
+    "low": 25000,
+    "medium": 25000
+  },
+  "reason": "Equal25k total reasoning+visible output caps isolate effort; follows documented initial experimental buffer rather than900-token inherited mini limit. Cap is not usage target.",
+  "rows": [
+    {
+      "profile": "BALANCED",
+      "authored_compact_bytes": 854,
+      "authored_all_options_max_rationale_bytes": 4191,
+      "rank_count": 40,
+      "model_tokens": null,
+      "hidden_reasoning_tokens": null,
+      "low_request_bytes": 17111,
+      "medium_request_bytes": 17114,
+      "synthetic_responses": {
+        "compact": {
+          "version": 3,
+          "sessions": {
+            "Monday": {
+              "purpose": "lower",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Tuesday": {
+              "purpose": "upper",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Thursday": {
+              "purpose": "lower",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Friday": {
+              "purpose": "upper",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            }
+          },
+          "exercise_preferences": [],
+          "preferred_families": [],
+          "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+          "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement."
+        },
+        "rich": {
+          "version": 3,
+          "sessions": {
+            "Monday": {
+              "purpose": "lower",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Tuesday": {
+              "purpose": "upper",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Thursday": {
+              "purpose": "lower",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Friday": {
+              "purpose": "upper",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            }
+          },
+          "exercise_preferences": [
+            {
+              "option_id": "calf_raise:seated_calf_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "calf_raise:standing_calf_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "chest_adduction:cable_fly",
+              "rank": 3
+            },
+            {
+              "option_id": "chest_adduction:pec_deck",
+              "rank": 3
+            },
+            {
+              "option_id": "core_flexion:cable_crunch",
+              "rank": 3
+            },
+            {
+              "option_id": "core_flexion:hanging_leg_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "core_stability:dead_bug",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:close_grip_push_up",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:dumbbell_triceps_extension",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:triceps_pushdown",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_flexion:band_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_flexion:barbell_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:barbell_rdl",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:deadlift",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:dumbbell_rdl",
+              "rank": 3
+            },
+            {
+              "option_id": "hip_extension:glute_bridge",
+              "rank": 3
+            },
+            {
+              "option_id": "hip_extension:hip_thrust",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:barbell_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:cable_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:chest_supported_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:machine_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:barbell_bench",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:dumbbell_floor_press",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:machine_chest_press",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_extension:leg_extension",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_flexion:lying_leg_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_flexion:sliding_leg_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "reverse_fly:face_pull",
+              "rank": 3
+            },
+            {
+              "option_id": "reverse_fly:rear_delt_fly",
+              "rank": 3
+            },
+            {
+              "option_id": "shoulder_abduction:cable_lateral_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "shoulder_abduction:machine_lateral_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:back_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:dumbbell_split_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:hack_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:leg_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_pull:assisted_pull_up",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_pull:chin_up",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:barbell_overhead_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:dumbbell_shoulder_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:pike_push_up",
+              "rank": 3
+            }
+          ],
+          "preferred_families": [
+            "calf_raise",
+            "chest_adduction",
+            "core_flexion",
+            "core_stability",
+            "elbow_extension",
+            "elbow_flexion",
+            "hinge",
+            "hip_extension",
+            "horizontal_pull",
+            "horizontal_push",
+            "knee_extension",
+            "knee_flexion",
+            "reverse_fly",
+            "shoulder_abduction",
+            "squat",
+            "vertical_pull",
+            "vertical_push"
+          ],
+          "preference_rationale": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+          "weekly_rationale": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+        }
+      }
+    },
+    {
+      "profile": "LOWER",
+      "authored_compact_bytes": 854,
+      "authored_all_options_max_rationale_bytes": 4191,
+      "rank_count": 40,
+      "model_tokens": null,
+      "hidden_reasoning_tokens": null,
+      "low_request_bytes": 17185,
+      "medium_request_bytes": 17188,
+      "synthetic_responses": {
+        "compact": {
+          "version": 3,
+          "sessions": {
+            "Monday": {
+              "purpose": "lower",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Tuesday": {
+              "purpose": "upper",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Thursday": {
+              "purpose": "lower",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Friday": {
+              "purpose": "upper",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            }
+          },
+          "exercise_preferences": [],
+          "preferred_families": [],
+          "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+          "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement."
+        },
+        "rich": {
+          "version": 3,
+          "sessions": {
+            "Monday": {
+              "purpose": "lower",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Tuesday": {
+              "purpose": "upper",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Thursday": {
+              "purpose": "lower",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Friday": {
+              "purpose": "upper",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            }
+          },
+          "exercise_preferences": [
+            {
+              "option_id": "calf_raise:seated_calf_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "calf_raise:standing_calf_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "chest_adduction:cable_fly",
+              "rank": 3
+            },
+            {
+              "option_id": "chest_adduction:pec_deck",
+              "rank": 3
+            },
+            {
+              "option_id": "core_flexion:cable_crunch",
+              "rank": 3
+            },
+            {
+              "option_id": "core_flexion:hanging_leg_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "core_stability:dead_bug",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:close_grip_push_up",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:dumbbell_triceps_extension",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:triceps_pushdown",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_flexion:band_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_flexion:barbell_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:barbell_rdl",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:deadlift",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:dumbbell_rdl",
+              "rank": 3
+            },
+            {
+              "option_id": "hip_extension:glute_bridge",
+              "rank": 3
+            },
+            {
+              "option_id": "hip_extension:hip_thrust",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:barbell_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:cable_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:chest_supported_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:machine_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:barbell_bench",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:dumbbell_floor_press",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:machine_chest_press",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_extension:leg_extension",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_flexion:lying_leg_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_flexion:sliding_leg_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "reverse_fly:face_pull",
+              "rank": 3
+            },
+            {
+              "option_id": "reverse_fly:rear_delt_fly",
+              "rank": 3
+            },
+            {
+              "option_id": "shoulder_abduction:cable_lateral_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "shoulder_abduction:machine_lateral_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:back_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:dumbbell_split_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:hack_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:leg_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_pull:assisted_pull_up",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_pull:chin_up",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:barbell_overhead_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:dumbbell_shoulder_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:pike_push_up",
+              "rank": 3
+            }
+          ],
+          "preferred_families": [
+            "calf_raise",
+            "chest_adduction",
+            "core_flexion",
+            "core_stability",
+            "elbow_extension",
+            "elbow_flexion",
+            "hinge",
+            "hip_extension",
+            "horizontal_pull",
+            "horizontal_push",
+            "knee_extension",
+            "knee_flexion",
+            "reverse_fly",
+            "shoulder_abduction",
+            "squat",
+            "vertical_pull",
+            "vertical_push"
+          ],
+          "preference_rationale": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+          "weekly_rationale": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+        }
+      }
+    },
+    {
+      "profile": "REGIONAL",
+      "authored_compact_bytes": 854,
+      "authored_all_options_max_rationale_bytes": 4191,
+      "rank_count": 40,
+      "model_tokens": null,
+      "hidden_reasoning_tokens": null,
+      "low_request_bytes": 17271,
+      "medium_request_bytes": 17274,
+      "synthetic_responses": {
+        "compact": {
+          "version": 3,
+          "sessions": {
+            "Monday": {
+              "purpose": "lower",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Tuesday": {
+              "purpose": "upper",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Thursday": {
+              "purpose": "lower",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Friday": {
+              "purpose": "upper",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            }
+          },
+          "exercise_preferences": [],
+          "preferred_families": [],
+          "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+          "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement."
+        },
+        "rich": {
+          "version": 3,
+          "sessions": {
+            "Monday": {
+              "purpose": "lower",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Tuesday": {
+              "purpose": "upper",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Thursday": {
+              "purpose": "lower",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Friday": {
+              "purpose": "upper",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            }
+          },
+          "exercise_preferences": [
+            {
+              "option_id": "calf_raise:seated_calf_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "calf_raise:standing_calf_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "chest_adduction:cable_fly",
+              "rank": 3
+            },
+            {
+              "option_id": "chest_adduction:pec_deck",
+              "rank": 3
+            },
+            {
+              "option_id": "core_flexion:cable_crunch",
+              "rank": 3
+            },
+            {
+              "option_id": "core_flexion:hanging_leg_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "core_stability:dead_bug",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:close_grip_push_up",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:dumbbell_triceps_extension",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:triceps_pushdown",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_flexion:band_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_flexion:barbell_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:barbell_rdl",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:deadlift",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:dumbbell_rdl",
+              "rank": 3
+            },
+            {
+              "option_id": "hip_extension:glute_bridge",
+              "rank": 3
+            },
+            {
+              "option_id": "hip_extension:hip_thrust",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:barbell_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:cable_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:chest_supported_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:machine_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:barbell_bench",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:dumbbell_floor_press",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:machine_chest_press",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_extension:leg_extension",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_flexion:lying_leg_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_flexion:sliding_leg_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "reverse_fly:face_pull",
+              "rank": 3
+            },
+            {
+              "option_id": "reverse_fly:rear_delt_fly",
+              "rank": 3
+            },
+            {
+              "option_id": "shoulder_abduction:cable_lateral_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "shoulder_abduction:machine_lateral_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:back_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:dumbbell_split_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:hack_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:leg_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_pull:assisted_pull_up",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_pull:chin_up",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:barbell_overhead_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:dumbbell_shoulder_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:pike_push_up",
+              "rank": 3
+            }
+          ],
+          "preferred_families": [
+            "calf_raise",
+            "chest_adduction",
+            "core_flexion",
+            "core_stability",
+            "elbow_extension",
+            "elbow_flexion",
+            "hinge",
+            "hip_extension",
+            "horizontal_pull",
+            "horizontal_push",
+            "knee_extension",
+            "knee_flexion",
+            "reverse_fly",
+            "shoulder_abduction",
+            "squat",
+            "vertical_pull",
+            "vertical_push"
+          ],
+          "preference_rationale": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+          "weekly_rationale": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+        }
+      }
+    },
+    {
+      "profile": "BEGINNER",
+      "authored_compact_bytes": 737,
+      "authored_all_options_max_rationale_bytes": 4247,
+      "rank_count": 40,
+      "model_tokens": null,
+      "hidden_reasoning_tokens": null,
+      "low_request_bytes": 16845,
+      "medium_request_bytes": 16848,
+      "synthetic_responses": {
+        "compact": {
+          "version": 3,
+          "sessions": {
+            "Monday": {
+              "purpose": "full",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Wednesday": {
+              "purpose": "full",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            },
+            "Friday": {
+              "purpose": "full",
+              "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+            }
+          },
+          "exercise_preferences": [],
+          "preferred_families": [],
+          "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+          "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement.",
+          "review_requests": []
+        },
+        "rich": {
+          "version": 3,
+          "sessions": {
+            "Monday": {
+              "purpose": "full",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Wednesday": {
+              "purpose": "full",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            },
+            "Friday": {
+              "purpose": "full",
+              "rationale": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+            }
+          },
+          "exercise_preferences": [
+            {
+              "option_id": "calf_raise:seated_calf_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "calf_raise:standing_calf_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "chest_adduction:cable_fly",
+              "rank": 3
+            },
+            {
+              "option_id": "chest_adduction:pec_deck",
+              "rank": 3
+            },
+            {
+              "option_id": "core_flexion:cable_crunch",
+              "rank": 3
+            },
+            {
+              "option_id": "core_flexion:hanging_leg_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "core_stability:dead_bug",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:close_grip_push_up",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:dumbbell_triceps_extension",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_extension:triceps_pushdown",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_flexion:band_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "elbow_flexion:barbell_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:barbell_rdl",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:deadlift",
+              "rank": 3
+            },
+            {
+              "option_id": "hinge:dumbbell_rdl",
+              "rank": 3
+            },
+            {
+              "option_id": "hip_extension:glute_bridge",
+              "rank": 3
+            },
+            {
+              "option_id": "hip_extension:hip_thrust",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:band_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:barbell_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:chest_supported_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_pull:machine_row",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:barbell_bench",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:dumbbell_floor_press",
+              "rank": 3
+            },
+            {
+              "option_id": "horizontal_push:machine_chest_press",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_extension:leg_extension",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_flexion:lying_leg_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "knee_flexion:sliding_leg_curl",
+              "rank": 3
+            },
+            {
+              "option_id": "reverse_fly:face_pull",
+              "rank": 3
+            },
+            {
+              "option_id": "reverse_fly:rear_delt_fly",
+              "rank": 3
+            },
+            {
+              "option_id": "shoulder_abduction:cable_lateral_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "shoulder_abduction:machine_lateral_raise",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:back_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:bodyweight_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:hack_squat",
+              "rank": 3
+            },
+            {
+              "option_id": "squat:leg_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_pull:assisted_pull_up",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_pull:band_pulldown",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:barbell_overhead_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:dumbbell_shoulder_press",
+              "rank": 3
+            },
+            {
+              "option_id": "vertical_push:pike_push_up",
+              "rank": 3
+            }
+          ],
+          "preferred_families": [
+            "calf_raise",
+            "chest_adduction",
+            "core_flexion",
+            "core_stability",
+            "elbow_extension",
+            "elbow_flexion",
+            "hinge",
+            "hip_extension",
+            "horizontal_pull",
+            "horizontal_push",
+            "knee_extension",
+            "knee_flexion",
+            "reverse_fly",
+            "shoulder_abduction",
+            "squat",
+            "vertical_pull",
+            "vertical_push"
+          ],
+          "preference_rationale": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+          "weekly_rationale": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+          "review_requests": [
+            {
+              "category": "calibration",
+              "rationale": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

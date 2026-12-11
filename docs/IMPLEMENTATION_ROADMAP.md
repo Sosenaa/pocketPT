@@ -248,3 +248,18 @@ model change, optimiser/policy tuning, production integration, branch push or
 deployment. Model comparison/live protocols are proposals requiring fresh review
 and explicit spending approval. Qualified review and hypertrophy gate remain open
 requirements; gate CLOSED. This addendum does not revise the master specification.
+
+## 11 December: Stage6E.2 Luna scopes and day-commitment alignment
+
+The full owner brief plus model amendment authorise offline preparation only.
+[Readiness](STAGE6E2_READINESS.md) records separate Luna low/medium eight-slot
+manifests, unchanged V3/C2 contracts, explicit caller-owned requested frequency and
+selected training days, durable single-use approval/accounting and no fallback.
+Available days are not automatically mandatory. Missing selected sessions still
+conflict; original regional rejection is preserved. A fresh explicit three-of-five
+schedule passes independent checks.368 backend +218 prototype tests pass;16 recorded
+execution paths are not model-quality evidence. Source milestone ebcab09; local
+review branch only. Proposed$0.50 per scope/$1 total remains UNGRANTED. No paid
+execution, production model replacement, integration, push or deployment. Mini is
+historical; Luna is the primary new candidate under the amendment. Master content
+unchanged; qualified assessment and hypertrophy acceptance gate remain CLOSED.
