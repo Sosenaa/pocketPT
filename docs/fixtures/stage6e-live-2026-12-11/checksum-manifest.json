@@ -1,0 +1,15 @@
+{
+  ".gitattributes": "2cc8b347bb9db420cc912c36c6400a5f6622275ab7a24ca846697dabde56e17d",
+  "all-eight-slot-outcomes.json": "c49b03e527dae49679bb74b2292b060122c67cd61e387799271b9b91abeba4c5",
+  "exact-synthetic-athlete.json": "4a23aca127ec646bff87a52f420245f2195021f2911ceb17d2fc513414f6322a",
+  "integrity-and-replay.json": "e3c09e134f7e0cb0f5bfdbad1f77f232f7c2220893e671094dac2821e13d02d6",
+  "live-evidence.tar.gz": "c5f4ba7f0f4ae744f1217285124c54d20ac8fe279f96f61e32b493710f42ada9",
+  "neutral-review-form.json": "9334ad5502576ddc89b2c888f8f30da68cff781e244b39768c1cae0662940215",
+  "offline-baseline-programmes.md": "04b679e969d35e2b9b84b84b78aaa0584dc4593c166025a3ff0ccb2b91f02c9c",
+  "original-strategy.txt": "ab7459ce7b4f0721a36be4c639bc61f875ca40839a75766db8138c573eb74580",
+  "parsed-original-strategy.json": "9b7bd641f5ad4423ead564c81d85f23992ffd1b88c2ac396078f7a20f7f95d82",
+  "programme-comparison.json": "efbd060f828370602e57bcf06ba57f9edca6d4c4fea3e370d329fe951e1d1ab8",
+  "README.md": "a0f80eaacb36602f652c51b3c5a504227df8b2113e97ad6f50653b6f48b1291c",
+  "strategy-validation-and-audit.json": "1406fc8e2d00a315e0315f5ce7f2401953e3854819e640d2b0b02cda11a9db87",
+  "summary.json": "eb89663915d78993f494295d52da575ff176abc79e87b625e72ae49b266749b6"
+}

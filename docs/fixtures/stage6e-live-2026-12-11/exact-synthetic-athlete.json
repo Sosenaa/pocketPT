@@ -1,0 +1,37 @@
+{
+  "body_details": {
+    "age": 32,
+    "weight": 90,
+    "height": 174,
+    "gender": "male",
+    "goal": "gain_muscle",
+    "activity": "medium_activity",
+    "trainingEnvironment": "full_gym"
+  },
+  "profile": {
+    "primary_goal": "hypertrophy",
+    "sport": "resistance",
+    "experience": "intermediate",
+    "available_days": [
+      "Monday",
+      "Tuesday",
+      "Thursday",
+      "Friday"
+    ],
+    "session_minutes": 60,
+    "weekly_minutes": 240,
+    "specific_focus": "",
+    "secondary_goal": "",
+    "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+    "equipment": "",
+    "limitations": "",
+    "event_type": "",
+    "event_date": null
+  },
+  "effective_from": "2026-12-08",
+  "recent_results": [],
+  "checkins": [],
+  "feedback": "",
+  "previous_programme": null,
+  "replaces_plan_id": null
+}

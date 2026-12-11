@@ -1,0 +1,10 @@
+{
+  "frozen_source_files_verified": 150,
+  "all_eight_prepared_requests_identical_to_stage6d": true,
+  "raw_response_sha256": "4d2ab64c9cb3a4e9fb789ed0cbe00286167e1b38767b321738bca79090cc8e6d",
+  "journal_events": 6,
+  "journal_hash_chain_verified_by_original_ledger": true,
+  "schema_and_semantic_replay_consistent": true,
+  "new_optimisations": 0,
+  "new_api_calls": 0
+}

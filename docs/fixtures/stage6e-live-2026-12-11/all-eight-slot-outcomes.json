@@ -1,0 +1,42 @@
+[
+  {
+    "slot": "BALANCED-r1",
+    "outcome": "semantic_rejection",
+    "programme": null
+  },
+  {
+    "slot": "BALANCED-r2",
+    "outcome": "not_sent_due_mandatory_stop",
+    "programme": null
+  },
+  {
+    "slot": "LOWER-r1",
+    "outcome": "not_sent_due_mandatory_stop",
+    "programme": null
+  },
+  {
+    "slot": "LOWER-r2",
+    "outcome": "not_sent_due_mandatory_stop",
+    "programme": null
+  },
+  {
+    "slot": "REGIONAL-r1",
+    "outcome": "not_sent_due_mandatory_stop",
+    "programme": null
+  },
+  {
+    "slot": "REGIONAL-r2",
+    "outcome": "not_sent_due_mandatory_stop",
+    "programme": null
+  },
+  {
+    "slot": "BEGINNER-r1",
+    "outcome": "not_sent_due_mandatory_stop",
+    "programme": null
+  },
+  {
+    "slot": "BEGINNER-r2",
+    "outcome": "not_sent_due_mandatory_stop",
+    "programme": null
+  }
+]

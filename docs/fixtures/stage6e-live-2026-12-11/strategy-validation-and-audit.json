@@ -1,0 +1,155 @@
+{
+  "schema_first_pass": "valid",
+  "semantic_first_pass": "rejected",
+  "first_guard_error": {
+    "code": "invalid_strategy",
+    "type": "SandboxError",
+    "message": "Priority and maintenance labels must not contradict each other; neither changes a target."
+  },
+  "overlapping_priority_maintenance_muscles": [
+    "back",
+    "chest",
+    "glutes",
+    "hamstrings",
+    "quads"
+  ],
+  "additional_single_session_observations_not_reached_by_original_validator": [
+    {
+      "raw_request": {
+        "day": "Monday",
+        "exercise_key": "barbell_bench",
+        "purpose": "exact_variant_calibration",
+        "evidence_ref": "none"
+      },
+      "history_status": "unknown",
+      "supported_reference": null,
+      "hard_minutes": 60,
+      "reference_in_supplied_evidence": false,
+      "purpose_matches_calibration_only": false,
+      "note": "Descriptive offline audit of original response; original validator stopped earlier at overlapping labels. No repair or counterfactual construction."
+    },
+    {
+      "raw_request": {
+        "day": "Tuesday",
+        "exercise_key": "hack_squat",
+        "purpose": "exact_variant_calibration",
+        "evidence_ref": "none"
+      },
+      "history_status": "unknown",
+      "supported_reference": null,
+      "hard_minutes": 60,
+      "reference_in_supplied_evidence": false,
+      "purpose_matches_calibration_only": false,
+      "note": "Descriptive offline audit of original response; original validator stopped earlier at overlapping labels. No repair or counterfactual construction."
+    },
+    {
+      "raw_request": {
+        "day": "Thursday",
+        "exercise_key": "machine_row",
+        "purpose": "exact_variant_calibration",
+        "evidence_ref": "none"
+      },
+      "history_status": "unknown",
+      "supported_reference": null,
+      "hard_minutes": 60,
+      "reference_in_supplied_evidence": false,
+      "purpose_matches_calibration_only": false,
+      "note": "Descriptive offline audit of original response; original validator stopped earlier at overlapping labels. No repair or counterfactual construction."
+    },
+    {
+      "raw_request": {
+        "day": "Friday",
+        "exercise_key": "leg_press",
+        "purpose": "exact_variant_calibration",
+        "evidence_ref": "none"
+      },
+      "history_status": "unknown",
+      "supported_reference": null,
+      "hard_minutes": 60,
+      "reference_in_supplied_evidence": false,
+      "purpose_matches_calibration_only": false,
+      "note": "Descriptive offline audit of original response; original validator stopped earlier at overlapping labels. No repair or counterfactual construction."
+    }
+  ],
+  "ranking_pattern_distribution": {
+    "horizontal_push": 2,
+    "horizontal_pull": 3,
+    "vertical_pull": 3
+  },
+  "rankings_with_catalogue_metadata": [
+    {
+      "exercise_key": "barbell_bench",
+      "rank": 1,
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ]
+    },
+    {
+      "exercise_key": "dumbbell_floor_press",
+      "rank": 2,
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ]
+    },
+    {
+      "exercise_key": "chest_supported_row",
+      "rank": 3,
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ]
+    },
+    {
+      "exercise_key": "machine_row",
+      "rank": 3,
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ]
+    },
+    {
+      "exercise_key": "dumbbell_row",
+      "rank": 3,
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ]
+    },
+    {
+      "exercise_key": "pull_up",
+      "rank": 3,
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ]
+    },
+    {
+      "exercise_key": "chin_up",
+      "rank": 3,
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ]
+    },
+    {
+      "exercise_key": "band_pulldown",
+      "rank": 3,
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ]
+    }
+  ],
+  "supplied_evidence_references": [],
+  "saved_focus": "",
+  "assessed_phase": "build",
+  "phase_objective_matches": true,
+  "no_prescription_override_fields": true,
+  "coaching_quality": "useful individualised coaching not established; structural JSON success is insufficient",
+  "qualified_coach_assessment": null,
+  "repair_attempts": 0,
+  "construction_attempts": 0,
+  "offline_replay_only": true
+}

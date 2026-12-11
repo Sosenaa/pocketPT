@@ -220,3 +220,16 @@ pilot still needs separate owner approval. Remote acceptance may be tested by th
 first authorised request; do not require an unapproved success first. Linux,
 qualified review and the hypertrophy gate remain outstanding. No paid request,
 model change, production action, push, deployment, release or new sport authorised.
+## Stage 6E live pilot - stopped at first semantic rejection
+
+The owner approved one maximum USD 0.05 frozen serial pilot. [Actual report](STAGE6E_LIVE_PILOT_2026-12-11.md)
+records one BALANCED r1 provider-completed response: schema valid, semantic
+priority/maintenance contradiction rejected. Seven slots unrun, zero construction,
+repair or critique. Actual reported usage: 3,926 input +387 output tokens;
+standard-rate cost USD 0.0008211. [Comparison](STAGE6E_LIVE_PROGRAMME_COMPARISON_2026-12-11.md)
+retains complete original offline baselines without substituting them for a live
+programme. Evidence and standalone review ZIP preserve exact requests, raw output,
+consumed approval, durable journal and source. No corrective implementation or
+second run occurred. Approval consumed/stopped; new review required before further
+work/spending. Production, policy/model, deployment and sport scope unchanged.
+Hypertrophy gate remains CLOSED.

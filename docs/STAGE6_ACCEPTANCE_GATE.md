@@ -85,3 +85,11 @@ pass; eight final mocked slots/replays stop at qualitative-review waiting. Zero
 live quality results or qualified assessments. The proposed $0.05 pilot requires
 new explicit approval. No production integration, model change or next discipline
 is authorised; gate remains CLOSED.
+## Stage 6E live pilot addendum - 11 December 2026
+
+[Actual pilot](STAGE6E_LIVE_PILOT_2026-12-11.md): one provider-completed, schema-valid
+BALANCED r1 strategy failed semantic validation. Seven slots unrun; no live
+programme or qualitative/qualified approval. Cost USD 0.0008211 from reported
+usage. No repair, retry, policy/model change or new run. Approval consumed/stopped.
+The live usefulness/consistency and professional programme gates are unsatisfied.
+No production activation or next discipline is authorised; gate remains CLOSED.

@@ -1,0 +1,13 @@
+{
+  "archive": "PocketPT_Stage6E_Live_Pilot_Technical_Review.zip",
+  "sha256": "70eac9fe6a9953e509751a808b7ea7111fcf3dbf1524d436b63ade0a043bf7f6",
+  "bytes": 11400241,
+  "members": 295,
+  "manifest_members": 294,
+  "nested_entries_audited": 1227,
+  "source_files": 196,
+  "crc_and_sha256_verified": true,
+  "credentials_databases_environment_files_excluded": true,
+  "new_api_calls": 0,
+  "new_optimisations": 0
+}

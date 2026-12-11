@@ -1,0 +1,18 @@
+{
+  "packet": "LIVE-A",
+  "athlete_input": "exact-synthetic-athlete.json",
+  "strategy": "parsed-original-strategy.json",
+  "programme": null,
+  "reviewer_qualification": null,
+  "answers": {
+    "goal_alignment": null,
+    "coherent_strategic_priorities": null,
+    "session_purpose_suitability": null,
+    "exercise_preferences": null,
+    "calibration_and_evidence": null,
+    "phase_guidance": null,
+    "material_concerns": null,
+    "clarifications_or_changes_needed": null
+  },
+  "qualified_review_completed": false
+}
