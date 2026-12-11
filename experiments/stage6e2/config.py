@@ -36,8 +36,12 @@ def usage_cost(usage,effort):
     if not all(integer(v) for v in (cached,writes,reason)) or cached+writes>i or reason>o:raise SandboxError('usage_invalid','Invalid cache/write/reasoning split; never double-charge reasoning.')
     # Unknown billable dimensions cannot silently use these text-only prices.
     if set(usage)-{'input_tokens','output_tokens','total_tokens','input_tokens_details','output_tokens_details'} or set(inp)-{'cached_tokens','cache_write_tokens','cache_write_tokens_details'} or set(out)-{'reasoning_tokens'}:raise SandboxError('usage_invalid','Unreviewed usage dimensions; retain reservation.')
-    ttl=inp.get('cache_write_tokens_details',{})
-    if not isinstance(ttl,dict) or any(not integer(v) or v for v in ttl.values()):raise SandboxError('usage_invalid','Nonzero/unknown cache TTL billing needs separate pricing review.')
+    ttl=inp.get('cache_write_tokens_details')
+    if 'cache_write_tokens_details' not in inp and writes==0:
+        ttl={'ttl_30m_tokens':0,'ttl_12h_tokens':0}
+    if not isinstance(ttl,dict) or set(ttl)!={'ttl_30m_tokens','ttl_12h_tokens'} or not all(integer(v) for v in ttl.values()):raise SandboxError('usage_invalid','Recognised complete nonnegative integer cache TTL breakdown required.')
+    if ttl['ttl_30m_tokens']+ttl['ttl_12h_tokens']!=writes:raise SandboxError('usage_invalid','Cache TTL counts must equal the disjoint aggregate cache-write count.')
+    if ttl['ttl_12h_tokens']!=0:raise SandboxError('usage_invalid','12-hour cache writes are unsupported by the reviewed reservation/pricing scope.')
     weighted=(i-cached-writes)*100+cached*10+writes*125
     base=weighted*(2 if i>272000 else 1)+o*500*(3 if i>272000 else 2)//2
     conservative=(base*11+9)//10

@@ -1,0 +1,185 @@
+# PocketPT Stage 6E.4 — Accounting Compatibility and Recorded Response Replay
+
+## 1. Objective
+
+Correct the narrowly identified Luna usage-accounting compatibility issue exposed by Stage 6E.3.
+
+The provider successfully returned a complete V3 strategy. The original response subsequently passed offline structural validation, semantic validation and compilation without modification.
+
+Do not redesign the optimiser, strategy interface, prompt or coaching policies.
+
+This stage remains offline and authorises no additional API expenditure.
+
+## 2. Correct cache-write accounting
+
+Investigate and correct `experiments/stage6e2/config.py::usage_cost()`.
+
+The original provider response contains:
+
+- Input tokens: 3649.
+- Ordinary input tokens: 3.
+- Cached input tokens: 0.
+- Cache-write tokens: 3646.
+- 30-minute cache-write tokens: 3646.
+- 12-hour cache-write tokens: 0.
+- Output tokens: 194.
+- Reasoning tokens: 0.
+
+The current guard rejects a legitimate nonzero cache TTL breakdown.
+
+Use current official OpenAI documentation:
+
+https://developers.openai.com/api/docs/guides/prompt-caching
+
+https://developers.openai.com/api/docs/models/gpt-6-luna
+
+Implement explicit support for documented 30-minute cache writes.
+
+Verify recognised TTL identities, nonnegative integer counts, disjoint token categories and consistency with the aggregate cache-write count.
+
+Do not simply remove the guard or ignore unexpected billing metadata.
+
+Preserve rejection of unknown, contradictory or unsupported billing dimensions.
+
+Keep 12-hour cache writes unsupported in the current scope unless separately reviewed against the reservation model. Their documented higher pricing must not be silently charged at the 30-minute rate.
+
+## 3. Accounting verification
+
+The exact retained response should produce:
+
+- Standard usage-derived cost: 553050 nanoUSD.
+- Protective 10% premium upper bound: 608355 nanoUSD.
+- Reasoning tokens: 0.
+- Nonreasoning output remainder: 194.
+
+Verify these values independently.
+
+Preserve conservative reservation controls, reasoning-token accounting, long-context pricing, regional-premium protection and stop conditions.
+
+Test ordinary input, cached input, 30-minute cache writes, zero writes, mixed supported categories, inconsistent TTL totals, unknown TTL fields, unsupported nonzero 12-hour writes and malformed usage.
+
+Ensure unsupported billing categories cannot escape the existing conservative reservation.
+
+## 4. Preserve historical execution evidence
+
+The original Stage 6E.3 approval remains consumed and stopped.
+
+Do not rewrite, reset or retroactively reconcile its journal.
+
+Retain its original accounting rejection and reservation unchanged.
+
+Any corrected accounting result must be separately labelled as an offline replay calculation.
+
+## 5. Replay the exact Luna response
+
+Use the original retained BALANCED r1 raw provider response without altering its content.
+
+Execute the corrected pipeline through a transport-free recorded-response adapter.
+
+Block all network and actual SDK transport.
+
+Process:
+
+1. Corrected usage accounting.
+2. Original strategy extraction.
+3. Closed V3 schema validation.
+4. Semantic strategy validation.
+5. Deterministic strategy compilation.
+6. Numerical prescription construction.
+7. Independent programme validation.
+8. Contextual coaching-quality assessment.
+9. Training-day commitment verification.
+10. Final disposition.
+
+Retain the actual freshly constructed programme and all intermediate evidence.
+
+Do not substitute the historical authored upper-first baseline for a fresh construction.
+
+Do not invent exercise preferences that Luna left empty.
+
+This outcome must be labelled as offline replay of a genuine recorded live strategy, not a successful uninterrupted live pilot.
+
+## 6. Programme assessment
+
+If construction succeeds, provide a complete readable programme containing:
+
+- Training days and session purposes.
+- Exercise names and order.
+- Warmup prescriptions.
+- Working sets and repetitions.
+- RIR and rest periods.
+- Weekly muscle workload.
+- Estimated session durations.
+- Exercise dosage and fatigue findings.
+- Calibration requirements.
+- Progression and roadmap guidance.
+
+Compare against the retained BALANCED offline baselines.
+
+Assess whether Luna's actual strategic contribution meaningfully changes the prescription.
+
+Distinguish the model's upper/lower structure from deterministic exercise selection and workload allocation.
+
+Do not claim superior personalisation merely because the numerical programme passes.
+
+## 7. Full provider-response regression
+
+Review the entire original raw Luna response against the remaining live adapter guards.
+
+Identify other documented normal provider response fields that might cause subsequent compatibility failures.
+
+Use the exact retained raw response as a regression fixture.
+
+Do not indiscriminately weaken validation or accept undocumented fields.
+
+Retain strict model identity, service tier, usage, output completeness and semantic requirements.
+
+## 8. Prepare the next bounded live execution
+
+After successful offline verification, prepare a fresh Luna Low execution proposal.
+
+Retain:
+
+- GPT-6 Luna.
+- Low reasoning.
+- Eight frozen initial strategy slots.
+- Original four athlete profiles.
+- 25000 total output-token allowance.
+- Proposed maximum spend of US $0.50.
+- Durable single-use approval.
+- No automatic retries, fallback or repairs.
+
+Regenerate the required source identities, manifests and approval templates following the targeted accounting correction.
+
+Do not reuse the stopped approval or its remaining allowance.
+
+Keep Luna Medium deferred until the corrected Low execution is reviewed.
+
+Do not execute any new paid request during Stage 6E.4.
+
+## 9. Deliverables
+
+Produce:
+
+1. Targeted accounting root-cause and correction report.
+2. Updated accounting implementation.
+3. Regression tests and complete results.
+4. Exact original raw-response replay evidence.
+5. Complete freshly constructed programme if successful.
+6. Independent and contextual validation findings.
+7. Matched offline baseline comparison.
+8. Remaining provider compatibility risks.
+9. Fresh ungranted live execution proposal.
+10. Standalone technical review ZIP with verified checksums.
+
+## 10. Restrictions
+
+No paid API calls, production changes, model changes, prompt changes, strategy schema changes, optimiser redesign, validator weakening, branch pushes, deployment, database migration or new training disciplines.
+
+Preserve all historical evidence.
+
+All programmes remain unaccepted and unpublished.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Keep this stage narrowly focused. Do not initiate another broad development cycle.

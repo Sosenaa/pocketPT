@@ -15,7 +15,7 @@ from experiments.stage6e1.domain import ROOT,verify_baseline
 from experiments.stage6d.contracts import SandboxError,fingerprint
 
 def sample(strategy):
-    return {'id':'resp_explicit_synthetic','model':MODEL,'status':'completed','error':None,'incomplete_details':None,'usage':{'input_tokens':5000,'input_tokens_details':{'cached_tokens':1000,'cache_write_tokens':500},'output_tokens':3000,'output_tokens_details':{'reasoning_tokens':1700},'total_tokens':8000},'output':[{'type':'reasoning','id':'rs_synthetic','summary':[]},{'type':'message','role':'assistant','status':'completed','content':[{'type':'output_text','text':json.dumps(strategy)}]}]}
+    return {'id':'resp_explicit_synthetic','model':MODEL,'status':'completed','error':None,'incomplete_details':None,'usage':{'input_tokens':5000,'input_tokens_details':{'cached_tokens':1000,'cache_write_tokens':500,'cache_write_tokens_details':{'ttl_30m_tokens':500,'ttl_12h_tokens':0}},'output_tokens':3000,'output_tokens_details':{'reasoning_tokens':1700},'total_tokens':8000},'output':[{'type':'reasoning','id':'rs_synthetic','summary':[]},{'type':'message','role':'assistant','status':'completed','content':[{'type':'output_text','text':json.dumps(strategy)}]}]}
 
 class ReadinessTests(unittest.TestCase):
     @classmethod
