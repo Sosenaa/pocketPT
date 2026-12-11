@@ -1,0 +1,202 @@
+# PocketPT Stage 6E.1 — Strategy Interface Refinement
+
+## 1. Objective
+
+Address the strategy-interface deficiencies exposed by the Stage 6E live pilot.
+
+The numerical optimiser, independent programme validator and contextual quality policy were not reached during the failed pilot.
+
+Do not initiate another optimiser-development cycle.
+
+Remain offline.
+
+## 2. Confirmed findings
+
+Review the exact retained BALANCED r1 request and response.
+
+The independent technical review identified:
+
+- Contradictory priority and maintenance labels.
+- AI ownership of fields already established independently by Python.
+- A response schema that permits overlapping muscle classifications.
+- Unsupported calibration-only session requests.
+- Free-text evidence references despite absent qualifying evidence.
+- General prompt instructions that do not fully communicate conditional semantic rules.
+- Exercise rankings concentrated entirely on upper-body exercises.
+
+Distinguish actual validation failures from later offline observations.
+
+Preserve the original rejected response and consumed approval.
+
+## 3. Strategy authority separation
+
+Design a new versioned strategy interface separating:
+
+A. Authoritative athlete facts and policy:
+- Saved objective.
+- Canonical muscle priorities.
+- Independently assessed phase.
+- Workload targets and ceilings.
+- Availability.
+- Recovery constraints.
+- Exercise eligibility.
+- Supported evidence references.
+
+B. Genuine AI coaching decisions:
+- Weekly training structure.
+- Appropriate session purposes.
+- Contextual exercise preferences.
+- Exercise rankings.
+- Preferred movement families.
+- Relevant coaching rationale.
+- Supported strategic review requests.
+
+Do not require the AI to regenerate independently known facts.
+
+Investigate removing redundant priority, maintenance, objective, phase and recovery fields from the AI-owned response.
+
+Preserve their authoritative representation in the compiled strategy.
+
+Do not invent maintenance semantics where the existing policy does not define them.
+
+## 4. Context-specific permitted choices
+
+Construct the permitted strategic choice domain before the provider request.
+
+Investigate:
+
+- Valid session purposes for each available day.
+- Eligible exercise identities.
+- Supported regional objectives.
+- Actual restricted-time contexts.
+- Evidence-supported special-session options.
+- Contextually applicable exception-review categories.
+
+Where no supported special-session options exist, represent that explicitly and prevent unsupported selections by construction where the provider schema permits.
+
+Do not expose arbitrary evidence-reference strings as valid choices.
+
+Retain independent semantic validation for every compiled strategy.
+
+## 5. Strategy compiler
+
+Implement an isolated, deterministic compiler that combines:
+
+- Authoritative saved athlete facts.
+- Independent policy decisions.
+- Validated AI strategic selections.
+
+The compiler must not silently correct invalid AI-owned decisions.
+
+It must not infer unsupported athlete facts, reduce workload targets, change available time or weaken quality requirements.
+
+Retain both the original AI response and complete compiled strategy.
+
+Preserve compatibility with the unchanged C2 optimiser through an explicit, tested adapter.
+
+## 6. Prompt and schema refinement
+
+Prepare a concise strategy prompt explaining the actual decision responsibilities.
+
+Include:
+
+- What AI is permitted to decide.
+- Which facts are immutable.
+- How to express no special-session request.
+- How exercise rankings influence construction.
+- The difference between exercise preferences and numerical prescriptions.
+- Applicable contextual restrictions.
+
+Review whether a global eight-exercise ranking limit creates undesirable concentration across muscle groups.
+
+Investigate contextual or movement-family preference representations without imposing arbitrary rankings for every muscle.
+
+Do not require artificial diversity merely to satisfy a response format.
+
+Verify the proposed schema against documented Structured Outputs restrictions.
+
+## 7. Offline regression requirements
+
+Preserve the complete existing validation suite and historical evidence.
+
+Test:
+
+- Balanced profiles with no specific priorities.
+- Lower-body priority.
+- Regional shoulder priority.
+- Beginner calibration.
+- Contradictory muscle classifications.
+- Unsupported regional objectives.
+- Missing exact-variant evidence.
+- Fabricated evidence references.
+- Unsupported calibration-only sessions.
+- Hard availability.
+- Invalid exercise identities.
+- Duplicate strategic selections.
+- Numerical override attempts.
+- Unexpected or malformed fields.
+- Compiled strategy compatibility.
+- Full independent prescription validation.
+
+The historical BALANCED r1 response must remain rejected under its original contract.
+
+Do not repair that response and present it as successful live generation.
+
+Use explicitly labelled synthetic responses to verify the new interface offline.
+
+## 8. Coaching effectiveness
+
+Verify that the reduced AI interface retains meaningful strategic influence over:
+
+- Session structure.
+- Exercise suitability.
+- Complementary movements.
+- Athlete preferences.
+- Regional objectives.
+- Practical weekly programming.
+
+Do not reduce AI to generating explanations for an otherwise identical deterministic programme.
+
+Demonstrate actual construction effects with controlled matched strategies.
+
+## 9. Model migration proposal
+
+Prepare a separate model-comparison proposal in view of GPT-4o-mini's documented retirement.
+
+Verify current model availability, pricing, structured-output compatibility and retirement information using official sources.
+
+Identify a suitable longer-term production model candidate.
+
+Propose a controlled comparison using identical frozen athlete inputs, strategy interfaces and deterministic engine configuration.
+
+Do not change the approved model or execute model comparisons during Stage 6E.1.
+
+## 10. Deliverables
+
+Produce:
+
+1. Source-level root-cause report.
+2. Revised strategy authority specification.
+3. Versioned strategy response schema.
+4. Context-specific permitted-choice implementation.
+5. Deterministic strategy compiler.
+6. Prompt comparison and request-size measurements.
+7. Offline regression and end-to-end evaluation results.
+8. Strategy effectiveness comparison.
+9. Model-migration and comparison proposal.
+10. Proposed bounded live verification protocol.
+11. Standalone technical review ZIP.
+
+## 11. Restrictions
+
+No paid API calls.
+
+No automatic retries or reuse of previous spending approval.
+
+No optimiser objective changes, validator weakening, frozen profile modifications, production integration, deployment, branch pushes or new training disciplines.
+
+Preserve all previous evidence.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Keep this correction focused on the AI strategy interface.
