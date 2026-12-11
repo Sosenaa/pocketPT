@@ -1,0 +1,31 @@
+{
+  "checked_on": "2026-12-11",
+  "method": "Public documentation only; no authenticated model-list, Responses or production request.",
+  "model_page": {
+    "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+    "model_configuration_retained": "gpt-4o-mini",
+    "status_seen": "Deprecated",
+    "input_usd_per_million": 0.15,
+    "output_usd_per_million": 0.6,
+    "responses_and_structured_outputs_listed": true
+  },
+  "deprecations": {
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "snapshot": "gpt-4o-mini-2024-07-18",
+    "notice_date": "2026-10-14",
+    "shutdown_date_listed": "2027-01-14"
+  },
+  "schema_docs": {
+    "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "rules_used": [
+      "closed objects",
+      "all object fields required",
+      "handle refusal/incomplete/error",
+      "separate semantic business validation"
+    ]
+  },
+  "pricing_url_note": "https://openai.com/api/pricing redirected to business pricing; model documentation provided the relevant model rate.",
+  "account_availability_verified": false,
+  "model_changed": false,
+  "live_gate": "New owner approval, fresh model/account/schema/token preflight required; no silent model migration."
+}

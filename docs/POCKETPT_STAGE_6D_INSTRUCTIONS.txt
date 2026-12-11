@@ -1,0 +1,297 @@
+# PocketPT Stage 6D — Hybrid Coaching Integration Sandbox
+
+## 1. Objective
+
+Prepare and validate an isolated end-to-end hybrid hypertrophy coaching pipeline using the Stage 6C.2 prescription engine.
+
+The purpose is to establish that athlete assessment, structured coaching strategy, deterministic optimisation, independent validation and qualitative review can operate together coherently.
+
+This stage does not authorise production integration, activation or paid API execution.
+
+Do not begin another unrestricted optimiser refinement cycle.
+
+## 2. Preserve Stage 6C.2
+
+Retain the current:
+
+- Deterministic optimiser.
+- Contextual exercise-dose envelopes.
+- Session-purpose requirements.
+- Independent workload targets and ceilings.
+- Explicit hard availability.
+- Exercise eligibility and canonical identities.
+- Regional conflict detection.
+- Evidence-supported load calibration.
+- Independent validators.
+- Adaptive lifecycle and progression safeguards.
+- Explicit quality dispositions.
+
+Freeze the relevant source, configuration and policy versions before integration experiments.
+
+Any newly discovered defect must be documented and corrected through targeted, traceable changes.
+
+Do not modify the optimiser merely to produce better evaluation statistics.
+
+## 3. Isolated hybrid orchestration
+
+Construct an experimental end-to-end pipeline:
+
+1. Athlete assessment and readiness.
+2. Existing programme and lifecycle review.
+3. Independent workload constraints.
+4. Structured strategy request.
+5. Strategy validation.
+6. Deterministic prescription construction.
+7. Independent programme validation.
+8. Contextual coaching-quality assessment.
+9. Qualitative critique interface.
+10. Explicit outcome and retained evidence.
+
+Keep hypertrophy-specific behaviour within the specialist boundary.
+
+The existing application registry, production feature flags and publication mechanisms must remain unchanged.
+
+## 4. Strategy-provider adapter
+
+Prepare an isolated provider adapter for the Stage 6C.2 strategy-v2 contract.
+
+Use the existing approved GPT-4o-mini model configuration.
+
+The provider must return strategic recommendations only.
+
+Permitted recommendations may include:
+
+- Athlete-specific weekly intent.
+- Appropriate session purposes.
+- Exercise preferences and rankings.
+- Complementary movement families.
+- Calibration objectives.
+- Phase objectives.
+- Supported exception-review requests.
+
+The model must not directly prescribe working-set counts, override training availability, invent training loads, change workload targets or bypass acceptance requirements.
+
+Validate all responses against the closed strategy contract.
+
+Implement the adapter with a mocked provider and recorded synthetic responses during this stage.
+
+No live API request is authorised.
+
+## 5. Strategy effectiveness investigation
+
+Verify that accepted strategy fields meaningfully influence the resulting programme where intended.
+
+Distinguish:
+
+- Fields that directly affect optimisation.
+- Fields that constrain eligible training structures.
+- Fields that provide explanatory or review metadata.
+- Fields that are currently unused.
+
+Do not claim that a strategic field personalises the programme merely because it appears in the response or stored metadata.
+
+In particular, review the relationship between saved priorities, weekly intent, exercise rankings, preferred families, session purposes and the actual solved prescription.
+
+Use matched athlete comparisons with controlled strategy changes.
+
+## 6. Roadmap and coaching explanations
+
+Investigate connecting the structured strategy to the existing phase-based coaching roadmap.
+
+The roadmap should communicate:
+
+- Why the programme is structured in its chosen manner.
+- The current training-phase objective.
+- What the athlete should record.
+- How initial loads should be calibrated.
+- What evidence supports future progression.
+- When the programme should be reassessed.
+- What limitations or compromises remain.
+
+Keep progression conditional on actual athlete evidence.
+
+Do not introduce calendar-only advancement or unsupported loading recommendations.
+
+Clearly distinguish prototype scaffold text from implemented personalised coaching intelligence.
+
+## 7. Independent qualitative critique
+
+Prepare an isolated qualitative critique contract for reviewing complete constructed programmes.
+
+The critique should consider:
+
+- Alignment with the athlete's objectives.
+- Exercise suitability.
+- Complementary movement selection.
+- Session coherence.
+- Recovery and fatigue concerns.
+- Practical execution.
+- Warmup adequacy.
+- Rep, rest and effort suitability.
+- Calibration and progression.
+- Unnecessary redundancy.
+
+The critique must not independently modify the prescription.
+
+Any proposed change must be explicit and subject to deterministic re-optimisation and full independent validation.
+
+Do not allow a favourable critique to override mandatory quality or safety requirements.
+
+Use mocked critique responses during Stage 6D.
+
+A model critique is not qualified professional approval.
+
+## 8. Unsupported cases and policy boundaries
+
+Preserve explicit handling of unresolved cases, including:
+
+- Home-gym regional catalogue conflicts.
+- Severely restricted training time.
+- Incompatible workload and quality requirements.
+- Search exhaustion.
+- Unsupported exercise-load evidence.
+- Unresolved symptoms.
+- Incomplete lifecycle evidence.
+
+A responsible clarification or policy-conflict outcome is preferable to constructing an unsuitable programme.
+
+Do not broaden the supported population by silently weakening existing requirements.
+
+Prepare separate proposals for regional catalogue improvements and minimum-dose training policy.
+
+These shared-policy changes require owner review and qualified coaching input.
+
+## 9. Linux and runtime verification
+
+Implement the previously proposed isolated Linux compatibility and resource investigation where suitable execution facilities are available.
+
+Test:
+
+- Pinned Python and native solver dependencies.
+- Cold import and warm execution.
+- Whole-process and aggregate memory.
+- Concurrent generation requests.
+- CPU and solver thread limits.
+- Bounded job queues.
+- Solver timeout and outer execution deadline.
+- Cancellation and child-process cleanup.
+- Worker failure and recovery.
+- Duplicate job protection.
+- Preservation of existing programme state after failure.
+
+Use synthetic data, disposable storage and no production credentials.
+
+If a suitable Linux environment is unavailable, report the blocker explicitly rather than presenting Windows measurements as Linux deployment evidence.
+
+## 10. End-to-end offline evaluation
+
+Evaluate the complete hybrid pipeline with mocked strategic inputs.
+
+Include:
+
+- Balanced intermediate hypertrophy.
+- Lower-body priority.
+- Upper-body and regional priorities.
+- Beginner calibration.
+- Established training history.
+- Limited equipment.
+- Hard session availability.
+- Existing programme adaptation.
+- Missing actual training records.
+- Unresolved symptoms.
+- Invalid strategy responses.
+- Contradictory priorities.
+- Unsupported evidence references.
+- Search exhaustion.
+- Independently rejected prescriptions.
+- Critique-requested revision.
+- Timeout and cancellation.
+
+Verify that failures remain correctly classified and cannot result in publication or acceptance.
+
+Retain complete numerical prescriptions, strategies, critiques and evaluation evidence.
+
+## 11. Qualified coaching review
+
+Retain the existing twelve neutral reviewer packets.
+
+Produce a concise reviewer guide prioritising:
+
+- Balanced intermediate programming.
+- Leg-priority programming.
+- Beginner calibration.
+- Regional hypertrophy.
+- Restricted-time compromises.
+- Contextual exercise-dose requirements.
+- Difficult posterior-chain programming.
+
+Ask reviewers to identify material concerns, acceptable alternatives and policy assumptions requiring revision.
+
+Do not treat AI-generated assessments as qualified human review.
+
+Do not fabricate reviewer responses.
+
+## 12. Live pilot preparation
+
+Prepare, but do not execute, the proposed controlled Stage 6E hybrid strategy pilot.
+
+Review the existing Stage 6C.2 proposal:
+
+- Four synthetic athlete profiles.
+- Two independent strategy generations per profile.
+- Eight initial strategy calls maximum.
+- GPT-4o-mini only.
+- No automatic retries.
+- Proposed maximum total spend of US $0.05.
+
+Verify current pricing, model availability assumptions, actual request sizes, schema compatibility and worst-case in-flight spending reservations.
+
+Distinguish strategy-generation costs from any subsequent qualitative critique calls.
+
+The eight-call scope covers initial strategy requests only. Additional live critique or repair calls require explicit inclusion in the approved scope and spending cap.
+
+Define hard stop conditions and preserve all failed responses.
+
+Paid execution requires separate owner approval.
+
+## 13. Required deliverables
+
+Produce:
+
+1. Hybrid sandbox architecture.
+2. End-to-end orchestration implementation.
+3. Mocked strategy-provider adapter.
+4. Strategy-field effectiveness analysis.
+5. Roadmap and explanation interface.
+6. Qualitative critique contract.
+7. Complete offline evaluation results.
+8. Regression and adversarial tests.
+9. Linux/runtime verification results or explicit blockers.
+10. Qualified reviewer guide.
+11. Remaining shared-policy proposals.
+12. Frozen Stage 6E pre-execution protocol.
+13. Proposed spending cap and request accounting.
+14. Updated integration-readiness assessment.
+15. Complete standalone technical review ZIP.
+
+## 14. Authority restrictions
+
+Stage 6D authorises isolated experimental integration, mocked execution, testing and documentation.
+
+It does not authorise:
+
+- Paid API requests.
+- AI model changes.
+- Production integration or activation.
+- Unapproved shared-policy changes.
+- Production database access.
+- Database migrations.
+- Branch pushes.
+- Deployment.
+- Expo release.
+- Strength, powerlifting or endurance development.
+- Opening the hypertrophy acceptance gate.
+
+Preserve all historical evidence, independent validators and existing owner changes.
+
+Quality remains the primary objective.

@@ -1,0 +1,5 @@
+# Isolated research environment only. Do not add to production requirements.
+# Observed on CPython 3.14.8 Windows; Linux wheel/runtime verification pending.
+scipy==1.18.1
+numpy==2.5.5
+openai==2.28.0
