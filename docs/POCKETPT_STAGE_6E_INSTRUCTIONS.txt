@@ -1,0 +1,272 @@
+# PocketPT Stage 6E — Live Hybrid Execution Readiness
+
+## 1. Objective
+
+Prepare the frozen Stage 6D hybrid coaching sandbox for a bounded live strategy-generation pilot.
+
+Stage 6D has demonstrated successful offline orchestration, strategy validation, deterministic construction, independent validation and mocked qualitative review.
+
+The next objective is to establish whether real AI-generated strategic recommendations can produce appropriate, personalised hypertrophy prescriptions through the existing deterministic engine.
+
+No paid execution is authorised by this instruction.
+
+## 2. Preserve the existing implementation
+
+Freeze and preserve:
+
+- Stage 6C.2 prescription engine.
+- Independent workload policies.
+- Contextual coaching-quality requirements.
+- Exercise catalogue and eligibility.
+- Independent programme validators.
+- Stage 6D strategy contract.
+- Existing lifecycle safeguards.
+- Frozen evaluation inputs.
+- Historical failures and evidence.
+- Production application and feature flags.
+
+Do not initiate another general optimiser-refinement cycle.
+
+## 3. Live strategy-provider adapter
+
+Implement an isolated live strategy-provider adapter for the existing strategy-v2 contract.
+
+Keep the Stage 6D mock-only adapter and its safeguards unchanged.
+
+Use the existing approved GPT-4o-mini model and frozen request configuration.
+
+The live adapter must:
+
+- Send only explicitly authorised frozen strategy requests.
+- Validate the exact request hash before dispatch.
+- Disable automatic SDK retries.
+- Reject unexpected response models.
+- Retain complete raw responses before interpretation.
+- Detect refusals, incomplete responses and malformed output.
+- Apply closed-schema validation.
+- Apply existing semantic strategy validation.
+- Retain actual token usage, latency and provider request identifiers.
+- Prevent direct prescription overrides.
+
+Do not introduce fallback models.
+
+## 4. Durable spending controls
+
+Review and reuse the existing historical evaluation-ledger infrastructure where appropriate.
+
+Implement durable accounting for:
+
+- Explicit owner approval.
+- Single-use approval identity.
+- Frozen execution scope.
+- Numeric spending cap.
+- Reserved in-flight costs.
+- Completed request usage.
+- Failed and unreconciled requests.
+- Process termination and recovery.
+- Duplicate execution prevention.
+
+Reserve the maximum permitted request cost before dispatch.
+
+Release unused reservations only after valid usage reconciliation.
+
+Do not treat process-local lock accounting as crash-safe spending enforcement.
+
+A crash, timeout or missing usage record must not result in an automatic additional paid request.
+
+## 5. Model retirement and compatibility
+
+The official OpenAI documentation currently schedules GPT-4o-mini retirement for 14 January 2027.
+
+Verify current:
+
+- Model retirement information.
+- Standard API pricing.
+- Responses API compatibility.
+- Structured Outputs requirements.
+- SDK compatibility.
+- Output limits.
+- Frozen schema compatibility.
+
+Document any unresolved remote-only compatibility checks.
+
+Do not require proof of successful remote generation before spending approval, as the first authorised request will necessarily test remote acceptance.
+
+Retain GPT-4o-mini for the proposed pilot to preserve historical comparison.
+
+Prepare a separate future model-migration proposal identifying how alternative models can be independently evaluated without changing the deterministic prescription engine.
+
+Do not execute model comparisons or change the approved model during this stage.
+
+## 6. Frozen pilot scope
+
+Prepare the existing eight-request protocol:
+
+1. BALANCED r1.
+2. BALANCED r2.
+3. LOWER r1.
+4. LOWER r2.
+5. REGIONAL r1.
+6. REGIONAL r2.
+7. BEGINNER r1.
+8. BEGINNER r2.
+
+Use independent strategy generations, with no previous response supplied as conversation context.
+
+Execute serially when separately authorised.
+
+Maximum eight initial strategy requests.
+
+Proposed maximum total spend: US $0.05.
+
+No automatic retries, live critique calls, paid repairs or additional profiles.
+
+The maximum request count is subordinate to the spending cap and stop conditions.
+
+## 7. Live strategy assessment
+
+Prepare evaluation criteria covering:
+
+- First-pass schema compliance.
+- Semantic strategy validity.
+- Alignment with saved athlete goals.
+- Meaningful session-purpose selection.
+- Appropriate exercise rankings.
+- Relevant preferred movement families.
+- Evidence-supported calibration requirements.
+- Appropriate phase guidance.
+- Unsupported or contradictory recommendations.
+- Unnecessary generic strategies.
+- Differences between repeated strategies.
+- Resulting prescription quality.
+
+Distinguish strategic fields that influence construction from explanatory metadata.
+
+A structurally valid response is not sufficient evidence of useful coaching intelligence.
+
+## 8. Prescription evaluation
+
+Each valid live strategy must enter the unchanged frozen deterministic engine.
+
+Record:
+
+- Construction outcome.
+- Full numerical prescription.
+- Independent validation.
+- Contextual quality disposition.
+- Workload distribution.
+- Exercise suitability.
+- Session coherence.
+- Recovery and dose concerns.
+- Practical duration.
+- Calibration and progression guidance.
+
+Retain all rejected, unsolved and revision-required candidates.
+
+Do not automatically repair a failed live strategy or prescription.
+
+For the initial pilot, terminate successful candidates at awaiting qualitative review. Do not manufacture a favourable mock critique and present it as live assessment.
+
+## 9. Baseline comparison
+
+Prepare comparisons against the corresponding retained Stage 6C.2 and Stage 6D manually authored strategies.
+
+Determine whether live strategies:
+
+- Produce meaningful changes in effective construction fields.
+- Improve contextual exercise preferences.
+- Produce more suitable weekly structures.
+- Preserve the athlete's independent objectives.
+- Introduce new deficiencies.
+- Differ materially across repeated generations.
+
+Keep all source inputs and engine configuration fixed within each matched comparison.
+
+Do not infer improved coaching quality merely from a changed prescription hash.
+
+## 10. Stop conditions
+
+Stop on:
+
+- Invalid or contradictory strategy.
+- Provider error or refusal.
+- Incomplete response.
+- Unexpected response model.
+- Unsupported schema.
+- Unreconciled usage.
+- Insufficient remaining budget.
+- Independent prescription validation failure.
+- Material coaching-quality deficiency.
+- Unexpected execution or state-integrity failure.
+
+Retain the complete failure evidence.
+
+Do not modify policy, prompts, model configuration or solver objectives during an authorised evaluation run.
+
+Any corrective implementation or subsequent paid verification requires separate review.
+
+## 11. Offline verification
+
+Test the live adapter and accounting infrastructure using transport-free mocks.
+
+Include:
+
+- Missing approval.
+- Reused approval.
+- Changed request hashes.
+- Changed model.
+- Duplicate request dispatch.
+- Insufficient budget.
+- Process crash with pending reservation.
+- Invalid provider usage.
+- Refusal and incomplete responses.
+- Schema-valid but semantically invalid strategies.
+- Hard validation failure.
+- Quality-revision disposition.
+- Complete successful strategy-to-prescription routing.
+- Prohibited critique and repair requests.
+
+No actual network dispatch or paid API call is permitted during this preparation.
+
+## 12. Parallel outstanding work
+
+Preserve the twelve neutral qualified-review packets.
+
+Retain Linux runtime verification as an outstanding production prerequisite.
+
+Do not represent Windows measurements as Linux or Render deployment evidence.
+
+Keep regional catalogue, minimum-dose policy and unsupported load-unit issues explicitly documented.
+
+Do not expand the supported coaching population without reviewed policy changes.
+
+## 13. Deliverables
+
+Produce:
+
+1. Live adapter implementation and source rationale.
+2. Durable approval and spending-ledger specification.
+3. Offline test results.
+4. Exact frozen execution manifest.
+5. Updated model and pricing preflight.
+6. Complete evaluation criteria.
+7. Matched baseline comparison protocol.
+8. Model-migration proposal.
+9. Remaining risks and unresolved blockers.
+10. Recommended execution command and proposed spending approval request.
+
+Clearly distinguish completed offline verification from unverified remote behaviour.
+
+Request explicit owner approval before any live API execution.
+
+## 14. Authority restrictions
+
+No paid API requests.
+
+No model changes, production integration, production database access, branch pushes, deployment, database migrations or Expo release.
+
+Do not begin strength, powerlifting or endurance development.
+
+Do not weaken validation or alter frozen evaluation inputs.
+
+The hypertrophy acceptance gate remains CLOSED.
