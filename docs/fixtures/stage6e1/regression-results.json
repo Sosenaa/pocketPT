@@ -1,0 +1,14 @@
+{
+  "backend": {
+    "tests": 368,
+    "seconds": 108.778,
+    "result": "OK",
+    "log": "stage6e1-backend-regression.log"
+  },
+  "combined_prototypes": {
+    "tests": 171,
+    "seconds": 60.209,
+    "result": "OK",
+    "log": "stage6e1-regression-final.log"
+  }
+}

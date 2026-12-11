@@ -233,3 +233,18 @@ consumed approval, durable journal and source. No corrective implementation or
 second run occurred. Approval consumed/stopped; new review required before further
 work/spending. Production, policy/model, deployment and sport scope unchanged.
 Hypertrophy gate remains CLOSED.
+
+## 11 December: Stage 6E.1 isolated interface refinement
+
+Owner-authorised offline correction is implemented under `experiments/stage6e1`:
+independent athlete/policy authority, contextual closed choices, strict v3 compiler
+and explicit unchanged-C2 bridge. [Verification](STAGE6E1_VERIFICATION.md) records
+368 backend +171 prototype passes and13 authored outcomes (10 review-only,1 bridge
+rejection,1 finite conflict,1 search exhaustion). [Matched effects](STAGE6E1_STRATEGY_EFFECTIVENESS.md)
+demonstrate actual strategic construction influence and no rationale-only model
+effect. Original failed live evidence/approval and179-file baseline are unchanged.
+Missing active-day compatibility remains rejected and unresolved. No paid calls,
+model change, optimiser/policy tuning, production integration, branch push or
+deployment. Model comparison/live protocols are proposals requiring fresh review
+and explicit spending approval. Qualified review and hypertrophy gate remain open
+requirements; gate CLOSED. This addendum does not revise the master specification.

@@ -1,0 +1,78 @@
+[
+  {
+    "profile": "BALANCED",
+    "same_input": true,
+    "old_v2_request_bytes": 17468,
+    "new_v3_request_bytes": 16306,
+    "reduction_percent": 6.652163956949851,
+    "full_eligible_count": 61,
+    "unchanged_modelled_count": 40,
+    "schema_metrics": {
+      "properties": 20,
+      "enum_values": 78,
+      "name_enum_characters": 1581,
+      "maximum_depth": 4,
+      "closed_objects": 7,
+      "anyof_variants": 0
+    },
+    "tokens_measured": false,
+    "paid_calls": 0
+  },
+  {
+    "profile": "LOWER",
+    "same_input": true,
+    "old_v2_request_bytes": 17518,
+    "new_v3_request_bytes": 16380,
+    "reduction_percent": 6.496175362484302,
+    "full_eligible_count": 61,
+    "unchanged_modelled_count": 40,
+    "schema_metrics": {
+      "properties": 20,
+      "enum_values": 78,
+      "name_enum_characters": 1581,
+      "maximum_depth": 4,
+      "closed_objects": 7,
+      "anyof_variants": 0
+    },
+    "tokens_measured": false,
+    "paid_calls": 0
+  },
+  {
+    "profile": "REGIONAL",
+    "same_input": true,
+    "old_v2_request_bytes": 17517,
+    "new_v3_request_bytes": 16466,
+    "reduction_percent": 5.999885825198379,
+    "full_eligible_count": 61,
+    "unchanged_modelled_count": 40,
+    "schema_metrics": {
+      "properties": 20,
+      "enum_values": 82,
+      "name_enum_characters": 1613,
+      "maximum_depth": 4,
+      "closed_objects": 7,
+      "anyof_variants": 0
+    },
+    "tokens_measured": false,
+    "paid_calls": 0
+  },
+  {
+    "profile": "BEGINNER",
+    "same_input": true,
+    "old_v2_request_bytes": 17239,
+    "new_v3_request_bytes": 16073,
+    "reduction_percent": 6.763733395208539,
+    "full_eligible_count": 61,
+    "unchanged_modelled_count": 40,
+    "schema_metrics": {
+      "properties": 20,
+      "enum_values": 74,
+      "name_enum_characters": 1581,
+      "maximum_depth": 4,
+      "closed_objects": 7,
+      "anyof_variants": 0
+    },
+    "tokens_measured": false,
+    "paid_calls": 0
+  }
+]

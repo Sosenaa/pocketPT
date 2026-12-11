@@ -1,0 +1,553 @@
+{
+  "stage": "6E.1",
+  "offline": true,
+  "runs": [
+    {
+      "case": "BALANCED",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+      "response_sha256": "f66f6de07889f89ed9e56f6767e878d3f8c425c6a4e6c71091c741ecacde449e",
+      "status": "awaiting_qualitative_review",
+      "independent_valid": true,
+      "quality_issues": [],
+      "wall_seconds": 14.950038900002255,
+      "memory": null,
+      "actual_minutes": {
+        "Monday": 45.0,
+        "Tuesday": 32.5,
+        "Wednesday": 0.0,
+        "Thursday": 39.25,
+        "Friday": 39.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "LOWER",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "ec519a241b024f47c0a796936656103479d052d6f7fa5d21d6914a41101d7985",
+      "response_sha256": "f66f6de07889f89ed9e56f6767e878d3f8c425c6a4e6c71091c741ecacde449e",
+      "status": "awaiting_qualitative_review",
+      "independent_valid": true,
+      "quality_issues": [],
+      "wall_seconds": 13.784906200002297,
+      "memory": null,
+      "actual_minutes": {
+        "Monday": 43.0,
+        "Tuesday": 37.5,
+        "Wednesday": 0.0,
+        "Thursday": 45.0,
+        "Friday": 34.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "REGIONAL",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "d2276b799daf4e58551c44e6d29f4b1585a52f52d01084ac2557020498589067",
+      "response_sha256": "f66f6de07889f89ed9e56f6767e878d3f8c425c6a4e6c71091c741ecacde449e",
+      "status": "awaiting_qualitative_review",
+      "independent_valid": true,
+      "quality_issues": [],
+      "wall_seconds": 14.911272900004406,
+      "memory": null,
+      "actual_minutes": {
+        "Monday": 39.25,
+        "Tuesday": 39.25,
+        "Wednesday": 0.0,
+        "Thursday": 45.0,
+        "Friday": 39.25,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "BEGINNER",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "3fff9be2d09c376d4bf483539ae561c9037261c9b0340180817b5eea77a9e4b5",
+      "response_sha256": "87efbdef754e2918406d21fe4313d0d985812b8f26254ac32f0077d85d8186a8",
+      "status": "awaiting_qualitative_review",
+      "independent_valid": true,
+      "quality_issues": [],
+      "wall_seconds": 14.652243399999861,
+      "memory": null,
+      "actual_minutes": {
+        "Monday": 37.85,
+        "Tuesday": 0.0,
+        "Wednesday": 41.1,
+        "Thursday": 0.0,
+        "Friday": 33.7,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "full",
+        "Wednesday": "full",
+        "Friday": "full"
+      },
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "BALANCED__upper_first",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+      "response_sha256": "b9ccf15aa3eaaf41194f34d4d8607d988c2ed1d6250daa39622755a294ea33d3",
+      "status": "awaiting_qualitative_review",
+      "independent_valid": true,
+      "quality_issues": [],
+      "wall_seconds": 14.683107400000154,
+      "memory": null,
+      "actual_minutes": {
+        "Monday": 42.5,
+        "Tuesday": 38.0,
+        "Wednesday": 0.0,
+        "Thursday": 44.5,
+        "Friday": 32.25,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "upper",
+        "Tuesday": "lower",
+        "Thursday": "upper",
+        "Friday": "lower"
+      },
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "BALANCED__rank",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+      "response_sha256": "41b88e542babaf75103ab21ef10c771eeda08b75bdc9efee5f29de8ea7b564d1",
+      "status": "awaiting_qualitative_review",
+      "independent_valid": true,
+      "quality_issues": [],
+      "wall_seconds": 14.841748600003484,
+      "memory": null,
+      "actual_minutes": {
+        "Monday": 43.0,
+        "Tuesday": 32.25,
+        "Wednesday": 0.0,
+        "Thursday": 43.0,
+        "Friday": 37.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "BALANCED__family",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+      "response_sha256": "554d1e41c41d6f00ae4962e4850c54f46a4fa7ca687fc959c208eed3328366a6",
+      "status": "awaiting_qualitative_review",
+      "independent_valid": true,
+      "quality_issues": [],
+      "wall_seconds": 14.750695900002029,
+      "memory": null,
+      "actual_minutes": {
+        "Monday": 38.75,
+        "Tuesday": 35.0,
+        "Wednesday": 0.0,
+        "Thursday": 43.0,
+        "Friday": 32.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "BALANCED__rationale",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+      "response_sha256": "0ce5cc78585b21ab98ccdd1226eaf166d2ca5bc8667176e2360da293ad616625",
+      "status": "awaiting_qualitative_review",
+      "independent_valid": true,
+      "quality_issues": [],
+      "wall_seconds": 14.7374173000062,
+      "memory": null,
+      "actual_minutes": {
+        "Monday": 38.75,
+        "Tuesday": 27.0,
+        "Wednesday": 0.0,
+        "Thursday": 39.25,
+        "Friday": 46.25,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "REGIONAL__regional",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "d2276b799daf4e58551c44e6d29f4b1585a52f52d01084ac2557020498589067",
+      "response_sha256": "32ff6a6d94dbf3ed5051e45d55018bbed71ffa90972ad69994bbeba321a0b388",
+      "status": "construction_bridge_rejected",
+      "independent_valid": null,
+      "quality_issues": null,
+      "wall_seconds": 14.588429900002666,
+      "memory": null,
+      "actual_minutes": null,
+      "purposes": null,
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "BALANCED__saved_preferences",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "8f497a483ce2d8920ab40f1437460a1b4055fa11984814989184831934c77ed3",
+      "response_sha256": "b3550431dbaa62a81a652b6a8a383c519b1ff90a9036ad8c1c2afe84d84267c8",
+      "status": "awaiting_qualitative_review",
+      "independent_valid": true,
+      "quality_issues": [],
+      "wall_seconds": 14.721233700001903,
+      "memory": null,
+      "actual_minutes": {
+        "Monday": 43.75,
+        "Tuesday": 39.75,
+        "Wednesday": 0.0,
+        "Thursday": 42.25,
+        "Friday": 28.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "HARD_TIME",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "fd4e2b172a71280590a27fd7b8aacea2770dd60fbfb106527e6f628dfd75127a",
+      "response_sha256": "87efbdef754e2918406d21fe4313d0d985812b8f26254ac32f0077d85d8186a8",
+      "status": "constraint_policy_conflict",
+      "independent_valid": null,
+      "quality_issues": null,
+      "wall_seconds": 2.3744607000044198,
+      "memory": null,
+      "actual_minutes": null,
+      "purposes": null,
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "EXACT_SPECIAL__special",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "0ab95e5d13d34d83d04c8fb6824150e80b08f9f571e43e916c132279e18b615d",
+      "response_sha256": "cf1d37992cf46999f56a04d99cd04b96f09d4a363e66304b879007f174e2e514",
+      "status": "awaiting_qualitative_review",
+      "independent_valid": true,
+      "quality_issues": [],
+      "wall_seconds": 8.587657399999443,
+      "memory": null,
+      "actual_minutes": {
+        "Monday": 11.75,
+        "Tuesday": 43.0,
+        "Wednesday": 0.0,
+        "Thursday": 59.5,
+        "Friday": 30.25,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "calibration",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    },
+    {
+      "case": "RECOVERY",
+      "synthetic": true,
+      "source_sha256": {
+        "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+        "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+        "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+        "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+        "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+        "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+        "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+        "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+        "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+        "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+      },
+      "input_sha256": "83c17b300b47a02fc821daeaa6e815d11d64082dfad058caffd0103cb8fb3c02",
+      "response_sha256": "17a588da5626d65f05d59fc7bfb950ed8b8d74c0f35dbd6b84eacfadd0c76add",
+      "status": "search_exhausted",
+      "independent_valid": null,
+      "quality_issues": null,
+      "wall_seconds": 14.349291300000914,
+      "memory": null,
+      "actual_minutes": null,
+      "purposes": null,
+      "paid_calls": 0,
+      "accepted": false,
+      "publication": null
+    }
+  ],
+  "outcome_counts": {
+    "awaiting_qualitative_review": 10,
+    "construction_bridge_rejected": 1,
+    "constraint_policy_conflict": 1,
+    "search_exhausted": 1
+  },
+  "tests": {
+    "backend": {
+      "tests": 368,
+      "seconds": 108.778,
+      "result": "OK",
+      "log": "stage6e1-backend-regression.log"
+    },
+    "combined_prototypes": {
+      "tests": 171,
+      "seconds": 60.209,
+      "result": "OK",
+      "log": "stage6e1-regression-final.log"
+    }
+  },
+  "new_interface_tests": 43,
+  "paid_calls": 0,
+  "source_sha256": {
+    "experiments/stage6e1/__init__.py": "7f0619100276032120e038258178c83c7c325ea92ff7f0fa3c2fa8c73806e29b",
+    "experiments/stage6e1/bridge.py": "647991281771254891252d00c09b1028001e907255647f2deccd4289c62d1c2a",
+    "experiments/stage6e1/compiler.py": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+    "experiments/stage6e1/domain.py": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+    "experiments/stage6e1/evaluate.py": "a575fd4f89694e5611764e751d770ea58fe9db2aa383a2f29804bcc6e3751488",
+    "experiments/stage6e1/fixtures.py": "1e933f00df17c6150fe12e940ef7ccf2960038e311305ff923034cb81a71690b",
+    "experiments/stage6e1/pipeline.py": "3d3ff80c5a62b66e7f96e49ed5e898c308791ca36c2d531502f01a8c7c5e64cb",
+    "experiments/stage6e1/provider.py": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+    "experiments/stage6e1/test_interface.py": "55c8e6c674bff169edce6a225022c1723297f99f9e006b6101edb96422e13dbf",
+    "experiments/stage6e1/wire.py": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af"
+  },
+  "unchanged_baseline_files": 179,
+  "original_live_ledger_unchanged": true,
+  "ledger_sha256": "a07db318f6a92fa997260e1dc8b882ea6d46f8a59f3f10afaefd4815368c7b54",
+  "original_live_approval": "consumed/stopped; no reuse",
+  "gate": "CLOSED",
+  "qualified_review": null,
+  "model_configured": "gpt-4o-mini",
+  "controlled_effects": {
+    "python_hash_seed": "0",
+    "same_input": true,
+    "rank_raw_identical": false,
+    "rationale_raw_identical": true,
+    "statuses": [
+      "awaiting_qualitative_review",
+      "awaiting_qualitative_review",
+      "awaiting_qualitative_review"
+    ],
+    "no_claim_of_coaching_superiority": true,
+    "caveat": "Bounded solver timing may still produce different incumbents even for identical models. Rationale prose has no compiler/model effect."
+  }
+}

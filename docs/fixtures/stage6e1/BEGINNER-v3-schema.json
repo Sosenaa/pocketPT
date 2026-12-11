@@ -1,0 +1,226 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "enum": [
+        3
+      ]
+    },
+    "sessions": {
+      "type": "object",
+      "properties": {
+        "Monday": {
+          "type": "object",
+          "properties": {
+            "purpose": {
+              "type": "string",
+              "enum": [
+                "full",
+                "upper",
+                "lower",
+                "push",
+                "pull"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "purpose",
+            "rationale"
+          ],
+          "additionalProperties": false
+        },
+        "Wednesday": {
+          "type": "object",
+          "properties": {
+            "purpose": {
+              "type": "string",
+              "enum": [
+                "full",
+                "upper",
+                "lower",
+                "push",
+                "pull"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "purpose",
+            "rationale"
+          ],
+          "additionalProperties": false
+        },
+        "Friday": {
+          "type": "object",
+          "properties": {
+            "purpose": {
+              "type": "string",
+              "enum": [
+                "full",
+                "upper",
+                "lower",
+                "push",
+                "pull"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "purpose",
+            "rationale"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "Monday",
+        "Wednesday",
+        "Friday"
+      ],
+      "additionalProperties": false
+    },
+    "exercise_preferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "option_id": {
+            "type": "string",
+            "enum": [
+              "calf_raise:seated_calf_raise",
+              "calf_raise:standing_calf_raise",
+              "chest_adduction:cable_fly",
+              "chest_adduction:pec_deck",
+              "core_flexion:cable_crunch",
+              "core_flexion:hanging_leg_raise",
+              "core_stability:dead_bug",
+              "elbow_extension:close_grip_push_up",
+              "elbow_extension:dumbbell_triceps_extension",
+              "elbow_extension:triceps_pushdown",
+              "elbow_flexion:band_curl",
+              "elbow_flexion:barbell_curl",
+              "hinge:barbell_rdl",
+              "hinge:deadlift",
+              "hinge:dumbbell_rdl",
+              "hip_extension:glute_bridge",
+              "hip_extension:hip_thrust",
+              "horizontal_pull:band_row",
+              "horizontal_pull:barbell_row",
+              "horizontal_pull:chest_supported_row",
+              "horizontal_pull:machine_row",
+              "horizontal_push:barbell_bench",
+              "horizontal_push:dumbbell_floor_press",
+              "horizontal_push:machine_chest_press",
+              "knee_extension:leg_extension",
+              "knee_flexion:lying_leg_curl",
+              "knee_flexion:sliding_leg_curl",
+              "reverse_fly:face_pull",
+              "reverse_fly:rear_delt_fly",
+              "shoulder_abduction:cable_lateral_raise",
+              "shoulder_abduction:machine_lateral_raise",
+              "squat:back_squat",
+              "squat:bodyweight_squat",
+              "squat:hack_squat",
+              "squat:leg_press",
+              "vertical_pull:assisted_pull_up",
+              "vertical_pull:band_pulldown",
+              "vertical_push:barbell_overhead_press",
+              "vertical_push:dumbbell_shoulder_press",
+              "vertical_push:pike_push_up"
+            ]
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": -3,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "option_id",
+          "rank"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 40
+    },
+    "preferred_families": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "calf_raise",
+          "chest_adduction",
+          "core_flexion",
+          "core_stability",
+          "elbow_extension",
+          "elbow_flexion",
+          "hinge",
+          "hip_extension",
+          "horizontal_pull",
+          "horizontal_push",
+          "knee_extension",
+          "knee_flexion",
+          "reverse_fly",
+          "shoulder_abduction",
+          "squat",
+          "vertical_pull",
+          "vertical_push"
+        ]
+      },
+      "maxItems": 17
+    },
+    "preference_rationale": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "weekly_rationale": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "review_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "calibration"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 240
+          }
+        },
+        "required": [
+          "category",
+          "rationale"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 1
+    }
+  },
+  "required": [
+    "version",
+    "sessions",
+    "exercise_preferences",
+    "preferred_families",
+    "preference_rationale",
+    "weekly_rationale",
+    "review_requests"
+  ],
+  "additionalProperties": false
+}

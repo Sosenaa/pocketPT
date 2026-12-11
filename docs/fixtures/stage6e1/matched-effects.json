@@ -1,0 +1,75 @@
+{
+  "semantic_comparisons": {
+    "method": "Same process, complete coefficient/bound/objective comparison using variable names and sorted rows; removes irrelevant variable/row ordering. Original raw positional comparisons are retained but not treated as causal evidence.",
+    "pairs": [
+      {
+        "baseline": "BALANCED",
+        "variant": "BALANCED__upper_first",
+        "constraints_semantically_identical": false,
+        "objective_semantically_identical": false,
+        "compiled_v2_identical": false,
+        "baseline_model_sha256": "1b26d712d1180eaa38f62b83a483d41361c766d36ff334dff9189b68871038e1",
+        "variant_model_sha256": "d0dafb36b06a8baa1063b9a63b87ad4c54beabf1a1261ae7fa6231b47bc1e46f"
+      },
+      {
+        "baseline": "BALANCED",
+        "variant": "BALANCED__rank",
+        "constraints_semantically_identical": true,
+        "objective_semantically_identical": false,
+        "compiled_v2_identical": false,
+        "baseline_model_sha256": "1b26d712d1180eaa38f62b83a483d41361c766d36ff334dff9189b68871038e1",
+        "variant_model_sha256": "4bb9c6401cd7a59b416d1fcffa4d40bfedacaea38e0d2b0a42d8b6821e84a181"
+      },
+      {
+        "baseline": "BALANCED",
+        "variant": "BALANCED__family",
+        "constraints_semantically_identical": true,
+        "objective_semantically_identical": false,
+        "compiled_v2_identical": false,
+        "baseline_model_sha256": "1b26d712d1180eaa38f62b83a483d41361c766d36ff334dff9189b68871038e1",
+        "variant_model_sha256": "357a8b0e9d6ffd5c94aed880b3cbf6623cd7b4a3f8f646cff432553b7b67b5a1"
+      },
+      {
+        "baseline": "BALANCED",
+        "variant": "BALANCED__rationale",
+        "constraints_semantically_identical": true,
+        "objective_semantically_identical": true,
+        "compiled_v2_identical": true,
+        "baseline_model_sha256": "1b26d712d1180eaa38f62b83a483d41361c766d36ff334dff9189b68871038e1",
+        "variant_model_sha256": "1b26d712d1180eaa38f62b83a483d41361c766d36ff334dff9189b68871038e1"
+      },
+      {
+        "baseline": "REGIONAL",
+        "variant": "REGIONAL__regional",
+        "constraints_semantically_identical": false,
+        "objective_semantically_identical": false,
+        "compiled_v2_identical": false,
+        "baseline_model_sha256": "822ff2b530e202d0fd47ad2c65f58ebc81f2cbf84895c8035d75194a8062e15d",
+        "variant_model_sha256": "246730ae13b14ee92855362b0283f7a3656cb33e407790f8e4438972f2597408"
+      },
+      {
+        "baseline": "BALANCED",
+        "variant": "BALANCED__saved_preferences",
+        "constraints_semantically_identical": false,
+        "objective_semantically_identical": false,
+        "compiled_v2_identical": false,
+        "baseline_model_sha256": "1b26d712d1180eaa38f62b83a483d41361c766d36ff334dff9189b68871038e1",
+        "variant_model_sha256": "e19cabe773f4fe2f6ff211962e5f922e8f0bd02fa08c714f7bf63395ba9e5c9f"
+      }
+    ],
+    "paid_calls": 0
+  },
+  "controlled_constructions": {
+    "python_hash_seed": "0",
+    "same_input": true,
+    "rank_raw_identical": false,
+    "rationale_raw_identical": true,
+    "statuses": [
+      "awaiting_qualitative_review",
+      "awaiting_qualitative_review",
+      "awaiting_qualitative_review"
+    ],
+    "no_claim_of_coaching_superiority": true,
+    "caveat": "Bounded solver timing may still produce different incumbents even for identical models. Rationale prose has no compiler/model effect."
+  }
+}

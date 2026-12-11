@@ -1,0 +1,15 @@
+{
+  "V3-01": "BALANCED",
+  "V3-02": "LOWER",
+  "V3-03": "REGIONAL",
+  "V3-04": "BEGINNER",
+  "V3-05": "BALANCED__upper_first",
+  "V3-06": "BALANCED__rank",
+  "V3-07": "BALANCED__family",
+  "V3-08": "BALANCED__rationale",
+  "V3-09": "REGIONAL__regional",
+  "V3-10": "BALANCED__saved_preferences",
+  "V3-11": "HARD_TIME",
+  "V3-12": "EXACT_SPECIAL__special",
+  "V3-13": "RECOVERY"
+}
