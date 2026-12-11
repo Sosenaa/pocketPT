@@ -1,0 +1,4 @@
+* -text
+*.log -diff
+*.jsonl -diff
+*.txt -diff

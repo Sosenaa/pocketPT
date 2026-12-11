@@ -73,14 +73,11 @@ class AccountingTests(unittest.TestCase):
         for v in (-1,True,1.1,'0'):
             u=usage();u['input_tokens_details']['cache_write_tokens']=v;self.reject(u)
     def test_historical_journal_unchanged(self):
-        # Versioned evidence always checked; a cloned review need not possess the
-        # owner's private operational journals. Existing local journals must match.
-        historical=ROOT/'docs/fixtures/stage6e3-low-live-2026-12-11'
-        expected=json.loads((historical/'summary.json').read_text())['ledger_sha256']
-        with tarfile.open(historical/'complete-live-evidence.tar.gz') as t:
-            self.assertEqual(hashlib.sha256(t.extractfile('ledger.jsonl').read()).hexdigest(),expected)
-        private=ROOT/'.training-evaluation/stage6e2-luna-live-ledger/ledger.jsonl'
-        if private.exists():self.assertEqual(hashlib.sha256(private.read_bytes()).hexdigest(),expected)
+        # Stage6E.6 owner-authorised test-only correction. Historical bytes must
+        # remain exact, while valid separately approved append-only runs may grow
+        # the shared journal. Never change/reset the actual ledger to pass a test.
+        from experiments.stage6e6.ledger_test_support import assert_retained_history
+        self.assertTrue(assert_retained_history())
     def test_entire_recorded_envelope_reaches_constructor_probe(self):
         # Deliberate no-solve probe only. Actual fresh construction is a separately
         # retained replay, never substituted with an authored baseline.

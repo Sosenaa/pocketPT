@@ -1,0 +1,226 @@
+# PocketPT Stage 6E.6 — Luna Medium Controlled Comparison
+
+## 1. Objective
+
+Stage 6E.5 successfully demonstrated eight uninterrupted live Luna Low strategy-to-prescription executions, with no retries or repairs.
+
+The next objective is to determine whether Medium reasoning improves strategic coaching quality using the same frozen athlete profiles, strategy interface and numerical prescription engine.
+
+Do not initiate another broad architecture or optimiser-development cycle.
+
+## 2. Owner spending approval
+
+The owner approves one controlled Luna Medium evaluation scope, subject to successful pre-execution verification.
+
+Model: gpt-6-luna.
+
+Reasoning effort: medium.
+
+Maximum initial strategy requests: eight.
+
+Maximum total authorised expenditure: US $0.50.
+
+Maximum output allowance: 25,000 tokens per request, including reasoning and visible output.
+
+Use a new unique, single-use approval identity.
+
+No Low reruns or additional model comparisons are authorised.
+
+## 3. Historical ledger regression investigation
+
+Before live execution, review the historical whole-journal hash assertion that failed after Stage 6E.5.
+
+The original five-event journal remains a byte-identical prefix of the current 47-event journal.
+
+Correct the obsolete test expectation through a narrowly scoped test-only change, verifying:
+
+- Exact historical prefix bytes and hash.
+- Complete hash-chain integrity.
+- Historical approval state.
+- Historical reserved expenditure.
+- Preservation of all original request and response evidence.
+- Valid append-only subsequent execution events.
+
+Retain the original failing test source and result.
+
+Add adversarial regression cases demonstrating that historical mutation, deletion, reordering and invalid chain extension are rejected.
+
+Do not modify the production or experimental live ledger to obtain a passing test.
+
+Do not rewrite any historical journal or release historical unresolved reservations.
+
+If a genuine ledger integrity failure is discovered, stop before paid execution.
+
+## 4. Medium pre-execution verification
+
+Prepare and verify the corrected Medium execution manifest.
+
+Ensure that Medium uses exactly the same:
+
+- Four frozen athlete inputs.
+- V3 strategy schema.
+- Strategic choice domains.
+- Prompts and substantive request instructions.
+- Training-day commitments.
+- Independent workload policies.
+- Exercise catalogue.
+- Numerical optimiser configuration.
+- Independent validators.
+- Contextual quality rules.
+- 25,000-token total output allowance.
+
+The only intended model-request difference from Stage 6E.5 is reasoning effort.
+
+Preserve all Low results.
+
+Verify current official pricing and model documentation, local environment, source identities, API-key presence without disclosure and durable accounting integrity.
+
+Regenerate required approval and manifest identities if necessary following the test-only correction.
+
+Retain the existing conservative per-request reservation and $0.50 scope cap.
+
+## 5. Live execution
+
+Execute the following independent strategy slots serially:
+
+1. BALANCED r1.
+2. BALANCED r2.
+3. LOWER r1.
+4. LOWER r2.
+5. REGIONAL r1.
+6. REGIONAL r2.
+7. BEGINNER r1.
+8. BEGINNER r2.
+
+Preserve all existing mandatory stop conditions.
+
+No automatic retries, repairs, continuation, fallback or additional calls.
+
+The spending cap and stop conditions take precedence over completion of all eight requests.
+
+## 6. Full execution evidence
+
+For every executed slot retain:
+
+- Exact request and complete raw response.
+- Model and reasoning configuration.
+- Ordinary, cached and cache-write input tokens.
+- Total output and included reasoning tokens.
+- Actual usage-derived and conservative accounted costs.
+- Response-path latency and numerical construction time.
+- Structural and semantic validation.
+- Complete compiled strategy.
+- Complete constructed prescription.
+- Solver disposition and optimisation gap.
+- Independent numerical validation.
+- Contextual quality findings.
+- Committed-day verification.
+- Final disposition.
+
+Retain all failed and interrupted outcomes.
+
+Do not claim mathematical optimality unless proved by the actual solver.
+
+## 7. Matched Low-versus-Medium comparison
+
+Compare each Medium result with:
+
+- The corresponding Stage 6E.5 Low result.
+- The retained manual strategy baseline.
+
+Assess:
+
+- First-pass strategy validity.
+- Relevance of exercise preferences.
+- Movement-family preferences.
+- Individualised session purposes.
+- Athlete-priority alignment.
+- Meaningful strategic reasoning expressed in the visible rationale.
+- Regional muscle coverage.
+- Direct and indirect arm and shoulder workload.
+- Complementary exercise selection.
+- Exercise redundancy.
+- Ordering.
+- Recovery and fatigue considerations.
+- Practical session duration.
+- Calibration requirements.
+- Progression and roadmap guidance.
+- Repeat consistency.
+- Latency and actual usage-derived cost.
+
+Explicitly distinguish AI-owned decisions from Python-owned decisions.
+
+Account for finite solver search variation when interpreting different prescriptions.
+
+Do not attribute changes in prescription hashes solely to AI.
+
+Where useful, compare canonical named model constraints and objective coefficients to establish whether AI decisions genuinely changed the construction problem.
+
+## 8. Coaching-quality review
+
+Preserve the existing observational review criteria from Stage 6E.5.
+
+Pay particular attention to:
+
+- Balanced intermediate side- and rear-delt coverage.
+- Direct biceps and triceps programming.
+- Regional shoulder emphasis.
+- Lower-body priority distribution.
+- Beginner exercise suitability.
+- Compound/isolation balance.
+- Exercise ordering.
+- Rest and repetition appropriateness.
+- Generic versus genuinely personalised coaching rationale.
+
+Do not introduce universal mandatory direct-set thresholds during the comparison.
+
+Do not change workload policies, optimisation objectives or exercise metadata in response to an individual output.
+
+Record potential improvements as separate review proposals.
+
+## 9. Neutral reviewer material
+
+Prepare neutral comparison packets for qualified coaching assessment.
+
+Where practical, blind the model, reasoning configuration and repeat identity.
+
+Retain the complete athlete requirements and prescriptions.
+
+Keep professional reviewer assessments unfilled until genuine review occurs.
+
+Do not fabricate qualified assessment or present AI-generated evaluation as professional approval.
+
+No additional paid critique calls are authorised.
+
+## 10. Deliverables
+
+Produce:
+
+1. Historical ledger regression correction report.
+2. Updated regression test results.
+3. Medium live execution report.
+4. Slot-by-slot evaluation outcomes.
+5. Complete readable Medium programmes.
+6. Matched Low-versus-Medium coaching comparison.
+7. Strategy attribution and solver-variation analysis.
+8. Actual latency, reasoning usage and expenditure comparison.
+9. Neutral reviewer packets.
+10. Evidence-supported recommendation concerning the preferred reasoning configuration.
+11. Prioritised coaching-policy improvement proposals.
+12. Standalone technical review ZIP with verified checksums.
+
+The model recommendation must be based on demonstrated coaching value rather than reasoning level, cost or numerical success alone.
+
+## 11. Restrictions
+
+No changes to the numerical optimiser, strategy schema, prompts, workload policies, catalogue, progression rules or coaching-quality thresholds.
+
+No additional model, Low rerun, paid critique, retry, repair or expanded athlete scope.
+
+No production integration, production model replacement, deployment, branch push, database migration, Expo release or strength/endurance development.
+
+All successful programmes remain awaiting qualitative review.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Proceed with the controlled Medium comparison only after successful pre-execution verification.
