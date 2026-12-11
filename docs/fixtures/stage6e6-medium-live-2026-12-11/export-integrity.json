@@ -1,0 +1,13 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage6E6_Luna_Medium_Comparison_Technical_Review.zip",
+  "sha256": "7b11608913e837e7a4e5e0e9d25db0a5a9bbcc3df1eaf695aecb5a3650d49708",
+  "bytes": 32039907,
+  "members": 677,
+  "hashed_payload_members": 676,
+  "recursive_members_audited": 4294,
+  "crc_sha256_verified": true,
+  "frozen_source_verified": true,
+  "credentials_environment_db_excluded": true,
+  "new_paid_calls_during_export": 0,
+  "gate": "CLOSED"
+}

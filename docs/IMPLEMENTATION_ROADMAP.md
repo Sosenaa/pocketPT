@@ -313,3 +313,25 @@ read-only evidence checks pass. All eight searches retain feasible incumbents at
 time limits; no optimality/professional effectiveness claim. Eight neutral packets
 unassessed; quality questions and controlled/qualified review remain. No production,
 push, deployment, integration, mobile, migration or new sport. Gate CLOSED.
+
+## 11 December: Stage6E.6 controlled Medium comparison completed
+
+Owner-authorised test-only correction replaces an obsolete whole-private-journal
+hash expectation with exact sealed-prefix/hash-chain/approval/reservation/evidence
+checks;20new adversarial cases, original failed source/result retained. No live
+ledger or engine change. [Correction report](STAGE6E6_LEDGER_REGRESSION_CORRECTION.md)
+records265prototype and368backend preflight passes plus earlier harness failures.
+Eight frozen Medium-only initial slots completed first-pass; all programmes await
+qualitative review. Standard usage-derived USD0.004876470; conservative USD0.005364118
+under USD0.50. New approval consumed/completed; no additional calls permitted.
+[Live report](STAGE6E6_MEDIUM_LIVE_RESULTS_2026-12-11.md) retains original Low files,
+raw responses, full prescriptions, solver limits,89-event append-only journal,
+post-run47+12passed checks and unassessed paired neutral packets.
+[Matched review](STAGE6E6_LOW_MEDIUM_COACHING_COMPARISON.md) finds more identical
+Medium repeats but no demonstrated overall coaching advantage; prefer Low
+provisionally for development, with no production change. Named-model comparison
+separates ranking/constraint effects from finite-search variation. Seven time
+limits and one HiGHS solution-limit incumbent do not prove optimality.
+[Prioritised proposals](STAGE6E6_REVIEW_PROPOSALS.md) are unimplemented discussion
+items. No prompt/schema, optimiser/workload/catalogue/progression or acceptance
+threshold change, push/deployment/Expo, migration or new discipline. Gate CLOSED.

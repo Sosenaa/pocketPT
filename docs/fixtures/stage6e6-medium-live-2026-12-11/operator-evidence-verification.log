@@ -1,0 +1,17 @@
+test_approval_unique_closed_and_cap (__main__.EvidenceTests.test_approval_unique_closed_and_cap) ... ok
+test_compiled_responses_reproduce_without_solve (__main__.EvidenceTests.test_compiled_responses_reproduce_without_solve) ... ok
+test_complete_programme_rendering (__main__.EvidenceTests.test_complete_programme_rendering) ... ok
+test_decimal_accounting_and_reasoning_not_double_counted (__main__.EvidenceTests.test_decimal_accounting_and_reasoning_not_double_counted) ... ok
+test_exact_requests_and_provider_raw_hashes (__main__.EvidenceTests.test_exact_requests_and_provider_raw_hashes) ... ok
+test_initial_slots_are_exact_order_prefix (__main__.EvidenceTests.test_initial_slots_are_exact_order_prefix) ... ok
+test_manifest_source_and_environment (__main__.EvidenceTests.test_manifest_source_and_environment) ... ok
+test_matched_neutral_variants_unassessed (__main__.EvidenceTests.test_matched_neutral_variants_unassessed) ... ok
+test_only_reasoning_request_difference (__main__.EvidenceTests.test_only_reasoning_request_difference) ... ok
+test_successful_results_have_exact_independent_checks (__main__.EvidenceTests.test_successful_results_have_exact_independent_checks) ... ok
+test_test_only_method_change_and_no_gate_opening (__main__.EvidenceTests.test_test_only_method_change_and_no_gate_opening) ... ok
+test_unchanged_historical_ledgers_and_low_files (__main__.EvidenceTests.test_unchanged_historical_ledgers_and_low_files) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 7.583s
+
+OK

@@ -1,0 +1,7 @@
+# Exact bytes for recorded evidence and integrity proofs, without CRLF conversion.
+* -text
+*.raw -diff
+*.log -diff
+*.jsonl -diff
+*.json -diff
+*.txt -diff

@@ -1,0 +1,714 @@
+[
+  {
+    "slot": "BALANCED-r1",
+    "request_attempted": true,
+    "final_status": "awaiting_qualitative_review",
+    "retries_repairs": 0,
+    "accounted_nano": 710105,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 710105,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 209,
+      "reasoning_tokens_in_output_total": 170,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 645550
+    },
+    "http_status": 200,
+    "latency_seconds": 7.207782199999201,
+    "raw_sha256": "50c80c1e06852f1f6f65037da4f78ddfadab0ee4f797e1040f86f8de42f175f4",
+    "reported_usage": {
+      "input_tokens": 3649,
+      "input_tokens_details": {
+        "cache_write_tokens": 3646,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3646
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 379,
+      "output_tokens_details": {
+        "reasoning_tokens": 170
+      },
+      "total_tokens": 4028
+    },
+    "request_id": "req_7061bd111349499789e42157e4a2eff8",
+    "request_sha256": "ba89a8e0bdf194b8cdc8becc9870619e4efd1a411b7618a6d63b7867e18b9865",
+    "reserved_nano": 309375000,
+    "response_id": "resp_0352d508268b3379016b1c7370be4c87d2af2530e457f658c6",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "a7d2c75f832bf6b5cb072ee35aac18e806024fb9ba3baac71dc5c5723e1de365",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_semantic": "passed; exact compiled artifact retained",
+    "independent_valid": true,
+    "existing_contextual_issues": [],
+    "constructor_seconds": 13.088857100003224,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 32.25
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 42.5
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 44.5
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 38.0
+      }
+    },
+    "solver_attempts": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.11827692900673062,
+        "node_limit": 1000
+      }
+    ]
+  },
+  {
+    "slot": "BALANCED-r2",
+    "request_attempted": true,
+    "final_status": "awaiting_qualitative_review",
+    "retries_repairs": 0,
+    "accounted_nano": 392986,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 392986,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 240,
+      "reasoning_tokens_in_output_total": 401,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 357260
+    },
+    "http_status": 200,
+    "latency_seconds": 6.582508999999845,
+    "raw_sha256": "bbf069f3fcf32e9a3c9a1b117c23df3fd1f2c01f9f1fbfc188d49e9ae6e28125",
+    "reported_usage": {
+      "input_tokens": 3649,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 3646
+      },
+      "output_tokens": 641,
+      "output_tokens_details": {
+        "reasoning_tokens": 401
+      },
+      "total_tokens": 4290
+    },
+    "request_id": "req_5b44de97d3804b6a93853954ad627efd",
+    "request_sha256": "ba89a8e0bdf194b8cdc8becc9870619e4efd1a411b7618a6d63b7867e18b9865",
+    "reserved_nano": 309375000,
+    "response_id": "resp_0f0a93346091da7d016b1c738aa0e487d29bf5674923751528",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "302ea4cb130a8d92cb0f69c687a56148addf16e6a3ffdc6a0cb55a93eaa7ee53",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_semantic": "passed; exact compiled artifact retained",
+    "independent_valid": true,
+    "existing_contextual_issues": [],
+    "constructor_seconds": 12.192567900005088,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 32.25
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 42.5
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 44.5
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 38.0
+      }
+    },
+    "solver_attempts": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.11827692900673062,
+        "node_limit": 1000
+      }
+    ]
+  },
+  {
+    "slot": "LOWER-r1",
+    "request_attempted": true,
+    "final_status": "awaiting_qualitative_review",
+    "retries_repairs": 0,
+    "accounted_nano": 890643,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 890643,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 342,
+      "reasoning_tokens_in_output_total": 360,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 809675
+    },
+    "http_status": 200,
+    "latency_seconds": 7.173844400000235,
+    "raw_sha256": "bb8881b029729dfc59a2ac8b0ad276b3c1910047dbd845f438cbe2260d315118",
+    "reported_usage": {
+      "input_tokens": 3670,
+      "input_tokens_details": {
+        "cache_write_tokens": 3667,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3667
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 702,
+      "output_tokens_details": {
+        "reasoning_tokens": 360
+      },
+      "total_tokens": 4372
+    },
+    "request_id": "req_9e2ea51bfbf1446b881afe8dcd12ff78",
+    "request_sha256": "816ef39fa7b3a2908288a189bfc8c5c214ab80751fbf05d4f104f6c9077c181f",
+    "reserved_nano": 309375000,
+    "response_id": "resp_000a13fff7085541016b1c73a5b0a887d2aa2cae945f6dee6f",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "8099050099f4496d1724ed41007c7a01e068290883f659676e301d4732e3cc54",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_semantic": "passed; exact compiled artifact retained",
+    "independent_valid": true,
+    "existing_contextual_issues": [],
+    "constructor_seconds": 12.179380900000979,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 35.0
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.0
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.0
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 34.75
+      }
+    },
+    "solver_attempts": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.07412715696570665,
+        "node_limit": 1000
+      }
+    ]
+  },
+  {
+    "slot": "LOWER-r2",
+    "request_attempted": true,
+    "final_status": "awaiting_qualitative_review",
+    "retries_repairs": 0,
+    "accounted_nano": 691867,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 691867,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 402,
+      "reasoning_tokens_in_output_total": 782,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 628970
+    },
+    "http_status": 200,
+    "latency_seconds": 10.851440899998124,
+    "raw_sha256": "5e56f9f1e600b84102b2486d24cfe14e68cbfec44298cbcf9e3b86e362383c30",
+    "reported_usage": {
+      "input_tokens": 3670,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 3667
+      },
+      "output_tokens": 1184,
+      "output_tokens_details": {
+        "reasoning_tokens": 782
+      },
+      "total_tokens": 4854
+    },
+    "request_id": "req_47121564010c484ca87a3912ec9242c2",
+    "request_sha256": "816ef39fa7b3a2908288a189bfc8c5c214ab80751fbf05d4f104f6c9077c181f",
+    "reserved_nano": 309375000,
+    "response_id": "resp_087496441f9dc50d016b1c73c031b487d29f950037392170b9",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "a4536e02b65877a3321a9589603553aa0d676f43ad39d31c547ed6fc55f3a736",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_semantic": "passed; exact compiled artifact retained",
+    "independent_valid": true,
+    "existing_contextual_issues": [],
+    "constructor_seconds": 11.997210199995607,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 30.75
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.0
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.0
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 37.5
+      }
+    },
+    "solver_attempts": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 4,
+        "message": "The HiGHS status code was not recognized. (HiGHS Status 16: Solution limit reached)",
+        "gap": 0.048967229999162344,
+        "node_limit": 1000
+      }
+    ]
+  },
+  {
+    "slot": "REGIONAL-r1",
+    "request_attempted": true,
+    "final_status": "awaiting_qualitative_review",
+    "retries_repairs": 0,
+    "accounted_nano": 916630,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 916630,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 268,
+      "reasoning_tokens_in_output_total": 478,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 833300
+    },
+    "http_status": 200,
+    "latency_seconds": 6.904758300006506,
+    "raw_sha256": "3d03c08fd18ede9dd23f5eef994a411668603dc37dd5bd2abe95befe7ed228b5",
+    "reported_usage": {
+      "input_tokens": 3683,
+      "input_tokens_details": {
+        "cache_write_tokens": 3680,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3680
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 746,
+      "output_tokens_details": {
+        "reasoning_tokens": 478
+      },
+      "total_tokens": 4429
+    },
+    "request_id": "req_871129a41d0e4a4b9855273fefffcae4",
+    "request_sha256": "c239d53396a0faca6901e5f373005150bd06e61df4fd116a3af63637d271b14b",
+    "reserved_nano": 309375000,
+    "response_id": "resp_031a21e5056d9d12016b1c73ded81087d2aee7b267fb25acc5",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "d74b3f88190da5f6d27ac07ac60e526e349a011fb57e6c34334a50c95e735e96",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_semantic": "passed; exact compiled artifact retained",
+    "independent_valid": true,
+    "existing_contextual_issues": [],
+    "constructor_seconds": 12.138652900001034,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 31.5
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 48.5
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 39.0
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.5
+      }
+    },
+    "solver_attempts": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.0920416629659746,
+        "node_limit": 1000
+      }
+    ]
+  },
+  {
+    "slot": "REGIONAL-r2",
+    "request_attempted": true,
+    "final_status": "awaiting_qualitative_review",
+    "retries_repairs": 0,
+    "accounted_nano": 395010,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 395010,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 272,
+      "reasoning_tokens_in_output_total": 372,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 359100
+    },
+    "http_status": 200,
+    "latency_seconds": 6.891798899996502,
+    "raw_sha256": "896d3a26727b744d750b439f7fbff445ec9dfe74d9fed8c1baa5b1ec6addfee5",
+    "reported_usage": {
+      "input_tokens": 3683,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 3680
+      },
+      "output_tokens": 644,
+      "output_tokens_details": {
+        "reasoning_tokens": 372
+      },
+      "total_tokens": 4327
+    },
+    "request_id": "req_d221f00e89864239bbac3aa15442411d",
+    "request_sha256": "c239d53396a0faca6901e5f373005150bd06e61df4fd116a3af63637d271b14b",
+    "reserved_nano": 309375000,
+    "response_id": "resp_037826a4b787791e016b1c73f9ff3887d28d63ab76e159747b",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "9b112a9ccbb2398cca4de2bc9dfcf4df4831e636683ac255b59af4d914ae7cb5",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_semantic": "passed; exact compiled artifact retained",
+    "independent_valid": true,
+    "existing_contextual_issues": [],
+    "constructor_seconds": 12.172616600000765,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 31.5
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 48.5
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 39.0
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.5
+      }
+    },
+    "solver_attempts": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.0920416629659746,
+        "node_limit": 1000
+      }
+    ]
+  },
+  {
+    "slot": "BEGINNER-r1",
+    "request_attempted": true,
+    "final_status": "awaiting_qualitative_review",
+    "retries_repairs": 0,
+    "accounted_nano": 977268,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 977268,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 216,
+      "reasoning_tokens_in_output_total": 663,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 888425
+    },
+    "http_status": 200,
+    "latency_seconds": 8.541235400000005,
+    "raw_sha256": "c2032ff6f634f7655fc0c7e969bfed31806b3d60af486bad9bf5c124bd656fc2",
+    "reported_usage": {
+      "input_tokens": 3592,
+      "input_tokens_details": {
+        "cache_write_tokens": 3589,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3589
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 879,
+      "output_tokens_details": {
+        "reasoning_tokens": 663
+      },
+      "total_tokens": 4471
+    },
+    "request_id": "req_14114fb64ef4433294817c4d6325632c",
+    "request_sha256": "8f5e546f5bca630725f5704560365bcf31e115ab19dfd057ae4051efec7a6921",
+    "reserved_nano": 309375000,
+    "response_id": "resp_050fb77e5ebc45ef016b1c7415401c87d2b96ec62fced68e0b",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "4148400373c71972bb94e273b2763db29d11648cda2d58b852816cf1db074492",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_semantic": "passed; exact compiled artifact retained",
+    "independent_valid": true,
+    "existing_contextual_issues": [],
+    "constructor_seconds": 12.134726199998113,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 33.7
+      },
+      "Monday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 37.85
+      },
+      "Wednesday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 41.1
+      }
+    },
+    "solver_attempts": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.19129977787486646,
+        "node_limit": 1000
+      }
+    ]
+  },
+  {
+    "slot": "BEGINNER-r2",
+    "request_attempted": true,
+    "final_status": "awaiting_qualitative_review",
+    "retries_repairs": 0,
+    "accounted_nano": 389609,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 389609,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 226,
+      "reasoning_tokens_in_output_total": 410,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 354190
+    },
+    "http_status": 200,
+    "latency_seconds": 7.438286199998402,
+    "raw_sha256": "98efeb198cc14906b33815b4a08c380489d4675b11ea4024aa1902e5a81d9532",
+    "reported_usage": {
+      "input_tokens": 3592,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 3589
+      },
+      "output_tokens": 636,
+      "output_tokens_details": {
+        "reasoning_tokens": 410
+      },
+      "total_tokens": 4228
+    },
+    "request_id": "req_6079d42a6a584bf08e5452621c1f73a4",
+    "request_sha256": "8f5e546f5bca630725f5704560365bcf31e115ab19dfd057ae4051efec7a6921",
+    "reserved_nano": 309375000,
+    "response_id": "resp_05979477a4f2c602016b1c7431749887d28c86ce4c48a7e6ef",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "60b9f25ea69d78ffeaf245ae9b2171116ad653b2d5c3ee4732f7b445e428dc25",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_semantic": "passed; exact compiled artifact retained",
+    "independent_valid": true,
+    "existing_contextual_issues": [],
+    "constructor_seconds": 12.132816500001354,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 33.7
+      },
+      "Monday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 37.85
+      },
+      "Wednesday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 41.1
+      }
+    },
+    "solver_attempts": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.19129977787486646,
+        "node_limit": 1000
+      }
+    ]
+  }
+]

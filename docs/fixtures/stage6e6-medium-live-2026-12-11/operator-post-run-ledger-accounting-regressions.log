@@ -1,0 +1,52 @@
+test_30m_write_input (experiments.stage6e4.test_accounting.AccountingTests.test_30m_write_input) ... ok
+test_above_reservation_limits_rejected (experiments.stage6e4.test_accounting.AccountingTests.test_above_reservation_limits_rejected) ... ok
+test_bad_ttl_number_types (experiments.stage6e4.test_accounting.AccountingTests.test_bad_ttl_number_types) ... ok
+test_cached_input (experiments.stage6e4.test_accounting.AccountingTests.test_cached_input) ... ok
+test_disjoint_shares (experiments.stage6e4.test_accounting.AccountingTests.test_disjoint_shares) ... ok
+test_empty_or_null_ttl_rejected (experiments.stage6e4.test_accounting.AccountingTests.test_empty_or_null_ttl_rejected) ... ok
+test_entire_recorded_envelope_reaches_constructor_probe (experiments.stage6e4.test_accounting.AccountingTests.test_entire_recorded_envelope_reaches_constructor_probe) ... ok
+test_exact_original_response_cost (experiments.stage6e4.test_accounting.AccountingTests.test_exact_original_response_cost) ... ok
+test_exact_worst_case_equals_existing_reservation (experiments.stage6e4.test_accounting.AccountingTests.test_exact_worst_case_equals_existing_reservation) ... ok
+test_historical_journal_unchanged (experiments.stage6e4.test_accounting.AccountingTests.test_historical_journal_unchanged) ... ok
+test_incomplete_ttl_identity_rejected (experiments.stage6e4.test_accounting.AccountingTests.test_incomplete_ttl_identity_rejected) ... ok
+test_independent_decimal_arithmetic (experiments.stage6e4.test_accounting.AccountingTests.test_independent_decimal_arithmetic) ... ok
+test_long_context_premium (experiments.stage6e4.test_accounting.AccountingTests.test_long_context_premium) ... ok
+test_malformed_totals (experiments.stage6e4.test_accounting.AccountingTests.test_malformed_totals) ... ok
+test_mixed_categories_nonadditive (experiments.stage6e4.test_accounting.AccountingTests.test_mixed_categories_nonadditive) ... ok
+test_negative_or_bool_categories (experiments.stage6e4.test_accounting.AccountingTests.test_negative_or_bool_categories) ... ok
+test_nonzero_12h_even_when_sum_consistent_rejected (experiments.stage6e4.test_accounting.AccountingTests.test_nonzero_12h_even_when_sum_consistent_rejected) ... ok
+test_nonzero_writes_require_ttl_breakdown (experiments.stage6e4.test_accounting.AccountingTests.test_nonzero_writes_require_ttl_breakdown) ... ok
+test_ordinary_input (experiments.stage6e4.test_accounting.AccountingTests.test_ordinary_input) ... ok
+test_reasoning_cannot_exceed_total_output (experiments.stage6e4.test_accounting.AccountingTests.test_reasoning_cannot_exceed_total_output) ... ok
+test_reasoning_not_double_counted (experiments.stage6e4.test_accounting.AccountingTests.test_reasoning_not_double_counted) ... ok
+test_ttl_total_mismatch (experiments.stage6e4.test_accounting.AccountingTests.test_ttl_total_mismatch) ... ok
+test_unknown_input_billing_dimension (experiments.stage6e4.test_accounting.AccountingTests.test_unknown_input_billing_dimension) ... ok
+test_unknown_nonzero_ttl_identity_rejected (experiments.stage6e4.test_accounting.AccountingTests.test_unknown_nonzero_ttl_identity_rejected) ... ok
+test_unknown_usage_billing_dimension (experiments.stage6e4.test_accounting.AccountingTests.test_unknown_usage_billing_dimension) ... ok
+test_unknown_zero_ttl_identity_rejected (experiments.stage6e4.test_accounting.AccountingTests.test_unknown_zero_ttl_identity_rejected) ... ok
+test_zero_writes_without_optional_breakdown (experiments.stage6e4.test_accounting.AccountingTests.test_zero_writes_without_optional_breakdown) ... ok
+test_actual_private_journal_and_original_evidence (experiments.stage6e6.test_ledger_history.HistoryTests.test_actual_private_journal_and_original_evidence) ... ok
+test_exact_five_event_archive (experiments.stage6e6.test_ledger_history.HistoryTests.test_exact_five_event_archive) ... ok
+test_historical_mutation_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_historical_mutation_rejected) ... ok
+test_invalid_chain_extension_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_invalid_chain_extension_rejected) ... ok
+test_invalid_event_extension_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_invalid_event_extension_rejected) ... ok
+test_missing_original_evidence_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_missing_original_evidence_rejected) ... ok
+test_mutated_original_evidence_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_mutated_original_evidence_rejected) ... ok
+test_original_hash_approval_request_response_reserve (experiments.stage6e6.test_ledger_history.HistoryTests.test_original_hash_approval_request_response_reserve) ... ok
+test_rehashed_completed_low_state_change_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_rehashed_completed_low_state_change_rejected) ... ok
+test_rehashed_historical_deletion_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_rehashed_historical_deletion_rejected) ... ok
+test_rehashed_historical_mutation_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_rehashed_historical_mutation_rejected) ... ok
+test_rehashed_historical_reordering_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_rehashed_historical_reordering_rejected) ... ok
+test_rehashed_old_approval_change_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_rehashed_old_approval_change_rejected) ... ok
+test_rehashed_reservation_release_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_rehashed_reservation_release_rejected) ... ok
+test_removal_of_known_low_checkpoint_tail_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_removal_of_known_low_checkpoint_tail_rejected) ... ok
+test_subsequent_deletion_breaks_chain (experiments.stage6e6.test_ledger_history.HistoryTests.test_subsequent_deletion_breaks_chain) ... ok
+test_subsequent_reordering_breaks_chain (experiments.stage6e6.test_ledger_history.HistoryTests.test_subsequent_reordering_breaks_chain) ... ok
+test_torn_extension_rejected (experiments.stage6e6.test_ledger_history.HistoryTests.test_torn_extension_rejected) ... ok
+test_valid_47_event_extension (experiments.stage6e6.test_ledger_history.HistoryTests.test_valid_47_event_extension) ... ok
+test_valid_extension_after_low_checkpoint (experiments.stage6e6.test_ledger_history.HistoryTests.test_valid_extension_after_low_checkpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 15.780s
+
+OK

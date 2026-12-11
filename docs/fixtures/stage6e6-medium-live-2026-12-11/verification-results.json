@@ -1,0 +1,53 @@
+{
+  "successful": {
+    "prototype-regressions.log": {
+      "tests": 265,
+      "seconds": 227.884,
+      "result": "OK",
+      "sha256": "d39664e4f4e97c965a9c0b952d749e6c752365795867ac680411e03ed2293ab7"
+    },
+    "backend-regressions-transport-guard.log": {
+      "tests": 368,
+      "seconds": 125.592,
+      "result": "OK",
+      "sha256": "48959c7377f9e95fa34e8045339813a1de6999672ec0da76e5ceb5584f304274"
+    },
+    "post-run-ledger-accounting-regressions.log": {
+      "tests": 47,
+      "seconds": 15.78,
+      "result": "OK",
+      "sha256": "a04d5d8c64b5fb804df1696e554ae7a30e7aacabe800342edf650aedb391e4c6"
+    },
+    "evidence-verification.log": {
+      "tests": 12,
+      "seconds": 7.583,
+      "result": "OK",
+      "sha256": "eaf32a9ed686dece2cc7ab2ccb4deafeefc7ae9d0598ad1a0277848cfdd2b838"
+    }
+  },
+  "retained_failed_historical_accounting": {
+    "passed": 26,
+    "run": 27,
+    "reason": "Obsolete whole-journal hash expectation; original source/log retained"
+  },
+  "retained_backend_wrapper_failures": [
+    {
+      "run": 368,
+      "passed": 364,
+      "failed": 4,
+      "seconds": 123.756,
+      "cleanup": "Windows CWD directory cleanup also failed"
+    },
+    {
+      "run": 368,
+      "passed": 364,
+      "failed": 4,
+      "seconds": 124.669,
+      "cleanup": "CWD restored; constructor guard still over-restrictive"
+    }
+  ],
+  "application_or_live_ledger_code_changed": false,
+  "only_original_method_changed": "AccountingTests.test_historical_journal_unchanged",
+  "new_adversarial_history_tests": 20,
+  "gate": "CLOSED"
+}

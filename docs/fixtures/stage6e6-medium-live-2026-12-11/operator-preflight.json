@@ -1,0 +1,493 @@
+{
+  "checked_utc": "2026-12-11T22:03:42.085978+00:00",
+  "manifest_sha256": "97e3ce16b0746697adecf9e27e4c5b2e76847ad604d9ac94f42026095962f216",
+  "implementation_sha256": "06984ae9195f72b335f4c28fc9e21d55c54398a732583c92ac4a1bcf5f791572",
+  "environment": {
+    "python": "3.14.8",
+    "openai": "2.28.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5"
+  },
+  "tests": {
+    "prototype-regressions.log": {
+      "tests": 265,
+      "seconds": 227.884,
+      "result": "OK",
+      "sha256": "d39664e4f4e97c965a9c0b952d749e6c752365795867ac680411e03ed2293ab7"
+    },
+    "backend-regressions-transport-guard.log": {
+      "tests": 368,
+      "seconds": 125.592,
+      "result": "OK",
+      "sha256": "48959c7377f9e95fa34e8045339813a1de6999672ec0da76e5ceb5584f304274"
+    }
+  },
+  "key_available": true,
+  "approval_consumed": false,
+  "sdk_constructed": false,
+  "original_journal_sha256": "4e0e3ec50037eb90cfd5288fb9572e3f7de86f42bfe9f2d1717429f400bf1f36",
+  "original_events": 47,
+  "original_head": "4f245e8749f05f3fc59f65da3cbf3fbb07ffce58e455a966f21730d925ac3557",
+  "historical_run_file_sha256": {
+    "stage6e2-owner-low-20261211-01/approval.json": "38fe5ec2aea79fa6fb5488fd0b3e3575c3383ff15db3cc28295018d98f33d9d5",
+    "stage6e2-owner-low-20261211-01/BALANCED-r1-request.json": "e19a3cd23f22a78068acf303a205e2d9e5a8eb5d824489e87d149eae5c8318a9",
+    "stage6e2-owner-low-20261211-01/BALANCED-r1-response.raw": "23f021089cc7e8f1748c1734a32db4ea891884918fb46606bffcdd03ebb55fc5",
+    "stage6e2-owner-low-20261211-02/approval.json": "6032e446427af0394dee9f834498909b4e51892d5d24fb49f9c10aa364867773",
+    "stage6e2-owner-low-20261211-02/BALANCED-r1-compiled.json": "30bddbde03e1885c692d125471f270574792e39f4515d95440eb393a4528fa35",
+    "stage6e2-owner-low-20261211-02/BALANCED-r1-request.json": "e19a3cd23f22a78068acf303a205e2d9e5a8eb5d824489e87d149eae5c8318a9",
+    "stage6e2-owner-low-20261211-02/BALANCED-r1-response.raw": "e8299e06e0f831944ecbafbd1d0f1cb95b07b2c3ad40a6e19f95caddf0f5acb2",
+    "stage6e2-owner-low-20261211-02/BALANCED-r1-result.json": "687dd18686164c31db1bd4fbc074295207718b8aef3adc5250e6efad29ba12cf",
+    "stage6e2-owner-low-20261211-02/BALANCED-r2-compiled.json": "f698a463abc96eb36ad25adff312130ee7db188086d481aa70fa9d4dfe51a643",
+    "stage6e2-owner-low-20261211-02/BALANCED-r2-request.json": "e19a3cd23f22a78068acf303a205e2d9e5a8eb5d824489e87d149eae5c8318a9",
+    "stage6e2-owner-low-20261211-02/BALANCED-r2-response.raw": "e8831ee08c2629e937a0660e5346ec6e3029f501eeeecef2e57115cba3818396",
+    "stage6e2-owner-low-20261211-02/BALANCED-r2-result.json": "f75de0e09cdd0ad3f12c68602fb166803159f0b3f117049c2f34936237f6f6a4",
+    "stage6e2-owner-low-20261211-02/BEGINNER-r1-compiled.json": "bba8158d739b8bcdb8b2f1188d420d6a9c94e80eecbaa84e46c3d4b7f7fa26b5",
+    "stage6e2-owner-low-20261211-02/BEGINNER-r1-request.json": "8c129c07231f28b33bde7c80f1c89f3d111f9c394cca79a852b3e50f3d5a6c22",
+    "stage6e2-owner-low-20261211-02/BEGINNER-r1-response.raw": "bff6ed42ff9e13095b02066e7da193a72584845318f4999c114a781242bfb74b",
+    "stage6e2-owner-low-20261211-02/BEGINNER-r1-result.json": "de942062a289c08474810aa721b5d047ca93cd444c7e3c95f5778482859b7fb0",
+    "stage6e2-owner-low-20261211-02/BEGINNER-r2-compiled.json": "59b1ddacb1b71fb8009e6c49a1a931e3e5907fa35a3d7bbb53cb7448c5c94b3e",
+    "stage6e2-owner-low-20261211-02/BEGINNER-r2-request.json": "8c129c07231f28b33bde7c80f1c89f3d111f9c394cca79a852b3e50f3d5a6c22",
+    "stage6e2-owner-low-20261211-02/BEGINNER-r2-response.raw": "328349dbab67a4a9c57aec1908864d6f5174a4fb9f91033be9391cc835197293",
+    "stage6e2-owner-low-20261211-02/BEGINNER-r2-result.json": "1099363e3282a73d858779c6c2dd497a8b5f70a6bf330366ed0e9385e8060378",
+    "stage6e2-owner-low-20261211-02/LOWER-r1-compiled.json": "fb0924951c3231b839c368f6f44ce46882cc5a589d2766f71461f9fce3da144a",
+    "stage6e2-owner-low-20261211-02/LOWER-r1-request.json": "55bd4b5e44d7b4679f23b48fbca0e0b1dc1d30f503f391b47e27d80efe15229c",
+    "stage6e2-owner-low-20261211-02/LOWER-r1-response.raw": "788c4f216770f91a78ae54c02ae8ba109366306669c833dbea10c6a896ca3416",
+    "stage6e2-owner-low-20261211-02/LOWER-r1-result.json": "c231050d1f4fa05cf55aa87b0c94f630277c097a87c6b5690d2b31624ab4e52e",
+    "stage6e2-owner-low-20261211-02/LOWER-r2-compiled.json": "e729014750ace875a90a3d9c3b535e49c0384aadb8517a55351e7c2ddbc5a5f0",
+    "stage6e2-owner-low-20261211-02/LOWER-r2-request.json": "55bd4b5e44d7b4679f23b48fbca0e0b1dc1d30f503f391b47e27d80efe15229c",
+    "stage6e2-owner-low-20261211-02/LOWER-r2-response.raw": "3bc7024dd8f8e6a71fcc27129969c1523c55998b8e6024707fa15acce9d0bfd6",
+    "stage6e2-owner-low-20261211-02/LOWER-r2-result.json": "85380c0b3d58a518fb6360cabc6170bfc10c4adc61a93df0d32758b8c3f2f55a",
+    "stage6e2-owner-low-20261211-02/REGIONAL-r1-compiled.json": "093e386930ba8bca97c83b564a79524034ae3b0fb314f8cd2098f03af3b19d1d",
+    "stage6e2-owner-low-20261211-02/REGIONAL-r1-request.json": "733e102df168804c46d1d839571048a963cc86ee2821f2dd98b5ec75cdc4bf1e",
+    "stage6e2-owner-low-20261211-02/REGIONAL-r1-response.raw": "1d6f6ebfb09c2d5be2ff3ee81c246a477434b4dc5fc9f6e131b0fd505619439c",
+    "stage6e2-owner-low-20261211-02/REGIONAL-r1-result.json": "349b36c77131795b8a4dea311df5cfec76d2ac0ad4c4f3df459de959efdedf07",
+    "stage6e2-owner-low-20261211-02/REGIONAL-r2-compiled.json": "8b0d831adb9118e6715ab8d2fe15874f769e4e19633682e1e4933e5271af9404",
+    "stage6e2-owner-low-20261211-02/REGIONAL-r2-request.json": "733e102df168804c46d1d839571048a963cc86ee2821f2dd98b5ec75cdc4bf1e",
+    "stage6e2-owner-low-20261211-02/REGIONAL-r2-response.raw": "4c1bc71b66be2fdb8250fdd20e265e55e6fc2b2f1ab591c06c55a4e80b0d5111",
+    "stage6e2-owner-low-20261211-02/REGIONAL-r2-result.json": "b4778ed88f5973d505d9c68a849d4bcd600566a7dee327277db971254b75b08a"
+  },
+  "historic_state": {
+    "runs": {
+      "stage6e2-owner-low-20261211-01": {
+        "approval": {
+          "approval_id": "stage6e2-owner-low-20261211-01",
+          "approved": true,
+          "cap_nano": 500000000,
+          "effort": "low",
+          "expires_utc": "2026-12-12T00:00:00+00:00",
+          "implementation_sha256": "fdc1eae1392465d1441e929b806a6d17a43a6dae858efb961111f11cb2410078",
+          "manifest_sha256": "fad0a9222dc81c56e2eb3268753d80afb2b92b166c1172ccae9747af68bed6b5",
+          "mode": "live",
+          "model": "gpt-6-luna",
+          "owner_attestation": "Owner explicitly approved one Stage6E.3 frozen stage6e2-luna-low-v1 run, gpt-6-luna low only, eight initial serial requests maximum, USD0.50 total,25000 output tokens including reasoning; all existing stops retained. Medium/repairs/retries forbidden.",
+          "preflight_reviewed_on": "2026-12-11",
+          "preflight_sha256": "d84a29147641793fb525b8c7627df89eab2696f1a0de3c70209623e945ff65bc",
+          "scope": "stage6e2-luna-low-v1",
+          "version": 1
+        },
+        "offline": false,
+        "requests": [
+          {
+            "accounted_nano": 309375000,
+            "actual_invoice_usd": null,
+            "failure": {
+              "code": "usage_invalid",
+              "type": "SandboxError"
+            },
+            "http_status": 200,
+            "latency_seconds": 6.910819000004267,
+            "raw_sha256": "23f021089cc7e8f1748c1734a32db4ea891884918fb46606bffcdd03ebb55fc5",
+            "reported_usage": {
+              "input_tokens": 3649,
+              "input_tokens_details": {
+                "cache_write_tokens": 3646,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 3646
+                },
+                "cached_tokens": 0
+              },
+              "output_tokens": 194,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 3843
+            },
+            "request_id": "req_6ce956f4009549e2a4d42890c0731c94",
+            "request_sha256": "f9f255bbcfd22eac324e12d11781f38a4ee1901e5aec13ed1f94ba04040b815f",
+            "reserved_nano": 309375000,
+            "response_id": "resp_064467da2fecb93d016b1c5edef97887d2818531b952f41da9",
+            "response_model": "gpt-6-luna",
+            "slot": "BALANCED-r1",
+            "status": "failed_reservation_retained",
+            "total_execution_seconds": 7.692438900005072
+          }
+        ],
+        "status": "stopped",
+        "stop_reason": "usage_invalid"
+      },
+      "stage6e2-owner-low-20261211-02": {
+        "approval": {
+          "approval_id": "stage6e2-owner-low-20261211-02",
+          "approved": true,
+          "cap_nano": 500000000,
+          "effort": "low",
+          "expires_utc": "2026-12-12T00:00:00+00:00",
+          "implementation_sha256": "06984ae9195f72b335f4c28fc9e21d55c54398a732583c92ac4a1bcf5f791572",
+          "manifest_sha256": "c159d5fd47534fc392bc9a94d0432c8d548d0e1fa31a222aa29f8308f8cea348",
+          "mode": "live",
+          "model": "gpt-6-luna",
+          "owner_attestation": "Owner explicitly approved one fresh corrected Stage6E.4 manifest run under Stage6E.5, GPT-6 Luna low only, eight initial serial slots in frozen order, USD0.50 maximum total,25000 output tokens including reasoning. All existing stop conditions retained; no retries, repairs, continuation, skip, fallback or Medium. Gate CLOSED.",
+          "preflight_reviewed_on": "2026-12-11",
+          "preflight_sha256": "d84a29147641793fb525b8c7627df89eab2696f1a0de3c70209623e945ff65bc",
+          "scope": "stage6e2-luna-low-v1",
+          "version": 1
+        },
+        "offline": false,
+        "requests": [
+          {
+            "accounted_nano": 690305,
+            "actual_invoice_usd": null,
+            "cost": {
+              "accounted_upper_nano": 690305,
+              "actual_invoice_usd": null,
+              "nonreasoning_output_token_remainder": 208,
+              "reasoning_tokens_in_output_total": 135,
+              "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+              "standard_usage_derived_nano": 627550
+            },
+            "http_status": 200,
+            "latency_seconds": 8.304828500004078,
+            "raw_sha256": "e8299e06e0f831944ecbafbd1d0f1cb95b07b2c3ad40a6e19f95caddf0f5acb2",
+            "reported_usage": {
+              "input_tokens": 3649,
+              "input_tokens_details": {
+                "cache_write_tokens": 3646,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 3646
+                },
+                "cached_tokens": 0
+              },
+              "output_tokens": 343,
+              "output_tokens_details": {
+                "reasoning_tokens": 135
+              },
+              "total_tokens": 3992
+            },
+            "request_id": "req_74f12b3da2e948dbbe866cf38ded1f9c",
+            "request_sha256": "f9f255bbcfd22eac324e12d11781f38a4ee1901e5aec13ed1f94ba04040b815f",
+            "reserved_nano": 309375000,
+            "response_id": "resp_09500a5192f683a6016b1c6c0075c087d2960650229bcf8b92",
+            "response_model": "gpt-6-luna",
+            "result_sha256": "f246209cd4f730be5858b2156b87eeca6eb8b70bfe78c368393e0e17295b0d72",
+            "slot": "BALANCED-r1",
+            "status": "completed",
+            "usage_kind": "provider_reported"
+          },
+          {
+            "accounted_nano": 342386,
+            "actual_invoice_usd": null,
+            "cost": {
+              "accounted_upper_nano": 342386,
+              "actual_invoice_usd": null,
+              "nonreasoning_output_token_remainder": 405,
+              "reasoning_tokens_in_output_total": 144,
+              "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+              "standard_usage_derived_nano": 311260
+            },
+            "http_status": 200,
+            "latency_seconds": 5.934684100000595,
+            "raw_sha256": "e8831ee08c2629e937a0660e5346ec6e3029f501eeeecef2e57115cba3818396",
+            "reported_usage": {
+              "input_tokens": 3649,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                },
+                "cached_tokens": 3646
+              },
+              "output_tokens": 549,
+              "output_tokens_details": {
+                "reasoning_tokens": 144
+              },
+              "total_tokens": 4198
+            },
+            "request_id": "req_93734a363a4e4040a00d6d93e0297b7c",
+            "request_sha256": "f9f255bbcfd22eac324e12d11781f38a4ee1901e5aec13ed1f94ba04040b815f",
+            "reserved_nano": 309375000,
+            "response_id": "resp_02c957e1e44f2437016b1c6c1a4d1487d29aeafc506818ba74",
+            "response_model": "gpt-6-luna",
+            "result_sha256": "1fbb0d9290803e41b080d1fbb8af62f0e09037b49bafeb87305db6ac3160324a",
+            "slot": "BALANCED-r2",
+            "status": "completed",
+            "usage_kind": "provider_reported"
+          },
+          {
+            "accounted_nano": 820243,
+            "actual_invoice_usd": null,
+            "cost": {
+              "accounted_upper_nano": 820243,
+              "actual_invoice_usd": null,
+              "nonreasoning_output_token_remainder": 423,
+              "reasoning_tokens_in_output_total": 151,
+              "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+              "standard_usage_derived_nano": 745675
+            },
+            "http_status": 200,
+            "latency_seconds": 6.453463300000294,
+            "raw_sha256": "788c4f216770f91a78ae54c02ae8ba109366306669c833dbea10c6a896ca3416",
+            "reported_usage": {
+              "input_tokens": 3670,
+              "input_tokens_details": {
+                "cache_write_tokens": 3667,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 3667
+                },
+                "cached_tokens": 0
+              },
+              "output_tokens": 574,
+              "output_tokens_details": {
+                "reasoning_tokens": 151
+              },
+              "total_tokens": 4244
+            },
+            "request_id": "req_12572c6cd4124a548d6a6116461629f4",
+            "request_sha256": "b401880aa19ca846845871a9b02e9e657643f58962a4a5adec59d5025a09cdee",
+            "reserved_nano": 309375000,
+            "response_id": "resp_02a9514b9a454c67016b1c6c33ae0887d2b17e00910d3f5a67",
+            "response_model": "gpt-6-luna",
+            "result_sha256": "b5c70613321d16ac63e562c06447c151919dfbddfa0d4855cc32615917b28f19",
+            "slot": "LOWER-r1",
+            "status": "completed",
+            "usage_kind": "provider_reported"
+          },
+          {
+            "accounted_nano": 224917,
+            "actual_invoice_usd": null,
+            "cost": {
+              "accounted_upper_nano": 224917,
+              "actual_invoice_usd": null,
+              "nonreasoning_output_token_remainder": 335,
+              "reasoning_tokens_in_output_total": 0,
+              "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+              "standard_usage_derived_nano": 204470
+            },
+            "http_status": 200,
+            "latency_seconds": 5.92299980000098,
+            "raw_sha256": "3bc7024dd8f8e6a71fcc27129969c1523c55998b8e6024707fa15acce9d0bfd6",
+            "reported_usage": {
+              "input_tokens": 3670,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                },
+                "cached_tokens": 3667
+              },
+              "output_tokens": 335,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 4005
+            },
+            "request_id": "req_646dd532817441bc8760aaf859bc95b6",
+            "request_sha256": "b401880aa19ca846845871a9b02e9e657643f58962a4a5adec59d5025a09cdee",
+            "reserved_nano": 309375000,
+            "response_id": "resp_00b7f7d7834fad72016b1c6c4eba4c87d29def1b0145624f15",
+            "response_model": "gpt-6-luna",
+            "result_sha256": "51addb9123a94a80e26ba589bf92da8382d0e51470129fcf0d20c9238d0f0d13",
+            "slot": "LOWER-r2",
+            "status": "completed",
+            "usage_kind": "provider_reported"
+          },
+          {
+            "accounted_nano": 639980,
+            "actual_invoice_usd": null,
+            "cost": {
+              "accounted_upper_nano": 639980,
+              "actual_invoice_usd": null,
+              "nonreasoning_output_token_remainder": 243,
+              "reasoning_tokens_in_output_total": 0,
+              "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+              "standard_usage_derived_nano": 581800
+            },
+            "http_status": 200,
+            "latency_seconds": 3.7037894999957643,
+            "raw_sha256": "1d6f6ebfb09c2d5be2ff3ee81c246a477434b4dc5fc9f6e131b0fd505619439c",
+            "reported_usage": {
+              "input_tokens": 3683,
+              "input_tokens_details": {
+                "cache_write_tokens": 3680,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 3680
+                },
+                "cached_tokens": 0
+              },
+              "output_tokens": 243,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 3926
+            },
+            "request_id": "req_256c6a1546874c1384cbfe2de0873ba7",
+            "request_sha256": "f05e21caf2f5a5e48b4884b7e532762d1283d81b4008bc990e47153ae86e7db3",
+            "reserved_nano": 309375000,
+            "response_id": "resp_0ba403d4920f2e5d016b1c6c69084887d28045426687923375",
+            "response_model": "gpt-6-luna",
+            "result_sha256": "2d17aa6583985d06beb1316a238a79d0ffb100aa0f40c06ba513479abed147e1",
+            "slot": "REGIONAL-r1",
+            "status": "completed",
+            "usage_kind": "provider_reported"
+          },
+          {
+            "accounted_nano": 263010,
+            "actual_invoice_usd": null,
+            "cost": {
+              "accounted_upper_nano": 263010,
+              "actual_invoice_usd": null,
+              "nonreasoning_output_token_remainder": 245,
+              "reasoning_tokens_in_output_total": 159,
+              "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+              "standard_usage_derived_nano": 239100
+            },
+            "http_status": 200,
+            "latency_seconds": 4.926697399998375,
+            "raw_sha256": "4c1bc71b66be2fdb8250fdd20e265e55e6fc2b2f1ab591c06c55a4e80b0d5111",
+            "reported_usage": {
+              "input_tokens": 3683,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                },
+                "cached_tokens": 3680
+              },
+              "output_tokens": 404,
+              "output_tokens_details": {
+                "reasoning_tokens": 159
+              },
+              "total_tokens": 4087
+            },
+            "request_id": "req_81df00972ef940bc9fa0c546934f6e2e",
+            "request_sha256": "f05e21caf2f5a5e48b4884b7e532762d1283d81b4008bc990e47153ae86e7db3",
+            "reserved_nano": 309375000,
+            "response_id": "resp_0b63e766bb16694d016b1c6c8129c487d28dbd003a4a42af08",
+            "response_model": "gpt-6-luna",
+            "result_sha256": "bac44ac077d5a1dc93d08566801dda540c18b21c3225f44f18c9736700fc9ef1",
+            "slot": "REGIONAL-r2",
+            "status": "completed",
+            "usage_kind": "provider_reported"
+          },
+          {
+            "accounted_nano": 795218,
+            "actual_invoice_usd": null,
+            "cost": {
+              "accounted_upper_nano": 795218,
+              "actual_invoice_usd": null,
+              "nonreasoning_output_token_remainder": 412,
+              "reasoning_tokens_in_output_total": 136,
+              "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+              "standard_usage_derived_nano": 722925
+            },
+            "http_status": 200,
+            "latency_seconds": 6.9382689999983995,
+            "raw_sha256": "bff6ed42ff9e13095b02066e7da193a72584845318f4999c114a781242bfb74b",
+            "reported_usage": {
+              "input_tokens": 3592,
+              "input_tokens_details": {
+                "cache_write_tokens": 3589,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 3589
+                },
+                "cached_tokens": 0
+              },
+              "output_tokens": 548,
+              "output_tokens_details": {
+                "reasoning_tokens": 136
+              },
+              "total_tokens": 4140
+            },
+            "request_id": "req_c2f0dc751f9d4f358afbcd5aef33ea12",
+            "request_sha256": "30b7f85c99b4347e8a1abd7b90ddbc77afeedebf17f45236aa78ff139d28e81a",
+            "reserved_nano": 309375000,
+            "response_id": "resp_0333bc303000ae76016b1c6c99e00887d2b004188c20d8a905",
+            "response_model": "gpt-6-luna",
+            "result_sha256": "e2ae2a8829f54daf53e7e639b6a8af1a0b3d060e34e501783b9a8672a6425816",
+            "slot": "BEGINNER-r1",
+            "status": "completed",
+            "usage_kind": "provider_reported"
+          },
+          {
+            "accounted_nano": 308759,
+            "actual_invoice_usd": null,
+            "cost": {
+              "accounted_upper_nano": 308759,
+              "actual_invoice_usd": null,
+              "nonreasoning_output_token_remainder": 361,
+              "reasoning_tokens_in_output_total": 128,
+              "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+              "standard_usage_derived_nano": 280690
+            },
+            "http_status": 200,
+            "latency_seconds": 5.250180900002306,
+            "raw_sha256": "328349dbab67a4a9c57aec1908864d6f5174a4fb9f91033be9391cc835197293",
+            "reported_usage": {
+              "input_tokens": 3592,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                },
+                "cached_tokens": 3589
+              },
+              "output_tokens": 489,
+              "output_tokens_details": {
+                "reasoning_tokens": 128
+              },
+              "total_tokens": 4081
+            },
+            "request_id": "req_9b794f72372c4928ac9d1e56cff23639",
+            "request_sha256": "30b7f85c99b4347e8a1abd7b90ddbc77afeedebf17f45236aa78ff139d28e81a",
+            "reserved_nano": 309375000,
+            "response_id": "resp_0b91c6fc75dd0172016b1c6cb4de4487d289a5780d16ed65d8",
+            "response_model": "gpt-6-luna",
+            "result_sha256": "8a2da8a6a07367e722b2499e362e5235630aac419e1ea1188f1673611ebd88af",
+            "slot": "BEGINNER-r2",
+            "status": "completed",
+            "usage_kind": "provider_reported"
+          }
+        ],
+        "status": "complete_awaiting_review",
+        "stop_reason": "Scope finished; no acceptance, next scope requires independent approval."
+      }
+    }
+  },
+  "low_evidence_unchanged": true,
+  "only_request_difference": "reasoning.effort: low -> medium",
+  "cap_nano": 500000000,
+  "reservation_nano": 309375000,
+  "accounting_regression": {
+    "standard_usage_derived_nano": 553050,
+    "accounted_upper_nano": 608355,
+    "reasoning_tokens_in_output_total": 0,
+    "nonreasoning_output_token_remainder": 194,
+    "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+    "actual_invoice_usd": null
+  },
+  "source_brief_sha256": "0e795c4b6094ce4bd46b65c650addf2839248004698bd1650333409edb8fba0d",
+  "test_only_source_sha256": {
+    "experiments/stage6e4/test_accounting.py": "4a4ad63822f882fc3913b029c3e48d6facd60e5d9f8c8fd3b3270243fa990178",
+    "experiments/stage6e6/__init__.py": "8a1b8c34f35bf946f6d347fed6e81907a1219efdafded8da50146c909ae5796d",
+    "experiments/stage6e6/ledger_test_support.py": "f4cd6fd6f8a6b583612be0691dbc5688d09affa723184cdd3e41622b28ec51b8",
+    "experiments/stage6e6/test_ledger_history.py": "edbc6b05d7042fbed7421b0c17f02f766e8968e166695f952f0e238cb8e2525d"
+  }
+}

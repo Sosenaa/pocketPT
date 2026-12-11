@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "approved": true,
+  "approval_id": "stage6e2-owner-medium-20261211-01",
+  "owner_attestation": "Owner explicitly approved one Stage6E.6 controlled GPT-6 Luna Medium scope only, eight frozen initial serial slots, USD0.50 maximum total,25000 total output including reasoning; only reasoning differs from Low. All existing stops preserved, no Low rerun, retry, repair, continuation, fallback, paid critique or additional profile. Gate CLOSED.",
+  "mode": "live",
+  "manifest_sha256": "97e3ce16b0746697adecf9e27e4c5b2e76847ad604d9ac94f42026095962f216",
+  "scope": "stage6e2-luna-medium-v1",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "implementation_sha256": "06984ae9195f72b335f4c28fc9e21d55c54398a732583c92ac4a1bcf5f791572",
+  "cap_nano": 500000000,
+  "preflight_sha256": "d84a29147641793fb525b8c7627df89eab2696f1a0de3c70209623e945ff65bc",
+  "preflight_reviewed_on": "2026-12-11",
+  "expires_utc": "2026-12-12T00:00:00+00:00"
+}

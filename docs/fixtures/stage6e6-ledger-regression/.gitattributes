@@ -2,3 +2,4 @@
 *.log -diff
 *.jsonl -diff
 *.txt -diff
+*.json -diff

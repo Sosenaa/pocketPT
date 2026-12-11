@@ -1,0 +1,82 @@
+{
+  "C01": {
+    "A": {
+      "source": "medium",
+      "slot": "BALANCED-r1"
+    },
+    "B": {
+      "source": "low",
+      "slot": "BALANCED-r1"
+    }
+  },
+  "C02": {
+    "A": {
+      "source": "low",
+      "slot": "BALANCED-r2"
+    },
+    "B": {
+      "source": "medium",
+      "slot": "BALANCED-r2"
+    }
+  },
+  "C03": {
+    "A": {
+      "source": "low",
+      "slot": "LOWER-r1"
+    },
+    "B": {
+      "source": "medium",
+      "slot": "LOWER-r1"
+    }
+  },
+  "C04": {
+    "A": {
+      "source": "medium",
+      "slot": "LOWER-r2"
+    },
+    "B": {
+      "source": "low",
+      "slot": "LOWER-r2"
+    }
+  },
+  "C05": {
+    "A": {
+      "source": "medium",
+      "slot": "REGIONAL-r1"
+    },
+    "B": {
+      "source": "low",
+      "slot": "REGIONAL-r1"
+    }
+  },
+  "C06": {
+    "A": {
+      "source": "medium",
+      "slot": "REGIONAL-r2"
+    },
+    "B": {
+      "source": "low",
+      "slot": "REGIONAL-r2"
+    }
+  },
+  "C07": {
+    "A": {
+      "source": "medium",
+      "slot": "BEGINNER-r1"
+    },
+    "B": {
+      "source": "low",
+      "slot": "BEGINNER-r1"
+    }
+  },
+  "C08": {
+    "A": {
+      "source": "low",
+      "slot": "BEGINNER-r2"
+    },
+    "B": {
+      "source": "medium",
+      "slot": "BEGINNER-r2"
+    }
+  }
+}
