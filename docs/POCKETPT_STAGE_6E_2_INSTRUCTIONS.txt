@@ -1,0 +1,207 @@
+# PocketPT Stage 6E.2 — Strategy Contract Alignment and Live Comparison Preparation
+
+## 1. Objective
+
+Resolve the remaining strategy-to-construction contract ambiguity and prepare controlled live verification of the V3 strategy interface.
+
+Stage 6E.1 has demonstrated successful offline strategy compilation, meaningful strategic influence and preservation of independent coaching constraints.
+
+Do not initiate another general optimiser refinement cycle.
+
+No paid execution is authorised.
+
+## 2. Preserve Stage 6E.1
+
+Retain:
+
+- Authoritative athlete facts and policy ownership.
+- Context-specific strategic choice domain.
+- Closed V3 response schema.
+- Deterministic strategy compiler.
+- Independent semantic validation.
+- Existing C2 numerical engine.
+- Contextual coaching-quality policy.
+- Historical evidence and consumed spending approvals.
+- Existing production application and feature flags.
+
+The original rejected Stage 6E response must remain rejected.
+
+## 3. Resolve training-day contract ambiguity
+
+Investigate the retained REGIONAL regional/full bridge rejection.
+
+Distinguish explicitly between:
+
+- Athlete availability.
+- Athlete-requested training frequency.
+- Mandatory training days.
+- Optional training days.
+- Strategy-selected training days.
+- Actual constructed sessions.
+
+Determine whether a strategy may deliberately select a subset of available training days.
+
+Where the strategy commits to a selected training day, the constructed programme must respect that commitment or return an explicit construction conflict.
+
+Do not silently remove training days, reinterpret strategy decisions or weaken the bridge validator merely to pass the retained case.
+
+Investigate the smallest appropriate contract or construction change.
+
+If shared workload, scheduling or optimiser semantics require modification, document the proposed change and obtain separate owner review before implementation.
+
+## 4. Strategy contract tests
+
+Test:
+
+- Four available days and four requested sessions.
+- Five available days and three requested sessions.
+- Mandatory and optional training days.
+- Deliberately selected rest days.
+- Contradictory session-frequency requirements.
+- Infeasible committed training-day structures.
+- Regional training strategies.
+- Recovery restrictions.
+- Existing hard time limits.
+- Missing-day construction outcomes.
+
+Preserve all unsuccessful constructions and validation findings.
+
+## 5. V3 live adapter preparation
+
+Implement an isolated bounded live execution adapter for the V3 contract.
+
+Reuse the proven durable approval and spending-control concepts from Stage 6E without modifying or reusing its consumed approval or historical execution ledger.
+
+Retain:
+
+- Exact frozen request identities.
+- Explicit single-use owner approval.
+- Durable spending reservations.
+- Actual usage reconciliation.
+- Raw response retention.
+- No automatic retries.
+- No automatic fallback.
+- Closed schema and semantic validation.
+- Deterministic strategy compilation.
+- Independent prescription validation.
+- Explicit coaching-quality disposition.
+- Stop-on-material-failure behaviour.
+
+Keep the Stage 6E.1 mock-only provider unchanged.
+
+## 6. Output budget review
+
+Investigate whether the current 900-token output limit is appropriate for V3.
+
+Consider longer exercise-preference lists, session-specific rationale and strategic review requests.
+
+Do not arbitrarily increase output limits without reviewing completeness, latency and spending implications.
+
+Use offline representative response sizes and documented provider limits.
+
+Remote output completeness remains a live evaluation question.
+
+## 7. Model comparison preparation
+
+Review the separate model migration proposal.
+
+Verify current official documentation covering:
+
+- GPT-4o-mini retirement.
+- Proposed replacement-model availability.
+- Standard pricing.
+- Structured Outputs compatibility.
+- Responses API compatibility.
+- Reasoning configuration.
+- Context and output limits.
+- Applicable billing premiums.
+
+Prepare a controlled comparison between GPT-4o-mini and the proposed replacement model using identical frozen athlete inputs, V3 strategic choices and independent prescription constraints.
+
+Document unavoidable model-specific request differences.
+
+Do not change the production model.
+
+Do not make paid model-comparison requests during preparation.
+
+## 8. Proposed evaluation scope
+
+Prepare a bounded comparison covering:
+
+- Balanced intermediate hypertrophy.
+- Lower-body priority.
+- Regional shoulder priority.
+- Beginner calibration.
+
+Propose two independent strategy generations per profile and model.
+
+Maximum sixteen initial strategy requests across both models, subordinate to explicitly approved spending limits and stop conditions.
+
+Consider separate independently authorised model execution scopes so that a failure in one model does not obscure the other model's evaluation.
+
+Preserve stop-on-hard-failure within each approved scope.
+
+Do not use a replacement model as automatic fallback.
+
+Present execution-order options and budget implications for owner review.
+
+No live critique or paid repair is included unless separately authorised.
+
+## 9. Evaluation criteria
+
+Compare:
+
+- First-pass structural and semantic strategy validity.
+- Alignment with athlete goals.
+- Meaningful session-purpose choices.
+- Exercise-ranking relevance.
+- Complementary movement preferences.
+- Regional personalisation.
+- Calibration suitability.
+- Resulting prescription quality.
+- Independent validation.
+- Contextual quality disposition.
+- Consistency between repeated generations.
+- Latency and actual token usage.
+
+Distinguish numerical success, AI strategic quality and qualified coaching judgement.
+
+No automatic model selection based solely on a numerical score.
+
+## 10. Regression and evidence requirements
+
+Preserve all existing regression tests and frozen historical evidence.
+
+Verify the new adapter with transport-free mocks.
+
+Test model-specific accounting, changed requests, approval reuse, unavailable budget, provider refusal, malformed output, semantic rejection, construction conflict, process interruption and independent validation failure.
+
+Retain all unsuccessful outcomes.
+
+Do not represent mocked strategies as successful live AI intelligence.
+
+## 11. Deliverables
+
+Produce:
+
+1. Training-day contract investigation.
+2. Targeted proposed resolution and regression evidence.
+3. V3 live adapter.
+4. Durable model-specific accounting specification.
+5. Updated model and pricing preflight.
+6. Exact frozen execution manifests.
+7. Proposed comparison scope and spending limits.
+8. Offline readiness report.
+9. Remaining blockers and risks.
+
+Request separate explicit owner approval before any paid execution.
+
+## 12. Restrictions
+
+No paid API requests, automatic retries, model fallback, reuse of historical spending approval, production integration, deployment, branch pushes, database migrations or new training disciplines.
+
+No unapproved shared-policy modifications or validator weakening.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Keep the development scope focused on contract alignment and live comparison readiness.
