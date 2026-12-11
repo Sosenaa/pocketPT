@@ -1,0 +1,5585 @@
+{
+  "BALANCED-r1": {
+    "sessions": {
+      "Monday": {
+        "exercise_order": [
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 3,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "barbell_overhead_press",
+            "working_sets": 2,
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "side_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_row",
+            "working_sets": 3,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "close_grip_push_up",
+            "working_sets": 2,
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [
+              "chest",
+              "front_delts"
+            ],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "pec_deck",
+            "working_sets": 3,
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 8,
+          "accessory": 3,
+          "isolation": 5
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "barbell_overhead_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_row",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "close_grip_push_up",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "pec_deck",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Tuesday": {
+        "exercise_order": [
+          {
+            "exercise": "dumbbell_rdl",
+            "working_sets": 2,
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "moderate",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "dumbbell_split_squat",
+            "working_sets": 3,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_extension",
+            "working_sets": 3,
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 3,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 5,
+          "isolation": 6,
+          "accessory": 3
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "dumbbell_rdl",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "dumbbell_split_squat",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_extension",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Wednesday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Thursday": {
+        "exercise_order": [
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 3,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "barbell_bench",
+            "working_sets": 3,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_row",
+            "working_sets": 2,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "dumbbell_floor_press",
+            "working_sets": 3,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 8,
+          "secondary_compound": 3,
+          "accessory": 3
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "barbell_bench",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_row",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "dumbbell_floor_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {
+          "horizontal_push": [
+            "barbell_bench",
+            "dumbbell_floor_press"
+          ]
+        },
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Friday": {
+        "exercise_order": [
+          {
+            "exercise": "deadlift",
+            "working_sets": 2,
+            "pattern": "hinge",
+            "primary": [
+              "glutes",
+              "hamstrings"
+            ],
+            "supporting": [
+              "quads"
+            ],
+            "systemic_demand": "higher",
+            "lumbar_demand": "higher",
+            "stability": "self_stabilised",
+            "skill": "higher"
+          },
+          {
+            "exercise": "dumbbell_split_squat",
+            "working_sets": 3,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 3,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 5,
+          "isolation": 3,
+          "accessory": 3
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "deadlift",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "dumbbell_split_squat",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Saturday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Sunday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      }
+    },
+    "regional": {
+      "missing_requested_direct_exposure": [],
+      "regional_emphasis_conflicts": [],
+      "regions": {
+        "front_delts": {
+          "direct_days": [
+            "Monday"
+          ],
+          "direct_sets": 2,
+          "supporting_sets": 8
+        },
+        "lats": {
+          "direct_days": [
+            "Monday",
+            "Thursday"
+          ],
+          "direct_sets": 6,
+          "supporting_sets": 5
+        },
+        "rear_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "side_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 2
+        },
+        "upper_back": {
+          "direct_days": [
+            "Monday",
+            "Thursday"
+          ],
+          "direct_sets": 5,
+          "supporting_sets": 6
+        }
+      },
+      "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+    },
+    "groups": {
+      "chest": {
+        "direct_sets": 9,
+        "supporting_sets": 2,
+        "equivalent_sets": 10.0,
+        "frequency": 2
+      },
+      "back": {
+        "direct_sets": 11,
+        "supporting_sets": 0,
+        "equivalent_sets": 11,
+        "frequency": 2
+      },
+      "shoulders": {
+        "direct_sets": 2,
+        "supporting_sets": 8,
+        "equivalent_sets": 6.0,
+        "frequency": 1
+      },
+      "quads": {
+        "direct_sets": 9,
+        "supporting_sets": 2,
+        "equivalent_sets": 10.0,
+        "frequency": 2
+      },
+      "hamstrings": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "glutes": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "biceps": {
+        "direct_sets": 0,
+        "supporting_sets": 11,
+        "equivalent_sets": 5.5,
+        "frequency": 0
+      },
+      "triceps": {
+        "direct_sets": 2,
+        "supporting_sets": 8,
+        "equivalent_sets": 6.0,
+        "frequency": 1
+      },
+      "calves": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      },
+      "core": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      }
+    },
+    "validated_ai_choices": {
+      "exercise_preferences": [],
+      "preference_rationale": "No recorded exercise likes or avoids were provided, so no additional exercise preferences are specified.",
+      "preferred_families": [],
+      "sessions": {
+        "Friday": {
+          "purpose": "lower",
+          "rationale": "Finish with lower-body training, alternating muscle groups from Thursday to support recovery across consecutive days."
+        },
+        "Monday": {
+          "purpose": "upper",
+          "rationale": "Start the week with upper-body training, pairing pushing and pulling work."
+        },
+        "Thursday": {
+          "purpose": "upper",
+          "rationale": "Return to upper-body training after the midweek rest days, using the same broad split for balanced coverage."
+        },
+        "Tuesday": {
+          "purpose": "lower",
+          "rationale": "Train the lower body separately from Monday\u2019s upper-body session."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Use an upper/lower split across all four committed days: Monday and Thursday are upper-body sessions; Tuesday and Friday are lower-body sessions. This distributes training across the week while alternating body regions on consecutive training days."
+    },
+    "preference_selection_observation": [],
+    "attribution": "AI supplies session purposes and optional soft rankings/families/rationale. Python owns budgets, catalogue eligibility, identities/order/dose/warmups/effort/rest/calibration/roadmap; optional ranks can affect its objective. Rationale alone has no executable effect. Selection does not prove causal benefit.",
+    "observations_only": true,
+    "new_mandatory_thresholds_added": false
+  },
+  "BALANCED-r2": {
+    "sessions": {
+      "Monday": {
+        "exercise_order": [
+          {
+            "exercise": "chest_supported_row",
+            "working_sets": 4,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_chest_press",
+            "working_sets": 4,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_row",
+            "working_sets": 2,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "close_grip_push_up",
+            "working_sets": 2,
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [
+              "chest",
+              "front_delts"
+            ],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 8,
+          "secondary_compound": 2,
+          "accessory": 3,
+          "isolation": 2
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "chest_supported_row",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_chest_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_row",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "close_grip_push_up",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {
+          "horizontal_pull": [
+            "chest_supported_row",
+            "machine_row"
+          ]
+        },
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Tuesday": {
+        "exercise_order": [
+          {
+            "exercise": "leg_press",
+            "working_sets": 4,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 4,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 4,
+          "isolation": 4,
+          "accessory": 3
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "leg_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Wednesday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Thursday": {
+        "exercise_order": [
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 2,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "barbell_overhead_press",
+            "working_sets": 2,
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "side_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "chest_supported_row",
+            "working_sets": 3,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_chest_press",
+            "working_sets": 2,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "cable_fly",
+            "working_sets": 3,
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 9,
+          "accessory": 3,
+          "isolation": 3
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "barbell_overhead_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "chest_supported_row",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_chest_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "cable_fly",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Friday": {
+        "exercise_order": [
+          {
+            "exercise": "dumbbell_rdl",
+            "working_sets": 2,
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "moderate",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_press",
+            "working_sets": 4,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_extension",
+            "working_sets": 2,
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 4,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 6,
+          "isolation": 6,
+          "accessory": 3
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "dumbbell_rdl",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_extension",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Saturday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Sunday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      }
+    },
+    "regional": {
+      "missing_requested_direct_exposure": [],
+      "regional_emphasis_conflicts": [],
+      "regions": {
+        "front_delts": {
+          "direct_days": [
+            "Thursday"
+          ],
+          "direct_sets": 2,
+          "supporting_sets": 8
+        },
+        "lats": {
+          "direct_days": [
+            "Thursday"
+          ],
+          "direct_sets": 2,
+          "supporting_sets": 9
+        },
+        "rear_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "side_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 2
+        },
+        "upper_back": {
+          "direct_days": [
+            "Monday",
+            "Thursday"
+          ],
+          "direct_sets": 9,
+          "supporting_sets": 2
+        }
+      },
+      "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+    },
+    "groups": {
+      "chest": {
+        "direct_sets": 9,
+        "supporting_sets": 2,
+        "equivalent_sets": 10.0,
+        "frequency": 2
+      },
+      "back": {
+        "direct_sets": 11,
+        "supporting_sets": 0,
+        "equivalent_sets": 11,
+        "frequency": 2
+      },
+      "shoulders": {
+        "direct_sets": 2,
+        "supporting_sets": 8,
+        "equivalent_sets": 6.0,
+        "frequency": 1
+      },
+      "quads": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "hamstrings": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "glutes": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "biceps": {
+        "direct_sets": 0,
+        "supporting_sets": 11,
+        "equivalent_sets": 5.5,
+        "frequency": 0
+      },
+      "triceps": {
+        "direct_sets": 2,
+        "supporting_sets": 8,
+        "equivalent_sets": 6.0,
+        "frequency": 1
+      },
+      "calves": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      },
+      "core": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      }
+    },
+    "validated_ai_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "horizontal_pull:chest_supported_row",
+          "rank": 2
+        },
+        {
+          "option_id": "horizontal_pull:machine_row",
+          "rank": 2
+        },
+        {
+          "option_id": "squat:leg_press",
+          "rank": 2
+        },
+        {
+          "option_id": "knee_flexion:lying_leg_curl",
+          "rank": 2
+        },
+        {
+          "option_id": "horizontal_push:machine_chest_press",
+          "rank": 1
+        },
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 1
+        }
+      ],
+      "preference_rationale": "These are modest preferences for supported row and lower-body options and machine-based upper-body work; they do not require inclusion.",
+      "preferred_families": [],
+      "sessions": {
+        "Friday": {
+          "purpose": "lower",
+          "rationale": "Finish the week with a second dedicated lower-body session, alternating focus from Thursday."
+        },
+        "Monday": {
+          "purpose": "upper",
+          "rationale": "Begin the week with upper-body training, giving those muscle groups a dedicated session."
+        },
+        "Thursday": {
+          "purpose": "upper",
+          "rationale": "Return to upper-body training after the midweek rest days, spreading upper-body work across the week."
+        },
+        "Tuesday": {
+          "purpose": "lower",
+          "rationale": "Train the lower body separately from Monday\u2019s upper-body work."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "An upper/lower split alternates training focus across the four committed days and distributes each broad training focus across two sessions."
+    },
+    "preference_selection_observation": [
+      {
+        "option_id": "horizontal_pull:chest_supported_row",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "horizontal_pull:machine_row",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "squat:leg_press",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "knee_flexion:lying_leg_curl",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "horizontal_push:machine_chest_press",
+        "rank": 1,
+        "selected": true
+      },
+      {
+        "option_id": "shoulder_abduction:machine_lateral_raise",
+        "rank": 1,
+        "selected": false
+      }
+    ],
+    "attribution": "AI supplies session purposes and optional soft rankings/families/rationale. Python owns budgets, catalogue eligibility, identities/order/dose/warmups/effort/rest/calibration/roadmap; optional ranks can affect its objective. Rationale alone has no executable effect. Selection does not prove causal benefit.",
+    "observations_only": true,
+    "new_mandatory_thresholds_added": false
+  },
+  "LOWER-r1": {
+    "sessions": {
+      "Monday": {
+        "exercise_order": [
+          {
+            "exercise": "dumbbell_rdl",
+            "working_sets": 2,
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "moderate",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "hack_squat",
+            "working_sets": 3,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_extension",
+            "working_sets": 3,
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 4,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 5,
+          "isolation": 7,
+          "accessory": 6
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "dumbbell_rdl",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "hack_squat",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_extension",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Tuesday": {
+        "exercise_order": [
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 4,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "chest_supported_row",
+            "working_sets": 2,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "dumbbell_floor_press",
+            "working_sets": 2,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_chest_press",
+            "working_sets": 3,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 8,
+          "secondary_compound": 3
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "chest_supported_row",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "dumbbell_floor_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_chest_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          }
+        ],
+        "repeated_pattern_candidates": {
+          "horizontal_push": [
+            "dumbbell_floor_press",
+            "machine_chest_press"
+          ]
+        },
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Wednesday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Thursday": {
+        "exercise_order": [
+          {
+            "exercise": "dumbbell_rdl",
+            "working_sets": 3,
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "moderate",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "hack_squat",
+            "working_sets": 2,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_extension",
+            "working_sets": 4,
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 3,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "dead_bug",
+            "working_sets": 3,
+            "pattern": "core_stability",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 5,
+          "isolation": 7,
+          "accessory": 6
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "dumbbell_rdl",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "hack_squat",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_extension",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "dead_bug",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Friday": {
+        "exercise_order": [
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 3,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "chest_supported_row",
+            "working_sets": 2,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_chest_press",
+            "working_sets": 4,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "close_grip_push_up",
+            "working_sets": 2,
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [
+              "chest",
+              "front_delts"
+            ],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 9,
+          "isolation": 2
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "chest_supported_row",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_chest_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "close_grip_push_up",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Saturday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Sunday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      }
+    },
+    "regional": {
+      "missing_requested_direct_exposure": [],
+      "regional_emphasis_conflicts": [],
+      "regions": {
+        "front_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 11
+        },
+        "lats": {
+          "direct_days": [
+            "Tuesday",
+            "Friday"
+          ],
+          "direct_sets": 7,
+          "supporting_sets": 4
+        },
+        "rear_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "side_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "upper_back": {
+          "direct_days": [
+            "Tuesday",
+            "Friday"
+          ],
+          "direct_sets": 4,
+          "supporting_sets": 7
+        }
+      },
+      "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+    },
+    "groups": {
+      "chest": {
+        "direct_sets": 9,
+        "supporting_sets": 2,
+        "equivalent_sets": 10.0,
+        "frequency": 2
+      },
+      "back": {
+        "direct_sets": 11,
+        "supporting_sets": 0,
+        "equivalent_sets": 11,
+        "frequency": 2
+      },
+      "shoulders": {
+        "direct_sets": 0,
+        "supporting_sets": 11,
+        "equivalent_sets": 5.5,
+        "frequency": 0
+      },
+      "quads": {
+        "direct_sets": 12,
+        "supporting_sets": 0,
+        "equivalent_sets": 12,
+        "frequency": 2
+      },
+      "hamstrings": {
+        "direct_sets": 12,
+        "supporting_sets": 0,
+        "equivalent_sets": 12,
+        "frequency": 2
+      },
+      "glutes": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "biceps": {
+        "direct_sets": 0,
+        "supporting_sets": 11,
+        "equivalent_sets": 5.5,
+        "frequency": 0
+      },
+      "triceps": {
+        "direct_sets": 2,
+        "supporting_sets": 9,
+        "equivalent_sets": 6.5,
+        "frequency": 1
+      },
+      "calves": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      },
+      "core": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      }
+    },
+    "validated_ai_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "squat:leg_press",
+          "rank": 2
+        },
+        {
+          "option_id": "squat:hack_squat",
+          "rank": 2
+        },
+        {
+          "option_id": "knee_extension:leg_extension",
+          "rank": 2
+        },
+        {
+          "option_id": "knee_flexion:lying_leg_curl",
+          "rank": 3
+        },
+        {
+          "option_id": "hinge:dumbbell_rdl",
+          "rank": 2
+        },
+        {
+          "option_id": "horizontal_push:machine_chest_press",
+          "rank": 1
+        },
+        {
+          "option_id": "horizontal_pull:chest_supported_row",
+          "rank": 1
+        },
+        {
+          "option_id": "vertical_pull:assisted_pull_up",
+          "rank": 1
+        },
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 1
+        },
+        {
+          "option_id": "elbow_flexion:barbell_curl",
+          "rank": 1
+        },
+        {
+          "option_id": "elbow_extension:triceps_pushdown",
+          "rank": 1
+        }
+      ],
+      "preference_rationale": "Favor varied, complementary quad- and hamstring-focused movements, with supported options where available; include upper-body movement preferences for balanced coverage.",
+      "preferred_families": [
+        "squat",
+        "knee_extension",
+        "knee_flexion",
+        "hinge"
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "upper",
+          "rationale": "Finish with upper-body training so the four committed days cover the rest of the body without adding another consecutive lower-body session."
+        },
+        "Monday": {
+          "purpose": "lower",
+          "rationale": "Start the week with a lower-body emphasis, giving quads and hamstrings focused work while fresh."
+        },
+        "Thursday": {
+          "purpose": "lower",
+          "rationale": "Use a second lower-body session to train the priority muscle groups again, with room to vary knee-dominant and hinge or knee-flexion patterns."
+        },
+        "Tuesday": {
+          "purpose": "upper",
+          "rationale": "Separate the first lower-body session from the next with upper-body training, supporting balanced weekly coverage."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Use two lower and two upper sessions across the four committed days. This gives quads and hamstrings repeated emphasis while distributing upper-body work and separating the lower sessions."
+    },
+    "preference_selection_observation": [
+      {
+        "option_id": "squat:leg_press",
+        "rank": 2,
+        "selected": false
+      },
+      {
+        "option_id": "squat:hack_squat",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "knee_extension:leg_extension",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "knee_flexion:lying_leg_curl",
+        "rank": 3,
+        "selected": true
+      },
+      {
+        "option_id": "hinge:dumbbell_rdl",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "horizontal_push:machine_chest_press",
+        "rank": 1,
+        "selected": true
+      },
+      {
+        "option_id": "horizontal_pull:chest_supported_row",
+        "rank": 1,
+        "selected": true
+      },
+      {
+        "option_id": "vertical_pull:assisted_pull_up",
+        "rank": 1,
+        "selected": true
+      },
+      {
+        "option_id": "shoulder_abduction:machine_lateral_raise",
+        "rank": 1,
+        "selected": false
+      },
+      {
+        "option_id": "elbow_flexion:barbell_curl",
+        "rank": 1,
+        "selected": false
+      },
+      {
+        "option_id": "elbow_extension:triceps_pushdown",
+        "rank": 1,
+        "selected": false
+      }
+    ],
+    "attribution": "AI supplies session purposes and optional soft rankings/families/rationale. Python owns budgets, catalogue eligibility, identities/order/dose/warmups/effort/rest/calibration/roadmap; optional ranks can affect its objective. Rationale alone has no executable effect. Selection does not prove causal benefit.",
+    "observations_only": true,
+    "new_mandatory_thresholds_added": false
+  },
+  "LOWER-r2": {
+    "sessions": {
+      "Monday": {
+        "exercise_order": [
+          {
+            "exercise": "dumbbell_rdl",
+            "working_sets": 2,
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "moderate",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "hack_squat",
+            "working_sets": 3,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_extension",
+            "working_sets": 3,
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 4,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 5,
+          "isolation": 7,
+          "accessory": 6
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "dumbbell_rdl",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "hack_squat",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_extension",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Tuesday": {
+        "exercise_order": [
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 4,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "barbell_bench",
+            "working_sets": 2,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "dumbbell_shoulder_press",
+            "working_sets": 2,
+            "pattern": "vertical_push",
+            "primary": [
+              "front_delts"
+            ],
+            "supporting": [
+              "side_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "barbell_curl",
+            "working_sets": 2,
+            "pattern": "elbow_flexion",
+            "primary": [
+              "biceps"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "cable_fly",
+            "working_sets": 3,
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 8,
+          "isolation": 5
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "barbell_bench",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "dumbbell_shoulder_press",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "barbell_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "cable_fly",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Wednesday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Thursday": {
+        "exercise_order": [
+          {
+            "exercise": "dumbbell_rdl",
+            "working_sets": 2,
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "moderate",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "hack_squat",
+            "working_sets": 3,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_extension",
+            "working_sets": 3,
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 4,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 5,
+          "isolation": 7,
+          "accessory": 6
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "dumbbell_rdl",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "hack_squat",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_extension",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Friday": {
+        "exercise_order": [
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 4,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "barbell_bench",
+            "working_sets": 4,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_row",
+            "working_sets": 2,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "close_grip_push_up",
+            "working_sets": 2,
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [
+              "chest",
+              "front_delts"
+            ],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 10,
+          "isolation": 2
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "barbell_bench",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_row",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "close_grip_push_up",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Saturday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Sunday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      }
+    },
+    "regional": {
+      "missing_requested_direct_exposure": [],
+      "regional_emphasis_conflicts": [],
+      "regions": {
+        "front_delts": {
+          "direct_days": [
+            "Tuesday"
+          ],
+          "direct_sets": 2,
+          "supporting_sets": 8
+        },
+        "lats": {
+          "direct_days": [
+            "Tuesday",
+            "Friday"
+          ],
+          "direct_sets": 8,
+          "supporting_sets": 2
+        },
+        "rear_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "side_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 2
+        },
+        "upper_back": {
+          "direct_days": [
+            "Friday"
+          ],
+          "direct_sets": 2,
+          "supporting_sets": 8
+        }
+      },
+      "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+    },
+    "groups": {
+      "chest": {
+        "direct_sets": 9,
+        "supporting_sets": 2,
+        "equivalent_sets": 10.0,
+        "frequency": 2
+      },
+      "back": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "shoulders": {
+        "direct_sets": 2,
+        "supporting_sets": 8,
+        "equivalent_sets": 6.0,
+        "frequency": 1
+      },
+      "quads": {
+        "direct_sets": 12,
+        "supporting_sets": 0,
+        "equivalent_sets": 12,
+        "frequency": 2
+      },
+      "hamstrings": {
+        "direct_sets": 12,
+        "supporting_sets": 0,
+        "equivalent_sets": 12,
+        "frequency": 2
+      },
+      "glutes": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "biceps": {
+        "direct_sets": 2,
+        "supporting_sets": 10,
+        "equivalent_sets": 7.0,
+        "frequency": 1
+      },
+      "triceps": {
+        "direct_sets": 2,
+        "supporting_sets": 8,
+        "equivalent_sets": 6.0,
+        "frequency": 1
+      },
+      "calves": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      },
+      "core": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      }
+    },
+    "validated_ai_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "squat:hack_squat",
+          "rank": 2
+        },
+        {
+          "option_id": "squat:leg_press",
+          "rank": 1
+        },
+        {
+          "option_id": "knee_extension:leg_extension",
+          "rank": 2
+        },
+        {
+          "option_id": "knee_flexion:lying_leg_curl",
+          "rank": 2
+        },
+        {
+          "option_id": "hinge:dumbbell_rdl",
+          "rank": 1
+        }
+      ],
+      "preference_rationale": "Favor a mix of supported quad-focused options, direct hamstring flexion, and a moderate hinge option to complement the lower-body emphasis. These are bounded preferences, not required inclusions.",
+      "preferred_families": [
+        "squat",
+        "knee_extension",
+        "knee_flexion",
+        "hinge"
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "upper",
+          "rationale": "Finish with upper-body work to balance the week and avoid stacking another lower-body-focused day directly after Thursday."
+        },
+        "Monday": {
+          "purpose": "lower",
+          "rationale": "Begin the week with a lower-body emphasis, supporting the saved leg focus and prioritizing the stated quad and hamstring focus."
+        },
+        "Thursday": {
+          "purpose": "lower",
+          "rationale": "Return to lower-body training after the midweek gap, distributing quad- and hamstring-focused work across the week."
+        },
+        "Tuesday": {
+          "purpose": "upper",
+          "rationale": "Separate upper-body work from Monday\u2019s lower-body emphasis while keeping a committed training day productive."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Use two lower- and two upper-focused sessions to spread the leg emphasis across the week while preserving coverage of the rest of the body. The Thursday-to-Friday sequence shifts from lower to upper work."
+    },
+    "preference_selection_observation": [
+      {
+        "option_id": "squat:hack_squat",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "squat:leg_press",
+        "rank": 1,
+        "selected": false
+      },
+      {
+        "option_id": "knee_extension:leg_extension",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "knee_flexion:lying_leg_curl",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "hinge:dumbbell_rdl",
+        "rank": 1,
+        "selected": true
+      }
+    ],
+    "attribution": "AI supplies session purposes and optional soft rankings/families/rationale. Python owns budgets, catalogue eligibility, identities/order/dose/warmups/effort/rest/calibration/roadmap; optional ranks can affect its objective. Rationale alone has no executable effect. Selection does not prove causal benefit.",
+    "observations_only": true,
+    "new_mandatory_thresholds_added": false
+  },
+  "REGIONAL-r1": {
+    "sessions": {
+      "Monday": {
+        "exercise_order": [
+          {
+            "exercise": "cable_lateral_raise",
+            "working_sets": 2,
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 3,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "barbell_bench",
+            "working_sets": 4,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_row",
+            "working_sets": 4,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_fly",
+            "working_sets": 2,
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "triceps_pushdown",
+            "working_sets": 2,
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "isolation": 6,
+          "primary_compound": 11
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "cable_lateral_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "barbell_bench",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_row",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_fly",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "triceps_pushdown",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Tuesday": {
+        "exercise_order": [
+          {
+            "exercise": "dumbbell_rdl",
+            "working_sets": 4,
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "moderate",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "dumbbell_split_squat",
+            "working_sets": 2,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "leg_extension",
+            "working_sets": 4,
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 2,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 6,
+          "accessory": 6,
+          "isolation": 6
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "dumbbell_rdl",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "dumbbell_split_squat",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "leg_extension",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Wednesday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Thursday": {
+        "exercise_order": [
+          {
+            "exercise": "cable_lateral_raise",
+            "working_sets": 2,
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 4,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "barbell_bench",
+            "working_sets": 4,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "isolation": 2,
+          "primary_compound": 8,
+          "accessory": 3
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "cable_lateral_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "barbell_bench",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Friday": {
+        "exercise_order": [
+          {
+            "exercise": "dumbbell_split_squat",
+            "working_sets": 4,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "sliding_leg_curl",
+            "working_sets": 4,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 4,
+          "accessory": 3,
+          "isolation": 4
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "dumbbell_split_squat",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "sliding_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Saturday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Sunday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      }
+    },
+    "regional": {
+      "missing_requested_direct_exposure": [],
+      "regional_emphasis_conflicts": [],
+      "regions": {
+        "front_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 8
+        },
+        "lats": {
+          "direct_days": [
+            "Monday",
+            "Thursday"
+          ],
+          "direct_sets": 7,
+          "supporting_sets": 4
+        },
+        "rear_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "side_delts": {
+          "direct_days": [
+            "Monday",
+            "Thursday"
+          ],
+          "direct_sets": 4,
+          "supporting_sets": 0
+        },
+        "upper_back": {
+          "direct_days": [
+            "Monday"
+          ],
+          "direct_sets": 4,
+          "supporting_sets": 7
+        }
+      },
+      "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+    },
+    "groups": {
+      "chest": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "back": {
+        "direct_sets": 11,
+        "supporting_sets": 0,
+        "equivalent_sets": 11,
+        "frequency": 2
+      },
+      "shoulders": {
+        "direct_sets": 4,
+        "supporting_sets": 8,
+        "equivalent_sets": 8.0,
+        "frequency": 2
+      },
+      "quads": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "hamstrings": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "glutes": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "biceps": {
+        "direct_sets": 0,
+        "supporting_sets": 11,
+        "equivalent_sets": 5.5,
+        "frequency": 0
+      },
+      "triceps": {
+        "direct_sets": 2,
+        "supporting_sets": 8,
+        "equivalent_sets": 6.0,
+        "frequency": 1
+      },
+      "calves": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      },
+      "core": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      }
+    },
+    "validated_ai_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 3
+        },
+        {
+          "option_id": "shoulder_abduction:cable_lateral_raise",
+          "rank": 2
+        }
+      ],
+      "preference_rationale": "Favor direct shoulder-abduction options to support the stated side-delt focus; the machine variation is the stronger preference, with cable raises as an alternative.",
+      "preferred_families": [
+        "shoulder_abduction"
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "lower",
+          "rationale": "Complete the four-day structure with lower-body training, avoiding consecutive upper-body sessions."
+        },
+        "Monday": {
+          "purpose": "upper",
+          "rationale": "Start the week with upper-body work and a focused side-delt stimulus."
+        },
+        "Thursday": {
+          "purpose": "upper",
+          "rationale": "Resume upper-body work after a rest day, with another opportunity to prioritize side delts."
+        },
+        "Tuesday": {
+          "purpose": "lower",
+          "rationale": "Separate lower-body training from Monday\u2019s upper-body emphasis."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Alternate upper- and lower-body sessions across the four committed days, allowing a recovery day between Tuesday and Thursday while emphasizing side delts on both upper-body days."
+    },
+    "preference_selection_observation": [
+      {
+        "option_id": "shoulder_abduction:machine_lateral_raise",
+        "rank": 3,
+        "selected": false
+      },
+      {
+        "option_id": "shoulder_abduction:cable_lateral_raise",
+        "rank": 2,
+        "selected": true
+      }
+    ],
+    "attribution": "AI supplies session purposes and optional soft rankings/families/rationale. Python owns budgets, catalogue eligibility, identities/order/dose/warmups/effort/rest/calibration/roadmap; optional ranks can affect its objective. Rationale alone has no executable effect. Selection does not prove causal benefit.",
+    "observations_only": true,
+    "new_mandatory_thresholds_added": false
+  },
+  "REGIONAL-r2": {
+    "sessions": {
+      "Monday": {
+        "exercise_order": [
+          {
+            "exercise": "cable_lateral_raise",
+            "working_sets": 2,
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 3,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "barbell_bench",
+            "working_sets": 4,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_row",
+            "working_sets": 4,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_fly",
+            "working_sets": 2,
+            "pattern": "chest_adduction",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "triceps_pushdown",
+            "working_sets": 2,
+            "pattern": "elbow_extension",
+            "primary": [
+              "triceps"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "isolation": 6,
+          "primary_compound": 11
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "cable_lateral_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "barbell_bench",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_row",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_fly",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "triceps_pushdown",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Tuesday": {
+        "exercise_order": [
+          {
+            "exercise": "dumbbell_rdl",
+            "working_sets": 4,
+            "pattern": "hinge",
+            "primary": [
+              "hamstrings",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "moderate",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "dumbbell_split_squat",
+            "working_sets": 2,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "leg_extension",
+            "working_sets": 4,
+            "pattern": "knee_extension",
+            "primary": [
+              "quads"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 2,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 6,
+          "accessory": 6,
+          "isolation": 6
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "dumbbell_rdl",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "dumbbell_split_squat",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "leg_extension",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Wednesday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Thursday": {
+        "exercise_order": [
+          {
+            "exercise": "cable_lateral_raise",
+            "working_sets": 2,
+            "pattern": "shoulder_abduction",
+            "primary": [
+              "side_delts"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 4,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "barbell_bench",
+            "working_sets": 4,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 3,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "isolation": 2,
+          "primary_compound": 8,
+          "accessory": 3
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "cable_lateral_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "barbell_bench",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Friday": {
+        "exercise_order": [
+          {
+            "exercise": "dumbbell_split_squat",
+            "working_sets": 4,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 3,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "sliding_leg_curl",
+            "working_sets": 4,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 4,
+          "accessory": 3,
+          "isolation": 4
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "dumbbell_split_squat",
+            "reps": [
+              6,
+              10
+            ],
+            "rir": 2,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "sliding_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 2,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Saturday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Sunday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      }
+    },
+    "regional": {
+      "missing_requested_direct_exposure": [],
+      "regional_emphasis_conflicts": [],
+      "regions": {
+        "front_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 8
+        },
+        "lats": {
+          "direct_days": [
+            "Monday",
+            "Thursday"
+          ],
+          "direct_sets": 7,
+          "supporting_sets": 4
+        },
+        "rear_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "side_delts": {
+          "direct_days": [
+            "Monday",
+            "Thursday"
+          ],
+          "direct_sets": 4,
+          "supporting_sets": 0
+        },
+        "upper_back": {
+          "direct_days": [
+            "Monday"
+          ],
+          "direct_sets": 4,
+          "supporting_sets": 7
+        }
+      },
+      "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+    },
+    "groups": {
+      "chest": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "back": {
+        "direct_sets": 11,
+        "supporting_sets": 0,
+        "equivalent_sets": 11,
+        "frequency": 2
+      },
+      "shoulders": {
+        "direct_sets": 4,
+        "supporting_sets": 8,
+        "equivalent_sets": 8.0,
+        "frequency": 2
+      },
+      "quads": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "hamstrings": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "glutes": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "biceps": {
+        "direct_sets": 0,
+        "supporting_sets": 11,
+        "equivalent_sets": 5.5,
+        "frequency": 0
+      },
+      "triceps": {
+        "direct_sets": 2,
+        "supporting_sets": 8,
+        "equivalent_sets": 6.0,
+        "frequency": 1
+      },
+      "calves": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      },
+      "core": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      }
+    },
+    "validated_ai_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 3
+        },
+        {
+          "option_id": "shoulder_abduction:cable_lateral_raise",
+          "rank": 2
+        }
+      ],
+      "preference_rationale": "Favor direct shoulder-abduction options to support the stated side-delt focus; these are preferences, not required inclusions.",
+      "preferred_families": [
+        "shoulder_abduction"
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "lower",
+          "rationale": "Complete the second lower-body session and keep the weekly structure balanced across upper and lower training."
+        },
+        "Monday": {
+          "purpose": "upper",
+          "rationale": "Begin the week with upper-body work, including a direct side-delt emphasis."
+        },
+        "Thursday": {
+          "purpose": "upper",
+          "rationale": "Train the upper body again after a recovery interval, with another opportunity to emphasize side delts."
+        },
+        "Tuesday": {
+          "purpose": "lower",
+          "rationale": "Separate lower-body work from the upper-body session and allow recovery before the next upper session."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "An upper/lower split across the four committed days distributes training across the week, with two upper sessions providing repeated opportunities for shoulder emphasis."
+    },
+    "preference_selection_observation": [
+      {
+        "option_id": "shoulder_abduction:machine_lateral_raise",
+        "rank": 3,
+        "selected": false
+      },
+      {
+        "option_id": "shoulder_abduction:cable_lateral_raise",
+        "rank": 2,
+        "selected": true
+      }
+    ],
+    "attribution": "AI supplies session purposes and optional soft rankings/families/rationale. Python owns budgets, catalogue eligibility, identities/order/dose/warmups/effort/rest/calibration/roadmap; optional ranks can affect its objective. Rationale alone has no executable effect. Selection does not prove causal benefit.",
+    "observations_only": true,
+    "new_mandatory_thresholds_added": false
+  },
+  "BEGINNER-r1": {
+    "sessions": {
+      "Monday": {
+        "exercise_order": [
+          {
+            "exercise": "chest_supported_row",
+            "working_sets": 2,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_press",
+            "working_sets": 2,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_chest_press",
+            "working_sets": 2,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 2,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 2,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 2,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 6,
+          "accessory": 4,
+          "isolation": 2
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "chest_supported_row",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_chest_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Tuesday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Wednesday": {
+        "exercise_order": [
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 3,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_press",
+            "working_sets": 2,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_chest_press",
+            "working_sets": 2,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "cable_crunch",
+            "working_sets": 2,
+            "pattern": "core_flexion",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 2,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 2,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 7,
+          "accessory": 4,
+          "isolation": 2
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_chest_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "cable_crunch",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Thursday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Friday": {
+        "exercise_order": [
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 2,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_press",
+            "working_sets": 2,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_chest_press",
+            "working_sets": 3,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 2,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 7,
+          "isolation": 2
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_chest_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Saturday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Sunday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      }
+    },
+    "regional": {
+      "missing_requested_direct_exposure": [],
+      "regional_emphasis_conflicts": [],
+      "regions": {
+        "front_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 7
+        },
+        "lats": {
+          "direct_days": [
+            "Wednesday",
+            "Friday"
+          ],
+          "direct_sets": 5,
+          "supporting_sets": 2
+        },
+        "rear_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "side_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "upper_back": {
+          "direct_days": [
+            "Monday"
+          ],
+          "direct_sets": 2,
+          "supporting_sets": 5
+        }
+      },
+      "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+    },
+    "groups": {
+      "chest": {
+        "direct_sets": 7,
+        "supporting_sets": 0,
+        "equivalent_sets": 7,
+        "frequency": 3
+      },
+      "back": {
+        "direct_sets": 7,
+        "supporting_sets": 0,
+        "equivalent_sets": 7,
+        "frequency": 3
+      },
+      "shoulders": {
+        "direct_sets": 0,
+        "supporting_sets": 7,
+        "equivalent_sets": 3.5,
+        "frequency": 0
+      },
+      "quads": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 3
+      },
+      "hamstrings": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 3
+      },
+      "glutes": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 3
+      },
+      "biceps": {
+        "direct_sets": 0,
+        "supporting_sets": 7,
+        "equivalent_sets": 3.5,
+        "frequency": 0
+      },
+      "triceps": {
+        "direct_sets": 0,
+        "supporting_sets": 7,
+        "equivalent_sets": 3.5,
+        "frequency": 0
+      },
+      "calves": {
+        "direct_sets": 4,
+        "supporting_sets": 0,
+        "equivalent_sets": 4,
+        "frequency": 2
+      },
+      "core": {
+        "direct_sets": 4,
+        "supporting_sets": 0,
+        "equivalent_sets": 4,
+        "frequency": 2
+      }
+    },
+    "validated_ai_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "horizontal_push:machine_chest_press",
+          "rank": 2
+        },
+        {
+          "option_id": "horizontal_pull:chest_supported_row",
+          "rank": 2
+        },
+        {
+          "option_id": "squat:leg_press",
+          "rank": 2
+        },
+        {
+          "option_id": "hinge:dumbbell_rdl",
+          "rank": 1
+        },
+        {
+          "option_id": "knee_flexion:lying_leg_curl",
+          "rank": 1
+        },
+        {
+          "option_id": "vertical_pull:assisted_pull_up",
+          "rank": 1
+        },
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 1
+        },
+        {
+          "option_id": "chest_adduction:pec_deck",
+          "rank": 1
+        },
+        {
+          "option_id": "elbow_flexion:barbell_curl",
+          "rank": 1
+        },
+        {
+          "option_id": "elbow_extension:triceps_pushdown",
+          "rank": 1
+        }
+      ],
+      "preference_rationale": "Lean toward a balanced selection with supported or comparatively approachable options where available; these are soft preferences, not required inclusions.",
+      "preferred_families": [
+        "horizontal_push",
+        "horizontal_pull",
+        "squat",
+        "hinge",
+        "knee_flexion",
+        "vertical_pull"
+      ],
+      "review_requests": [
+        {
+          "category": "calibration",
+          "rationale": "A reliable recent resistance-training baseline is unavailable, so request calibration to help guide an appropriate starting approach."
+        }
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "full",
+          "rationale": "Complete the three-day full-body structure, distributing training across the committed days rather than concentrating it into a split."
+        },
+        "Monday": {
+          "purpose": "full",
+          "rationale": "Use a full-body structure to introduce balanced upper- and lower-body training in a calibration phase."
+        },
+        "Wednesday": {
+          "purpose": "full",
+          "rationale": "Repeat the full-body pattern with room to vary movement choices while keeping the week balanced."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Three full-body sessions provide repeated practice and spread upper- and lower-body work across the committed training days. Keep movement selection balanced and use calibration to learn what is suitable without assuming unreported equipment, limitations, or preferences."
+    },
+    "preference_selection_observation": [
+      {
+        "option_id": "horizontal_push:machine_chest_press",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "horizontal_pull:chest_supported_row",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "squat:leg_press",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "hinge:dumbbell_rdl",
+        "rank": 1,
+        "selected": false
+      },
+      {
+        "option_id": "knee_flexion:lying_leg_curl",
+        "rank": 1,
+        "selected": true
+      },
+      {
+        "option_id": "vertical_pull:assisted_pull_up",
+        "rank": 1,
+        "selected": true
+      },
+      {
+        "option_id": "shoulder_abduction:machine_lateral_raise",
+        "rank": 1,
+        "selected": false
+      },
+      {
+        "option_id": "chest_adduction:pec_deck",
+        "rank": 1,
+        "selected": false
+      },
+      {
+        "option_id": "elbow_flexion:barbell_curl",
+        "rank": 1,
+        "selected": false
+      },
+      {
+        "option_id": "elbow_extension:triceps_pushdown",
+        "rank": 1,
+        "selected": false
+      }
+    ],
+    "attribution": "AI supplies session purposes and optional soft rankings/families/rationale. Python owns budgets, catalogue eligibility, identities/order/dose/warmups/effort/rest/calibration/roadmap; optional ranks can affect its objective. Rationale alone has no executable effect. Selection does not prove causal benefit.",
+    "observations_only": true,
+    "new_mandatory_thresholds_added": false
+  },
+  "BEGINNER-r2": {
+    "sessions": {
+      "Monday": {
+        "exercise_order": [
+          {
+            "exercise": "chest_supported_row",
+            "working_sets": 3,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_press",
+            "working_sets": 2,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_chest_press",
+            "working_sets": 2,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "dead_bug",
+            "working_sets": 2,
+            "pattern": "core_stability",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 2,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 2,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 7,
+          "accessory": 4,
+          "isolation": 2
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "chest_supported_row",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_chest_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "dead_bug",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Tuesday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Wednesday": {
+        "exercise_order": [
+          {
+            "exercise": "chest_supported_row",
+            "working_sets": 2,
+            "pattern": "horizontal_pull",
+            "primary": [
+              "upper_back"
+            ],
+            "supporting": [
+              "lats",
+              "biceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_press",
+            "working_sets": 2,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_chest_press",
+            "working_sets": 3,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 2,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "working_sets": 2,
+            "pattern": "calf_raise",
+            "primary": [
+              "calves"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 7,
+          "isolation": 2,
+          "accessory": 2
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "chest_supported_row",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_chest_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "seated_calf_raise",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Thursday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Friday": {
+        "exercise_order": [
+          {
+            "exercise": "assisted_pull_up",
+            "working_sets": 2,
+            "pattern": "vertical_pull",
+            "primary": [
+              "lats"
+            ],
+            "supporting": [
+              "biceps",
+              "upper_back"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "leg_press",
+            "working_sets": 2,
+            "pattern": "squat",
+            "primary": [
+              "quads",
+              "glutes"
+            ],
+            "supporting": [],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "machine_chest_press",
+            "working_sets": 2,
+            "pattern": "horizontal_push",
+            "primary": [
+              "chest"
+            ],
+            "supporting": [
+              "front_delts",
+              "triceps"
+            ],
+            "systemic_demand": "moderate",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "moderate"
+          },
+          {
+            "exercise": "dead_bug",
+            "working_sets": 2,
+            "pattern": "core_stability",
+            "primary": [
+              "core"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "self_stabilised",
+            "skill": "lower"
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "working_sets": 2,
+            "pattern": "knee_flexion",
+            "primary": [
+              "hamstrings"
+            ],
+            "supporting": [],
+            "systemic_demand": "lower",
+            "lumbar_demand": "lower",
+            "stability": "supported",
+            "skill": "lower"
+          }
+        ],
+        "role_working_sets": {
+          "primary_compound": 6,
+          "accessory": 2,
+          "isolation": 2
+        },
+        "repetition_effort_rest": [
+          {
+            "exercise": "assisted_pull_up",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "leg_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "machine_chest_press",
+            "reps": [
+              8,
+              12
+            ],
+            "rir": 3,
+            "rest_seconds": 120
+          },
+          {
+            "exercise": "dead_bug",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          },
+          {
+            "exercise": "lying_leg_curl",
+            "reps": [
+              10,
+              15
+            ],
+            "rir": 3,
+            "rest_seconds": 75
+          }
+        ],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Saturday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      },
+      "Sunday": {
+        "exercise_order": [],
+        "role_working_sets": {},
+        "repetition_effort_rest": [],
+        "repeated_pattern_candidates": {},
+        "fatigue_metadata_status": "Engineering heuristics only; not measured fatigue or a qualified coaching judgement."
+      }
+    },
+    "regional": {
+      "missing_requested_direct_exposure": [],
+      "regional_emphasis_conflicts": [],
+      "regions": {
+        "front_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 7
+        },
+        "lats": {
+          "direct_days": [
+            "Friday"
+          ],
+          "direct_sets": 2,
+          "supporting_sets": 5
+        },
+        "rear_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "side_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "upper_back": {
+          "direct_days": [
+            "Monday",
+            "Wednesday"
+          ],
+          "direct_sets": 5,
+          "supporting_sets": 2
+        }
+      },
+      "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+    },
+    "groups": {
+      "chest": {
+        "direct_sets": 7,
+        "supporting_sets": 0,
+        "equivalent_sets": 7,
+        "frequency": 3
+      },
+      "back": {
+        "direct_sets": 7,
+        "supporting_sets": 0,
+        "equivalent_sets": 7,
+        "frequency": 3
+      },
+      "shoulders": {
+        "direct_sets": 0,
+        "supporting_sets": 7,
+        "equivalent_sets": 3.5,
+        "frequency": 0
+      },
+      "quads": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 3
+      },
+      "hamstrings": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 3
+      },
+      "glutes": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 3
+      },
+      "biceps": {
+        "direct_sets": 0,
+        "supporting_sets": 7,
+        "equivalent_sets": 3.5,
+        "frequency": 0
+      },
+      "triceps": {
+        "direct_sets": 0,
+        "supporting_sets": 7,
+        "equivalent_sets": 3.5,
+        "frequency": 0
+      },
+      "calves": {
+        "direct_sets": 4,
+        "supporting_sets": 0,
+        "equivalent_sets": 4,
+        "frequency": 2
+      },
+      "core": {
+        "direct_sets": 4,
+        "supporting_sets": 0,
+        "equivalent_sets": 4,
+        "frequency": 2
+      }
+    },
+    "validated_ai_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "horizontal_push:machine_chest_press",
+          "rank": 2
+        },
+        {
+          "option_id": "horizontal_pull:chest_supported_row",
+          "rank": 2
+        },
+        {
+          "option_id": "squat:leg_press",
+          "rank": 2
+        },
+        {
+          "option_id": "knee_flexion:lying_leg_curl",
+          "rank": 2
+        },
+        {
+          "option_id": "vertical_pull:assisted_pull_up",
+          "rank": 1
+        },
+        {
+          "option_id": "hip_extension:hip_thrust",
+          "rank": 1
+        },
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 1
+        },
+        {
+          "option_id": "calf_raise:seated_calf_raise",
+          "rank": 1
+        },
+        {
+          "option_id": "core_stability:dead_bug",
+          "rank": 1
+        }
+      ],
+      "preference_rationale": "Slightly favor supported, comparatively straightforward movements where offered; these are preferences, not mandatory inclusions.",
+      "preferred_families": [],
+      "review_requests": [
+        {
+          "category": "calibration",
+          "rationale": "Review the calibration response to the selected structure before making later adjustments."
+        }
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "full",
+          "rationale": "A third full-body session completes the weekly structure while allowing each day to contribute to the overall stimulus."
+        },
+        "Monday": {
+          "purpose": "full",
+          "rationale": "Use a full-body session to distribute hypertrophy work across the week and make calibration easier to observe without concentrating all work in one area."
+        },
+        "Wednesday": {
+          "purpose": "full",
+          "rationale": "Repeat a full-body structure with room for complementary movement patterns, keeping the weekly stimulus distributed."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Three full-body days spread work across the week rather than assigning a single body region to each session. Keep exercise selection complementary and use the calibration phase to assess how the structure is tolerated."
+    },
+    "preference_selection_observation": [
+      {
+        "option_id": "horizontal_push:machine_chest_press",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "horizontal_pull:chest_supported_row",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "squat:leg_press",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "knee_flexion:lying_leg_curl",
+        "rank": 2,
+        "selected": true
+      },
+      {
+        "option_id": "vertical_pull:assisted_pull_up",
+        "rank": 1,
+        "selected": true
+      },
+      {
+        "option_id": "hip_extension:hip_thrust",
+        "rank": 1,
+        "selected": false
+      },
+      {
+        "option_id": "shoulder_abduction:machine_lateral_raise",
+        "rank": 1,
+        "selected": false
+      },
+      {
+        "option_id": "calf_raise:seated_calf_raise",
+        "rank": 1,
+        "selected": true
+      },
+      {
+        "option_id": "core_stability:dead_bug",
+        "rank": 1,
+        "selected": true
+      }
+    ],
+    "attribution": "AI supplies session purposes and optional soft rankings/families/rationale. Python owns budgets, catalogue eligibility, identities/order/dose/warmups/effort/rest/calibration/roadmap; optional ranks can affect its objective. Rationale alone has no executable effect. Selection does not prove causal benefit.",
+    "observations_only": true,
+    "new_mandatory_thresholds_added": false
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "attempts": {
+    "BALANCED-r1": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.11827692900695645,
+        "node_limit": 1000
+      }
+    ],
+    "BALANCED-r2": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.10350576377031236,
+        "node_limit": 1000
+      }
+    ],
+    "LOWER-r1": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.07811067129120869,
+        "node_limit": 1000
+      }
+    ],
+    "LOWER-r2": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.08510916600890865,
+        "node_limit": 1000
+      }
+    ],
+    "REGIONAL-r1": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.0920416629659746,
+        "node_limit": 1000
+      }
+    ],
+    "REGIONAL-r2": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.0920416629659746,
+        "node_limit": 1000
+      }
+    ],
+    "BEGINNER-r1": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.11872807570490762,
+        "node_limit": 1000
+      }
+    ],
+    "BEGINNER-r2": [
+      {
+        "kind": "quality_constrained_generation",
+        "raw_status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.11480548381823938,
+        "node_limit": 1000
+      }
+    ]
+  },
+  "proved_global_optimality": false,
+  "note": "Time-limited feasible incumbents independently validated under unchanged policy; gap is mathematical, not a quality score."
+}

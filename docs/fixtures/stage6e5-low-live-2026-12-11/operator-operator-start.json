@@ -1,0 +1,6 @@
+{
+  "started_utc": "2026-12-11T21:32:37.762526+00:00",
+  "manifest_sha256": "c159d5fd47534fc392bc9a94d0432c8d548d0e1fa31a222aa29f8308f8cea348",
+  "implementation_sha256": "06984ae9195f72b335f4c28fc9e21d55c54398a732583c92ac4a1bcf5f791572",
+  "invocation": "Frozen CLI; default live factory and real C2 construction; no overrides."
+}

@@ -298,3 +298,18 @@ real approval/journals/reservation remain unchanged; corrected553050/608355nanoU
 results belong only to disposable offline replay. No new API spend. Fresh Low-only
 $0.50 proposal/source identities are UNGRANTED; Medium deferred. No production,
 model/prompt/schema, solver/policy redesign, deployment/push or new sports. Gate CLOSED.
+# 11 December 2026 — Stage6E.5 controlled corrected Low execution
+
+Owner-approved eight serial frozen Low slots completed first-pass, all programmes
+awaiting qualitative review. [Report](STAGE6E5_LUNA_LOW_LIVE_RESULTS_2026-12-11.md)
+and [coaching comparisons](STAGE6E5_COACHING_AND_BASELINE_REVIEW.md) retain complete
+inputs/prescriptions, direct/supporting/regional workloads, raw envelopes and
+meaningful attribution limits. Standard usage-derived USD0.003713470; conservative
+USD0.004084818. New approval consumed; no extra calls or Medium scope authorised.
+Frozen source/manifest/policy unchanged. Original stopped records/reserve intact;
+canonical append-only journal has new scope events. Historical full-journal-hash
+test fails26/27; do not hide it or relabel previous245passes as current. Twelve new
+read-only evidence checks pass. All eight searches retain feasible incumbents at
+time limits; no optimality/professional effectiveness claim. Eight neutral packets
+unassessed; quality questions and controlled/qualified review remain. No production,
+push, deployment, integration, mobile, migration or new sport. Gate CLOSED.

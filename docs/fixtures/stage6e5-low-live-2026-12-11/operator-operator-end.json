@@ -1,0 +1,10 @@
+{
+  "ended_utc": "2026-12-11T21:36:09.008447+00:00",
+  "operator_wall_seconds": 211.24593800000002,
+  "implementation_sha256_after": "06984ae9195f72b335f4c28fc9e21d55c54398a732583c92ac4a1bcf5f791572",
+  "original_events_preserved": true,
+  "old_run_state_and_files_preserved": true,
+  "journal_events_after": 47,
+  "journal_head_after": "4f245e8749f05f3fc59f65da3cbf3fbb07ffce58e455a966f21730d925ac3557",
+  "new_run_status": "complete_awaiting_review"
+}

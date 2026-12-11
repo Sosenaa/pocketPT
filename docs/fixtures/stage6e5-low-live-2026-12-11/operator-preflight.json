@@ -1,0 +1,104 @@
+{
+  "checked_utc": "2026-12-11T21:32:25.162562+00:00",
+  "manifest_sha256": "c159d5fd47534fc392bc9a94d0432c8d548d0e1fa31a222aa29f8308f8cea348",
+  "implementation_sha256": "06984ae9195f72b335f4c28fc9e21d55c54398a732583c92ac4a1bcf5f791572",
+  "environment": {
+    "python": "3.14.8",
+    "openai": "2.28.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5"
+  },
+  "key_available": true,
+  "sdk_constructed": false,
+  "approval_consumed": false,
+  "original_journal_sha256": "190a1852c1e4d35f91746ea10192fe2978f578400517e6b5ee39e5b5edd17cbe",
+  "original_events": 5,
+  "original_head": "23c1bab4885446dd872970082d1d32fa79bfacbbf3357ff6eeb22896bc71882f",
+  "old_run_state": {
+    "approval": {
+      "approval_id": "stage6e2-owner-low-20261211-01",
+      "approved": true,
+      "cap_nano": 500000000,
+      "effort": "low",
+      "expires_utc": "2026-12-12T00:00:00+00:00",
+      "implementation_sha256": "fdc1eae1392465d1441e929b806a6d17a43a6dae858efb961111f11cb2410078",
+      "manifest_sha256": "fad0a9222dc81c56e2eb3268753d80afb2b92b166c1172ccae9747af68bed6b5",
+      "mode": "live",
+      "model": "gpt-6-luna",
+      "owner_attestation": "Owner explicitly approved one Stage6E.3 frozen stage6e2-luna-low-v1 run, gpt-6-luna low only, eight initial serial requests maximum, USD0.50 total,25000 output tokens including reasoning; all existing stops retained. Medium/repairs/retries forbidden.",
+      "preflight_reviewed_on": "2026-12-11",
+      "preflight_sha256": "d84a29147641793fb525b8c7627df89eab2696f1a0de3c70209623e945ff65bc",
+      "scope": "stage6e2-luna-low-v1",
+      "version": 1
+    },
+    "offline": false,
+    "requests": [
+      {
+        "accounted_nano": 309375000,
+        "actual_invoice_usd": null,
+        "failure": {
+          "code": "usage_invalid",
+          "type": "SandboxError"
+        },
+        "http_status": 200,
+        "latency_seconds": 6.910819000004267,
+        "raw_sha256": "23f021089cc7e8f1748c1734a32db4ea891884918fb46606bffcdd03ebb55fc5",
+        "reported_usage": {
+          "input_tokens": 3649,
+          "input_tokens_details": {
+            "cache_write_tokens": 3646,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 3646
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 194,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3843
+        },
+        "request_id": "req_6ce956f4009549e2a4d42890c0731c94",
+        "request_sha256": "f9f255bbcfd22eac324e12d11781f38a4ee1901e5aec13ed1f94ba04040b815f",
+        "reserved_nano": 309375000,
+        "response_id": "resp_064467da2fecb93d016b1c5edef97887d2818531b952f41da9",
+        "response_model": "gpt-6-luna",
+        "slot": "BALANCED-r1",
+        "status": "failed_reservation_retained",
+        "total_execution_seconds": 7.692438900005072
+      }
+    ],
+    "status": "stopped",
+    "stop_reason": "usage_invalid"
+  },
+  "old_run_files": {
+    "approval.json": "38fe5ec2aea79fa6fb5488fd0b3e3575c3383ff15db3cc28295018d98f33d9d5",
+    "BALANCED-r1-request.json": "e19a3cd23f22a78068acf303a205e2d9e5a8eb5d824489e87d149eae5c8318a9",
+    "BALANCED-r1-response.raw": "23f021089cc7e8f1748c1734a32db4ea891884918fb46606bffcdd03ebb55fc5"
+  },
+  "mini_journal_sha256": "a07db318f6a92fa997260e1dc8b882ea6d46f8a59f3f10afaefd4815368c7b54",
+  "cache_accounting_regression": {
+    "standard_usage_derived_nano": 553050,
+    "accounted_upper_nano": 608355,
+    "reasoning_tokens_in_output_total": 0,
+    "nonreasoning_output_token_remainder": 194,
+    "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+    "actual_invoice_usd": null
+  },
+  "source_brief_sha256": "1a3289f1f02ced1c1b980405636bd098de988c323d7db843a901e45284b5747f",
+  "protected_files": 211,
+  "reservation_nano": 309375000,
+  "cap_nano": 500000000,
+  "order": [
+    "BALANCED-r1",
+    "BALANCED-r2",
+    "LOWER-r1",
+    "LOWER-r2",
+    "REGIONAL-r1",
+    "REGIONAL-r2",
+    "BEGINNER-r1",
+    "BEGINNER-r2"
+  ],
+  "journal_handling": "Original five events sealed byte-for-byte here; canonical append-only journal receives a separate new run. Original run state, approval folder and held reservation remain unchanged."
+}

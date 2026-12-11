@@ -1,0 +1,35 @@
+test_all_programmes_independent_quality_and_commitments (__main__.EvidenceChecks.test_all_programmes_independent_quality_and_commitments) ... ok
+test_exact_eight_serial_initial_requests (__main__.EvidenceChecks.test_exact_eight_serial_initial_requests) ... ok
+test_frozen_source_environment_manifest (__main__.EvidenceChecks.test_frozen_source_environment_manifest) ... ok
+test_full_rendered_prescriptions_match_typed_sets (__main__.EvidenceChecks.test_full_rendered_prescriptions_match_typed_sets) ... ok
+test_gate_and_publication_unchanged (__main__.EvidenceChecks.test_gate_and_publication_unchanged) ... ok
+test_independent_decimal_cost_and_cap (__main__.EvidenceChecks.test_independent_decimal_cost_and_cap) ... ok
+test_matched_baseline_input_and_domain_identities (__main__.EvidenceChecks.test_matched_baseline_input_and_domain_identities) ... ok
+test_neutral_packets_unassessed_and_complete (__main__.EvidenceChecks.test_neutral_packets_unassessed_and_complete) ... ok
+test_new_consumed_single_use_authority (__main__.EvidenceChecks.test_new_consumed_single_use_authority) ... ERROR
+test_original_events_and_every_later_state_preserve_old_run (__main__.EvidenceChecks.test_original_events_and_every_later_state_preserve_old_run) ... ok
+test_raw_strategy_recompiles_exactly_without_solve (__main__.EvidenceChecks.test_raw_strategy_recompiles_exactly_without_solve) ... ok
+test_requests_and_raw_envelopes (__main__.EvidenceChecks.test_requests_and_raw_envelopes) ... ok
+
+======================================================================
+ERROR: test_new_consumed_single_use_authority (__main__.EvidenceChecks.test_new_consumed_single_use_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\scripts\verify_stage6e5_evidence.py", line 28, in test_new_consumed_single_use_authority
+    self.assertEqual(self.execution['approval'],read(OUT/'owner-approval.GRANTED.json'))
+                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\OneDrive\pocketPT\scripts\stage6e5_operator.py", line 25, in read
+    def read(p): return json.loads(p.read_text(encoding='utf-8-sig'))
+                                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Kryst\\OneDrive\\pocketPT\\docs\\fixtures\\stage6e5-low-live-2026-12-11\\owner-approval.GRANTED.json'
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.148s
+
+FAILED (errors=1)

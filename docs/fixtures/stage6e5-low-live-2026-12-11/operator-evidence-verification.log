@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\scripts\verify_stage6e5_evidence.py", line 95, in <module>
+    result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(EvidenceChecks))
+  File "C:\Users\Kryst\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\runner.py", line 257, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "C:\Users\Kryst\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "C:\Users\Kryst\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 725, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable

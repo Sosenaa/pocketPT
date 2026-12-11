@@ -1,0 +1,13 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage6E5_Luna_Low_Technical_Review.zip",
+  "sha256": "eb4f620983db240e19544e3e687e027be995861456d201a07b80ac0a750294ea",
+  "bytes": 30876423,
+  "members": 532,
+  "hashed_payload_members": 531,
+  "recursive_members_audited": 4149,
+  "crc_sha256_verified": true,
+  "source_manifest_verified": true,
+  "credentials_env_db_excluded": true,
+  "new_paid_calls_during_export": 0,
+  "gate": "CLOSED"
+}

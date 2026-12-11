@@ -1,0 +1,3118 @@
+{
+  "BALANCED-r1": {
+    "same_athlete": true,
+    "baseline_provenance": "Retained manually authored OFFLINE strategy and actual deterministic C2 result; not another paid generation.",
+    "same_workload_budget": true,
+    "live": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 55,
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "regions": {
+          "front_delts": {
+            "direct_days": [
+              "Monday"
+            ],
+            "direct_sets": 2,
+            "supporting_sets": 8
+          },
+          "lats": {
+            "direct_days": [
+              "Monday",
+              "Thursday"
+            ],
+            "direct_sets": 6,
+            "supporting_sets": 5
+          },
+          "rear_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "side_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 2
+          },
+          "upper_back": {
+            "direct_days": [
+              "Monday",
+              "Thursday"
+            ],
+            "direct_sets": 5,
+            "supporting_sets": 6
+          }
+        },
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Friday": 32.25,
+        "Monday": 45.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0,
+        "Thursday": 42.0,
+        "Tuesday": 38.0,
+        "Wednesday": 0.0
+      },
+      "purposes": {
+        "Friday": "lower",
+        "Monday": "upper",
+        "Thursday": "upper",
+        "Tuesday": "lower"
+      },
+      "order": {
+        "Monday": [
+          "assisted_pull_up",
+          "barbell_overhead_press",
+          "cable_row",
+          "cable_crunch",
+          "close_grip_push_up",
+          "pec_deck"
+        ],
+        "Tuesday": [
+          "dumbbell_rdl",
+          "dumbbell_split_squat",
+          "leg_extension",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "dumbbell_floor_press",
+          "cable_crunch"
+        ],
+        "Friday": [
+          "deadlift",
+          "dumbbell_split_squat",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 13.03742990000319
+    },
+    "baseline": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 56,
+      "groups": {
+        "chest": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 3,
+          "equivalent_sets": 9.5,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 3,
+          "supporting_sets": 7,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 7,
+          "equivalent_sets": 5.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "regions": {
+          "front_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 7,
+            "direct_days": []
+          },
+          "side_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "rear_delts": {
+            "direct_sets": 3,
+            "supporting_sets": 0,
+            "direct_days": [
+              "Friday"
+            ]
+          },
+          "lats": {
+            "direct_sets": 5,
+            "supporting_sets": 3,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          },
+          "upper_back": {
+            "direct_sets": 3,
+            "supporting_sets": 8,
+            "direct_days": [
+              "Tuesday"
+            ]
+          }
+        },
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Monday": 45.0,
+        "Tuesday": 32.5,
+        "Wednesday": 0.0,
+        "Thursday": 39.25,
+        "Friday": 39.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "order": {
+        "Monday": [
+          "dumbbell_rdl",
+          "dumbbell_split_squat",
+          "dead_bug",
+          "leg_extension",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "machine_chest_press"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "deadlift",
+          "dumbbell_split_squat",
+          "cable_crunch",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Friday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "band_curl",
+          "dumbbell_triceps_extension",
+          "face_pull",
+          "pec_deck"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 13.418781699998362
+    },
+    "same_raw_prescription": false,
+    "live_choices": {
+      "exercise_preferences": [],
+      "preference_rationale": "No recorded exercise likes or avoids were provided, so no additional exercise preferences are specified.",
+      "preferred_families": [],
+      "sessions": {
+        "Friday": {
+          "purpose": "lower",
+          "rationale": "Finish with lower-body training, alternating muscle groups from Thursday to support recovery across consecutive days."
+        },
+        "Monday": {
+          "purpose": "upper",
+          "rationale": "Start the week with upper-body training, pairing pushing and pulling work."
+        },
+        "Thursday": {
+          "purpose": "upper",
+          "rationale": "Return to upper-body training after the midweek rest days, using the same broad split for balanced coverage."
+        },
+        "Tuesday": {
+          "purpose": "lower",
+          "rationale": "Train the lower body separately from Monday\u2019s upper-body session."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Use an upper/lower split across all four committed days: Monday and Thursday are upper-body sessions; Tuesday and Friday are lower-body sessions. This distributes training across the week while alternating body regions on consecutive training days."
+    },
+    "baseline_choices": {
+      "version": 3,
+      "sessions": {
+        "Monday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Tuesday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Thursday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Friday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        }
+      },
+      "exercise_preferences": [],
+      "preferred_families": [],
+      "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+      "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement."
+    },
+    "coaching_superiority_established": false
+  },
+  "BALANCED-r2": {
+    "same_athlete": true,
+    "baseline_provenance": "Retained manually authored OFFLINE strategy and actual deterministic C2 result; not another paid generation.",
+    "same_workload_budget": true,
+    "live": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 56,
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "regions": {
+          "front_delts": {
+            "direct_days": [
+              "Thursday"
+            ],
+            "direct_sets": 2,
+            "supporting_sets": 8
+          },
+          "lats": {
+            "direct_days": [
+              "Thursday"
+            ],
+            "direct_sets": 2,
+            "supporting_sets": 9
+          },
+          "rear_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "side_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 2
+          },
+          "upper_back": {
+            "direct_days": [
+              "Monday",
+              "Thursday"
+            ],
+            "direct_sets": 9,
+            "supporting_sets": 2
+          }
+        },
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Friday": 40.5,
+        "Monday": 41.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0,
+        "Thursday": 45.25,
+        "Tuesday": 31.5,
+        "Wednesday": 0.0
+      },
+      "purposes": {
+        "Friday": "lower",
+        "Monday": "upper",
+        "Thursday": "upper",
+        "Tuesday": "lower"
+      },
+      "order": {
+        "Monday": [
+          "chest_supported_row",
+          "machine_chest_press",
+          "machine_row",
+          "cable_crunch",
+          "close_grip_push_up"
+        ],
+        "Tuesday": [
+          "leg_press",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "assisted_pull_up",
+          "barbell_overhead_press",
+          "chest_supported_row",
+          "machine_chest_press",
+          "cable_crunch",
+          "cable_fly"
+        ],
+        "Friday": [
+          "dumbbell_rdl",
+          "leg_press",
+          "leg_extension",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 12.175755399999616
+    },
+    "baseline": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 56,
+      "groups": {
+        "chest": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 8,
+          "supporting_sets": 3,
+          "equivalent_sets": 9.5,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 3,
+          "supporting_sets": 7,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 7,
+          "equivalent_sets": 5.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "regions": {
+          "front_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 7,
+            "direct_days": []
+          },
+          "side_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "rear_delts": {
+            "direct_sets": 3,
+            "supporting_sets": 0,
+            "direct_days": [
+              "Friday"
+            ]
+          },
+          "lats": {
+            "direct_sets": 5,
+            "supporting_sets": 3,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          },
+          "upper_back": {
+            "direct_sets": 3,
+            "supporting_sets": 8,
+            "direct_days": [
+              "Tuesday"
+            ]
+          }
+        },
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Monday": 45.0,
+        "Tuesday": 32.5,
+        "Wednesday": 0.0,
+        "Thursday": 39.25,
+        "Friday": 39.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "order": {
+        "Monday": [
+          "dumbbell_rdl",
+          "dumbbell_split_squat",
+          "dead_bug",
+          "leg_extension",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "machine_chest_press"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "deadlift",
+          "dumbbell_split_squat",
+          "cable_crunch",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Friday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "band_curl",
+          "dumbbell_triceps_extension",
+          "face_pull",
+          "pec_deck"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 13.418781699998362
+    },
+    "same_raw_prescription": false,
+    "live_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "horizontal_pull:chest_supported_row",
+          "rank": 2
+        },
+        {
+          "option_id": "horizontal_pull:machine_row",
+          "rank": 2
+        },
+        {
+          "option_id": "squat:leg_press",
+          "rank": 2
+        },
+        {
+          "option_id": "knee_flexion:lying_leg_curl",
+          "rank": 2
+        },
+        {
+          "option_id": "horizontal_push:machine_chest_press",
+          "rank": 1
+        },
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 1
+        }
+      ],
+      "preference_rationale": "These are modest preferences for supported row and lower-body options and machine-based upper-body work; they do not require inclusion.",
+      "preferred_families": [],
+      "sessions": {
+        "Friday": {
+          "purpose": "lower",
+          "rationale": "Finish the week with a second dedicated lower-body session, alternating focus from Thursday."
+        },
+        "Monday": {
+          "purpose": "upper",
+          "rationale": "Begin the week with upper-body training, giving those muscle groups a dedicated session."
+        },
+        "Thursday": {
+          "purpose": "upper",
+          "rationale": "Return to upper-body training after the midweek rest days, spreading upper-body work across the week."
+        },
+        "Tuesday": {
+          "purpose": "lower",
+          "rationale": "Train the lower body separately from Monday\u2019s upper-body work."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "An upper/lower split alternates training focus across the four committed days and distributes each broad training focus across two sessions."
+    },
+    "baseline_choices": {
+      "version": 3,
+      "sessions": {
+        "Monday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Tuesday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Thursday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Friday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        }
+      },
+      "exercise_preferences": [],
+      "preferred_families": [],
+      "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+      "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement."
+    },
+    "coaching_superiority_established": false
+  },
+  "LOWER-r1": {
+    "same_athlete": true,
+    "baseline_provenance": "Retained manually authored OFFLINE strategy and actual deterministic C2 result; not another paid generation.",
+    "same_workload_budget": true,
+    "live": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 58,
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "regions": {
+          "front_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 11
+          },
+          "lats": {
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ],
+            "direct_sets": 7,
+            "supporting_sets": 4
+          },
+          "rear_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "side_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "upper_back": {
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ],
+            "direct_sets": 4,
+            "supporting_sets": 7
+          }
+        },
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Friday": 34.75,
+        "Monday": 47.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0,
+        "Thursday": 47.0,
+        "Tuesday": 35.0,
+        "Wednesday": 0.0
+      },
+      "purposes": {
+        "Friday": "upper",
+        "Monday": "lower",
+        "Thursday": "lower",
+        "Tuesday": "upper"
+      },
+      "order": {
+        "Monday": [
+          "dumbbell_rdl",
+          "hack_squat",
+          "leg_extension",
+          "lying_leg_curl",
+          "cable_crunch",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [
+          "assisted_pull_up",
+          "chest_supported_row",
+          "dumbbell_floor_press",
+          "machine_chest_press"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "dumbbell_rdl",
+          "hack_squat",
+          "leg_extension",
+          "lying_leg_curl",
+          "dead_bug",
+          "seated_calf_raise"
+        ],
+        "Friday": [
+          "assisted_pull_up",
+          "chest_supported_row",
+          "machine_chest_press",
+          "close_grip_push_up"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 12.193752899998799
+    },
+    "baseline": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 56,
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 6,
+          "equivalent_sets": 12.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "regions": {
+          "front_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 11,
+            "direct_days": []
+          },
+          "side_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "rear_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "lats": {
+            "direct_sets": 6,
+            "supporting_sets": 6,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          },
+          "upper_back": {
+            "direct_sets": 6,
+            "supporting_sets": 6,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          }
+        },
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Monday": 43.0,
+        "Tuesday": 37.5,
+        "Wednesday": 0.0,
+        "Thursday": 45.0,
+        "Friday": 34.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "order": {
+        "Monday": [
+          "deadlift",
+          "dumbbell_split_squat",
+          "leg_extension",
+          "lying_leg_curl",
+          "cable_crunch",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "dumbbell_floor_press"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "deadlift",
+          "dumbbell_split_squat",
+          "leg_extension",
+          "lying_leg_curl",
+          "cable_crunch",
+          "seated_calf_raise"
+        ],
+        "Friday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "close_grip_push_up"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 12.214531199999328
+    },
+    "same_raw_prescription": false,
+    "live_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "squat:leg_press",
+          "rank": 2
+        },
+        {
+          "option_id": "squat:hack_squat",
+          "rank": 2
+        },
+        {
+          "option_id": "knee_extension:leg_extension",
+          "rank": 2
+        },
+        {
+          "option_id": "knee_flexion:lying_leg_curl",
+          "rank": 3
+        },
+        {
+          "option_id": "hinge:dumbbell_rdl",
+          "rank": 2
+        },
+        {
+          "option_id": "horizontal_push:machine_chest_press",
+          "rank": 1
+        },
+        {
+          "option_id": "horizontal_pull:chest_supported_row",
+          "rank": 1
+        },
+        {
+          "option_id": "vertical_pull:assisted_pull_up",
+          "rank": 1
+        },
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 1
+        },
+        {
+          "option_id": "elbow_flexion:barbell_curl",
+          "rank": 1
+        },
+        {
+          "option_id": "elbow_extension:triceps_pushdown",
+          "rank": 1
+        }
+      ],
+      "preference_rationale": "Favor varied, complementary quad- and hamstring-focused movements, with supported options where available; include upper-body movement preferences for balanced coverage.",
+      "preferred_families": [
+        "squat",
+        "knee_extension",
+        "knee_flexion",
+        "hinge"
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "upper",
+          "rationale": "Finish with upper-body training so the four committed days cover the rest of the body without adding another consecutive lower-body session."
+        },
+        "Monday": {
+          "purpose": "lower",
+          "rationale": "Start the week with a lower-body emphasis, giving quads and hamstrings focused work while fresh."
+        },
+        "Thursday": {
+          "purpose": "lower",
+          "rationale": "Use a second lower-body session to train the priority muscle groups again, with room to vary knee-dominant and hinge or knee-flexion patterns."
+        },
+        "Tuesday": {
+          "purpose": "upper",
+          "rationale": "Separate the first lower-body session from the next with upper-body training, supporting balanced weekly coverage."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Use two lower and two upper sessions across the four committed days. This gives quads and hamstrings repeated emphasis while distributing upper-body work and separating the lower sessions."
+    },
+    "baseline_choices": {
+      "version": 3,
+      "sessions": {
+        "Monday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Tuesday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Thursday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Friday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        }
+      },
+      "exercise_preferences": [],
+      "preferred_families": [],
+      "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+      "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement."
+    },
+    "coaching_superiority_established": false
+  },
+  "LOWER-r2": {
+    "same_athlete": true,
+    "baseline_provenance": "Retained manually authored OFFLINE strategy and actual deterministic C2 result; not another paid generation.",
+    "same_workload_budget": true,
+    "live": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 61,
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "quads": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 10,
+          "equivalent_sets": 7.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "regions": {
+          "front_delts": {
+            "direct_days": [
+              "Tuesday"
+            ],
+            "direct_sets": 2,
+            "supporting_sets": 8
+          },
+          "lats": {
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ],
+            "direct_sets": 8,
+            "supporting_sets": 2
+          },
+          "rear_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "side_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 2
+          },
+          "upper_back": {
+            "direct_days": [
+              "Friday"
+            ],
+            "direct_sets": 2,
+            "supporting_sets": 8
+          }
+        },
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Friday": 37.25,
+        "Monday": 47.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0,
+        "Thursday": 47.0,
+        "Tuesday": 38.0,
+        "Wednesday": 0.0
+      },
+      "purposes": {
+        "Friday": "upper",
+        "Monday": "lower",
+        "Thursday": "lower",
+        "Tuesday": "upper"
+      },
+      "order": {
+        "Monday": [
+          "dumbbell_rdl",
+          "hack_squat",
+          "leg_extension",
+          "lying_leg_curl",
+          "cable_crunch",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "dumbbell_shoulder_press",
+          "barbell_curl",
+          "cable_fly"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "dumbbell_rdl",
+          "hack_squat",
+          "leg_extension",
+          "lying_leg_curl",
+          "cable_crunch",
+          "seated_calf_raise"
+        ],
+        "Friday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "close_grip_push_up"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 12.174634800001513
+    },
+    "baseline": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 56,
+      "groups": {
+        "chest": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 6,
+          "equivalent_sets": 12.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 12,
+          "supporting_sets": 0,
+          "equivalent_sets": 12,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 12,
+          "equivalent_sets": 6.0,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 9,
+          "equivalent_sets": 6.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "regions": {
+          "front_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 11,
+            "direct_days": []
+          },
+          "side_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "rear_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "lats": {
+            "direct_sets": 6,
+            "supporting_sets": 6,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          },
+          "upper_back": {
+            "direct_sets": 6,
+            "supporting_sets": 6,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          }
+        },
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Monday": 43.0,
+        "Tuesday": 37.5,
+        "Wednesday": 0.0,
+        "Thursday": 45.0,
+        "Friday": 34.75,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "order": {
+        "Monday": [
+          "deadlift",
+          "dumbbell_split_squat",
+          "leg_extension",
+          "lying_leg_curl",
+          "cable_crunch",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "dumbbell_floor_press"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "deadlift",
+          "dumbbell_split_squat",
+          "leg_extension",
+          "lying_leg_curl",
+          "cable_crunch",
+          "seated_calf_raise"
+        ],
+        "Friday": [
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "close_grip_push_up"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 12.214531199999328
+    },
+    "same_raw_prescription": false,
+    "live_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "squat:hack_squat",
+          "rank": 2
+        },
+        {
+          "option_id": "squat:leg_press",
+          "rank": 1
+        },
+        {
+          "option_id": "knee_extension:leg_extension",
+          "rank": 2
+        },
+        {
+          "option_id": "knee_flexion:lying_leg_curl",
+          "rank": 2
+        },
+        {
+          "option_id": "hinge:dumbbell_rdl",
+          "rank": 1
+        }
+      ],
+      "preference_rationale": "Favor a mix of supported quad-focused options, direct hamstring flexion, and a moderate hinge option to complement the lower-body emphasis. These are bounded preferences, not required inclusions.",
+      "preferred_families": [
+        "squat",
+        "knee_extension",
+        "knee_flexion",
+        "hinge"
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "upper",
+          "rationale": "Finish with upper-body work to balance the week and avoid stacking another lower-body-focused day directly after Thursday."
+        },
+        "Monday": {
+          "purpose": "lower",
+          "rationale": "Begin the week with a lower-body emphasis, supporting the saved leg focus and prioritizing the stated quad and hamstring focus."
+        },
+        "Thursday": {
+          "purpose": "lower",
+          "rationale": "Return to lower-body training after the midweek gap, distributing quad- and hamstring-focused work across the week."
+        },
+        "Tuesday": {
+          "purpose": "upper",
+          "rationale": "Separate upper-body work from Monday\u2019s lower-body emphasis while keeping a committed training day productive."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Use two lower- and two upper-focused sessions to spread the leg emphasis across the week while preserving coverage of the rest of the body. The Thursday-to-Friday sequence shifts from lower to upper work."
+    },
+    "baseline_choices": {
+      "version": 3,
+      "sessions": {
+        "Monday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Tuesday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Thursday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Friday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        }
+      },
+      "exercise_preferences": [],
+      "preferred_families": [],
+      "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+      "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement."
+    },
+    "coaching_superiority_established": false
+  },
+  "REGIONAL-r1": {
+    "same_athlete": true,
+    "baseline_provenance": "Retained manually authored OFFLINE strategy and actual deterministic C2 result; not another paid generation.",
+    "same_workload_budget": true,
+    "live": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 59,
+      "groups": {
+        "chest": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 8,
+          "equivalent_sets": 8.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "regions": {
+          "front_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 8
+          },
+          "lats": {
+            "direct_days": [
+              "Monday",
+              "Thursday"
+            ],
+            "direct_sets": 7,
+            "supporting_sets": 4
+          },
+          "rear_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "side_delts": {
+            "direct_days": [
+              "Monday",
+              "Thursday"
+            ],
+            "direct_sets": 4,
+            "supporting_sets": 0
+          },
+          "upper_back": {
+            "direct_days": [
+              "Monday"
+            ],
+            "direct_sets": 4,
+            "supporting_sets": 7
+          }
+        },
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Friday": 31.5,
+        "Monday": 48.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0,
+        "Thursday": 39.0,
+        "Tuesday": 47.5,
+        "Wednesday": 0.0
+      },
+      "purposes": {
+        "Friday": "lower",
+        "Monday": "upper",
+        "Thursday": "upper",
+        "Tuesday": "lower"
+      },
+      "order": {
+        "Monday": [
+          "cable_lateral_raise",
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "cable_fly",
+          "triceps_pushdown"
+        ],
+        "Tuesday": [
+          "dumbbell_rdl",
+          "dumbbell_split_squat",
+          "cable_crunch",
+          "leg_extension",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "cable_lateral_raise",
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_crunch"
+        ],
+        "Friday": [
+          "dumbbell_split_squat",
+          "seated_calf_raise",
+          "sliding_leg_curl"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 12.173949000003631
+    },
+    "baseline": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 57,
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 3,
+          "equivalent_sets": 9.5,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 8,
+          "equivalent_sets": 8.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 3,
+          "supporting_sets": 5,
+          "equivalent_sets": 5.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "regions": {
+          "front_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 8,
+            "direct_days": []
+          },
+          "side_delts": {
+            "direct_sets": 4,
+            "supporting_sets": 0,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          },
+          "rear_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "lats": {
+            "direct_sets": 6,
+            "supporting_sets": 5,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          },
+          "upper_back": {
+            "direct_sets": 5,
+            "supporting_sets": 6,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          }
+        },
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Monday": 39.25,
+        "Tuesday": 39.25,
+        "Wednesday": 0.0,
+        "Thursday": 45.0,
+        "Friday": 39.25,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "order": {
+        "Monday": [
+          "deadlift",
+          "dumbbell_split_squat",
+          "cable_crunch",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [
+          "cable_lateral_raise",
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "close_grip_push_up"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "dumbbell_rdl",
+          "dumbbell_split_squat",
+          "dead_bug",
+          "leg_extension",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Friday": [
+          "cable_lateral_raise",
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "cable_fly"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 13.306831399997463
+    },
+    "same_raw_prescription": false,
+    "live_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 3
+        },
+        {
+          "option_id": "shoulder_abduction:cable_lateral_raise",
+          "rank": 2
+        }
+      ],
+      "preference_rationale": "Favor direct shoulder-abduction options to support the stated side-delt focus; the machine variation is the stronger preference, with cable raises as an alternative.",
+      "preferred_families": [
+        "shoulder_abduction"
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "lower",
+          "rationale": "Complete the four-day structure with lower-body training, avoiding consecutive upper-body sessions."
+        },
+        "Monday": {
+          "purpose": "upper",
+          "rationale": "Start the week with upper-body work and a focused side-delt stimulus."
+        },
+        "Thursday": {
+          "purpose": "upper",
+          "rationale": "Resume upper-body work after a rest day, with another opportunity to prioritize side delts."
+        },
+        "Tuesday": {
+          "purpose": "lower",
+          "rationale": "Separate lower-body training from Monday\u2019s upper-body emphasis."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Alternate upper- and lower-body sessions across the four committed days, allowing a recovery day between Tuesday and Thursday while emphasizing side delts on both upper-body days."
+    },
+    "baseline_choices": {
+      "version": 3,
+      "sessions": {
+        "Monday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Tuesday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Thursday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Friday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        }
+      },
+      "exercise_preferences": [],
+      "preferred_families": [],
+      "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+      "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement."
+    },
+    "coaching_superiority_established": false
+  },
+  "REGIONAL-r2": {
+    "same_athlete": true,
+    "baseline_provenance": "Retained manually authored OFFLINE strategy and actual deterministic C2 result; not another paid generation.",
+    "same_workload_budget": true,
+    "live": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 59,
+      "groups": {
+        "chest": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 8,
+          "equivalent_sets": 8.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 2,
+          "supporting_sets": 8,
+          "equivalent_sets": 6.0,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "regions": {
+          "front_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 8
+          },
+          "lats": {
+            "direct_days": [
+              "Monday",
+              "Thursday"
+            ],
+            "direct_sets": 7,
+            "supporting_sets": 4
+          },
+          "rear_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "side_delts": {
+            "direct_days": [
+              "Monday",
+              "Thursday"
+            ],
+            "direct_sets": 4,
+            "supporting_sets": 0
+          },
+          "upper_back": {
+            "direct_days": [
+              "Monday"
+            ],
+            "direct_sets": 4,
+            "supporting_sets": 7
+          }
+        },
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Friday": 31.5,
+        "Monday": 48.5,
+        "Saturday": 0.0,
+        "Sunday": 0.0,
+        "Thursday": 39.0,
+        "Tuesday": 47.5,
+        "Wednesday": 0.0
+      },
+      "purposes": {
+        "Friday": "lower",
+        "Monday": "upper",
+        "Thursday": "upper",
+        "Tuesday": "lower"
+      },
+      "order": {
+        "Monday": [
+          "cable_lateral_raise",
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "cable_fly",
+          "triceps_pushdown"
+        ],
+        "Tuesday": [
+          "dumbbell_rdl",
+          "dumbbell_split_squat",
+          "cable_crunch",
+          "leg_extension",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "cable_lateral_raise",
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_crunch"
+        ],
+        "Friday": [
+          "dumbbell_split_squat",
+          "seated_calf_raise",
+          "sliding_leg_curl"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 12.164642199997616
+    },
+    "baseline": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 57,
+      "groups": {
+        "chest": {
+          "direct_sets": 8,
+          "supporting_sets": 3,
+          "equivalent_sets": 9.5,
+          "frequency": 2
+        },
+        "back": {
+          "direct_sets": 11,
+          "supporting_sets": 0,
+          "equivalent_sets": 11,
+          "frequency": 2
+        },
+        "shoulders": {
+          "direct_sets": 4,
+          "supporting_sets": 8,
+          "equivalent_sets": 8.0,
+          "frequency": 2
+        },
+        "quads": {
+          "direct_sets": 9,
+          "supporting_sets": 2,
+          "equivalent_sets": 10.0,
+          "frequency": 2
+        },
+        "hamstrings": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 10,
+          "supporting_sets": 0,
+          "equivalent_sets": 10,
+          "frequency": 2
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 11,
+          "equivalent_sets": 5.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 3,
+          "supporting_sets": 5,
+          "equivalent_sets": 5.5,
+          "frequency": 1
+        },
+        "calves": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "regions": {
+          "front_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 8,
+            "direct_days": []
+          },
+          "side_delts": {
+            "direct_sets": 4,
+            "supporting_sets": 0,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          },
+          "rear_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "lats": {
+            "direct_sets": 6,
+            "supporting_sets": 5,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          },
+          "upper_back": {
+            "direct_sets": 5,
+            "supporting_sets": 6,
+            "direct_days": [
+              "Tuesday",
+              "Friday"
+            ]
+          }
+        },
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Monday": 39.25,
+        "Tuesday": 39.25,
+        "Wednesday": 0.0,
+        "Thursday": 45.0,
+        "Friday": 39.25,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "lower",
+        "Tuesday": "upper",
+        "Thursday": "lower",
+        "Friday": "upper"
+      },
+      "order": {
+        "Monday": [
+          "deadlift",
+          "dumbbell_split_squat",
+          "cable_crunch",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [
+          "cable_lateral_raise",
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "close_grip_push_up"
+        ],
+        "Wednesday": [],
+        "Thursday": [
+          "dumbbell_rdl",
+          "dumbbell_split_squat",
+          "dead_bug",
+          "leg_extension",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Friday": [
+          "cable_lateral_raise",
+          "assisted_pull_up",
+          "barbell_bench",
+          "cable_row",
+          "cable_fly"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 13.306831399997463
+    },
+    "same_raw_prescription": false,
+    "live_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 3
+        },
+        {
+          "option_id": "shoulder_abduction:cable_lateral_raise",
+          "rank": 2
+        }
+      ],
+      "preference_rationale": "Favor direct shoulder-abduction options to support the stated side-delt focus; these are preferences, not required inclusions.",
+      "preferred_families": [
+        "shoulder_abduction"
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "lower",
+          "rationale": "Complete the second lower-body session and keep the weekly structure balanced across upper and lower training."
+        },
+        "Monday": {
+          "purpose": "upper",
+          "rationale": "Begin the week with upper-body work, including a direct side-delt emphasis."
+        },
+        "Thursday": {
+          "purpose": "upper",
+          "rationale": "Train the upper body again after a recovery interval, with another opportunity to emphasize side delts."
+        },
+        "Tuesday": {
+          "purpose": "lower",
+          "rationale": "Separate lower-body work from the upper-body session and allow recovery before the next upper session."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "An upper/lower split across the four committed days distributes training across the week, with two upper sessions providing repeated opportunities for shoulder emphasis."
+    },
+    "baseline_choices": {
+      "version": 3,
+      "sessions": {
+        "Monday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Tuesday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Thursday": {
+          "purpose": "lower",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Friday": {
+          "purpose": "upper",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        }
+      },
+      "exercise_preferences": [],
+      "preferred_families": [],
+      "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+      "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement."
+    },
+    "coaching_superiority_established": false
+  },
+  "BEGINNER-r1": {
+    "same_athlete": true,
+    "baseline_provenance": "Retained manually authored OFFLINE strategy and actual deterministic C2 result; not another paid generation.",
+    "same_workload_budget": true,
+    "live": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 34,
+      "groups": {
+        "chest": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 3
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "regions": {
+          "front_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 7
+          },
+          "lats": {
+            "direct_days": [
+              "Wednesday",
+              "Friday"
+            ],
+            "direct_sets": 5,
+            "supporting_sets": 2
+          },
+          "rear_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "side_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "upper_back": {
+            "direct_days": [
+              "Monday"
+            ],
+            "direct_sets": 2,
+            "supporting_sets": 5
+          }
+        },
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Friday": 31.7,
+        "Monday": 39.1,
+        "Saturday": 0.0,
+        "Sunday": 0.0,
+        "Thursday": 0.0,
+        "Tuesday": 0.0,
+        "Wednesday": 41.7
+      },
+      "purposes": {
+        "Friday": "full",
+        "Monday": "full",
+        "Wednesday": "full"
+      },
+      "order": {
+        "Monday": [
+          "chest_supported_row",
+          "leg_press",
+          "machine_chest_press",
+          "cable_crunch",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [],
+        "Wednesday": [
+          "assisted_pull_up",
+          "leg_press",
+          "machine_chest_press",
+          "cable_crunch",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Thursday": [],
+        "Friday": [
+          "assisted_pull_up",
+          "leg_press",
+          "machine_chest_press",
+          "lying_leg_curl"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 12.13435649999883
+    },
+    "baseline": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 35,
+      "groups": {
+        "chest": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 6,
+          "equivalent_sets": 5.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "regions": {
+          "front_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 7,
+            "direct_days": []
+          },
+          "side_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "rear_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "lats": {
+            "direct_sets": 4,
+            "supporting_sets": 2,
+            "direct_days": [
+              "Monday",
+              "Friday"
+            ]
+          },
+          "upper_back": {
+            "direct_sets": 2,
+            "supporting_sets": 4,
+            "direct_days": [
+              "Wednesday"
+            ]
+          }
+        },
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Monday": 37.85,
+        "Tuesday": 0.0,
+        "Wednesday": 41.1,
+        "Thursday": 0.0,
+        "Friday": 33.7,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "full",
+        "Wednesday": "full",
+        "Friday": "full"
+      },
+      "order": {
+        "Monday": [
+          "assisted_pull_up",
+          "dumbbell_floor_press",
+          "hack_squat",
+          "band_curl",
+          "dead_bug",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [],
+        "Wednesday": [
+          "chest_supported_row",
+          "dumbbell_floor_press",
+          "hack_squat",
+          "dead_bug",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Thursday": [],
+        "Friday": [
+          "assisted_pull_up",
+          "dumbbell_floor_press",
+          "hack_squat",
+          "lying_leg_curl"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 13.20297489999939
+    },
+    "same_raw_prescription": false,
+    "live_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "horizontal_push:machine_chest_press",
+          "rank": 2
+        },
+        {
+          "option_id": "horizontal_pull:chest_supported_row",
+          "rank": 2
+        },
+        {
+          "option_id": "squat:leg_press",
+          "rank": 2
+        },
+        {
+          "option_id": "hinge:dumbbell_rdl",
+          "rank": 1
+        },
+        {
+          "option_id": "knee_flexion:lying_leg_curl",
+          "rank": 1
+        },
+        {
+          "option_id": "vertical_pull:assisted_pull_up",
+          "rank": 1
+        },
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 1
+        },
+        {
+          "option_id": "chest_adduction:pec_deck",
+          "rank": 1
+        },
+        {
+          "option_id": "elbow_flexion:barbell_curl",
+          "rank": 1
+        },
+        {
+          "option_id": "elbow_extension:triceps_pushdown",
+          "rank": 1
+        }
+      ],
+      "preference_rationale": "Lean toward a balanced selection with supported or comparatively approachable options where available; these are soft preferences, not required inclusions.",
+      "preferred_families": [
+        "horizontal_push",
+        "horizontal_pull",
+        "squat",
+        "hinge",
+        "knee_flexion",
+        "vertical_pull"
+      ],
+      "review_requests": [
+        {
+          "category": "calibration",
+          "rationale": "A reliable recent resistance-training baseline is unavailable, so request calibration to help guide an appropriate starting approach."
+        }
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "full",
+          "rationale": "Complete the three-day full-body structure, distributing training across the committed days rather than concentrating it into a split."
+        },
+        "Monday": {
+          "purpose": "full",
+          "rationale": "Use a full-body structure to introduce balanced upper- and lower-body training in a calibration phase."
+        },
+        "Wednesday": {
+          "purpose": "full",
+          "rationale": "Repeat the full-body pattern with room to vary movement choices while keeping the week balanced."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Three full-body sessions provide repeated practice and spread upper- and lower-body work across the committed training days. Keep movement selection balanced and use calibration to learn what is suitable without assuming unreported equipment, limitations, or preferences."
+    },
+    "baseline_choices": {
+      "version": 3,
+      "sessions": {
+        "Monday": {
+          "purpose": "full",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Wednesday": {
+          "purpose": "full",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Friday": {
+          "purpose": "full",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        }
+      },
+      "exercise_preferences": [],
+      "preferred_families": [],
+      "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+      "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement.",
+      "review_requests": []
+    },
+    "coaching_superiority_established": false
+  },
+  "BEGINNER-r2": {
+    "same_athlete": true,
+    "baseline_provenance": "Retained manually authored OFFLINE strategy and actual deterministic C2 result; not another paid generation.",
+    "same_workload_budget": true,
+    "live": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 34,
+      "groups": {
+        "chest": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 3
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "regions": {
+          "front_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 7
+          },
+          "lats": {
+            "direct_days": [
+              "Friday"
+            ],
+            "direct_sets": 2,
+            "supporting_sets": 5
+          },
+          "rear_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "side_delts": {
+            "direct_days": [],
+            "direct_sets": 0,
+            "supporting_sets": 0
+          },
+          "upper_back": {
+            "direct_days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "direct_sets": 5,
+            "supporting_sets": 2
+          }
+        },
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Friday": 34.1,
+        "Monday": 41.7,
+        "Saturday": 0.0,
+        "Sunday": 0.0,
+        "Thursday": 0.0,
+        "Tuesday": 0.0,
+        "Wednesday": 36.7
+      },
+      "purposes": {
+        "Friday": "full",
+        "Monday": "full",
+        "Wednesday": "full"
+      },
+      "order": {
+        "Monday": [
+          "chest_supported_row",
+          "leg_press",
+          "machine_chest_press",
+          "dead_bug",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [],
+        "Wednesday": [
+          "chest_supported_row",
+          "leg_press",
+          "machine_chest_press",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Thursday": [],
+        "Friday": [
+          "assisted_pull_up",
+          "leg_press",
+          "machine_chest_press",
+          "dead_bug",
+          "lying_leg_curl"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 12.147195899997314
+    },
+    "baseline": {
+      "status": "awaiting_qualitative_review",
+      "working_sets": 35,
+      "groups": {
+        "chest": {
+          "direct_sets": 7,
+          "supporting_sets": 0,
+          "equivalent_sets": 7,
+          "frequency": 3
+        },
+        "back": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "shoulders": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "quads": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "hamstrings": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 2
+        },
+        "glutes": {
+          "direct_sets": 6,
+          "supporting_sets": 0,
+          "equivalent_sets": 6,
+          "frequency": 3
+        },
+        "biceps": {
+          "direct_sets": 2,
+          "supporting_sets": 6,
+          "equivalent_sets": 5.0,
+          "frequency": 1
+        },
+        "triceps": {
+          "direct_sets": 0,
+          "supporting_sets": 7,
+          "equivalent_sets": 3.5,
+          "frequency": 0
+        },
+        "calves": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        },
+        "core": {
+          "direct_sets": 4,
+          "supporting_sets": 0,
+          "equivalent_sets": 4,
+          "frequency": 2
+        }
+      },
+      "regional": {
+        "regions": {
+          "front_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 7,
+            "direct_days": []
+          },
+          "side_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "rear_delts": {
+            "direct_sets": 0,
+            "supporting_sets": 0,
+            "direct_days": []
+          },
+          "lats": {
+            "direct_sets": 4,
+            "supporting_sets": 2,
+            "direct_days": [
+              "Monday",
+              "Friday"
+            ]
+          },
+          "upper_back": {
+            "direct_sets": 2,
+            "supporting_sets": 4,
+            "direct_days": [
+              "Wednesday"
+            ]
+          }
+        },
+        "missing_requested_direct_exposure": [],
+        "regional_emphasis_conflicts": [],
+        "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+      },
+      "minutes": {
+        "Monday": 37.85,
+        "Tuesday": 0.0,
+        "Wednesday": 41.1,
+        "Thursday": 0.0,
+        "Friday": 33.7,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "purposes": {
+        "Monday": "full",
+        "Wednesday": "full",
+        "Friday": "full"
+      },
+      "order": {
+        "Monday": [
+          "assisted_pull_up",
+          "dumbbell_floor_press",
+          "hack_squat",
+          "band_curl",
+          "dead_bug",
+          "seated_calf_raise"
+        ],
+        "Tuesday": [],
+        "Wednesday": [
+          "chest_supported_row",
+          "dumbbell_floor_press",
+          "hack_squat",
+          "dead_bug",
+          "lying_leg_curl",
+          "seated_calf_raise"
+        ],
+        "Thursday": [],
+        "Friday": [
+          "assisted_pull_up",
+          "dumbbell_floor_press",
+          "hack_squat",
+          "lying_leg_curl"
+        ],
+        "Saturday": [],
+        "Sunday": []
+      },
+      "existing_contextual_issues": [],
+      "constructor_seconds": 13.20297489999939
+    },
+    "same_raw_prescription": false,
+    "live_choices": {
+      "exercise_preferences": [
+        {
+          "option_id": "horizontal_push:machine_chest_press",
+          "rank": 2
+        },
+        {
+          "option_id": "horizontal_pull:chest_supported_row",
+          "rank": 2
+        },
+        {
+          "option_id": "squat:leg_press",
+          "rank": 2
+        },
+        {
+          "option_id": "knee_flexion:lying_leg_curl",
+          "rank": 2
+        },
+        {
+          "option_id": "vertical_pull:assisted_pull_up",
+          "rank": 1
+        },
+        {
+          "option_id": "hip_extension:hip_thrust",
+          "rank": 1
+        },
+        {
+          "option_id": "shoulder_abduction:machine_lateral_raise",
+          "rank": 1
+        },
+        {
+          "option_id": "calf_raise:seated_calf_raise",
+          "rank": 1
+        },
+        {
+          "option_id": "core_stability:dead_bug",
+          "rank": 1
+        }
+      ],
+      "preference_rationale": "Slightly favor supported, comparatively straightforward movements where offered; these are preferences, not mandatory inclusions.",
+      "preferred_families": [],
+      "review_requests": [
+        {
+          "category": "calibration",
+          "rationale": "Review the calibration response to the selected structure before making later adjustments."
+        }
+      ],
+      "sessions": {
+        "Friday": {
+          "purpose": "full",
+          "rationale": "A third full-body session completes the weekly structure while allowing each day to contribute to the overall stimulus."
+        },
+        "Monday": {
+          "purpose": "full",
+          "rationale": "Use a full-body session to distribute hypertrophy work across the week and make calibration easier to observe without concentrating all work in one area."
+        },
+        "Wednesday": {
+          "purpose": "full",
+          "rationale": "Repeat a full-body structure with room for complementary movement patterns, keeping the weekly stimulus distributed."
+        }
+      },
+      "version": 3,
+      "weekly_rationale": "Three full-body days spread work across the week rather than assigning a single body region to each session. Keep exercise selection complementary and use the calibration phase to assess how the structure is tolerated."
+    },
+    "baseline_choices": {
+      "version": 3,
+      "sessions": {
+        "Monday": {
+          "purpose": "full",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Wednesday": {
+          "purpose": "full",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        },
+        "Friday": {
+          "purpose": "full",
+          "rationale": "Synthetic explicit purpose for the saved day, with unchanged time and workload constraints."
+        }
+      },
+      "exercise_preferences": [],
+      "preferred_families": [],
+      "preference_rationale": "No additional exercise preference is needed in this authored baseline fixture.",
+      "weekly_rationale": "Authored synthetic weekly organisation for interface testing; not live model or qualified coaching judgement.",
+      "review_requests": []
+    },
+    "coaching_superiority_established": false
+  }
+}

@@ -1,0 +1,6 @@
+# Preserve exact provider bytes, journal chains, hashes and original test logs.
+* -text
+*.log -diff
+*.raw -diff
+*.jsonl -diff
+operator-first-finalizer-failure.txt -diff

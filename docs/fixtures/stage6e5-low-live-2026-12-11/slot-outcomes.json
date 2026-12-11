@@ -1,0 +1,642 @@
+[
+  {
+    "slot": "BALANCED-r1",
+    "executed": true,
+    "final_status": "awaiting_qualitative_review",
+    "repair_attempts": 0,
+    "accounted_nano": 690305,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 690305,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 208,
+      "reasoning_tokens_in_output_total": 135,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 627550
+    },
+    "http_status": 200,
+    "latency_seconds": 8.304828500004078,
+    "raw_sha256": "e8299e06e0f831944ecbafbd1d0f1cb95b07b2c3ad40a6e19f95caddf0f5acb2",
+    "reported_usage": {
+      "input_tokens": 3649,
+      "input_tokens_details": {
+        "cache_write_tokens": 3646,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3646
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 343,
+      "output_tokens_details": {
+        "reasoning_tokens": 135
+      },
+      "total_tokens": 3992
+    },
+    "request_id": "req_74f12b3da2e948dbbe866cf38ded1f9c",
+    "request_sha256": "f9f255bbcfd22eac324e12d11781f38a4ee1901e5aec13ed1f94ba04040b815f",
+    "reserved_nano": 309375000,
+    "response_id": "resp_09500a5192f683a6016b1c6c0075c087d2960650229bcf8b92",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "f246209cd4f730be5858b2156b87eeca6eb8b70bfe78c368393e0e17295b0d72",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_and_semantics": "passed; compiled artifact retained",
+    "independent_valid": true,
+    "coaching_issues": [],
+    "constructor_seconds": 13.03742990000319,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 32.25
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 45.0
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 42.0
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 38.0
+      }
+    }
+  },
+  {
+    "slot": "BALANCED-r2",
+    "executed": true,
+    "final_status": "awaiting_qualitative_review",
+    "repair_attempts": 0,
+    "accounted_nano": 342386,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 342386,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 405,
+      "reasoning_tokens_in_output_total": 144,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 311260
+    },
+    "http_status": 200,
+    "latency_seconds": 5.934684100000595,
+    "raw_sha256": "e8831ee08c2629e937a0660e5346ec6e3029f501eeeecef2e57115cba3818396",
+    "reported_usage": {
+      "input_tokens": 3649,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 3646
+      },
+      "output_tokens": 549,
+      "output_tokens_details": {
+        "reasoning_tokens": 144
+      },
+      "total_tokens": 4198
+    },
+    "request_id": "req_93734a363a4e4040a00d6d93e0297b7c",
+    "request_sha256": "f9f255bbcfd22eac324e12d11781f38a4ee1901e5aec13ed1f94ba04040b815f",
+    "reserved_nano": 309375000,
+    "response_id": "resp_02c957e1e44f2437016b1c6c1a4d1487d29aeafc506818ba74",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "1fbb0d9290803e41b080d1fbb8af62f0e09037b49bafeb87305db6ac3160324a",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_and_semantics": "passed; compiled artifact retained",
+    "independent_valid": true,
+    "coaching_issues": [],
+    "constructor_seconds": 12.175755399999616,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 40.5
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 41.75
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 45.25
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 31.5
+      }
+    }
+  },
+  {
+    "slot": "LOWER-r1",
+    "executed": true,
+    "final_status": "awaiting_qualitative_review",
+    "repair_attempts": 0,
+    "accounted_nano": 820243,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 820243,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 423,
+      "reasoning_tokens_in_output_total": 151,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 745675
+    },
+    "http_status": 200,
+    "latency_seconds": 6.453463300000294,
+    "raw_sha256": "788c4f216770f91a78ae54c02ae8ba109366306669c833dbea10c6a896ca3416",
+    "reported_usage": {
+      "input_tokens": 3670,
+      "input_tokens_details": {
+        "cache_write_tokens": 3667,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3667
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 574,
+      "output_tokens_details": {
+        "reasoning_tokens": 151
+      },
+      "total_tokens": 4244
+    },
+    "request_id": "req_12572c6cd4124a548d6a6116461629f4",
+    "request_sha256": "b401880aa19ca846845871a9b02e9e657643f58962a4a5adec59d5025a09cdee",
+    "reserved_nano": 309375000,
+    "response_id": "resp_02a9514b9a454c67016b1c6c33ae0887d2b17e00910d3f5a67",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "b5c70613321d16ac63e562c06447c151919dfbddfa0d4855cc32615917b28f19",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_and_semantics": "passed; compiled artifact retained",
+    "independent_valid": true,
+    "coaching_issues": [],
+    "constructor_seconds": 12.193752899998799,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 34.75
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.0
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.0
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 35.0
+      }
+    }
+  },
+  {
+    "slot": "LOWER-r2",
+    "executed": true,
+    "final_status": "awaiting_qualitative_review",
+    "repair_attempts": 0,
+    "accounted_nano": 224917,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 224917,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 335,
+      "reasoning_tokens_in_output_total": 0,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 204470
+    },
+    "http_status": 200,
+    "latency_seconds": 5.92299980000098,
+    "raw_sha256": "3bc7024dd8f8e6a71fcc27129969c1523c55998b8e6024707fa15acce9d0bfd6",
+    "reported_usage": {
+      "input_tokens": 3670,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 3667
+      },
+      "output_tokens": 335,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4005
+    },
+    "request_id": "req_646dd532817441bc8760aaf859bc95b6",
+    "request_sha256": "b401880aa19ca846845871a9b02e9e657643f58962a4a5adec59d5025a09cdee",
+    "reserved_nano": 309375000,
+    "response_id": "resp_00b7f7d7834fad72016b1c6c4eba4c87d29def1b0145624f15",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "51addb9123a94a80e26ba589bf92da8382d0e51470129fcf0d20c9238d0f0d13",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_and_semantics": "passed; compiled artifact retained",
+    "independent_valid": true,
+    "coaching_issues": [],
+    "constructor_seconds": 12.174634800001513,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 37.25
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.0
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.0
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 38.0
+      }
+    }
+  },
+  {
+    "slot": "REGIONAL-r1",
+    "executed": true,
+    "final_status": "awaiting_qualitative_review",
+    "repair_attempts": 0,
+    "accounted_nano": 639980,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 639980,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 243,
+      "reasoning_tokens_in_output_total": 0,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 581800
+    },
+    "http_status": 200,
+    "latency_seconds": 3.7037894999957643,
+    "raw_sha256": "1d6f6ebfb09c2d5be2ff3ee81c246a477434b4dc5fc9f6e131b0fd505619439c",
+    "reported_usage": {
+      "input_tokens": 3683,
+      "input_tokens_details": {
+        "cache_write_tokens": 3680,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3680
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 243,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3926
+    },
+    "request_id": "req_256c6a1546874c1384cbfe2de0873ba7",
+    "request_sha256": "f05e21caf2f5a5e48b4884b7e532762d1283d81b4008bc990e47153ae86e7db3",
+    "reserved_nano": 309375000,
+    "response_id": "resp_0ba403d4920f2e5d016b1c6c69084887d28045426687923375",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "2d17aa6583985d06beb1316a238a79d0ffb100aa0f40c06ba513479abed147e1",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_and_semantics": "passed; compiled artifact retained",
+    "independent_valid": true,
+    "coaching_issues": [],
+    "constructor_seconds": 12.173949000003631,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 31.5
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 48.5
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 39.0
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.5
+      }
+    }
+  },
+  {
+    "slot": "REGIONAL-r2",
+    "executed": true,
+    "final_status": "awaiting_qualitative_review",
+    "repair_attempts": 0,
+    "accounted_nano": 263010,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 263010,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 245,
+      "reasoning_tokens_in_output_total": 159,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 239100
+    },
+    "http_status": 200,
+    "latency_seconds": 4.926697399998375,
+    "raw_sha256": "4c1bc71b66be2fdb8250fdd20e265e55e6fc2b2f1ab591c06c55a4e80b0d5111",
+    "reported_usage": {
+      "input_tokens": 3683,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 3680
+      },
+      "output_tokens": 404,
+      "output_tokens_details": {
+        "reasoning_tokens": 159
+      },
+      "total_tokens": 4087
+    },
+    "request_id": "req_81df00972ef940bc9fa0c546934f6e2e",
+    "request_sha256": "f05e21caf2f5a5e48b4884b7e532762d1283d81b4008bc990e47153ae86e7db3",
+    "reserved_nano": 309375000,
+    "response_id": "resp_0b63e766bb16694d016b1c6c8129c487d28dbd003a4a42af08",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "bac44ac077d5a1dc93d08566801dda540c18b21c3225f44f18c9736700fc9ef1",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_and_semantics": "passed; compiled artifact retained",
+    "independent_valid": true,
+    "coaching_issues": [],
+    "constructor_seconds": 12.164642199997616,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 31.5
+      },
+      "Monday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 48.5
+      },
+      "Thursday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 39.0
+      },
+      "Tuesday": {
+        "hard_minutes": 60,
+        "hard_seconds": 3600,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 60,
+        "actual_minutes": 47.5
+      }
+    }
+  },
+  {
+    "slot": "BEGINNER-r1",
+    "executed": true,
+    "final_status": "awaiting_qualitative_review",
+    "repair_attempts": 0,
+    "accounted_nano": 795218,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 795218,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 412,
+      "reasoning_tokens_in_output_total": 136,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 722925
+    },
+    "http_status": 200,
+    "latency_seconds": 6.9382689999983995,
+    "raw_sha256": "bff6ed42ff9e13095b02066e7da193a72584845318f4999c114a781242bfb74b",
+    "reported_usage": {
+      "input_tokens": 3592,
+      "input_tokens_details": {
+        "cache_write_tokens": 3589,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3589
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 548,
+      "output_tokens_details": {
+        "reasoning_tokens": 136
+      },
+      "total_tokens": 4140
+    },
+    "request_id": "req_c2f0dc751f9d4f358afbcd5aef33ea12",
+    "request_sha256": "30b7f85c99b4347e8a1abd7b90ddbc77afeedebf17f45236aa78ff139d28e81a",
+    "reserved_nano": 309375000,
+    "response_id": "resp_0333bc303000ae76016b1c6c99e00887d2b004188c20d8a905",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "e2ae2a8829f54daf53e7e639b6a8af1a0b3d060e34e501783b9a8672a6425816",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_and_semantics": "passed; compiled artifact retained",
+    "independent_valid": true,
+    "coaching_issues": [],
+    "constructor_seconds": 12.13435649999883,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 31.7
+      },
+      "Monday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 39.1
+      },
+      "Wednesday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 41.7
+      }
+    }
+  },
+  {
+    "slot": "BEGINNER-r2",
+    "executed": true,
+    "final_status": "awaiting_qualitative_review",
+    "repair_attempts": 0,
+    "accounted_nano": 308759,
+    "actual_invoice_usd": null,
+    "cost": {
+      "accounted_upper_nano": 308759,
+      "actual_invoice_usd": null,
+      "nonreasoning_output_token_remainder": 361,
+      "reasoning_tokens_in_output_total": 128,
+      "regional_assumption": "Upper bound adds10%; actual invoice/region not verified",
+      "standard_usage_derived_nano": 280690
+    },
+    "http_status": 200,
+    "latency_seconds": 5.250180900002306,
+    "raw_sha256": "328349dbab67a4a9c57aec1908864d6f5174a4fb9f91033be9391cc835197293",
+    "reported_usage": {
+      "input_tokens": 3592,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 3589
+      },
+      "output_tokens": 489,
+      "output_tokens_details": {
+        "reasoning_tokens": 128
+      },
+      "total_tokens": 4081
+    },
+    "request_id": "req_9b794f72372c4928ac9d1e56cff23639",
+    "request_sha256": "30b7f85c99b4347e8a1abd7b90ddbc77afeedebf17f45236aa78ff139d28e81a",
+    "reserved_nano": 309375000,
+    "response_id": "resp_0b91c6fc75dd0172016b1c6cb4de4487d289a5780d16ed65d8",
+    "response_model": "gpt-6-luna",
+    "result_sha256": "8a2da8a6a07367e722b2499e362e5235630aac419e1ea1188f1673611ebd88af",
+    "status": "completed",
+    "usage_kind": "provider_reported",
+    "schema_and_semantics": "passed; compiled artifact retained",
+    "independent_valid": true,
+    "coaching_issues": [],
+    "constructor_seconds": 12.147195899997314,
+    "committed_days_match": true,
+    "duration_limits": {
+      "Friday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 34.1
+      },
+      "Monday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 41.7
+      },
+      "Wednesday": {
+        "hard_minutes": 45,
+        "hard_seconds": 2700,
+        "mode": "hard",
+        "source": "saved assessment + explicit synthetic availability; NOT AI-overridable",
+        "target_minutes": 45,
+        "actual_minutes": 36.7
+      }
+    }
+  }
+]

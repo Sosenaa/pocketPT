@@ -1,0 +1,157 @@
+# PocketPT Stage 6E.5 — Corrected Luna Low Live Evaluation
+
+## 1. Owner approval
+
+The owner approves one fresh controlled live execution of the corrected Stage 6E.4 Luna Low manifest.
+
+Maximum total authorised expenditure: US $0.50.
+
+Approved model: gpt-6-luna.
+
+Reasoning effort: low.
+
+Maximum initial strategy requests: eight.
+
+Maximum total output allowance: 25,000 tokens per request, including reasoning.
+
+This is a new single-use approval. The original stopped Stage 6E.3 approval, journal and reservation must remain unchanged.
+
+Luna Medium is not authorised.
+
+## 2. Pre-execution verification
+
+Verify:
+
+- Corrected Stage 6E.4 source and manifest identities.
+- Same-day official model and pricing documentation.
+- Exact tested local environment.
+- API-key availability without credential disclosure.
+- Corrected 30-minute cache-write accounting.
+- Existing conservative spending reservations.
+- Durable execution-ledger integrity.
+- New unique approval identity.
+
+Retain the original accounting compatibility regression and historical evidence.
+
+Do not change frozen request bodies, athlete profiles, prompts, schemas, optimiser configuration or coaching policies.
+
+## 3. Execution order
+
+Execute the original eight independent strategy slots serially:
+
+1. BALANCED r1.
+2. BALANCED r2.
+3. LOWER r1.
+4. LOWER r2.
+5. REGIONAL r1.
+6. REGIONAL r2.
+7. BEGINNER r1.
+8. BEGINNER r2.
+
+All existing spending limits and stop conditions remain binding.
+
+Do not automatically retry, repair, continue or skip failed requests.
+
+## 4. Retain complete execution evidence
+
+For every executed slot, retain:
+
+- Exact request and raw provider response.
+- Actual model and reasoning configuration.
+- Input, cache-read and cache-write usage.
+- Output and reasoning-token usage without double-counting.
+- Standard usage-derived and conservative accounted cost.
+- Response and construction latency.
+- Schema and semantic strategy results.
+- Compiled strategy.
+- Complete constructed prescription.
+- Independent workload validation.
+- Contextual coaching-quality findings.
+- Training-day commitment verification.
+- Final disposition.
+
+Preserve every failed attempt.
+
+## 5. Additional coaching-quality analysis
+
+The Stage 6E.4 replay exposed potential limitations in balanced hypertrophy programming despite successful numerical and contextual validation.
+
+For every resulting programme, explicitly report:
+
+- Direct versus indirect muscle workload.
+- Anterior, lateral and posterior deltoid coverage where supported by catalogue metadata.
+- Direct biceps and triceps training.
+- Exercise redundancy.
+- Practical exercise ordering.
+- Compound versus isolation distribution.
+- Repetition and rest-period suitability.
+- Lower-body movement selection.
+- Systemic and local fatigue considerations.
+- Available time versus calculated session duration.
+- Calibration and progression quality.
+
+These are observational review requirements, not new mandatory acceptance thresholds.
+
+Do not modify the coaching policy or optimiser to eliminate these concerns during the evaluation.
+
+Do not automatically assume that additional exercises are required merely because session time remains available.
+
+## 6. AI contribution analysis
+
+Determine which decisions were genuinely made by Luna and which were established by Python.
+
+Specifically assess:
+
+- Whether exercise preference arrays are populated.
+- Relevance of exercise rankings to athlete objectives.
+- Movement-family preferences.
+- Meaningful training-day structure.
+- Regional personalisation.
+- Individualised rationale.
+- Actual effect on the constructed prescription.
+
+A valid strategy containing only generic structure and empty optional preferences is not evidence of advanced personalised coaching.
+
+Compare against the corresponding retained deterministic/manual baseline.
+
+Do not treat a different programme hash as proof of improved quality.
+
+## 7. Evaluation boundary
+
+All successful programmes remain awaiting qualitative review.
+
+Do not perform a paid AI critique.
+
+Do not fabricate qualified coaching assessments.
+
+Do not introduce new acceptance requirements during the frozen live evaluation.
+
+Report coaching concerns separately from existing mandatory validation outcomes.
+
+## 8. Deliverables
+
+Produce:
+
+1. Complete live execution report.
+2. Slot-by-slot outcomes.
+3. Actual token and spending report.
+4. Complete readable workout programmes.
+5. Direct and indirect muscle workload breakdowns.
+6. Regional muscle coverage review.
+7. AI strategic contribution analysis.
+8. Matched deterministic baseline comparisons.
+9. Neutral reviewer packets.
+10. Recommendation concerning Luna Medium evaluation.
+11. Standalone technical review ZIP with verified checksums.
+
+## 9. Restrictions
+
+No Luna Medium, GPT-4o-mini, Terra, fallback model, additional profiles, paid critique, repairs or retries.
+
+No production integration, deployment, database migration, branch push, production model replacement or new training disciplines.
+
+Preserve all historical evidence and previous spending records.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Proceed with the approved corrected Luna Low evaluation.

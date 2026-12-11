@@ -1,0 +1,1 @@
+Read-only finalizer stopped before writing test-results.json: AssertionError comparing an early 692-byte copied accounting test log with its completed 4629-byte log. Preserve early snapshot; export completed log separately. No application, source validator, prescription or paid execution changed.

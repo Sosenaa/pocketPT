@@ -1,0 +1,9 @@
+{
+  "original_five_events_byte_identical": true,
+  "old_run_state_and_folder_unchanged": true,
+  "old_held_reservation_nano": 309375000,
+  "new_approval_id": "stage6e2-owner-low-20261211-02",
+  "canonical_journal": "Append-only new scope events; original full five-event journal sealed separately.",
+  "events_after": 47,
+  "head_after": "4f245e8749f05f3fc59f65da3cbf3fbb07ffce58e455a966f21730d925ac3557"
+}

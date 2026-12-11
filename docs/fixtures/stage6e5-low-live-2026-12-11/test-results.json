@@ -1,0 +1,43 @@
+{
+  "current_historical_accounting_suite": {
+    "run": 27,
+    "passed": 26,
+    "failed": 1,
+    "seconds": 15.902,
+    "failure": "test_historical_journal_unchanged expects whole private canonical journal to retain pre-new-run hash; unchanged test fails after approved append.",
+    "retained_log": "operator-completed-accounting-regression.log"
+  },
+  "evidence_checker_first": {
+    "tests_started": false,
+    "error": "unittest run method shadowed by dictionary",
+    "source": "operator-first-evidence-checker.py.txt",
+    "log": "operator-evidence-verification.log"
+  },
+  "evidence_checker_second": {
+    "run": 12,
+    "passed": 11,
+    "errors": 1,
+    "seconds": 5.148,
+    "error": "Wrong exported approval path prefix",
+    "source": "operator-second-evidence-checker.py.txt",
+    "log": "operator-evidence-verification-final.log"
+  },
+  "evidence_checker_confirmed": {
+    "run": 12,
+    "passed": 12,
+    "seconds": 5.074,
+    "result": "OK",
+    "log": "operator-evidence-verification-confirmed.log"
+  },
+  "previous_stage6e4_not_rerun": {
+    "backend": {
+      "passed": 368,
+      "seconds": 108.891
+    },
+    "prototypes": {
+      "passed": 245,
+      "seconds": 193.002
+    }
+  },
+  "frozen_test_or_validator_modified": false
+}

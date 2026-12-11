@@ -1,0 +1,31 @@
+{
+  "reviewed_utc": "2026-12-11T21:32:25.194215+00:00",
+  "model": "gpt-6-luna",
+  "reasoning": "low",
+  "context_limit": 1050000,
+  "responses_supported": true,
+  "structured_outputs_supported": true,
+  "output_includes_reasoning": true,
+  "standard_usd_per_million": {
+    "input": 0.1,
+    "cache_read": 0.01,
+    "cache_write_30m": 0.125,
+    "cache_write_12h": 0.25,
+    "output": 0.5
+  },
+  "cache_write_12h": "unsupported and rejected by frozen accounting",
+  "long_context": {
+    "threshold": 272000,
+    "input_cache_multiplier": 2,
+    "output_multiplier": 1.5
+  },
+  "regional_premium": 0.1,
+  "frozen_configuration_matches": true,
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "https://developers.openai.com/api/docs/guides/reasoning"
+  ],
+  "remote_access": "Observed on first authorised request; no access probe or extra request."
+}
