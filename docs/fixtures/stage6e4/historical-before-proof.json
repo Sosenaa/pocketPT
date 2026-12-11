@@ -1,0 +1,14 @@
+{
+  "implementation_sha256": "fdc1eae1392465d1441e929b806a6d17a43a6dae858efb961111f11cb2410078",
+  "manifest_sha256": "fad0a9222dc81c56e2eb3268753d80afb2b92b166c1172ccae9747af68bed6b5",
+  "raw_sha256": "23f021089cc7e8f1748c1734a32db4ea891884918fb46606bffcdd03ebb55fc5",
+  "journals": {
+    ".training-evaluation\\stage6e2-luna-live-ledger\\ledger.jsonl": "190a1852c1e4d35f91746ea10192fe2978f578400517e6b5ee39e5b5edd17cbe",
+    ".training-evaluation\\stage6e-live-ledger\\ledger.jsonl": "a07db318f6a92fa997260e1dc8b882ea6d46f8a59f3f10afaefd4815368c7b54"
+  },
+  "original_guard_rejection": {
+    "type": "SandboxError",
+    "code": "usage_invalid",
+    "message": "Nonzero/unknown cache TTL billing needs separate pricing review."
+  }
+}

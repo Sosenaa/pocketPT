@@ -1,0 +1,11 @@
+{
+  "implementation_sha256": "06984ae9195f72b335f4c28fc9e21d55c54398a732583c92ac4a1bcf5f791572",
+  "new_manifest_sha256": "c159d5fd47534fc392bc9a94d0432c8d548d0e1fa31a222aa29f8308f8cea348",
+  "historical_manifest_sha256": "fad0a9222dc81c56e2eb3268753d80afb2b92b166c1172ccae9747af68bed6b5",
+  "request_bodies_unchanged": true,
+  "athletes_prompts_schema_model_effort_output_unchanged": true,
+  "new_owner_approval_required": true,
+  "historical_approval_may_not_be_reused": true,
+  "medium_prepared": false,
+  "new_provider_calls": 0
+}

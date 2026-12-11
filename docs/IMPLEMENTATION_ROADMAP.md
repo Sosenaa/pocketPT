@@ -280,3 +280,21 @@ offline schema/compiler replay only. Preparation missed normal nonzero TTL detai
 in successful mocks. Defer Medium; any compatibility work or paid rerun needs
 separate owner review/authorisation. Frozen engine/contracts/policies, production
 and master specification unchanged. Hypertrophy gate CLOSED.
+
+## 11 December: Stage6E.4 narrow accounting correction and offline recorded replay
+
+The owner authorised explicit30-minute cache TTL support with strict known-field,
+integer/sum/disjointness checks;12-hour writes remain unsupported. Existing rates,
+reserves, reasoning/premium accounting and programme guards unchanged. Only config.py
+and a representative response test fixture changed in the existing Stage6E.2 source.
+[Verification](STAGE6E4_VERIFICATION_AND_NEXT_LOW_PROPOSAL.md) retains368backend +245
+prototype passes, first probe/render failures and exact original response replay.
+One fresh unchanged C2 solve produced55working sets across the four committed days,
+all existing checks passed, awaiting review. The fresh result equals its retained
+authored upper-first control; no result was substituted and no extra preferences
+were invented. [Review](STAGE6E4_REPLAY_AND_PROGRAMME_REVIEW.md) keeps coaching
+questions about regional/arm work, order, units and roadmap explicit. Original
+real approval/journals/reservation remain unchanged; corrected553050/608355nanoUSD
+results belong only to disposable offline replay. No new API spend. Fresh Low-only
+$0.50 proposal/source identities are UNGRANTED; Medium deferred. No production,
+model/prompt/schema, solver/policy redesign, deployment/push or new sports. Gate CLOSED.
