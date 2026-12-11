@@ -1,0 +1,8 @@
+{
+  "N-L01": {
+    "slot": "BALANCED-r1",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "raw_sha256": "23f021089cc7e8f1748c1734a32db4ea891884918fb46606bffcdd03ebb55fc5"
+  }
+}

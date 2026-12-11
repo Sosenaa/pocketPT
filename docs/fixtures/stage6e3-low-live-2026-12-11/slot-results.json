@@ -1,0 +1,66 @@
+[
+  {
+    "slot": "BALANCED-r1",
+    "status": "stopped_usage_accounting",
+    "provider_completed": true,
+    "construction_attempted": false,
+    "repair_attempts": 0,
+    "actual_training_days": null
+  },
+  {
+    "slot": "BALANCED-r2",
+    "status": "UNRUN",
+    "provider_completed": false,
+    "construction_attempted": false,
+    "repair_attempts": 0,
+    "actual_training_days": null
+  },
+  {
+    "slot": "LOWER-r1",
+    "status": "UNRUN",
+    "provider_completed": false,
+    "construction_attempted": false,
+    "repair_attempts": 0,
+    "actual_training_days": null
+  },
+  {
+    "slot": "LOWER-r2",
+    "status": "UNRUN",
+    "provider_completed": false,
+    "construction_attempted": false,
+    "repair_attempts": 0,
+    "actual_training_days": null
+  },
+  {
+    "slot": "REGIONAL-r1",
+    "status": "UNRUN",
+    "provider_completed": false,
+    "construction_attempted": false,
+    "repair_attempts": 0,
+    "actual_training_days": null
+  },
+  {
+    "slot": "REGIONAL-r2",
+    "status": "UNRUN",
+    "provider_completed": false,
+    "construction_attempted": false,
+    "repair_attempts": 0,
+    "actual_training_days": null
+  },
+  {
+    "slot": "BEGINNER-r1",
+    "status": "UNRUN",
+    "provider_completed": false,
+    "construction_attempted": false,
+    "repair_attempts": 0,
+    "actual_training_days": null
+  },
+  {
+    "slot": "BEGINNER-r2",
+    "status": "UNRUN",
+    "provider_completed": false,
+    "construction_attempted": false,
+    "repair_attempts": 0,
+    "actual_training_days": null
+  }
+]

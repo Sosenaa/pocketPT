@@ -1,0 +1,24 @@
+{
+  "same_frozen_athlete": true,
+  "live_selected_purposes": {
+    "Monday": "upper",
+    "Tuesday": "lower",
+    "Thursday": "upper",
+    "Friday": "lower"
+  },
+  "authored_baseline_purposes": {
+    "Monday": "lower",
+    "Tuesday": "upper",
+    "Thursday": "lower",
+    "Friday": "upper"
+  },
+  "authoritative_budget_unchanged_in_offline_replay": true,
+  "exact_compiled_v2_matches_retained_authored_upper_first_control": true,
+  "live_actual_training_days": null,
+  "live_workload_dose_timing_calibration_roadmap": null,
+  "live_constructed_programme": null,
+  "retained_upper_first_control_is_not_a_live_programme": true,
+  "repeat_consistency": "not assessed; r2 unrun",
+  "superior_coaching": "not established",
+  "qualified_assessment": null
+}

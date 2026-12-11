@@ -263,3 +263,20 @@ review branch only. Proposed$0.50 per scope/$1 total remains UNGRANTED. No paid
 execution, production model replacement, integration, push or deployment. Mini is
 historical; Luna is the primary new candidate under the amendment. Master content
 unchanged; qualified assessment and hypertrophy acceptance gate remain CLOSED.
+
+## 11 December: Stage6E.3 approved low-only pilot stopped at accounting
+
+The owner authorised maximumUSD0.50 for the exact frozen Luna Low scope. One
+BALANCED-r1 request completed remotely; frozen accounting rejected documented
+nonzero30-minute cache-write details before live strategy validation/construction.
+Seven slots remain UNRUN. [Report](STAGE6E3_LUNA_LOW_LIVE_RESULTS_2026-12-11.md)
+and [comparison](STAGE6E3_LUNA_LOW_COMPARISON_2026-12-11.md) retain actual raw usage,
+consumed approval/journal, source identities, complete old baselines and unassessed
+strategy-only packet. Standard-rate post-stop arithmeticUSD0.00055305 is not ledger
+reconciliation;USD0.309375 reservation remains held. Approval consumed/stopped;
+no unused allowance transfers. No live programme, post-stop solve, repair, retry,
+Medium run or implementation correction. Exact original response passes a labelled
+offline schema/compiler replay only. Preparation missed normal nonzero TTL details
+in successful mocks. Defer Medium; any compatibility work or paid rerun needs
+separate owner review/authorisation. Frozen engine/contracts/policies, production
+and master specification unchanged. Hypertrophy gate CLOSED.

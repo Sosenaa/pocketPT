@@ -1,0 +1,160 @@
+# PocketPT Stage 6E.3 — Controlled Luna Low Live Evaluation
+
+## 1. Owner approval
+
+The owner approves one controlled live execution of the frozen `stage6e2-luna-low-v1` scope.
+
+Maximum total authorised spend: US $0.50.
+
+Approved model: `gpt-6-luna`.
+
+Approved reasoning effort: `low`.
+
+Maximum initial strategy requests: eight.
+
+Maximum output allowance: 25,000 tokens per request, including reasoning and visible output.
+
+This approval does not authorise the Medium reasoning scope.
+
+## 2. Pre-execution checks
+
+Before consuming the single-use approval:
+
+- Verify same-day official model documentation and pricing.
+- Verify the exact frozen source, environment and manifest identities.
+- Confirm the approved model and reasoning configuration.
+- Confirm API-key availability without displaying credentials.
+- Verify that the new live ledger has no conflicting consumed approval or pending execution.
+- Preserve all existing spending and reservation controls.
+
+Use the existing reviewed Stage 6E.2 adapter and execution procedure.
+
+Do not modify the frozen implementation to improve evaluation outcomes.
+
+## 3. Execution scope
+
+Execute serially in the existing frozen order:
+
+1. BALANCED r1.
+2. BALANCED r2.
+3. LOWER r1.
+4. LOWER r2.
+5. REGIONAL r1.
+6. REGIONAL r2.
+7. BEGINNER r1.
+8. BEGINNER r2.
+
+Each request must remain an independent initial strategy generation.
+
+The spending cap and existing stop conditions take precedence over completing all eight requests.
+
+Do not reorder or skip failed slots to improve results.
+
+## 4. Evaluation requirements
+
+For each executed slot, retain:
+
+- Exact request and complete raw response.
+- Provider model identifier.
+- Requested reasoning effort.
+- Input, cached-input and cache-write token counts.
+- Total output tokens.
+- Reasoning tokens included within total output.
+- Nonreasoning output-token remainder.
+- Usage-derived cost and conservative accounted cost.
+- Request latency and separately measured construction time where available.
+- Structural and semantic strategy validation.
+- Complete compiled strategy.
+- Full constructed prescription.
+- Independent programme validation.
+- Contextual coaching-quality findings.
+- Actual versus committed training days.
+- Final disposition.
+
+Do not attempt to retrieve or reconstruct private model reasoning.
+
+## 5. Programme-quality assessment
+
+Evaluate every successfully constructed programme against the corresponding retained offline baseline.
+
+Assess:
+
+- Athlete-specific training structure.
+- Exercise selection and complementary movements.
+- Muscle workload distribution.
+- Regional priority alignment.
+- Exercise dosage and fatigue considerations.
+- Session duration and practical execution.
+- Warmup prescriptions.
+- Repetitions, RIR and rest periods.
+- Calibration requirements.
+- Roadmap and progression guidance.
+- Meaningful differences between repeated strategies.
+
+Distinguish actual AI strategic influence from fixed Python policy and explanatory metadata.
+
+Do not interpret a numerically valid programme as proof of superior coaching quality.
+
+## 6. Failure handling
+
+Preserve all existing stop conditions.
+
+If execution stops, retain the exact failure and identify the responsible layer:
+
+- Provider/API compatibility.
+- Output completeness.
+- Usage accounting.
+- Structural response validation.
+- Semantic strategy validation.
+- Strategy compilation.
+- Numerical construction.
+- Training-day commitment.
+- Independent programme validation.
+- Contextual coaching quality.
+- Execution or state integrity.
+
+No automatic retries, paid repairs, fallback models, continuation requests or corrective paid execution are authorised.
+
+Do not modify the optimiser, schema, strategy prompt, policies or validators during the approved run.
+
+## 7. Spending controls
+
+Retain the existing conservative $0.309375 reservation per request and the approved $0.50 scope cap.
+
+Reconcile usage only through the reviewed accounting implementation.
+
+Reasoning tokens must not be counted twice.
+
+Retain pending or unreconciled reservations according to the existing ledger rules.
+
+Do not transfer unused allowance to another scope.
+
+Report total actual usage-derived expenditure and remaining approved allowance.
+
+## 8. Deliverables
+
+Produce:
+
+1. Complete live verification report.
+2. Full slot-by-slot execution results.
+3. Actual token consumption and cost comparison.
+4. Strategy and programme comparison against offline baselines.
+5. Complete readable workout prescriptions for successful constructions.
+6. Failure analysis where applicable.
+7. Updated neutral reviewer packets.
+8. Standalone technical review ZIP with verified integrity manifest.
+9. Recommendation concerning subsequent Luna Medium evaluation.
+
+## 9. Restrictions
+
+This approval covers Luna Low only.
+
+No Luna Medium, GPT-4o-mini, Terra, additional profiles, paid critique, repairs or retries.
+
+No production integration, production model replacement, branch push, deployment, database migration, Expo release or new training discipline development.
+
+All successful programmes remain awaiting qualitative review.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Proceed with the approved controlled Luna Low evaluation.

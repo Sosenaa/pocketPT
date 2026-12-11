@@ -1,0 +1,396 @@
+{
+  "mode": "post_stop_offline_original_response_replay",
+  "live_structural_validation": "not_reached",
+  "live_semantic_compilation": "not_reached",
+  "offline_schema_replay": "valid",
+  "offline_compilation_replay": "valid",
+  "original_response_modified": false,
+  "numerical_constructor_called": false,
+  "first_live_failure": {
+    "code": "usage_invalid",
+    "type": "SandboxError",
+    "message": "Nonzero/unknown cache TTL billing needs separate pricing review."
+  },
+  "wire": {
+    "version": 3,
+    "sessions": {
+      "Monday": {
+        "purpose": "upper",
+        "rationale": "Begin the week with upper-body training, allowing the following day to emphasize lower-body work."
+      },
+      "Tuesday": {
+        "purpose": "lower",
+        "rationale": "Train the lower body after Monday\u2019s upper-body session, separating the main regional emphasis across consecutive days."
+      },
+      "Thursday": {
+        "purpose": "upper",
+        "rationale": "Return to upper-body training after a rest day, distributing upper-body work across the week."
+      },
+      "Friday": {
+        "purpose": "lower",
+        "rationale": "Finish with lower-body training, alternating the emphasis from Thursday and balancing the weekly structure."
+      }
+    },
+    "exercise_preferences": [],
+    "preferred_families": [],
+    "preference_rationale": "No additional movement preferences are specified; keep exercise choices open across the offered options.",
+    "weekly_rationale": "Alternate upper- and lower-body emphasis across the four committed days, with a midweek break and two exposures per region."
+  },
+  "compiled": {
+    "version": "stage6e2.scheduled-v3",
+    "schedule": {
+      "version": 1,
+      "available_days": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "requested_sessions": 4,
+      "mandatory_days": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "optional_days": [],
+      "selected_days": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "source": "Explicit synthetic evaluation protocol: one requested session on each named frozen training day; not inferred real-user intent."
+    },
+    "source_input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+    "projection_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+    "compiled": {
+      "version": "hypertrophy.strategy.compiled.v3",
+      "domain_sha256": "8dd99ab9983cdbb61daa4f7763c3f6f9ac3050f6116c7576b7c7c1636eebe9c7",
+      "input_sha256": "846e041f47f310b0b524ff8d6ebf87b2e0b4219b6ab3e476e412cd71282c2225",
+      "original_response": "{\"version\":3,\"sessions\":{\"Monday\":{\"purpose\":\"upper\",\"rationale\":\"Begin the week with upper-body training, allowing the following day to emphasize lower-body work.\"},\"Tuesday\":{\"purpose\":\"lower\",\"rationale\":\"Train the lower body after Monday\u2019s upper-body session, separating the main regional emphasis across consecutive days.\"},\"Thursday\":{\"purpose\":\"upper\",\"rationale\":\"Return to upper-body training after a rest day, distributing upper-body work across the week.\"},\"Friday\":{\"purpose\":\"lower\",\"rationale\":\"Finish with lower-body training, alternating the emphasis from Thursday and balancing the weekly structure.\"}},\"exercise_preferences\":[],\"preferred_families\":[],\"preference_rationale\":\"No additional movement preferences are specified; keep exercise choices open across the offered options.\",\"weekly_rationale\":\"Alternate upper- and lower-body emphasis across the four committed days, with a midweek break and two exposures per region.\"}",
+      "validated_ai_choices": {
+        "version": 3,
+        "sessions": {
+          "Monday": {
+            "purpose": "upper",
+            "rationale": "Begin the week with upper-body training, allowing the following day to emphasize lower-body work."
+          },
+          "Tuesday": {
+            "purpose": "lower",
+            "rationale": "Train the lower body after Monday\u2019s upper-body session, separating the main regional emphasis across consecutive days."
+          },
+          "Thursday": {
+            "purpose": "upper",
+            "rationale": "Return to upper-body training after a rest day, distributing upper-body work across the week."
+          },
+          "Friday": {
+            "purpose": "lower",
+            "rationale": "Finish with lower-body training, alternating the emphasis from Thursday and balancing the weekly structure."
+          }
+        },
+        "exercise_preferences": [],
+        "preferred_families": [],
+        "preference_rationale": "No additional movement preferences are specified; keep exercise choices open across the offered options.",
+        "weekly_rationale": "Alternate upper- and lower-body emphasis across the four committed days, with a midweek break and two exposures per region."
+      },
+      "authoritative_facts": {
+        "saved_objective": "hypertrophy",
+        "canonical_focus": {
+          "version": 1,
+          "groups": [],
+          "regions": [],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "canonical_priority_muscles": [],
+        "phase": "build",
+        "workload_budget": {
+          "version": "resistance-budgets-2026-12-07.1",
+          "goal": "hypertrophy",
+          "phase": "build",
+          "groups": {
+            "chest": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "back": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "shoulders": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "quads": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "hamstrings": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "glutes": {
+              "target_sets": 10,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "biceps": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "triceps": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "calves": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            },
+            "core": {
+              "target_sets": 6,
+              "max_sets": 20,
+              "baseline_sets": null,
+              "priority": false,
+              "source": "product_starting_default"
+            }
+          },
+          "anchor_from": "2026-12-08",
+          "counting": "Each exercise counts once per muscle group: direct + 0.5 supporting, never both for the same group. Warmups/optional work excluded.",
+          "source_ids": [
+            "acsm-2026",
+            "iusca-2021",
+            "baz-valle-2022",
+            "pelland-2026"
+          ],
+          "limitations": "Starting targets and ceilings are product guardrails informed by research, not individual biological optima. Short sessions/equipment may require a smaller starting dose; do not fill the timing tolerance with extra work."
+        },
+        "availability": {
+          "Monday": {
+            "target_minutes": 60,
+            "mode": "hard",
+            "hard_seconds": 3600,
+            "hard_minutes": 60,
+            "source": "saved assessment + explicit synthetic availability; NOT AI-overridable"
+          },
+          "Tuesday": {
+            "target_minutes": 60,
+            "mode": "hard",
+            "hard_seconds": 3600,
+            "hard_minutes": 60,
+            "source": "saved assessment + explicit synthetic availability; NOT AI-overridable"
+          },
+          "Thursday": {
+            "target_minutes": 60,
+            "mode": "hard",
+            "hard_seconds": 3600,
+            "hard_minutes": 60,
+            "source": "saved assessment + explicit synthetic availability; NOT AI-overridable"
+          },
+          "Friday": {
+            "target_minutes": 60,
+            "mode": "hard",
+            "hard_seconds": 3600,
+            "hard_minutes": 60,
+            "source": "saved assessment + explicit synthetic availability; NOT AI-overridable"
+          }
+        },
+        "recovery_guard": "preserve_assessed",
+        "recorded_exercise_preferences": {},
+        "maintenance_semantics": "No separate maintenance classification/target is defined by this policy; C2 compatibility default stays empty.",
+        "eligible_exercise_keys": [
+          "assisted_pull_up",
+          "chest_supported_row",
+          "dumbbell_floor_press",
+          "hack_squat",
+          "leg_extension",
+          "leg_press",
+          "lying_leg_curl",
+          "machine_chest_press",
+          "machine_lateral_raise",
+          "machine_row",
+          "pec_deck",
+          "seated_calf_raise",
+          "band_curl",
+          "band_pulldown",
+          "band_row",
+          "barbell_bench",
+          "barbell_curl",
+          "barbell_overhead_press",
+          "bodyweight_squat",
+          "cable_crunch",
+          "cable_curl",
+          "cable_fly",
+          "cable_lateral_raise",
+          "cable_row",
+          "chin_up",
+          "close_grip_push_up",
+          "dead_bug",
+          "dumbbell_bench",
+          "dumbbell_curl",
+          "dumbbell_fly",
+          "dumbbell_rdl",
+          "dumbbell_row",
+          "dumbbell_shoulder_press",
+          "dumbbell_split_squat",
+          "dumbbell_triceps_extension",
+          "ez_curl",
+          "face_pull",
+          "glute_bridge",
+          "goblet_squat",
+          "hammer_curl",
+          "hanging_leg_raise",
+          "hip_thrust",
+          "incline_barbell_press",
+          "incline_dumbbell_press",
+          "incline_push_up",
+          "inverted_row",
+          "lat_pulldown",
+          "lateral_raise",
+          "pike_push_up",
+          "pull_up",
+          "push_up",
+          "rear_delt_fly",
+          "reverse_crunch",
+          "sliding_leg_curl",
+          "split_squat",
+          "standing_calf_raise",
+          "triceps_pushdown",
+          "back_squat",
+          "barbell_rdl",
+          "barbell_row",
+          "deadlift"
+        ],
+        "supported_evidence_references": {}
+      },
+      "raw_strategy_v2": {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "balanced",
+        "priority_muscles": [],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "upper"
+          ],
+          "Tuesday": [
+            "lower"
+          ],
+          "Thursday": [
+            "upper"
+          ],
+          "Friday": [
+            "lower"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {}
+      },
+      "normalized_strategy_v2": {
+        "version": 2,
+        "objective": "hypertrophy",
+        "weekly_intent": "balanced",
+        "priority_muscles": [],
+        "maintenance_muscles": [],
+        "session_purposes": {
+          "Monday": [
+            "upper"
+          ],
+          "Tuesday": [
+            "lower"
+          ],
+          "Thursday": [
+            "upper"
+          ],
+          "Friday": [
+            "lower"
+          ]
+        },
+        "exercise_rankings": {},
+        "preferred_families": [],
+        "recovery": "preserve_assessed",
+        "calibration_requirements": [
+          "record_load_reps_effort",
+          "verify_technique",
+          "record_recovery"
+        ],
+        "phase_objective": "build_with_evidence",
+        "exception_review_requests": [],
+        "single_sessions": {},
+        "focus": {
+          "version": 1,
+          "groups": [],
+          "regions": [],
+          "broad_groups": [],
+          "unsupported_detail": [],
+          "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+        },
+        "authority": "Manual synthetic strategic input only; no targets, loads, timing, progression, eligibility or acceptance overrides."
+      },
+      "compilation_trace": [
+        {
+          "day": "Monday",
+          "selected_purpose": "upper"
+        },
+        {
+          "day": "Tuesday",
+          "selected_purpose": "lower"
+        },
+        {
+          "day": "Thursday",
+          "selected_purpose": "upper"
+        },
+        {
+          "day": "Friday",
+          "selected_purpose": "lower"
+        }
+      ],
+      "ai_rationale_trust": "Unverified coaching explanation, never athlete evidence or policy authority.",
+      "publication": null,
+      "accepted": false
+    },
+    "accepted": false
+  },
+  "ai_field_effects": {
+    "sessions": "Executable day-purpose choices; upper/lower alternation differs from the authored lower-first baseline.",
+    "exercise_preferences": "Empty; no new exercise ranking influence.",
+    "preferred_families": "Empty; no family preference influence.",
+    "rationale": "Unverified generic explanation; never evidence or dose authority."
+  }
+}

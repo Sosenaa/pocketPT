@@ -1,0 +1,80 @@
+{
+  "packet_id": "N-L01",
+  "synthetic_athlete": true,
+  "scope": "strategy-only; no live prescription exists",
+  "athlete": {
+    "body_details": {
+      "age": 32,
+      "weight": 90,
+      "height": 174,
+      "gender": "male",
+      "goal": "gain_muscle",
+      "activity": "medium_activity",
+      "trainingEnvironment": "full_gym"
+    },
+    "profile": {
+      "primary_goal": "hypertrophy",
+      "sport": "resistance",
+      "experience": "intermediate",
+      "available_days": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "session_minutes": 60,
+      "weekly_minutes": 240,
+      "specific_focus": "",
+      "secondary_goal": "",
+      "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+      "equipment": "",
+      "limitations": "",
+      "event_type": "",
+      "event_date": null
+    },
+    "effective_from": "2026-12-08",
+    "recent_results": [],
+    "checkins": [],
+    "feedback": "",
+    "previous_programme": null,
+    "replaces_plan_id": null
+  },
+  "original_strategy": {
+    "version": 3,
+    "sessions": {
+      "Monday": {
+        "purpose": "upper",
+        "rationale": "Begin the week with upper-body training, allowing the following day to emphasize lower-body work."
+      },
+      "Tuesday": {
+        "purpose": "lower",
+        "rationale": "Train the lower body after Monday\u2019s upper-body session, separating the main regional emphasis across consecutive days."
+      },
+      "Thursday": {
+        "purpose": "upper",
+        "rationale": "Return to upper-body training after a rest day, distributing upper-body work across the week."
+      },
+      "Friday": {
+        "purpose": "lower",
+        "rationale": "Finish with lower-body training, alternating the emphasis from Thursday and balancing the weekly structure."
+      }
+    },
+    "exercise_preferences": [],
+    "preferred_families": [],
+    "preference_rationale": "No additional movement preferences are specified; keep exercise choices open across the offered options.",
+    "weekly_rationale": "Alternate upper- and lower-body emphasis across the four committed days, with a midweek break and two exposures per region."
+  },
+  "live_programme": null,
+  "reviewer_fields": {
+    "structure_coherence": null,
+    "goal_specificity": null,
+    "rationale_grounding": null,
+    "preference_usefulness": null,
+    "unsupported_claims": null,
+    "limitations": null,
+    "questions": null,
+    "qualified_reviewer": null,
+    "decision": null
+  },
+  "assessment_complete": false
+}
