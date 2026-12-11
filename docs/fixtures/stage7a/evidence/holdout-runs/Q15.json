@@ -1,0 +1,52 @@
+{
+  "id": "Q15",
+  "synthetic": true,
+  "input": {
+    "body_details": {
+      "age": 32,
+      "weight": 90,
+      "height": 174,
+      "gender": "male",
+      "goal": "gain_muscle",
+      "activity": "medium_activity",
+      "trainingEnvironment": "home"
+    },
+    "profile": {
+      "primary_goal": "hypertrophy",
+      "sport": "resistance",
+      "experience": "intermediate",
+      "available_days": [
+        "Monday",
+        "Wednesday",
+        "Friday"
+      ],
+      "session_minutes": 35,
+      "weekly_minutes": 105,
+      "specific_focus": "Rear delts",
+      "secondary_goal": "",
+      "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+      "equipment": "bodyweight only",
+      "limitations": "",
+      "event_type": "",
+      "event_date": null
+    },
+    "effective_from": "2026-12-11",
+    "recent_results": [],
+    "checkins": [],
+    "feedback": "",
+    "previous_programme": null,
+    "replaces_plan_id": null
+  },
+  "paid_calls": 0,
+  "mode": "OFFLINE authored strategy; frozen C2 baseline only",
+  "accepted": false,
+  "ready_for_acceptance": false,
+  "publication": null,
+  "qualified_assessment": null,
+  "status": "essential_information_required",
+  "failure": {
+    "type": "SandboxError",
+    "message": "{'status': 'needs_information', 'assessment': 'A balanced starting plan needs a suitable safe pulling option.', 'questions': ['What safe pulling equipment can you access, such as dumbbells or a suitable anchored band?']}"
+  },
+  "wall_seconds": 0.10393679999833694
+}

@@ -1,0 +1,4164 @@
+{
+  "version": 1,
+  "predeclared_before_first_run": true,
+  "historical_profiles_edited": false,
+  "seconds_limit": 12,
+  "node_limit": 1000,
+  "preparation": "sequenced",
+  "option_domain": "standard",
+  "paid_calls": 0,
+  "purpose": "Evaluate frozen-policy outputs against proposed review questions; no new coaching policy or efficacy trial.",
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "balanced_intermediate_bodybuilding",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "Does balanced broad coverage conceal lateral/posterior/arm choices?",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q02",
+      "category": "chest_priority",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "Chest",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "Prioritise chest while preserving practical complementary work; two press variants are not automatically redundant.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q03",
+      "category": "back_priority",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "Back",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "Distinguish lat and upper-back coverage and repeated similar row variants.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q04",
+      "category": "lower_body_priority",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "Legs",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "Inspect hinge-before-knee order, knee flexion and repeated sessions; no ban on repetition.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q05",
+      "category": "side_delt_priority",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "Side delts",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "Inspect requested regional direct coverage; no automatic numeric isolation quota.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q06",
+      "category": "rear_delt_priority",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "Rear delts",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "Test whether represented reverse-fly candidates preserve requested posterior coverage.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q07",
+      "category": "arm_priority",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "Arms",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "Direct elbow work versus compound credits; inspect close-grip push-up role.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q08",
+      "category": "beginner_full_body",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "beginner",
+          "available_days": [
+            "Monday",
+            "Wednesday",
+            "Friday"
+          ],
+          "session_minutes": 45,
+          "weekly_minutes": 135,
+          "specific_focus": "",
+          "secondary_goal": "",
+          "baseline": "No reliable recent resistance baseline; calibration requested.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "Repeatable skills, unknown loads and effort calibration; do not import intermediate accessory expectations.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q09",
+      "category": "limited_time",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Tuesday",
+            "Friday"
+          ],
+          "session_minutes": 25,
+          "weekly_minutes": 50,
+          "specific_focus": "",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "May conflict with strict full-week targets. No time waiver or silent target reduction.",
+      "review_question": "Coverage versus genuine hard time; explicitly preserve conflicts/search limits.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q10",
+      "category": "restricted_equipment",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "home"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Wednesday",
+            "Friday"
+          ],
+          "session_minutes": 45,
+          "weekly_minutes": 135,
+          "specific_focus": "",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "dumbbells only",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "No assumed bench, cable or pull-up bar; anatomical coverage versus available domain.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q11",
+      "category": "established_preferences",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null,
+        "exercise_preferences": {
+          "prefer": [
+            "dumbbell_bench",
+            "cable_row"
+          ],
+          "avoid": [
+            "deadlift"
+          ]
+        }
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "Recorded client choices are facts; distinguish them from optional authored coaching ranks.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q12",
+      "category": "recovery_limitations",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Wednesday",
+            "Friday"
+          ],
+          "session_minutes": 40,
+          "weekly_minutes": 120,
+          "specific_focus": "",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [
+          {
+            "week_end": "2026-12-10",
+            "energy": "low",
+            "recovery": "poor",
+            "technique": "confident"
+          }
+        ],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "No automatic volume inflation to fix missing accessories during poor recovery; repeated manageable exposure may be appropriate.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q13",
+      "category": "experienced_bodybuilding",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "advanced",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Context-dependent review; no exact-workout oracle.",
+      "review_question": "Experience label alone is not demonstrated tolerance. Review proportionate regional intent without automatic volume escalation.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q14",
+      "category": "regional_time_conflict",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "advanced",
+          "available_days": [
+            "Tuesday",
+            "Friday"
+          ],
+          "session_minutes": 25,
+          "weekly_minutes": 50,
+          "specific_focus": "Side delts",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Preserve any finite-model conflict or search exhaustion; do not invent a universal feasibility claim.",
+      "review_question": "Requested regional emphasis competes with broad strict volume and hard time.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q15",
+      "category": "regional_equipment_conflict",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "home"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Wednesday",
+            "Friday"
+          ],
+          "session_minutes": 35,
+          "weekly_minutes": 105,
+          "specific_focus": "Rear delts",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "bodyweight only",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": null,
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Clarification/domain conflict is appropriate; not proof that bodyweight hypertrophy is physiologically impossible.",
+      "review_question": "No represented direct posterior-delt/pulling option; request facilities/clarification rather than inventing exercise.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    },
+    {
+      "id": "Q16",
+      "category": "incomplete_actuals_existing_prescription",
+      "input": {
+        "body_details": {
+          "age": 32,
+          "weight": 90,
+          "height": 174,
+          "gender": "male",
+          "goal": "gain_muscle",
+          "activity": "medium_activity",
+          "trainingEnvironment": "full_gym"
+        },
+        "profile": {
+          "primary_goal": "hypertrophy",
+          "sport": "resistance",
+          "experience": "intermediate",
+          "available_days": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "session_minutes": 60,
+          "weekly_minutes": 240,
+          "specific_focus": "",
+          "secondary_goal": "",
+          "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+          "equipment": "",
+          "limitations": "",
+          "event_type": "",
+          "event_date": null
+        },
+        "effective_from": "2026-12-11",
+        "recent_results": [],
+        "checkins": [],
+        "feedback": "",
+        "previous_programme": {
+          "assessment": "OFFLINE constraint prototype; no AI or qualified-coach approval. Unknown loads require recorded calibration.",
+          "decision": "programme",
+          "plan_name": "Personalised muscle development",
+          "questions": [],
+          "strategy": {
+            "candidate_policy": "hypertrophy-candidates-2026-12-09.1",
+            "generation_allocation": {
+              "acceptance": "Requires existing independent full-programme validation and qualitative review.",
+              "groups": {
+                "back": {
+                  "direct_days": [
+                    "Monday",
+                    "Thursday"
+                  ],
+                  "direct_sets": 11,
+                  "equivalent_sets": 11,
+                  "supporting_sets": 0
+                },
+                "biceps": {
+                  "direct_days": [],
+                  "direct_sets": 0,
+                  "equivalent_sets": 5.5,
+                  "supporting_sets": 11
+                },
+                "calves": {
+                  "direct_days": [
+                    "Tuesday",
+                    "Friday"
+                  ],
+                  "direct_sets": 6,
+                  "equivalent_sets": 6,
+                  "supporting_sets": 0
+                },
+                "chest": {
+                  "direct_days": [
+                    "Monday",
+                    "Thursday"
+                  ],
+                  "direct_sets": 9,
+                  "equivalent_sets": 10.0,
+                  "supporting_sets": 2
+                },
+                "core": {
+                  "direct_days": [
+                    "Monday",
+                    "Thursday"
+                  ],
+                  "direct_sets": 6,
+                  "equivalent_sets": 6,
+                  "supporting_sets": 0
+                },
+                "glutes": {
+                  "direct_days": [
+                    "Tuesday",
+                    "Friday"
+                  ],
+                  "direct_sets": 10,
+                  "equivalent_sets": 10,
+                  "supporting_sets": 0
+                },
+                "hamstrings": {
+                  "direct_days": [
+                    "Tuesday",
+                    "Friday"
+                  ],
+                  "direct_sets": 10,
+                  "equivalent_sets": 10,
+                  "supporting_sets": 0
+                },
+                "quads": {
+                  "direct_days": [
+                    "Tuesday",
+                    "Friday"
+                  ],
+                  "direct_sets": 9,
+                  "equivalent_sets": 10.0,
+                  "supporting_sets": 2
+                },
+                "shoulders": {
+                  "direct_days": [
+                    "Monday"
+                  ],
+                  "direct_sets": 2,
+                  "equivalent_sets": 6.0,
+                  "supporting_sets": 8
+                },
+                "triceps": {
+                  "direct_days": [
+                    "Monday"
+                  ],
+                  "direct_sets": 2,
+                  "equivalent_sets": 6.0,
+                  "supporting_sets": 8
+                }
+              },
+              "regions": {
+                "biceps": {
+                  "direct_sets": 0,
+                  "supporting_sets": 11
+                },
+                "calves": {
+                  "direct_sets": 6,
+                  "supporting_sets": 0
+                },
+                "chest": {
+                  "direct_sets": 9,
+                  "supporting_sets": 2
+                },
+                "core": {
+                  "direct_sets": 6,
+                  "supporting_sets": 0
+                },
+                "front_delts": {
+                  "direct_sets": 2,
+                  "supporting_sets": 8
+                },
+                "glutes": {
+                  "direct_sets": 10,
+                  "supporting_sets": 0
+                },
+                "hamstrings": {
+                  "direct_sets": 10,
+                  "supporting_sets": 0
+                },
+                "lats": {
+                  "direct_sets": 6,
+                  "supporting_sets": 5
+                },
+                "quads": {
+                  "direct_sets": 9,
+                  "supporting_sets": 2
+                },
+                "side_delts": {
+                  "direct_sets": 0,
+                  "supporting_sets": 2
+                },
+                "triceps": {
+                  "direct_sets": 2,
+                  "supporting_sets": 8
+                },
+                "upper_back": {
+                  "direct_sets": 5,
+                  "supporting_sets": 6
+                }
+              },
+              "scope": "original generation intent; adaptive current ledgers are separate",
+              "sessions": {
+                "Friday": {
+                  "calculated_seconds": 1935,
+                  "exercises": [
+                    {
+                      "exercise_key": "deadlift",
+                      "working_sets": 2
+                    },
+                    {
+                      "exercise_key": "dumbbell_split_squat",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "lying_leg_curl",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "seated_calf_raise",
+                      "working_sets": 3
+                    }
+                  ],
+                  "groups": {
+                    "back": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "biceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "calves": {
+                      "direct_sets": 3,
+                      "equivalent_sets": 3,
+                      "supporting_sets": 0
+                    },
+                    "chest": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "core": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "glutes": {
+                      "direct_sets": 5,
+                      "equivalent_sets": 5,
+                      "supporting_sets": 0
+                    },
+                    "hamstrings": {
+                      "direct_sets": 5,
+                      "equivalent_sets": 5,
+                      "supporting_sets": 0
+                    },
+                    "quads": {
+                      "direct_sets": 3,
+                      "equivalent_sets": 4.0,
+                      "supporting_sets": 2
+                    },
+                    "shoulders": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "triceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    }
+                  }
+                },
+                "Monday": {
+                  "calculated_seconds": 2700,
+                  "exercises": [
+                    {
+                      "exercise_key": "assisted_pull_up",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "barbell_overhead_press",
+                      "working_sets": 2
+                    },
+                    {
+                      "exercise_key": "cable_row",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "cable_crunch",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "close_grip_push_up",
+                      "working_sets": 2
+                    },
+                    {
+                      "exercise_key": "pec_deck",
+                      "working_sets": 3
+                    }
+                  ],
+                  "groups": {
+                    "back": {
+                      "direct_sets": 6,
+                      "equivalent_sets": 6,
+                      "supporting_sets": 0
+                    },
+                    "biceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 3.0,
+                      "supporting_sets": 6
+                    },
+                    "calves": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "chest": {
+                      "direct_sets": 3,
+                      "equivalent_sets": 4.0,
+                      "supporting_sets": 2
+                    },
+                    "core": {
+                      "direct_sets": 3,
+                      "equivalent_sets": 3,
+                      "supporting_sets": 0
+                    },
+                    "glutes": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "hamstrings": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "quads": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "shoulders": {
+                      "direct_sets": 2,
+                      "equivalent_sets": 3.0,
+                      "supporting_sets": 2
+                    },
+                    "triceps": {
+                      "direct_sets": 2,
+                      "equivalent_sets": 3.0,
+                      "supporting_sets": 2
+                    }
+                  }
+                },
+                "Saturday": {
+                  "calculated_seconds": 0,
+                  "exercises": [],
+                  "groups": {
+                    "back": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "biceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "calves": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "chest": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "core": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "glutes": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "hamstrings": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "quads": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "shoulders": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "triceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    }
+                  }
+                },
+                "Sunday": {
+                  "calculated_seconds": 0,
+                  "exercises": [],
+                  "groups": {
+                    "back": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "biceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "calves": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "chest": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "core": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "glutes": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "hamstrings": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "quads": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "shoulders": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "triceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    }
+                  }
+                },
+                "Thursday": {
+                  "calculated_seconds": 2520,
+                  "exercises": [
+                    {
+                      "exercise_key": "assisted_pull_up",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "barbell_bench",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "cable_row",
+                      "working_sets": 2
+                    },
+                    {
+                      "exercise_key": "dumbbell_floor_press",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "cable_crunch",
+                      "working_sets": 3
+                    }
+                  ],
+                  "groups": {
+                    "back": {
+                      "direct_sets": 5,
+                      "equivalent_sets": 5,
+                      "supporting_sets": 0
+                    },
+                    "biceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 2.5,
+                      "supporting_sets": 5
+                    },
+                    "calves": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "chest": {
+                      "direct_sets": 6,
+                      "equivalent_sets": 6,
+                      "supporting_sets": 0
+                    },
+                    "core": {
+                      "direct_sets": 3,
+                      "equivalent_sets": 3,
+                      "supporting_sets": 0
+                    },
+                    "glutes": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "hamstrings": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "quads": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "shoulders": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 3.0,
+                      "supporting_sets": 6
+                    },
+                    "triceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 3.0,
+                      "supporting_sets": 6
+                    }
+                  }
+                },
+                "Tuesday": {
+                  "calculated_seconds": 2280,
+                  "exercises": [
+                    {
+                      "exercise_key": "dumbbell_rdl",
+                      "working_sets": 2
+                    },
+                    {
+                      "exercise_key": "dumbbell_split_squat",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "leg_extension",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "lying_leg_curl",
+                      "working_sets": 3
+                    },
+                    {
+                      "exercise_key": "seated_calf_raise",
+                      "working_sets": 3
+                    }
+                  ],
+                  "groups": {
+                    "back": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "biceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "calves": {
+                      "direct_sets": 3,
+                      "equivalent_sets": 3,
+                      "supporting_sets": 0
+                    },
+                    "chest": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "core": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "glutes": {
+                      "direct_sets": 5,
+                      "equivalent_sets": 5,
+                      "supporting_sets": 0
+                    },
+                    "hamstrings": {
+                      "direct_sets": 5,
+                      "equivalent_sets": 5,
+                      "supporting_sets": 0
+                    },
+                    "quads": {
+                      "direct_sets": 6,
+                      "equivalent_sets": 6,
+                      "supporting_sets": 0
+                    },
+                    "shoulders": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "triceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    }
+                  }
+                },
+                "Wednesday": {
+                  "calculated_seconds": 0,
+                  "exercises": [],
+                  "groups": {
+                    "back": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "biceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "calves": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "chest": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "core": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "glutes": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "hamstrings": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "quads": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "shoulders": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    },
+                    "triceps": {
+                      "direct_sets": 0,
+                      "equivalent_sets": 0,
+                      "supporting_sets": 0
+                    }
+                  }
+                }
+              },
+              "version": "hypertrophy-allocation-1"
+            },
+            "muscle_targets": [
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "chest",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "lats",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "upper_back",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "front_delts",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "side_delts",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "rear_delts",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "biceps",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "triceps",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "quads",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "hamstrings",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "glutes",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "calves",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              },
+              {
+                "max_sets": 20,
+                "min_sets": 0,
+                "muscle": "core",
+                "rationale": "Direct and regional exposure are reviewed separately from the grouped overlap ceiling."
+              }
+            ],
+            "phase": "build",
+            "progression": {
+              "hold": "Keep this prescription when actual results are incomplete; no automatic calendar progression.",
+              "increase": "Consider a small supported change only after measured targets, technique and recovery justify it.",
+              "reduce": "Review and reduce manageable work when recovery or performance deteriorates; assess new pain first."
+            },
+            "quality_exceptions": [],
+            "quality_report": {
+              "accepted_exceptions": [],
+              "fatigue_model": "categorical engineering heuristics; no physiological score",
+              "issues": [],
+              "professional_validation": "pending",
+              "regional_and_group_ledger": {
+                "groups": {
+                  "back": {
+                    "direct_sets": 11,
+                    "equivalent_sets": 11,
+                    "frequency": 2,
+                    "supporting_sets": 0
+                  },
+                  "biceps": {
+                    "direct_sets": 0,
+                    "equivalent_sets": 5.5,
+                    "frequency": 0,
+                    "supporting_sets": 11
+                  },
+                  "calves": {
+                    "direct_sets": 6,
+                    "equivalent_sets": 6,
+                    "frequency": 2,
+                    "supporting_sets": 0
+                  },
+                  "chest": {
+                    "direct_sets": 9,
+                    "equivalent_sets": 10.0,
+                    "frequency": 2,
+                    "supporting_sets": 2
+                  },
+                  "core": {
+                    "direct_sets": 6,
+                    "equivalent_sets": 6,
+                    "frequency": 2,
+                    "supporting_sets": 0
+                  },
+                  "glutes": {
+                    "direct_sets": 10,
+                    "equivalent_sets": 10,
+                    "frequency": 2,
+                    "supporting_sets": 0
+                  },
+                  "hamstrings": {
+                    "direct_sets": 10,
+                    "equivalent_sets": 10,
+                    "frequency": 2,
+                    "supporting_sets": 0
+                  },
+                  "quads": {
+                    "direct_sets": 9,
+                    "equivalent_sets": 10.0,
+                    "frequency": 2,
+                    "supporting_sets": 2
+                  },
+                  "shoulders": {
+                    "direct_sets": 2,
+                    "equivalent_sets": 6.0,
+                    "frequency": 1,
+                    "supporting_sets": 8
+                  },
+                  "triceps": {
+                    "direct_sets": 2,
+                    "equivalent_sets": 6.0,
+                    "frequency": 1,
+                    "supporting_sets": 8
+                  }
+                },
+                "muscles": {
+                  "biceps": {
+                    "direct_sets": 0,
+                    "equivalent_sets": 5.5,
+                    "frequency": 0,
+                    "supporting_sets": 11
+                  },
+                  "calves": {
+                    "direct_sets": 6,
+                    "equivalent_sets": 6.0,
+                    "frequency": 2,
+                    "supporting_sets": 0
+                  },
+                  "chest": {
+                    "direct_sets": 9,
+                    "equivalent_sets": 10.0,
+                    "frequency": 2,
+                    "supporting_sets": 2
+                  },
+                  "core": {
+                    "direct_sets": 6,
+                    "equivalent_sets": 6.0,
+                    "frequency": 2,
+                    "supporting_sets": 0
+                  },
+                  "front_delts": {
+                    "direct_sets": 2,
+                    "equivalent_sets": 6.0,
+                    "frequency": 1,
+                    "supporting_sets": 8
+                  },
+                  "glutes": {
+                    "direct_sets": 10,
+                    "equivalent_sets": 10.0,
+                    "frequency": 2,
+                    "supporting_sets": 0
+                  },
+                  "hamstrings": {
+                    "direct_sets": 10,
+                    "equivalent_sets": 10.0,
+                    "frequency": 2,
+                    "supporting_sets": 0
+                  },
+                  "lats": {
+                    "direct_sets": 6,
+                    "equivalent_sets": 8.5,
+                    "frequency": 2,
+                    "supporting_sets": 5
+                  },
+                  "quads": {
+                    "direct_sets": 9,
+                    "equivalent_sets": 10.0,
+                    "frequency": 2,
+                    "supporting_sets": 2
+                  },
+                  "rear_delts": {
+                    "direct_sets": 0,
+                    "equivalent_sets": 0.0,
+                    "frequency": 0,
+                    "supporting_sets": 0
+                  },
+                  "side_delts": {
+                    "direct_sets": 0,
+                    "equivalent_sets": 1.0,
+                    "frequency": 0,
+                    "supporting_sets": 2
+                  },
+                  "triceps": {
+                    "direct_sets": 2,
+                    "equivalent_sets": 6.0,
+                    "frequency": 1,
+                    "supporting_sets": 8
+                  },
+                  "upper_back": {
+                    "direct_sets": 5,
+                    "equivalent_sets": 8.0,
+                    "frequency": 2,
+                    "supporting_sets": 6
+                  }
+                },
+                "sessions": [
+                  {
+                    "allowed_minutes": 72.0,
+                    "day_name": "Monday",
+                    "estimated_minutes": 45.0,
+                    "planned_minutes": 60
+                  },
+                  {
+                    "allowed_minutes": 72.0,
+                    "day_name": "Tuesday",
+                    "estimated_minutes": 38.0,
+                    "planned_minutes": 60
+                  },
+                  {
+                    "allowed_minutes": 0.0,
+                    "day_name": "Wednesday",
+                    "estimated_minutes": 0.0,
+                    "planned_minutes": 0
+                  },
+                  {
+                    "allowed_minutes": 72.0,
+                    "day_name": "Thursday",
+                    "estimated_minutes": 42.0,
+                    "planned_minutes": 60
+                  },
+                  {
+                    "allowed_minutes": 72.0,
+                    "day_name": "Friday",
+                    "estimated_minutes": 32.2,
+                    "planned_minutes": 60
+                  },
+                  {
+                    "allowed_minutes": 0.0,
+                    "day_name": "Saturday",
+                    "estimated_minutes": 0.0,
+                    "planned_minutes": 0
+                  },
+                  {
+                    "allowed_minutes": 0.0,
+                    "day_name": "Sunday",
+                    "estimated_minutes": 0.0,
+                    "planned_minutes": 0
+                  }
+                ],
+                "warnings": [],
+                "week": 1
+              },
+              "schema_version": 1
+            },
+            "rationale": "Joint selection and integer dose allocation prioritises independent coverage/ceilings before heuristic distribution and preference objectives.",
+            "sessions": [
+              {
+                "day_name": "Monday",
+                "exercise_keys": [
+                  "assisted_pull_up",
+                  "barbell_overhead_press",
+                  "cable_row",
+                  "cable_crunch",
+                  "close_grip_push_up",
+                  "pec_deck"
+                ],
+                "focus": "Upper push and pull"
+              },
+              {
+                "day_name": "Tuesday",
+                "exercise_keys": [
+                  "dumbbell_rdl",
+                  "dumbbell_split_squat",
+                  "leg_extension",
+                  "lying_leg_curl",
+                  "seated_calf_raise"
+                ],
+                "focus": "Lower body"
+              },
+              {
+                "day_name": "Wednesday",
+                "exercise_keys": [],
+                "focus": "Rest and recovery"
+              },
+              {
+                "day_name": "Thursday",
+                "exercise_keys": [
+                  "assisted_pull_up",
+                  "barbell_bench",
+                  "cable_row",
+                  "dumbbell_floor_press",
+                  "cable_crunch"
+                ],
+                "focus": "Upper push and pull"
+              },
+              {
+                "day_name": "Friday",
+                "exercise_keys": [
+                  "deadlift",
+                  "dumbbell_split_squat",
+                  "lying_leg_curl",
+                  "seated_calf_raise"
+                ],
+                "focus": "Lower body"
+              },
+              {
+                "day_name": "Saturday",
+                "exercise_keys": [],
+                "focus": "Rest and recovery"
+              },
+              {
+                "day_name": "Sunday",
+                "exercise_keys": [],
+                "focus": "Rest and recovery"
+              }
+            ],
+            "source_ids": [
+              "acsm-2026",
+              "iusca-2021",
+              "baz-valle-2022",
+              "pelland-2026"
+            ],
+            "target_origin": "independent_workload_envelope",
+            "workload_budget": {
+              "achieved_groups": {
+                "back": {
+                  "direct_sets": 11,
+                  "equivalent_sets": 11,
+                  "frequency": 2,
+                  "supporting_sets": 0
+                },
+                "biceps": {
+                  "direct_sets": 0,
+                  "equivalent_sets": 5.5,
+                  "frequency": 0,
+                  "supporting_sets": 11
+                },
+                "calves": {
+                  "direct_sets": 6,
+                  "equivalent_sets": 6,
+                  "frequency": 2,
+                  "supporting_sets": 0
+                },
+                "chest": {
+                  "direct_sets": 9,
+                  "equivalent_sets": 10.0,
+                  "frequency": 2,
+                  "supporting_sets": 2
+                },
+                "core": {
+                  "direct_sets": 6,
+                  "equivalent_sets": 6,
+                  "frequency": 2,
+                  "supporting_sets": 0
+                },
+                "glutes": {
+                  "direct_sets": 10,
+                  "equivalent_sets": 10,
+                  "frequency": 2,
+                  "supporting_sets": 0
+                },
+                "hamstrings": {
+                  "direct_sets": 10,
+                  "equivalent_sets": 10,
+                  "frequency": 2,
+                  "supporting_sets": 0
+                },
+                "quads": {
+                  "direct_sets": 9,
+                  "equivalent_sets": 10.0,
+                  "frequency": 2,
+                  "supporting_sets": 2
+                },
+                "shoulders": {
+                  "direct_sets": 2,
+                  "equivalent_sets": 6.0,
+                  "frequency": 1,
+                  "supporting_sets": 8
+                },
+                "triceps": {
+                  "direct_sets": 2,
+                  "equivalent_sets": 6.0,
+                  "frequency": 1,
+                  "supporting_sets": 8
+                }
+              },
+              "anchor_from": "2026-12-08",
+              "anchor_groups": {
+                "back": 11,
+                "biceps": 5.5,
+                "calves": 6,
+                "chest": 10.0,
+                "core": 6,
+                "glutes": 10,
+                "hamstrings": 10,
+                "quads": 10.0,
+                "shoulders": 6.0,
+                "triceps": 6.0
+              },
+              "counting": "Each exercise counts once per muscle group: direct + 0.5 supporting, never both for the same group. Warmups/optional work excluded.",
+              "goal": "hypertrophy",
+              "groups": {
+                "back": {
+                  "baseline_sets": null,
+                  "max_sets": 20,
+                  "priority": false,
+                  "source": "product_starting_default",
+                  "target_sets": 10
+                },
+                "biceps": {
+                  "baseline_sets": null,
+                  "max_sets": 20,
+                  "priority": false,
+                  "source": "product_starting_default",
+                  "target_sets": 6
+                },
+                "calves": {
+                  "baseline_sets": null,
+                  "max_sets": 20,
+                  "priority": false,
+                  "source": "product_starting_default",
+                  "target_sets": 6
+                },
+                "chest": {
+                  "baseline_sets": null,
+                  "max_sets": 20,
+                  "priority": false,
+                  "source": "product_starting_default",
+                  "target_sets": 10
+                },
+                "core": {
+                  "baseline_sets": null,
+                  "max_sets": 20,
+                  "priority": false,
+                  "source": "product_starting_default",
+                  "target_sets": 6
+                },
+                "glutes": {
+                  "baseline_sets": null,
+                  "max_sets": 20,
+                  "priority": false,
+                  "source": "product_starting_default",
+                  "target_sets": 10
+                },
+                "hamstrings": {
+                  "baseline_sets": null,
+                  "max_sets": 20,
+                  "priority": false,
+                  "source": "product_starting_default",
+                  "target_sets": 10
+                },
+                "quads": {
+                  "baseline_sets": null,
+                  "max_sets": 20,
+                  "priority": false,
+                  "source": "product_starting_default",
+                  "target_sets": 10
+                },
+                "shoulders": {
+                  "baseline_sets": null,
+                  "max_sets": 20,
+                  "priority": false,
+                  "source": "product_starting_default",
+                  "target_sets": 6
+                },
+                "triceps": {
+                  "baseline_sets": null,
+                  "max_sets": 20,
+                  "priority": false,
+                  "source": "product_starting_default",
+                  "target_sets": 6
+                }
+              },
+              "limitations": "Starting targets and ceilings are product guardrails informed by research, not individual biological optima. Short sessions/equipment may require a smaller starting dose; do not fill the timing tolerance with extra work.",
+              "phase": "build",
+              "source_ids": [
+                "acsm-2026",
+                "iusca-2021",
+                "baz-valle-2022",
+                "pelland-2026"
+              ],
+              "version": "resistance-budgets-2026-12-07.1"
+            }
+          },
+          "weeks": [
+            {
+              "intent": "Establish a comparable hypertrophy prescription and assess actual tolerance. Keep this prescription when actual results are incomplete; no automatic calendar progression.",
+              "week": 1,
+              "workouts": [
+                {
+                  "day_name": "Monday",
+                  "duration_minutes": 60,
+                  "exercises": [
+                    {
+                      "exercise_key": "assisted_pull_up",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Assisted Pull-up",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "barbell_overhead_press",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Barbell Overhead Press",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "cable_row",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Seated Cable Row",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "cable_crunch",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Cable Crunch",
+                      "optional": false,
+                      "role": "accessory",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 1,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 1,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "close_grip_push_up",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Close-grip Push-up",
+                      "optional": false,
+                      "role": "isolation",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "pec_deck",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Pec Deck",
+                      "optional": false,
+                      "role": "isolation",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    }
+                  ],
+                  "focus": "Upper push and pull",
+                  "optional": false,
+                  "session_type": "training"
+                },
+                {
+                  "day_name": "Tuesday",
+                  "duration_minutes": 60,
+                  "exercises": [
+                    {
+                      "exercise_key": "dumbbell_rdl",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Dumbbell Romanian Deadlift",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "dumbbell_split_squat",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Dumbbell Split Squat",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "leg_extension",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Leg Extension",
+                      "optional": false,
+                      "role": "isolation",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "lying_leg_curl",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Lying Leg Curl",
+                      "optional": false,
+                      "role": "isolation",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "seated_calf_raise",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Seated Calf Raise",
+                      "optional": false,
+                      "role": "accessory",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 1,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 1,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    }
+                  ],
+                  "focus": "Lower body",
+                  "optional": false,
+                  "session_type": "training"
+                },
+                {
+                  "day_name": "Wednesday",
+                  "duration_minutes": 0,
+                  "exercises": [],
+                  "focus": "Rest and recovery",
+                  "optional": false,
+                  "session_type": "rest"
+                },
+                {
+                  "day_name": "Thursday",
+                  "duration_minutes": 60,
+                  "exercises": [
+                    {
+                      "exercise_key": "assisted_pull_up",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Assisted Pull-up",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "barbell_bench",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Barbell Bench Press",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "cable_row",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Seated Cable Row",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "dumbbell_floor_press",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Dumbbell Floor Press",
+                      "optional": false,
+                      "role": "secondary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "cable_crunch",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Cable Crunch",
+                      "optional": false,
+                      "role": "accessory",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 1,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 1,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    }
+                  ],
+                  "focus": "Upper push and pull",
+                  "optional": false,
+                  "session_type": "training"
+                },
+                {
+                  "day_name": "Friday",
+                  "duration_minutes": 60,
+                  "exercises": [
+                    {
+                      "exercise_key": "deadlift",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Barbell Deadlift",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "dumbbell_split_squat",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Dumbbell Split Squat",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "lying_leg_curl",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Lying Leg Curl",
+                      "optional": false,
+                      "role": "isolation",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "seated_calf_raise",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Seated Calf Raise",
+                      "optional": false,
+                      "role": "accessory",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 1,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 1,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    }
+                  ],
+                  "focus": "Lower body",
+                  "optional": false,
+                  "session_type": "training"
+                },
+                {
+                  "day_name": "Saturday",
+                  "duration_minutes": 0,
+                  "exercises": [],
+                  "focus": "Rest and recovery",
+                  "optional": false,
+                  "session_type": "rest"
+                },
+                {
+                  "day_name": "Sunday",
+                  "duration_minutes": 0,
+                  "exercises": [],
+                  "focus": "Rest and recovery",
+                  "optional": false,
+                  "session_type": "rest"
+                }
+              ]
+            },
+            {
+              "intent": "Establish a comparable hypertrophy prescription and assess actual tolerance. Keep this prescription when actual results are incomplete; no automatic calendar progression.",
+              "week": 2,
+              "workouts": [
+                {
+                  "day_name": "Monday",
+                  "duration_minutes": 60,
+                  "exercises": [
+                    {
+                      "exercise_key": "assisted_pull_up",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Assisted Pull-up",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "barbell_overhead_press",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Barbell Overhead Press",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "cable_row",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Seated Cable Row",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "cable_crunch",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Cable Crunch",
+                      "optional": false,
+                      "role": "accessory",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 1,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 1,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "close_grip_push_up",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Close-grip Push-up",
+                      "optional": false,
+                      "role": "isolation",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "pec_deck",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Pec Deck",
+                      "optional": false,
+                      "role": "isolation",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    }
+                  ],
+                  "focus": "Upper push and pull",
+                  "optional": false,
+                  "session_type": "training"
+                },
+                {
+                  "day_name": "Tuesday",
+                  "duration_minutes": 60,
+                  "exercises": [
+                    {
+                      "exercise_key": "dumbbell_rdl",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Dumbbell Romanian Deadlift",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "dumbbell_split_squat",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Dumbbell Split Squat",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "leg_extension",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Leg Extension",
+                      "optional": false,
+                      "role": "isolation",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "lying_leg_curl",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Lying Leg Curl",
+                      "optional": false,
+                      "role": "isolation",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "seated_calf_raise",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Seated Calf Raise",
+                      "optional": false,
+                      "role": "accessory",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 1,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 1,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    }
+                  ],
+                  "focus": "Lower body",
+                  "optional": false,
+                  "session_type": "training"
+                },
+                {
+                  "day_name": "Wednesday",
+                  "duration_minutes": 0,
+                  "exercises": [],
+                  "focus": "Rest and recovery",
+                  "optional": false,
+                  "session_type": "rest"
+                },
+                {
+                  "day_name": "Thursday",
+                  "duration_minutes": 60,
+                  "exercises": [
+                    {
+                      "exercise_key": "assisted_pull_up",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Assisted Pull-up",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "barbell_bench",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Barbell Bench Press",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "cable_row",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Seated Cable Row",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "dumbbell_floor_press",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Dumbbell Floor Press",
+                      "optional": false,
+                      "role": "secondary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "cable_crunch",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Cable Crunch",
+                      "optional": false,
+                      "role": "accessory",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 1,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 1,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    }
+                  ],
+                  "focus": "Upper push and pull",
+                  "optional": false,
+                  "session_type": "training"
+                },
+                {
+                  "day_name": "Friday",
+                  "duration_minutes": 60,
+                  "exercises": [
+                    {
+                      "exercise_key": "deadlift",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Barbell Deadlift",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "dumbbell_split_squat",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Dumbbell Split Squat",
+                      "optional": false,
+                      "role": "primary_compound",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 2,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 10,
+                          "reps_min": 6,
+                          "rest_seconds": 120,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 2,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 10,
+                            "reps_min": 6,
+                            "rest_seconds": 120,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "lying_leg_curl",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Lying Leg Curl",
+                      "optional": false,
+                      "role": "isolation",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    },
+                    {
+                      "exercise_key": "seated_calf_raise",
+                      "instructions": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "kind": "resistance",
+                      "load_reference": null,
+                      "name": "Seated Calf Raise",
+                      "optional": false,
+                      "role": "accessory",
+                      "selection_reason": "Selected jointly for available equipment, complementary coverage and the unchanged independent workload envelope.",
+                      "targets": [
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 5 reps in reserve. Unloaded or light graded rehearsal; no invented load or maximal test.",
+                          "load_kg": null,
+                          "repeat": 1,
+                          "reps_max": 5,
+                          "reps_min": 5,
+                          "rest_seconds": 60,
+                          "seconds": null,
+                          "set_type": "warmup"
+                        },
+                        {
+                          "distance_m": null,
+                          "effort": "Leave 2 reps in reserve. Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                          "load_kg": null,
+                          "repeat": 3,
+                          "reps_max": 15,
+                          "reps_min": 10,
+                          "rest_seconds": 75,
+                          "seconds": null,
+                          "set_type": "working"
+                        }
+                      ],
+                      "typed_prescription": {
+                        "schema": "resistance.sets",
+                        "sets": [
+                          {
+                            "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+                            "load_kg": null,
+                            "repeat": 1,
+                            "reps_max": 5,
+                            "reps_min": 5,
+                            "rest_seconds": 60,
+                            "rir": 5,
+                            "set_type": "warmup"
+                          },
+                          {
+                            "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+                            "load_kg": null,
+                            "repeat": 3,
+                            "reps_max": 15,
+                            "reps_min": 10,
+                            "rest_seconds": 75,
+                            "rir": 2,
+                            "set_type": "working"
+                          }
+                        ],
+                        "version": 1
+                      }
+                    }
+                  ],
+                  "focus": "Lower body",
+                  "optional": false,
+                  "session_type": "training"
+                },
+                {
+                  "day_name": "Saturday",
+                  "duration_minutes": 0,
+                  "exercises": [],
+                  "focus": "Rest and recovery",
+                  "optional": false,
+                  "session_type": "rest"
+                },
+                {
+                  "day_name": "Sunday",
+                  "duration_minutes": 0,
+                  "exercises": [],
+                  "focus": "Rest and recovery",
+                  "optional": false,
+                  "session_type": "rest"
+                }
+              ]
+            }
+          ]
+        },
+        "replaces_plan_id": null
+      },
+      "synthetic": true,
+      "predeclared_expectation": "Existing prescription maintained; no progression, substitution or regeneration from missing logs alone.",
+      "review_question": "A complete historical prescription is not complete actual results. Preserve hold without solve/AI.",
+      "strategy_method": "Existing V3 authored neutral upper-first; lower-first for leg priority; full-body if <=3 days. No AI recommendations simulated."
+    }
+  ]
+}

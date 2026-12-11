@@ -1,0 +1,22 @@
+setUpClass (__main__.EvidenceReview) ... ERROR
+
+======================================================================
+ERROR: setUpClass (__main__.EvidenceReview)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kryst\OneDrive\pocketPT\experiments\stage7a\test_review.py", line 15, in setUpClass
+    cls.guard.enter_context(patch(n,side_effect=forbidden))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kryst\AppData\Local\Python\pythoncore-3.14-64\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "C:\Users\Kryst\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1494, in __enter__
+    self.target = self.getter()
+                  ~~~~~~~~~~~^^
+  File "C:\Users\Kryst\AppData\Local\Python\pythoncore-3.14-64\Lib\pkgutil.py", line 473, in resolve_name
+    result = getattr(result, p)
+AttributeError: module 'experiments.stage6c2' has no attribute 'engine'
+
+----------------------------------------------------------------------
+Ran 0 tests in 1.467s
+
+FAILED (errors=1)

@@ -1,0 +1,1431 @@
+{
+  "metrics": {
+    "status": "awaiting_qualitative_review",
+    "working_sets": 59,
+    "groups": {
+      "chest": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "back": {
+        "direct_sets": 11,
+        "supporting_sets": 0,
+        "equivalent_sets": 11,
+        "frequency": 2
+      },
+      "shoulders": {
+        "direct_sets": 4,
+        "supporting_sets": 8,
+        "equivalent_sets": 8.0,
+        "frequency": 2
+      },
+      "quads": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "hamstrings": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "glutes": {
+        "direct_sets": 10,
+        "supporting_sets": 0,
+        "equivalent_sets": 10,
+        "frequency": 2
+      },
+      "biceps": {
+        "direct_sets": 0,
+        "supporting_sets": 11,
+        "equivalent_sets": 5.5,
+        "frequency": 0
+      },
+      "triceps": {
+        "direct_sets": 2,
+        "supporting_sets": 8,
+        "equivalent_sets": 6.0,
+        "frequency": 1
+      },
+      "calves": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      },
+      "core": {
+        "direct_sets": 6,
+        "supporting_sets": 0,
+        "equivalent_sets": 6,
+        "frequency": 2
+      }
+    },
+    "regional": {
+      "missing_requested_direct_exposure": [],
+      "regional_emphasis_conflicts": [],
+      "regions": {
+        "front_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 8
+        },
+        "lats": {
+          "direct_days": [
+            "Monday",
+            "Thursday"
+          ],
+          "direct_sets": 7,
+          "supporting_sets": 4
+        },
+        "rear_delts": {
+          "direct_days": [],
+          "direct_sets": 0,
+          "supporting_sets": 0
+        },
+        "side_delts": {
+          "direct_days": [
+            "Monday",
+            "Thursday"
+          ],
+          "direct_sets": 4,
+          "supporting_sets": 0
+        },
+        "upper_back": {
+          "direct_days": [
+            "Monday"
+          ],
+          "direct_sets": 4,
+          "supporting_sets": 7
+        }
+      },
+      "scope": "Independent experimental regional check, additional to UNCHANGED shared validation. No biological stimulus precision claimed."
+    },
+    "minutes": {
+      "Friday": 31.5,
+      "Monday": 48.5,
+      "Saturday": 0.0,
+      "Sunday": 0.0,
+      "Thursday": 39.0,
+      "Tuesday": 47.5,
+      "Wednesday": 0.0
+    },
+    "purposes": {
+      "Friday": "lower",
+      "Monday": "upper",
+      "Thursday": "upper",
+      "Tuesday": "lower"
+    },
+    "order": {
+      "Monday": [
+        "cable_lateral_raise",
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_row",
+        "cable_fly",
+        "triceps_pushdown"
+      ],
+      "Tuesday": [
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "cable_crunch",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ],
+      "Wednesday": [],
+      "Thursday": [
+        "cable_lateral_raise",
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch"
+      ],
+      "Friday": [
+        "dumbbell_split_squat",
+        "seated_calf_raise",
+        "sliding_leg_curl"
+      ],
+      "Saturday": [],
+      "Sunday": []
+    },
+    "existing_contextual_issues": [],
+    "constructor_seconds": 12.173949000003631
+  },
+  "sessions": {
+    "Monday": {
+      "exercises": [
+        {
+          "position": 1,
+          "key": "cable_lateral_raise",
+          "role": "isolation",
+          "working_sets": 2,
+          "pattern": "shoulder_abduction",
+          "primary": [
+            "side_delts"
+          ],
+          "supporting": [],
+          "equipment": [
+            "cable"
+          ],
+          "stability": "self_stabilised",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 1,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "key": "assisted_pull_up",
+          "role": "primary_compound",
+          "working_sets": 3,
+          "pattern": "vertical_pull",
+          "primary": [
+            "lats"
+          ],
+          "supporting": [
+            "biceps",
+            "upper_back"
+          ],
+          "equipment": [
+            "assisted_pull_up_machine"
+          ],
+          "stability": "supported",
+          "skill": "moderate",
+          "lumbar_demand": "lower",
+          "systemic_demand": "moderate",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 3,
+              "reps_max": 10,
+              "reps_min": 6,
+              "rest_seconds": 120,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "key": "barbell_bench",
+          "role": "primary_compound",
+          "working_sets": 4,
+          "pattern": "horizontal_push",
+          "primary": [
+            "chest"
+          ],
+          "supporting": [
+            "front_delts",
+            "triceps"
+          ],
+          "equipment": [
+            "barbell",
+            "bench"
+          ],
+          "stability": "self_stabilised",
+          "skill": "moderate",
+          "lumbar_demand": "lower",
+          "systemic_demand": "moderate",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 4,
+              "reps_max": 10,
+              "reps_min": 6,
+              "rest_seconds": 120,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "key": "cable_row",
+          "role": "primary_compound",
+          "working_sets": 4,
+          "pattern": "horizontal_pull",
+          "primary": [
+            "upper_back"
+          ],
+          "supporting": [
+            "lats",
+            "biceps"
+          ],
+          "equipment": [
+            "cable"
+          ],
+          "stability": "self_stabilised",
+          "skill": "moderate",
+          "lumbar_demand": "lower",
+          "systemic_demand": "moderate",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 4,
+              "reps_max": 10,
+              "reps_min": 6,
+              "rest_seconds": 120,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "key": "cable_fly",
+          "role": "isolation",
+          "working_sets": 2,
+          "pattern": "chest_adduction",
+          "primary": [
+            "chest"
+          ],
+          "supporting": [],
+          "equipment": [
+            "cable"
+          ],
+          "stability": "self_stabilised",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "key": "triceps_pushdown",
+          "role": "isolation",
+          "working_sets": 2,
+          "pattern": "elbow_extension",
+          "primary": [
+            "triceps"
+          ],
+          "supporting": [],
+          "equipment": [
+            "cable"
+          ],
+          "stability": "self_stabilised",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        }
+      ],
+      "repeated_patterns": {},
+      "core_before_later_work": [],
+      "hinge_before_squat": false,
+      "minutes": 48.5,
+      "sequence": [
+        "cable_lateral_raise",
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_row",
+        "cable_fly",
+        "triceps_pushdown"
+      ]
+    },
+    "Tuesday": {
+      "exercises": [
+        {
+          "position": 1,
+          "key": "dumbbell_rdl",
+          "role": "primary_compound",
+          "working_sets": 4,
+          "pattern": "hinge",
+          "primary": [
+            "hamstrings",
+            "glutes"
+          ],
+          "supporting": [],
+          "equipment": [
+            "dumbbells"
+          ],
+          "stability": "self_stabilised",
+          "skill": "moderate",
+          "lumbar_demand": "moderate",
+          "systemic_demand": "moderate",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 4,
+              "reps_max": 10,
+              "reps_min": 6,
+              "rest_seconds": 120,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "key": "dumbbell_split_squat",
+          "role": "primary_compound",
+          "working_sets": 2,
+          "pattern": "squat",
+          "primary": [
+            "quads",
+            "glutes"
+          ],
+          "supporting": [],
+          "equipment": [
+            "dumbbells"
+          ],
+          "stability": "self_stabilised",
+          "skill": "moderate",
+          "lumbar_demand": "lower",
+          "systemic_demand": "moderate",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 10,
+              "reps_min": 6,
+              "rest_seconds": 120,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "key": "cable_crunch",
+          "role": "accessory",
+          "working_sets": 3,
+          "pattern": "core_flexion",
+          "primary": [
+            "core"
+          ],
+          "supporting": [],
+          "equipment": [
+            "cable"
+          ],
+          "stability": "self_stabilised",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 1,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 3,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "key": "leg_extension",
+          "role": "isolation",
+          "working_sets": 4,
+          "pattern": "knee_extension",
+          "primary": [
+            "quads"
+          ],
+          "supporting": [],
+          "equipment": [
+            "leg_extension_machine"
+          ],
+          "stability": "supported",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 4,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "key": "lying_leg_curl",
+          "role": "isolation",
+          "working_sets": 2,
+          "pattern": "knee_flexion",
+          "primary": [
+            "hamstrings"
+          ],
+          "supporting": [],
+          "equipment": [
+            "leg_curl_machine"
+          ],
+          "stability": "supported",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "key": "seated_calf_raise",
+          "role": "accessory",
+          "working_sets": 3,
+          "pattern": "calf_raise",
+          "primary": [
+            "calves"
+          ],
+          "supporting": [],
+          "equipment": [
+            "calf_machine"
+          ],
+          "stability": "supported",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 1,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 3,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        }
+      ],
+      "repeated_patterns": {},
+      "core_before_later_work": [
+        {
+          "core": "cable_crunch",
+          "later": [
+            "leg_extension",
+            "lying_leg_curl",
+            "seated_calf_raise"
+          ]
+        }
+      ],
+      "hinge_before_squat": true,
+      "minutes": 47.5,
+      "sequence": [
+        "dumbbell_rdl",
+        "dumbbell_split_squat",
+        "cable_crunch",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_calf_raise"
+      ]
+    },
+    "Wednesday": {
+      "exercises": [],
+      "repeated_patterns": {},
+      "core_before_later_work": [],
+      "hinge_before_squat": false,
+      "minutes": 0.0,
+      "sequence": []
+    },
+    "Thursday": {
+      "exercises": [
+        {
+          "position": 1,
+          "key": "cable_lateral_raise",
+          "role": "isolation",
+          "working_sets": 2,
+          "pattern": "shoulder_abduction",
+          "primary": [
+            "side_delts"
+          ],
+          "supporting": [],
+          "equipment": [
+            "cable"
+          ],
+          "stability": "self_stabilised",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 1,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "key": "assisted_pull_up",
+          "role": "primary_compound",
+          "working_sets": 4,
+          "pattern": "vertical_pull",
+          "primary": [
+            "lats"
+          ],
+          "supporting": [
+            "biceps",
+            "upper_back"
+          ],
+          "equipment": [
+            "assisted_pull_up_machine"
+          ],
+          "stability": "supported",
+          "skill": "moderate",
+          "lumbar_demand": "lower",
+          "systemic_demand": "moderate",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 4,
+              "reps_max": 10,
+              "reps_min": 6,
+              "rest_seconds": 120,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "key": "barbell_bench",
+          "role": "primary_compound",
+          "working_sets": 4,
+          "pattern": "horizontal_push",
+          "primary": [
+            "chest"
+          ],
+          "supporting": [
+            "front_delts",
+            "triceps"
+          ],
+          "equipment": [
+            "barbell",
+            "bench"
+          ],
+          "stability": "self_stabilised",
+          "skill": "moderate",
+          "lumbar_demand": "lower",
+          "systemic_demand": "moderate",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 4,
+              "reps_max": 10,
+              "reps_min": 6,
+              "rest_seconds": 120,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "key": "cable_crunch",
+          "role": "accessory",
+          "working_sets": 3,
+          "pattern": "core_flexion",
+          "primary": [
+            "core"
+          ],
+          "supporting": [],
+          "equipment": [
+            "cable"
+          ],
+          "stability": "self_stabilised",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 1,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 3,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        }
+      ],
+      "repeated_patterns": {},
+      "core_before_later_work": [],
+      "hinge_before_squat": false,
+      "minutes": 39.0,
+      "sequence": [
+        "cable_lateral_raise",
+        "assisted_pull_up",
+        "barbell_bench",
+        "cable_crunch"
+      ]
+    },
+    "Friday": {
+      "exercises": [
+        {
+          "position": 1,
+          "key": "dumbbell_split_squat",
+          "role": "primary_compound",
+          "working_sets": 4,
+          "pattern": "squat",
+          "primary": [
+            "quads",
+            "glutes"
+          ],
+          "supporting": [],
+          "equipment": [
+            "dumbbells"
+          ],
+          "stability": "self_stabilised",
+          "skill": "moderate",
+          "lumbar_demand": "lower",
+          "systemic_demand": "moderate",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 2,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 4,
+              "reps_max": 10,
+              "reps_min": 6,
+              "rest_seconds": 120,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "key": "seated_calf_raise",
+          "role": "accessory",
+          "working_sets": 3,
+          "pattern": "calf_raise",
+          "primary": [
+            "calves"
+          ],
+          "supporting": [],
+          "equipment": [
+            "calf_machine"
+          ],
+          "stability": "supported",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 1,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 3,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "key": "sliding_leg_curl",
+          "role": "isolation",
+          "working_sets": 4,
+          "pattern": "knee_flexion",
+          "primary": [
+            "hamstrings"
+          ],
+          "supporting": [],
+          "equipment": [
+            "sliders"
+          ],
+          "stability": "self_stabilised",
+          "skill": "lower",
+          "lumbar_demand": "lower",
+          "systemic_demand": "lower",
+          "grip": "standard",
+          "angle": "standard",
+          "typed_sets": [
+            {
+              "effort": "Unloaded or light graded rehearsal; no invented load or maximal test.",
+              "load_kg": null,
+              "repeat": 1,
+              "reps_max": 5,
+              "reps_min": 5,
+              "rest_seconds": 60,
+              "rir": 5,
+              "set_type": "warmup"
+            },
+            {
+              "effort": "Use controlled repetitions and record actual load, repetitions, technique and recovery.",
+              "load_kg": null,
+              "repeat": 4,
+              "reps_max": 15,
+              "reps_min": 10,
+              "rest_seconds": 75,
+              "rir": 2,
+              "set_type": "working"
+            }
+          ]
+        }
+      ],
+      "repeated_patterns": {},
+      "core_before_later_work": [],
+      "hinge_before_squat": false,
+      "minutes": 31.5,
+      "sequence": [
+        "dumbbell_split_squat",
+        "seated_calf_raise",
+        "sliding_leg_curl"
+      ]
+    },
+    "Saturday": {
+      "exercises": [],
+      "repeated_patterns": {},
+      "core_before_later_work": [],
+      "hinge_before_squat": false,
+      "minutes": 0.0,
+      "sequence": []
+    },
+    "Sunday": {
+      "exercises": [],
+      "repeated_patterns": {},
+      "core_before_later_work": [],
+      "hinge_before_squat": false,
+      "minutes": 0.0,
+      "sequence": []
+    }
+  },
+  "role_sets": {
+    "isolation": 18,
+    "primary_compound": 29,
+    "accessory": 12
+  },
+  "working_option_sets": {
+    "(10, 15, 2, 75)": 30,
+    "(6, 10, 2, 120)": 29
+  },
+  "identical_day_sequences": [],
+  "all_weeks_reviewed": 2,
+  "unique_prescription_weeks": 1,
+  "regional": {
+    "front_delts": {
+      "direct_sets": 0,
+      "supporting_sets": 8,
+      "direct_days": []
+    },
+    "side_delts": {
+      "direct_sets": 4,
+      "supporting_sets": 0,
+      "direct_days": [
+        "Monday",
+        "Thursday"
+      ]
+    },
+    "rear_delts": {
+      "direct_sets": 0,
+      "supporting_sets": 0,
+      "direct_days": []
+    },
+    "lats": {
+      "direct_sets": 7,
+      "supporting_sets": 4,
+      "direct_days": [
+        "Monday",
+        "Thursday"
+      ]
+    },
+    "upper_back": {
+      "direct_sets": 4,
+      "supporting_sets": 7,
+      "direct_days": [
+        "Monday"
+      ]
+    }
+  },
+  "calibration_statuses": {
+    "unknown": 16,
+    "unsupported_load_units": 3
+  },
+  "review_status": "Observations only, not a coaching acceptance/rejection; qualified review pending.",
+  "new_mandatory_rule": false,
+  "id": "LOW_REGIONAL-r1",
+  "origin": "LOW",
+  "source": "docs\\fixtures\\stage6e5-low-live-2026-12-11\\REGIONAL-r1-result.json",
+  "source_sha256": "349b36c77131795b8a4dea311df5cfec76d2ac0ad4c4f3df459de959efdedf07",
+  "synthetic": true,
+  "source_independent_valid": true,
+  "athlete": {
+    "body_details": {
+      "age": 32,
+      "weight": 90,
+      "height": 174,
+      "gender": "male",
+      "goal": "gain_muscle",
+      "activity": "medium_activity",
+      "trainingEnvironment": "full_gym"
+    },
+    "profile": {
+      "primary_goal": "hypertrophy",
+      "sport": "resistance",
+      "experience": "intermediate",
+      "available_days": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "session_minutes": 60,
+      "weekly_minutes": 240,
+      "specific_focus": "Side delts",
+      "secondary_goal": "",
+      "baseline": "Synthetic assumption: regular lifting on four days; no measured working loads.",
+      "equipment": "",
+      "limitations": "",
+      "event_type": "",
+      "event_date": null
+    },
+    "effective_from": "2026-12-08",
+    "recent_results": [],
+    "checkins": [],
+    "feedback": "",
+    "previous_programme": null,
+    "replaces_plan_id": null
+  },
+  "schedule": {
+    "version": 1,
+    "available_days": [
+      "Monday",
+      "Tuesday",
+      "Thursday",
+      "Friday"
+    ],
+    "requested_sessions": 4,
+    "mandatory_days": [
+      "Monday",
+      "Tuesday",
+      "Thursday",
+      "Friday"
+    ],
+    "optional_days": [],
+    "selected_days": [
+      "Monday",
+      "Tuesday",
+      "Thursday",
+      "Friday"
+    ],
+    "source": "Explicit synthetic evaluation protocol: one requested session on each named frozen training day; not inferred real-user intent."
+  },
+  "original_workload_budget": {
+    "anchor_from": "2026-12-08",
+    "counting": "Each exercise counts once per muscle group: direct + 0.5 supporting, never both for the same group. Warmups/optional work excluded.",
+    "goal": "hypertrophy",
+    "groups": {
+      "back": {
+        "baseline_sets": null,
+        "max_sets": 20,
+        "priority": false,
+        "source": "product_starting_default",
+        "target_sets": 10
+      },
+      "biceps": {
+        "baseline_sets": null,
+        "max_sets": 20,
+        "priority": false,
+        "source": "product_starting_default",
+        "target_sets": 6
+      },
+      "calves": {
+        "baseline_sets": null,
+        "max_sets": 20,
+        "priority": false,
+        "source": "product_starting_default",
+        "target_sets": 6
+      },
+      "chest": {
+        "baseline_sets": null,
+        "max_sets": 20,
+        "priority": false,
+        "source": "product_starting_default",
+        "target_sets": 10
+      },
+      "core": {
+        "baseline_sets": null,
+        "max_sets": 20,
+        "priority": false,
+        "source": "product_starting_default",
+        "target_sets": 6
+      },
+      "glutes": {
+        "baseline_sets": null,
+        "max_sets": 20,
+        "priority": false,
+        "source": "product_starting_default",
+        "target_sets": 10
+      },
+      "hamstrings": {
+        "baseline_sets": null,
+        "max_sets": 20,
+        "priority": false,
+        "source": "product_starting_default",
+        "target_sets": 10
+      },
+      "quads": {
+        "baseline_sets": null,
+        "max_sets": 20,
+        "priority": false,
+        "source": "product_starting_default",
+        "target_sets": 10
+      },
+      "shoulders": {
+        "baseline_sets": null,
+        "max_sets": 20,
+        "priority": true,
+        "source": "product_starting_default",
+        "target_sets": 8
+      },
+      "triceps": {
+        "baseline_sets": null,
+        "max_sets": 20,
+        "priority": false,
+        "source": "product_starting_default",
+        "target_sets": 6
+      }
+    },
+    "limitations": "Starting targets and ceilings are product guardrails informed by research, not individual biological optima. Short sessions/equipment may require a smaller starting dose; do not fill the timing tolerance with extra work.",
+    "phase": "build",
+    "source_ids": [
+      "acsm-2026",
+      "iusca-2021",
+      "baz-valle-2022",
+      "pelland-2026"
+    ],
+    "version": "resistance-budgets-2026-12-07.1"
+  },
+  "original_ai_or_authored_choices": {
+    "exercise_preferences": [
+      {
+        "option_id": "shoulder_abduction:machine_lateral_raise",
+        "rank": 3
+      },
+      {
+        "option_id": "shoulder_abduction:cable_lateral_raise",
+        "rank": 2
+      }
+    ],
+    "preference_rationale": "Favor direct shoulder-abduction options to support the stated side-delt focus; the machine variation is the stronger preference, with cable raises as an alternative.",
+    "preferred_families": [
+      "shoulder_abduction"
+    ],
+    "sessions": {
+      "Friday": {
+        "purpose": "lower",
+        "rationale": "Complete the four-day structure with lower-body training, avoiding consecutive upper-body sessions."
+      },
+      "Monday": {
+        "purpose": "upper",
+        "rationale": "Start the week with upper-body work and a focused side-delt stimulus."
+      },
+      "Thursday": {
+        "purpose": "upper",
+        "rationale": "Resume upper-body work after a rest day, with another opportunity to prioritize side delts."
+      },
+      "Tuesday": {
+        "purpose": "lower",
+        "rationale": "Separate lower-body training from Monday\u2019s upper-body emphasis."
+      }
+    },
+    "version": 3,
+    "weekly_rationale": "Alternate upper- and lower-body sessions across the four committed days, allowing a recovery day between Tuesday and Thursday while emphasizing side delts on both upper-body days."
+  },
+  "roadmap": {
+    "assessment": "OFFLINE prototype strategy; independent qualitative critique and explicit acceptance remain outstanding.",
+    "assumptions": [
+      "Keep unknown variant loads null; select manageable effort and record actual loads/reps, without a maximum test."
+    ],
+    "feasibility": "supported",
+    "phases": [
+      {
+        "entry_criteria": [
+          "Existing readiness and symptom screening must pass."
+        ],
+        "exit_criteria": [
+          "An evidence review is due; a date or workout completion alone does not authorise transition."
+        ],
+        "horizon_reason": "A bounded provisional observation window supports review without automatic progression.",
+        "horizon_weeks": 2,
+        "id": "evidence-review",
+        "milestones": [
+          "Record actual working loads, repetitions, technique and recovery for evidence review."
+        ],
+        "purpose": "Establish a comparable hypertrophy prescription and assess actual tolerance."
+      }
+    ],
+    "questions": []
+  },
+  "calibration": [
+    {
+      "day": "Monday",
+      "exercise_key": "cable_lateral_raise",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Monday",
+      "exercise_key": "assisted_pull_up",
+      "guidance": "Assistance, band tension and bodyweight setup need explicit unit contracts; do not treat this record as lifted external kg.",
+      "reference": null,
+      "status": "unsupported_load_units"
+    },
+    {
+      "day": "Monday",
+      "exercise_key": "barbell_bench",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Monday",
+      "exercise_key": "cable_row",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Monday",
+      "exercise_key": "cable_fly",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Monday",
+      "exercise_key": "triceps_pushdown",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Tuesday",
+      "exercise_key": "dumbbell_rdl",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Tuesday",
+      "exercise_key": "dumbbell_split_squat",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Tuesday",
+      "exercise_key": "cable_crunch",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Tuesday",
+      "exercise_key": "leg_extension",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Tuesday",
+      "exercise_key": "lying_leg_curl",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Tuesday",
+      "exercise_key": "seated_calf_raise",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Thursday",
+      "exercise_key": "cable_lateral_raise",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Thursday",
+      "exercise_key": "assisted_pull_up",
+      "guidance": "Assistance, band tension and bodyweight setup need explicit unit contracts; do not treat this record as lifted external kg.",
+      "reference": null,
+      "status": "unsupported_load_units"
+    },
+    {
+      "day": "Thursday",
+      "exercise_key": "barbell_bench",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Thursday",
+      "exercise_key": "cable_crunch",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Friday",
+      "exercise_key": "dumbbell_split_squat",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Friday",
+      "exercise_key": "seated_calf_raise",
+      "guidance": "Choose a manageable load with the prescribed RIR; record each actual set and technique. No maximal test. No numeric load transfer or automatic progression.",
+      "reference": null,
+      "status": "unknown"
+    },
+    {
+      "day": "Friday",
+      "exercise_key": "sliding_leg_curl",
+      "guidance": "Assistance, band tension and bodyweight setup need explicit unit contracts; do not treat this record as lifted external kg.",
+      "reference": null,
+      "status": "unsupported_load_units"
+    }
+  ]
+}

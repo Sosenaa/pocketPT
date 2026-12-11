@@ -1,0 +1,26 @@
+{
+  "version": "stage7a-qualified-review-draft1",
+  "programme_fingerprint": null,
+  "profile_fingerprint": null,
+  "reviewer_name": null,
+  "qualifications": null,
+  "experience_scope": null,
+  "conflicts": null,
+  "reviewed_on": null,
+  "independent_constraint_status": null,
+  "findings": [],
+  "finding_classes": [
+    "mandatory_constraint_violation",
+    "material_coaching_concern",
+    "context_dependent_opportunity",
+    "legitimate_alternative",
+    "insufficient_athlete_evidence",
+    "acceptable_characteristic"
+  ],
+  "preferred_variant": null,
+  "alternative_recommendations": [],
+  "uncertainty": null,
+  "unresolved_policy_decisions": [],
+  "professional_assessment_complete": false,
+  "acceptance": null
+}

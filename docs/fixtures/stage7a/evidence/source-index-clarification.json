@@ -1,0 +1,11 @@
+{
+  "first_index_unresolved_lookup_names": [
+    "backend/coaching/resistance/progression.py",
+    "experiments/stage6e1/schema.py"
+  ],
+  "actual_existing_sources": [
+    "backend/coaching/disciplines/hypertrophy_lifecycle.py",
+    "experiments/stage6e1/wire.py"
+  ],
+  "note": "Initial lookup placeholders were not existing files, not evidence that lifecycle/schema are unimplemented. The first index is retained; v2 is the final responsible-code index."
+}

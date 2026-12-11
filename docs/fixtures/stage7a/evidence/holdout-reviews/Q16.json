@@ -1,0 +1,12 @@
+{
+  "id": "Q16",
+  "status": "existing_programme_maintained",
+  "synthetic": true,
+  "review_only": true,
+  "qualified_assessment": null,
+  "failure": {
+    "type": "SandboxError",
+    "message": "Hold existing prescription; missing logs alone never justify a provider call."
+  },
+  "construction_outcome": null
+}

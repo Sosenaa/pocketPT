@@ -1,0 +1,12 @@
+{
+  "id": "Q15",
+  "status": "essential_information_required",
+  "synthetic": true,
+  "review_only": true,
+  "qualified_assessment": null,
+  "failure": {
+    "type": "SandboxError",
+    "message": "{'status': 'needs_information', 'assessment': 'A balanced starting plan needs a suitable safe pulling option.', 'questions': ['What safe pulling equipment can you access, such as dumbbells or a suitable anchored band?']}"
+  },
+  "construction_outcome": null
+}

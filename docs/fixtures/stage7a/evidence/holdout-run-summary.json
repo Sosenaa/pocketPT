@@ -1,0 +1,89 @@
+{
+  "input_sha256": "ab43d6bade04385a4e99b0cc4ab3881f685bf4443201bc446e5f52c94022b2c4",
+  "rows": [
+    {
+      "id": "Q01",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 14.48841689999972
+    },
+    {
+      "id": "Q02",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 13.153921699995408
+    },
+    {
+      "id": "Q03",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 13.181238299999677
+    },
+    {
+      "id": "Q04",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 12.167294099999708
+    },
+    {
+      "id": "Q05",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 13.162560900003882
+    },
+    {
+      "id": "Q06",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 13.192513399997551
+    },
+    {
+      "id": "Q07",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 12.101730599999428
+    },
+    {
+      "id": "Q08",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 13.095898900006432
+    },
+    {
+      "id": "Q09",
+      "status": "constraint_policy_conflict",
+      "wall_seconds": 1.0184385000029579
+    },
+    {
+      "id": "Q10",
+      "status": "constraint_policy_conflict",
+      "wall_seconds": 0.9265786999967531
+    },
+    {
+      "id": "Q11",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 13.155831299998681
+    },
+    {
+      "id": "Q12",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 13.14437889999681
+    },
+    {
+      "id": "Q13",
+      "status": "awaiting_qualitative_review",
+      "wall_seconds": 13.189342300000135
+    },
+    {
+      "id": "Q14",
+      "status": "constraint_policy_conflict",
+      "wall_seconds": 0.9741330999968341
+    },
+    {
+      "id": "Q15",
+      "status": "essential_information_required",
+      "wall_seconds": 0.10393679999833694
+    },
+    {
+      "id": "Q16",
+      "status": "existing_programme_maintained",
+      "wall_seconds": 0.002343699998164084
+    }
+  ],
+  "paid_calls": 0,
+  "policy_changes": false,
+  "physiological_effectiveness_established": false,
+  "gate": "CLOSED"
+}

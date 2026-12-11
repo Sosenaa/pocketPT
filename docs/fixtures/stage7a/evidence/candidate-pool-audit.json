@@ -1,0 +1,4180 @@
+{
+  "BALANCED": {
+    "canonical_eligible": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_curl",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_floor_press",
+      "dumbbell_fly",
+      "dumbbell_rdl",
+      "dumbbell_row",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "ez_curl",
+      "face_pull",
+      "front_squat",
+      "glute_bridge",
+      "goblet_squat",
+      "hack_squat",
+      "hammer_curl",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "pull_up",
+      "push_up",
+      "rear_delt_fly",
+      "reverse_crunch",
+      "seated_calf_raise",
+      "seated_leg_curl",
+      "sliding_leg_curl",
+      "split_squat",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "overlay_candidates": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_curl",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_floor_press",
+      "dumbbell_fly",
+      "dumbbell_rdl",
+      "dumbbell_row",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "ez_curl",
+      "face_pull",
+      "glute_bridge",
+      "goblet_squat",
+      "hack_squat",
+      "hammer_curl",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "pull_up",
+      "push_up",
+      "rear_delt_fly",
+      "reverse_crunch",
+      "seated_calf_raise",
+      "sliding_leg_curl",
+      "split_squat",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "construction_candidates": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "cable_crunch",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_floor_press",
+      "dumbbell_rdl",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "face_pull",
+      "glute_bridge",
+      "hack_squat",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "rear_delt_fly",
+      "seated_calf_raise",
+      "sliding_leg_curl",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "removed_by_overlay": [
+      "front_squat",
+      "seated_leg_curl"
+    ],
+    "removed_by_search_reduction": [
+      "band_pulldown",
+      "band_row",
+      "bodyweight_squat",
+      "cable_curl",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_fly",
+      "dumbbell_row",
+      "ez_curl",
+      "goblet_squat",
+      "hammer_curl",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "pull_up",
+      "push_up",
+      "reverse_crunch",
+      "split_squat"
+    ],
+    "offered_side_rear_biceps": {
+      "side_delts": [
+        "cable_lateral_raise",
+        "machine_lateral_raise"
+      ],
+      "rear_delts": [
+        "face_pull",
+        "rear_delt_fly"
+      ],
+      "biceps": [
+        "band_curl",
+        "barbell_curl"
+      ]
+    },
+    "ranking_details": {
+      "eligible_keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "barbell_rdl",
+        "barbell_row",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_curl",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "chest_supported_row",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_bench",
+        "dumbbell_curl",
+        "dumbbell_floor_press",
+        "dumbbell_fly",
+        "dumbbell_rdl",
+        "dumbbell_row",
+        "dumbbell_shoulder_press",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "ez_curl",
+        "face_pull",
+        "glute_bridge",
+        "goblet_squat",
+        "hack_squat",
+        "hammer_curl",
+        "hanging_leg_raise",
+        "hip_thrust",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "incline_push_up",
+        "inverted_row",
+        "lat_pulldown",
+        "lateral_raise",
+        "leg_extension",
+        "leg_press",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "machine_lateral_raise",
+        "machine_row",
+        "pec_deck",
+        "pike_push_up",
+        "pull_up",
+        "push_up",
+        "rear_delt_fly",
+        "reverse_crunch",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "split_squat",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "modelled_keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "barbell_bench",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "barbell_rdl",
+        "barbell_row",
+        "cable_crunch",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "chest_supported_row",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_shoulder_press",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "face_pull",
+        "glute_bridge",
+        "hack_squat",
+        "hanging_leg_raise",
+        "hip_thrust",
+        "leg_extension",
+        "leg_press",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "machine_lateral_raise",
+        "machine_row",
+        "pec_deck",
+        "pike_push_up",
+        "rear_delt_fly",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "removed_from_search_not_eligibility": [
+        "band_pulldown",
+        "band_row",
+        "bodyweight_squat",
+        "cable_curl",
+        "dumbbell_bench",
+        "dumbbell_curl",
+        "dumbbell_fly",
+        "dumbbell_row",
+        "ez_curl",
+        "goblet_squat",
+        "hammer_curl",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "incline_push_up",
+        "inverted_row",
+        "lat_pulldown",
+        "lateral_raise",
+        "pull_up",
+        "push_up",
+        "reverse_crunch",
+        "split_squat"
+      ],
+      "rankings": {
+        "assisted_pull_up": {
+          "key": "assisted_pull_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "chest_supported_row": {
+          "key": "chest_supported_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_floor_press": {
+          "key": "dumbbell_floor_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hack_squat": {
+          "key": "hack_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "leg_extension": {
+          "key": "leg_extension",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "leg_press": {
+          "key": "leg_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lying_leg_curl": {
+          "key": "lying_leg_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_chest_press": {
+          "key": "machine_chest_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_lateral_raise": {
+          "key": "machine_lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_row": {
+          "key": "machine_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pec_deck": {
+          "key": "pec_deck",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "seated_calf_raise": {
+          "key": "seated_calf_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_curl": {
+          "key": "band_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_pulldown": {
+          "key": "band_pulldown",
+          "cost": 6,
+          "reasons": [
+            {
+              "cost": 6,
+              "reason": "Full-gym calibrated alternatives simplify repeatable loading; bands remain eligible and can be preferred/familiar.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_row": {
+          "key": "band_row",
+          "cost": 6,
+          "reasons": [
+            {
+              "cost": 6,
+              "reason": "Full-gym calibrated alternatives simplify repeatable loading; bands remain eligible and can be preferred/familiar.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_bench": {
+          "key": "barbell_bench",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_curl": {
+          "key": "barbell_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_overhead_press": {
+          "key": "barbell_overhead_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "bodyweight_squat": {
+          "key": "bodyweight_squat",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_crunch": {
+          "key": "cable_crunch",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_curl": {
+          "key": "cable_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_fly": {
+          "key": "cable_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_lateral_raise": {
+          "key": "cable_lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_row": {
+          "key": "cable_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "chin_up": {
+          "key": "chin_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "close_grip_push_up": {
+          "key": "close_grip_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dead_bug": {
+          "key": "dead_bug",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_bench": {
+          "key": "dumbbell_bench",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_curl": {
+          "key": "dumbbell_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_fly": {
+          "key": "dumbbell_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_rdl": {
+          "key": "dumbbell_rdl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_row": {
+          "key": "dumbbell_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_shoulder_press": {
+          "key": "dumbbell_shoulder_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_split_squat": {
+          "key": "dumbbell_split_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_triceps_extension": {
+          "key": "dumbbell_triceps_extension",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "ez_curl": {
+          "key": "ez_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "face_pull": {
+          "key": "face_pull",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "glute_bridge": {
+          "key": "glute_bridge",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "goblet_squat": {
+          "key": "goblet_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hammer_curl": {
+          "key": "hammer_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hanging_leg_raise": {
+          "key": "hanging_leg_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hip_thrust": {
+          "key": "hip_thrust",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_barbell_press": {
+          "key": "incline_barbell_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_dumbbell_press": {
+          "key": "incline_dumbbell_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_push_up": {
+          "key": "incline_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "inverted_row": {
+          "key": "inverted_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lat_pulldown": {
+          "key": "lat_pulldown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lateral_raise": {
+          "key": "lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pike_push_up": {
+          "key": "pike_push_up",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pull_up": {
+          "key": "pull_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "push_up": {
+          "key": "push_up",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "rear_delt_fly": {
+          "key": "rear_delt_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "reverse_crunch": {
+          "key": "reverse_crunch",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "sliding_leg_curl": {
+          "key": "sliding_leg_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "split_squat": {
+          "key": "split_squat",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "standing_calf_raise": {
+          "key": "standing_calf_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "triceps_pushdown": {
+          "key": "triceps_pushdown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "back_squat": {
+          "key": "back_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_rdl": {
+          "key": "barbell_rdl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_row": {
+          "key": "barbell_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "deadlift": {
+          "key": "deadlift",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        }
+      },
+      "policy": "Coverage/pattern/role classes plus stability/skill/systemic representatives, preferred and familiar variants retained."
+    },
+    "canonical_focus": {
+      "broad_groups": [],
+      "groups": [],
+      "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change.",
+      "regions": [],
+      "unsupported_detail": [],
+      "version": 1
+    }
+  },
+  "LOWER": {
+    "canonical_eligible": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_curl",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_floor_press",
+      "dumbbell_fly",
+      "dumbbell_rdl",
+      "dumbbell_row",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "ez_curl",
+      "face_pull",
+      "front_squat",
+      "glute_bridge",
+      "goblet_squat",
+      "hack_squat",
+      "hammer_curl",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "pull_up",
+      "push_up",
+      "rear_delt_fly",
+      "reverse_crunch",
+      "seated_calf_raise",
+      "seated_leg_curl",
+      "sliding_leg_curl",
+      "split_squat",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "overlay_candidates": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_curl",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_floor_press",
+      "dumbbell_fly",
+      "dumbbell_rdl",
+      "dumbbell_row",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "ez_curl",
+      "face_pull",
+      "glute_bridge",
+      "goblet_squat",
+      "hack_squat",
+      "hammer_curl",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "pull_up",
+      "push_up",
+      "rear_delt_fly",
+      "reverse_crunch",
+      "seated_calf_raise",
+      "sliding_leg_curl",
+      "split_squat",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "construction_candidates": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "cable_crunch",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_floor_press",
+      "dumbbell_rdl",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "face_pull",
+      "glute_bridge",
+      "hack_squat",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "rear_delt_fly",
+      "seated_calf_raise",
+      "sliding_leg_curl",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "removed_by_overlay": [
+      "front_squat",
+      "seated_leg_curl"
+    ],
+    "removed_by_search_reduction": [
+      "band_pulldown",
+      "band_row",
+      "bodyweight_squat",
+      "cable_curl",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_fly",
+      "dumbbell_row",
+      "ez_curl",
+      "goblet_squat",
+      "hammer_curl",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "pull_up",
+      "push_up",
+      "reverse_crunch",
+      "split_squat"
+    ],
+    "offered_side_rear_biceps": {
+      "side_delts": [
+        "cable_lateral_raise",
+        "machine_lateral_raise"
+      ],
+      "rear_delts": [
+        "face_pull",
+        "rear_delt_fly"
+      ],
+      "biceps": [
+        "band_curl",
+        "barbell_curl"
+      ]
+    },
+    "ranking_details": {
+      "eligible_keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "barbell_rdl",
+        "barbell_row",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_curl",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "chest_supported_row",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_bench",
+        "dumbbell_curl",
+        "dumbbell_floor_press",
+        "dumbbell_fly",
+        "dumbbell_rdl",
+        "dumbbell_row",
+        "dumbbell_shoulder_press",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "ez_curl",
+        "face_pull",
+        "glute_bridge",
+        "goblet_squat",
+        "hack_squat",
+        "hammer_curl",
+        "hanging_leg_raise",
+        "hip_thrust",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "incline_push_up",
+        "inverted_row",
+        "lat_pulldown",
+        "lateral_raise",
+        "leg_extension",
+        "leg_press",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "machine_lateral_raise",
+        "machine_row",
+        "pec_deck",
+        "pike_push_up",
+        "pull_up",
+        "push_up",
+        "rear_delt_fly",
+        "reverse_crunch",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "split_squat",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "modelled_keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "barbell_bench",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "barbell_rdl",
+        "barbell_row",
+        "cable_crunch",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "chest_supported_row",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_shoulder_press",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "face_pull",
+        "glute_bridge",
+        "hack_squat",
+        "hanging_leg_raise",
+        "hip_thrust",
+        "leg_extension",
+        "leg_press",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "machine_lateral_raise",
+        "machine_row",
+        "pec_deck",
+        "pike_push_up",
+        "rear_delt_fly",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "removed_from_search_not_eligibility": [
+        "band_pulldown",
+        "band_row",
+        "bodyweight_squat",
+        "cable_curl",
+        "dumbbell_bench",
+        "dumbbell_curl",
+        "dumbbell_fly",
+        "dumbbell_row",
+        "ez_curl",
+        "goblet_squat",
+        "hammer_curl",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "incline_push_up",
+        "inverted_row",
+        "lat_pulldown",
+        "lateral_raise",
+        "pull_up",
+        "push_up",
+        "reverse_crunch",
+        "split_squat"
+      ],
+      "rankings": {
+        "assisted_pull_up": {
+          "key": "assisted_pull_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "chest_supported_row": {
+          "key": "chest_supported_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_floor_press": {
+          "key": "dumbbell_floor_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hack_squat": {
+          "key": "hack_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "leg_extension": {
+          "key": "leg_extension",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "leg_press": {
+          "key": "leg_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lying_leg_curl": {
+          "key": "lying_leg_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_chest_press": {
+          "key": "machine_chest_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_lateral_raise": {
+          "key": "machine_lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_row": {
+          "key": "machine_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pec_deck": {
+          "key": "pec_deck",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "seated_calf_raise": {
+          "key": "seated_calf_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_curl": {
+          "key": "band_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_pulldown": {
+          "key": "band_pulldown",
+          "cost": 6,
+          "reasons": [
+            {
+              "cost": 6,
+              "reason": "Full-gym calibrated alternatives simplify repeatable loading; bands remain eligible and can be preferred/familiar.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_row": {
+          "key": "band_row",
+          "cost": 6,
+          "reasons": [
+            {
+              "cost": 6,
+              "reason": "Full-gym calibrated alternatives simplify repeatable loading; bands remain eligible and can be preferred/familiar.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_bench": {
+          "key": "barbell_bench",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_curl": {
+          "key": "barbell_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_overhead_press": {
+          "key": "barbell_overhead_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "bodyweight_squat": {
+          "key": "bodyweight_squat",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_crunch": {
+          "key": "cable_crunch",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_curl": {
+          "key": "cable_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_fly": {
+          "key": "cable_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_lateral_raise": {
+          "key": "cable_lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_row": {
+          "key": "cable_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "chin_up": {
+          "key": "chin_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "close_grip_push_up": {
+          "key": "close_grip_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dead_bug": {
+          "key": "dead_bug",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_bench": {
+          "key": "dumbbell_bench",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_curl": {
+          "key": "dumbbell_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_fly": {
+          "key": "dumbbell_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_rdl": {
+          "key": "dumbbell_rdl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_row": {
+          "key": "dumbbell_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_shoulder_press": {
+          "key": "dumbbell_shoulder_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_split_squat": {
+          "key": "dumbbell_split_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_triceps_extension": {
+          "key": "dumbbell_triceps_extension",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "ez_curl": {
+          "key": "ez_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "face_pull": {
+          "key": "face_pull",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "glute_bridge": {
+          "key": "glute_bridge",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "goblet_squat": {
+          "key": "goblet_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hammer_curl": {
+          "key": "hammer_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hanging_leg_raise": {
+          "key": "hanging_leg_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hip_thrust": {
+          "key": "hip_thrust",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_barbell_press": {
+          "key": "incline_barbell_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_dumbbell_press": {
+          "key": "incline_dumbbell_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_push_up": {
+          "key": "incline_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "inverted_row": {
+          "key": "inverted_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lat_pulldown": {
+          "key": "lat_pulldown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lateral_raise": {
+          "key": "lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pike_push_up": {
+          "key": "pike_push_up",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pull_up": {
+          "key": "pull_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "push_up": {
+          "key": "push_up",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "rear_delt_fly": {
+          "key": "rear_delt_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "reverse_crunch": {
+          "key": "reverse_crunch",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "sliding_leg_curl": {
+          "key": "sliding_leg_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "split_squat": {
+          "key": "split_squat",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "standing_calf_raise": {
+          "key": "standing_calf_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "triceps_pushdown": {
+          "key": "triceps_pushdown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "back_squat": {
+          "key": "back_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_rdl": {
+          "key": "barbell_rdl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_row": {
+          "key": "barbell_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "deadlift": {
+          "key": "deadlift",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        }
+      },
+      "policy": "Coverage/pattern/role classes plus stability/skill/systemic representatives, preferred and familiar variants retained."
+    },
+    "canonical_focus": {
+      "broad_groups": [
+        "hamstrings",
+        "quads"
+      ],
+      "groups": [
+        "hamstrings",
+        "quads"
+      ],
+      "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change.",
+      "regions": [],
+      "unsupported_detail": [],
+      "version": 1
+    }
+  },
+  "REGIONAL": {
+    "canonical_eligible": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_curl",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_floor_press",
+      "dumbbell_fly",
+      "dumbbell_rdl",
+      "dumbbell_row",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "ez_curl",
+      "face_pull",
+      "front_squat",
+      "glute_bridge",
+      "goblet_squat",
+      "hack_squat",
+      "hammer_curl",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "pull_up",
+      "push_up",
+      "rear_delt_fly",
+      "reverse_crunch",
+      "seated_calf_raise",
+      "seated_leg_curl",
+      "sliding_leg_curl",
+      "split_squat",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "overlay_candidates": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_curl",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_floor_press",
+      "dumbbell_fly",
+      "dumbbell_rdl",
+      "dumbbell_row",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "ez_curl",
+      "face_pull",
+      "glute_bridge",
+      "goblet_squat",
+      "hack_squat",
+      "hammer_curl",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "pull_up",
+      "push_up",
+      "rear_delt_fly",
+      "reverse_crunch",
+      "seated_calf_raise",
+      "sliding_leg_curl",
+      "split_squat",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "construction_candidates": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "cable_crunch",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_floor_press",
+      "dumbbell_rdl",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "face_pull",
+      "glute_bridge",
+      "hack_squat",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "rear_delt_fly",
+      "seated_calf_raise",
+      "sliding_leg_curl",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "removed_by_overlay": [
+      "front_squat",
+      "seated_leg_curl"
+    ],
+    "removed_by_search_reduction": [
+      "band_pulldown",
+      "band_row",
+      "bodyweight_squat",
+      "cable_curl",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_fly",
+      "dumbbell_row",
+      "ez_curl",
+      "goblet_squat",
+      "hammer_curl",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "pull_up",
+      "push_up",
+      "reverse_crunch",
+      "split_squat"
+    ],
+    "offered_side_rear_biceps": {
+      "side_delts": [
+        "cable_lateral_raise",
+        "machine_lateral_raise"
+      ],
+      "rear_delts": [
+        "face_pull",
+        "rear_delt_fly"
+      ],
+      "biceps": [
+        "band_curl",
+        "barbell_curl"
+      ]
+    },
+    "ranking_details": {
+      "eligible_keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "barbell_rdl",
+        "barbell_row",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_curl",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "chest_supported_row",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_bench",
+        "dumbbell_curl",
+        "dumbbell_floor_press",
+        "dumbbell_fly",
+        "dumbbell_rdl",
+        "dumbbell_row",
+        "dumbbell_shoulder_press",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "ez_curl",
+        "face_pull",
+        "glute_bridge",
+        "goblet_squat",
+        "hack_squat",
+        "hammer_curl",
+        "hanging_leg_raise",
+        "hip_thrust",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "incline_push_up",
+        "inverted_row",
+        "lat_pulldown",
+        "lateral_raise",
+        "leg_extension",
+        "leg_press",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "machine_lateral_raise",
+        "machine_row",
+        "pec_deck",
+        "pike_push_up",
+        "pull_up",
+        "push_up",
+        "rear_delt_fly",
+        "reverse_crunch",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "split_squat",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "modelled_keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "barbell_bench",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "barbell_rdl",
+        "barbell_row",
+        "cable_crunch",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "chest_supported_row",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_shoulder_press",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "face_pull",
+        "glute_bridge",
+        "hack_squat",
+        "hanging_leg_raise",
+        "hip_thrust",
+        "leg_extension",
+        "leg_press",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "machine_lateral_raise",
+        "machine_row",
+        "pec_deck",
+        "pike_push_up",
+        "rear_delt_fly",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "removed_from_search_not_eligibility": [
+        "band_pulldown",
+        "band_row",
+        "bodyweight_squat",
+        "cable_curl",
+        "dumbbell_bench",
+        "dumbbell_curl",
+        "dumbbell_fly",
+        "dumbbell_row",
+        "ez_curl",
+        "goblet_squat",
+        "hammer_curl",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "incline_push_up",
+        "inverted_row",
+        "lat_pulldown",
+        "lateral_raise",
+        "pull_up",
+        "push_up",
+        "reverse_crunch",
+        "split_squat"
+      ],
+      "rankings": {
+        "assisted_pull_up": {
+          "key": "assisted_pull_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "chest_supported_row": {
+          "key": "chest_supported_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_floor_press": {
+          "key": "dumbbell_floor_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hack_squat": {
+          "key": "hack_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "leg_extension": {
+          "key": "leg_extension",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "leg_press": {
+          "key": "leg_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lying_leg_curl": {
+          "key": "lying_leg_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_chest_press": {
+          "key": "machine_chest_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_lateral_raise": {
+          "key": "machine_lateral_raise",
+          "cost": -3,
+          "reasons": [
+            {
+              "cost": -3,
+              "reason": "Canonical primary coverage directly matches the requested supported region.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_row": {
+          "key": "machine_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pec_deck": {
+          "key": "pec_deck",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "seated_calf_raise": {
+          "key": "seated_calf_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_curl": {
+          "key": "band_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_pulldown": {
+          "key": "band_pulldown",
+          "cost": 6,
+          "reasons": [
+            {
+              "cost": 6,
+              "reason": "Full-gym calibrated alternatives simplify repeatable loading; bands remain eligible and can be preferred/familiar.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_row": {
+          "key": "band_row",
+          "cost": 6,
+          "reasons": [
+            {
+              "cost": 6,
+              "reason": "Full-gym calibrated alternatives simplify repeatable loading; bands remain eligible and can be preferred/familiar.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_bench": {
+          "key": "barbell_bench",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_curl": {
+          "key": "barbell_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_overhead_press": {
+          "key": "barbell_overhead_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "bodyweight_squat": {
+          "key": "bodyweight_squat",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_crunch": {
+          "key": "cable_crunch",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_curl": {
+          "key": "cable_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_fly": {
+          "key": "cable_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_lateral_raise": {
+          "key": "cable_lateral_raise",
+          "cost": -3,
+          "reasons": [
+            {
+              "cost": -3,
+              "reason": "Canonical primary coverage directly matches the requested supported region.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_row": {
+          "key": "cable_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "chin_up": {
+          "key": "chin_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "close_grip_push_up": {
+          "key": "close_grip_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dead_bug": {
+          "key": "dead_bug",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_bench": {
+          "key": "dumbbell_bench",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_curl": {
+          "key": "dumbbell_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_fly": {
+          "key": "dumbbell_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_rdl": {
+          "key": "dumbbell_rdl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_row": {
+          "key": "dumbbell_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_shoulder_press": {
+          "key": "dumbbell_shoulder_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_split_squat": {
+          "key": "dumbbell_split_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_triceps_extension": {
+          "key": "dumbbell_triceps_extension",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "ez_curl": {
+          "key": "ez_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "face_pull": {
+          "key": "face_pull",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "glute_bridge": {
+          "key": "glute_bridge",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "goblet_squat": {
+          "key": "goblet_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hammer_curl": {
+          "key": "hammer_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hanging_leg_raise": {
+          "key": "hanging_leg_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hip_thrust": {
+          "key": "hip_thrust",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_barbell_press": {
+          "key": "incline_barbell_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_dumbbell_press": {
+          "key": "incline_dumbbell_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_push_up": {
+          "key": "incline_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "inverted_row": {
+          "key": "inverted_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lat_pulldown": {
+          "key": "lat_pulldown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lateral_raise": {
+          "key": "lateral_raise",
+          "cost": -3,
+          "reasons": [
+            {
+              "cost": -3,
+              "reason": "Canonical primary coverage directly matches the requested supported region.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pike_push_up": {
+          "key": "pike_push_up",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pull_up": {
+          "key": "pull_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "push_up": {
+          "key": "push_up",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "rear_delt_fly": {
+          "key": "rear_delt_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "reverse_crunch": {
+          "key": "reverse_crunch",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "sliding_leg_curl": {
+          "key": "sliding_leg_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "split_squat": {
+          "key": "split_squat",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "standing_calf_raise": {
+          "key": "standing_calf_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "triceps_pushdown": {
+          "key": "triceps_pushdown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "back_squat": {
+          "key": "back_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_rdl": {
+          "key": "barbell_rdl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_row": {
+          "key": "barbell_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "deadlift": {
+          "key": "deadlift",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        }
+      },
+      "policy": "Coverage/pattern/role classes plus stability/skill/systemic representatives, preferred and familiar variants retained."
+    },
+    "canonical_focus": {
+      "broad_groups": [],
+      "groups": [
+        "shoulders"
+      ],
+      "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change.",
+      "regions": [
+        "side_delts"
+      ],
+      "unsupported_detail": [],
+      "version": 1
+    }
+  },
+  "BEGINNER": {
+    "canonical_eligible": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_curl",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_floor_press",
+      "dumbbell_fly",
+      "dumbbell_rdl",
+      "dumbbell_row",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "ez_curl",
+      "face_pull",
+      "front_squat",
+      "glute_bridge",
+      "goblet_squat",
+      "hack_squat",
+      "hammer_curl",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "pull_up",
+      "push_up",
+      "rear_delt_fly",
+      "reverse_crunch",
+      "seated_calf_raise",
+      "seated_leg_curl",
+      "sliding_leg_curl",
+      "split_squat",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "overlay_candidates": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_curl",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_floor_press",
+      "dumbbell_fly",
+      "dumbbell_rdl",
+      "dumbbell_row",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "ez_curl",
+      "face_pull",
+      "glute_bridge",
+      "goblet_squat",
+      "hack_squat",
+      "hammer_curl",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "pull_up",
+      "push_up",
+      "rear_delt_fly",
+      "reverse_crunch",
+      "seated_calf_raise",
+      "sliding_leg_curl",
+      "split_squat",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "construction_candidates": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_fly",
+      "cable_lateral_raise",
+      "chest_supported_row",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_floor_press",
+      "dumbbell_rdl",
+      "dumbbell_shoulder_press",
+      "dumbbell_triceps_extension",
+      "face_pull",
+      "glute_bridge",
+      "hack_squat",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "rear_delt_fly",
+      "seated_calf_raise",
+      "sliding_leg_curl",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "removed_by_overlay": [
+      "front_squat",
+      "seated_leg_curl"
+    ],
+    "removed_by_search_reduction": [
+      "cable_curl",
+      "cable_row",
+      "chin_up",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_fly",
+      "dumbbell_row",
+      "dumbbell_split_squat",
+      "ez_curl",
+      "goblet_squat",
+      "hammer_curl",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "pull_up",
+      "push_up",
+      "reverse_crunch",
+      "split_squat"
+    ],
+    "offered_side_rear_biceps": {
+      "side_delts": [
+        "cable_lateral_raise",
+        "machine_lateral_raise"
+      ],
+      "rear_delts": [
+        "face_pull",
+        "rear_delt_fly"
+      ],
+      "biceps": [
+        "band_curl",
+        "barbell_curl"
+      ]
+    },
+    "ranking_details": {
+      "eligible_keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "barbell_rdl",
+        "barbell_row",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_curl",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "chest_supported_row",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_bench",
+        "dumbbell_curl",
+        "dumbbell_floor_press",
+        "dumbbell_fly",
+        "dumbbell_rdl",
+        "dumbbell_row",
+        "dumbbell_shoulder_press",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "ez_curl",
+        "face_pull",
+        "glute_bridge",
+        "goblet_squat",
+        "hack_squat",
+        "hammer_curl",
+        "hanging_leg_raise",
+        "hip_thrust",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "incline_push_up",
+        "inverted_row",
+        "lat_pulldown",
+        "lateral_raise",
+        "leg_extension",
+        "leg_press",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "machine_lateral_raise",
+        "machine_row",
+        "pec_deck",
+        "pike_push_up",
+        "pull_up",
+        "push_up",
+        "rear_delt_fly",
+        "reverse_crunch",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "split_squat",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "modelled_keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "barbell_rdl",
+        "barbell_row",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_fly",
+        "cable_lateral_raise",
+        "chest_supported_row",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_shoulder_press",
+        "dumbbell_triceps_extension",
+        "face_pull",
+        "glute_bridge",
+        "hack_squat",
+        "hanging_leg_raise",
+        "hip_thrust",
+        "leg_extension",
+        "leg_press",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "machine_lateral_raise",
+        "machine_row",
+        "pec_deck",
+        "pike_push_up",
+        "rear_delt_fly",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "removed_from_search_not_eligibility": [
+        "cable_curl",
+        "cable_row",
+        "chin_up",
+        "dumbbell_bench",
+        "dumbbell_curl",
+        "dumbbell_fly",
+        "dumbbell_row",
+        "dumbbell_split_squat",
+        "ez_curl",
+        "goblet_squat",
+        "hammer_curl",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "incline_push_up",
+        "inverted_row",
+        "lat_pulldown",
+        "lateral_raise",
+        "pull_up",
+        "push_up",
+        "reverse_crunch",
+        "split_squat"
+      ],
+      "rankings": {
+        "assisted_pull_up": {
+          "key": "assisted_pull_up",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "chest_supported_row": {
+          "key": "chest_supported_row",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_floor_press": {
+          "key": "dumbbell_floor_press",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hack_squat": {
+          "key": "hack_squat",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "leg_extension": {
+          "key": "leg_extension",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "leg_press": {
+          "key": "leg_press",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lying_leg_curl": {
+          "key": "lying_leg_curl",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_chest_press": {
+          "key": "machine_chest_press",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_lateral_raise": {
+          "key": "machine_lateral_raise",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_row": {
+          "key": "machine_row",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pec_deck": {
+          "key": "pec_deck",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "seated_calf_raise": {
+          "key": "seated_calf_raise",
+          "cost": -1,
+          "reasons": [
+            {
+              "cost": -1,
+              "reason": "Supported setup can simplify initial technique calibration; no equipment superiority is inferred.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_curl": {
+          "key": "band_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_pulldown": {
+          "key": "band_pulldown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_row": {
+          "key": "band_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_bench": {
+          "key": "barbell_bench",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_curl": {
+          "key": "barbell_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_overhead_press": {
+          "key": "barbell_overhead_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "bodyweight_squat": {
+          "key": "bodyweight_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_crunch": {
+          "key": "cable_crunch",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_curl": {
+          "key": "cable_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_fly": {
+          "key": "cable_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_lateral_raise": {
+          "key": "cable_lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_row": {
+          "key": "cable_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "chin_up": {
+          "key": "chin_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "close_grip_push_up": {
+          "key": "close_grip_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dead_bug": {
+          "key": "dead_bug",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_bench": {
+          "key": "dumbbell_bench",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_curl": {
+          "key": "dumbbell_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_fly": {
+          "key": "dumbbell_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_rdl": {
+          "key": "dumbbell_rdl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_row": {
+          "key": "dumbbell_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_shoulder_press": {
+          "key": "dumbbell_shoulder_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_split_squat": {
+          "key": "dumbbell_split_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_triceps_extension": {
+          "key": "dumbbell_triceps_extension",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "ez_curl": {
+          "key": "ez_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "face_pull": {
+          "key": "face_pull",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "glute_bridge": {
+          "key": "glute_bridge",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "goblet_squat": {
+          "key": "goblet_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hammer_curl": {
+          "key": "hammer_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hanging_leg_raise": {
+          "key": "hanging_leg_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hip_thrust": {
+          "key": "hip_thrust",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_barbell_press": {
+          "key": "incline_barbell_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_dumbbell_press": {
+          "key": "incline_dumbbell_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_push_up": {
+          "key": "incline_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "inverted_row": {
+          "key": "inverted_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lat_pulldown": {
+          "key": "lat_pulldown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lateral_raise": {
+          "key": "lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pike_push_up": {
+          "key": "pike_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pull_up": {
+          "key": "pull_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "push_up": {
+          "key": "push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "rear_delt_fly": {
+          "key": "rear_delt_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "reverse_crunch": {
+          "key": "reverse_crunch",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "sliding_leg_curl": {
+          "key": "sliding_leg_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "split_squat": {
+          "key": "split_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "standing_calf_raise": {
+          "key": "standing_calf_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "triceps_pushdown": {
+          "key": "triceps_pushdown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "back_squat": {
+          "key": "back_squat",
+          "cost": 4,
+          "reasons": [
+            {
+              "cost": 4,
+              "reason": "Unfamiliar higher technical demand requires coaching/calibration.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_rdl": {
+          "key": "barbell_rdl",
+          "cost": 4,
+          "reasons": [
+            {
+              "cost": 4,
+              "reason": "Unfamiliar higher technical demand requires coaching/calibration.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_row": {
+          "key": "barbell_row",
+          "cost": 4,
+          "reasons": [
+            {
+              "cost": 4,
+              "reason": "Unfamiliar higher technical demand requires coaching/calibration.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "deadlift": {
+          "key": "deadlift",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 4,
+              "reason": "Unfamiliar higher technical demand requires coaching/calibration.",
+              "status": "experimental engineering preference, not physiological evidence"
+            },
+            {
+              "cost": 4,
+              "reason": "Recovery/calibration favours manageable systemic demands when alternatives exist.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        }
+      },
+      "policy": "Coverage/pattern/role classes plus stability/skill/systemic representatives, preferred and familiar variants retained."
+    },
+    "canonical_focus": {
+      "broad_groups": [],
+      "groups": [],
+      "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change.",
+      "regions": [],
+      "unsupported_detail": [],
+      "version": 1
+    }
+  },
+  "BALANCED__upper_first": {
+    "canonical_eligible": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_curl",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_floor_press",
+      "dumbbell_fly",
+      "dumbbell_rdl",
+      "dumbbell_row",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "ez_curl",
+      "face_pull",
+      "front_squat",
+      "glute_bridge",
+      "goblet_squat",
+      "hack_squat",
+      "hammer_curl",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "pull_up",
+      "push_up",
+      "rear_delt_fly",
+      "reverse_crunch",
+      "seated_calf_raise",
+      "seated_leg_curl",
+      "sliding_leg_curl",
+      "split_squat",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "overlay_candidates": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "band_pulldown",
+      "band_row",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "bodyweight_squat",
+      "cable_crunch",
+      "cable_curl",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_floor_press",
+      "dumbbell_fly",
+      "dumbbell_rdl",
+      "dumbbell_row",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "ez_curl",
+      "face_pull",
+      "glute_bridge",
+      "goblet_squat",
+      "hack_squat",
+      "hammer_curl",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "pull_up",
+      "push_up",
+      "rear_delt_fly",
+      "reverse_crunch",
+      "seated_calf_raise",
+      "sliding_leg_curl",
+      "split_squat",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "construction_candidates": [
+      "assisted_pull_up",
+      "back_squat",
+      "band_curl",
+      "barbell_bench",
+      "barbell_curl",
+      "barbell_overhead_press",
+      "barbell_rdl",
+      "barbell_row",
+      "cable_crunch",
+      "cable_fly",
+      "cable_lateral_raise",
+      "cable_row",
+      "chest_supported_row",
+      "chin_up",
+      "close_grip_push_up",
+      "dead_bug",
+      "deadlift",
+      "dumbbell_floor_press",
+      "dumbbell_rdl",
+      "dumbbell_shoulder_press",
+      "dumbbell_split_squat",
+      "dumbbell_triceps_extension",
+      "face_pull",
+      "glute_bridge",
+      "hack_squat",
+      "hanging_leg_raise",
+      "hip_thrust",
+      "leg_extension",
+      "leg_press",
+      "lying_leg_curl",
+      "machine_chest_press",
+      "machine_lateral_raise",
+      "machine_row",
+      "pec_deck",
+      "pike_push_up",
+      "rear_delt_fly",
+      "seated_calf_raise",
+      "sliding_leg_curl",
+      "standing_calf_raise",
+      "triceps_pushdown"
+    ],
+    "removed_by_overlay": [
+      "front_squat",
+      "seated_leg_curl"
+    ],
+    "removed_by_search_reduction": [
+      "band_pulldown",
+      "band_row",
+      "bodyweight_squat",
+      "cable_curl",
+      "dumbbell_bench",
+      "dumbbell_curl",
+      "dumbbell_fly",
+      "dumbbell_row",
+      "ez_curl",
+      "goblet_squat",
+      "hammer_curl",
+      "incline_barbell_press",
+      "incline_dumbbell_press",
+      "incline_push_up",
+      "inverted_row",
+      "lat_pulldown",
+      "lateral_raise",
+      "pull_up",
+      "push_up",
+      "reverse_crunch",
+      "split_squat"
+    ],
+    "offered_side_rear_biceps": {
+      "side_delts": [
+        "cable_lateral_raise",
+        "machine_lateral_raise"
+      ],
+      "rear_delts": [
+        "face_pull",
+        "rear_delt_fly"
+      ],
+      "biceps": [
+        "band_curl",
+        "barbell_curl"
+      ]
+    },
+    "ranking_details": {
+      "eligible_keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "band_pulldown",
+        "band_row",
+        "barbell_bench",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "barbell_rdl",
+        "barbell_row",
+        "bodyweight_squat",
+        "cable_crunch",
+        "cable_curl",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "chest_supported_row",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_bench",
+        "dumbbell_curl",
+        "dumbbell_floor_press",
+        "dumbbell_fly",
+        "dumbbell_rdl",
+        "dumbbell_row",
+        "dumbbell_shoulder_press",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "ez_curl",
+        "face_pull",
+        "glute_bridge",
+        "goblet_squat",
+        "hack_squat",
+        "hammer_curl",
+        "hanging_leg_raise",
+        "hip_thrust",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "incline_push_up",
+        "inverted_row",
+        "lat_pulldown",
+        "lateral_raise",
+        "leg_extension",
+        "leg_press",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "machine_lateral_raise",
+        "machine_row",
+        "pec_deck",
+        "pike_push_up",
+        "pull_up",
+        "push_up",
+        "rear_delt_fly",
+        "reverse_crunch",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "split_squat",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "modelled_keys": [
+        "assisted_pull_up",
+        "back_squat",
+        "band_curl",
+        "barbell_bench",
+        "barbell_curl",
+        "barbell_overhead_press",
+        "barbell_rdl",
+        "barbell_row",
+        "cable_crunch",
+        "cable_fly",
+        "cable_lateral_raise",
+        "cable_row",
+        "chest_supported_row",
+        "chin_up",
+        "close_grip_push_up",
+        "dead_bug",
+        "deadlift",
+        "dumbbell_floor_press",
+        "dumbbell_rdl",
+        "dumbbell_shoulder_press",
+        "dumbbell_split_squat",
+        "dumbbell_triceps_extension",
+        "face_pull",
+        "glute_bridge",
+        "hack_squat",
+        "hanging_leg_raise",
+        "hip_thrust",
+        "leg_extension",
+        "leg_press",
+        "lying_leg_curl",
+        "machine_chest_press",
+        "machine_lateral_raise",
+        "machine_row",
+        "pec_deck",
+        "pike_push_up",
+        "rear_delt_fly",
+        "seated_calf_raise",
+        "sliding_leg_curl",
+        "standing_calf_raise",
+        "triceps_pushdown"
+      ],
+      "removed_from_search_not_eligibility": [
+        "band_pulldown",
+        "band_row",
+        "bodyweight_squat",
+        "cable_curl",
+        "dumbbell_bench",
+        "dumbbell_curl",
+        "dumbbell_fly",
+        "dumbbell_row",
+        "ez_curl",
+        "goblet_squat",
+        "hammer_curl",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "incline_push_up",
+        "inverted_row",
+        "lat_pulldown",
+        "lateral_raise",
+        "pull_up",
+        "push_up",
+        "reverse_crunch",
+        "split_squat"
+      ],
+      "rankings": {
+        "assisted_pull_up": {
+          "key": "assisted_pull_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "chest_supported_row": {
+          "key": "chest_supported_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_floor_press": {
+          "key": "dumbbell_floor_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hack_squat": {
+          "key": "hack_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "leg_extension": {
+          "key": "leg_extension",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "leg_press": {
+          "key": "leg_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lying_leg_curl": {
+          "key": "lying_leg_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_chest_press": {
+          "key": "machine_chest_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_lateral_raise": {
+          "key": "machine_lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "machine_row": {
+          "key": "machine_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pec_deck": {
+          "key": "pec_deck",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "seated_calf_raise": {
+          "key": "seated_calf_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_curl": {
+          "key": "band_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_pulldown": {
+          "key": "band_pulldown",
+          "cost": 6,
+          "reasons": [
+            {
+              "cost": 6,
+              "reason": "Full-gym calibrated alternatives simplify repeatable loading; bands remain eligible and can be preferred/familiar.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "band_row": {
+          "key": "band_row",
+          "cost": 6,
+          "reasons": [
+            {
+              "cost": 6,
+              "reason": "Full-gym calibrated alternatives simplify repeatable loading; bands remain eligible and can be preferred/familiar.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_bench": {
+          "key": "barbell_bench",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_curl": {
+          "key": "barbell_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_overhead_press": {
+          "key": "barbell_overhead_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "bodyweight_squat": {
+          "key": "bodyweight_squat",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_crunch": {
+          "key": "cable_crunch",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_curl": {
+          "key": "cable_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_fly": {
+          "key": "cable_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_lateral_raise": {
+          "key": "cable_lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "cable_row": {
+          "key": "cable_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "chin_up": {
+          "key": "chin_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "close_grip_push_up": {
+          "key": "close_grip_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dead_bug": {
+          "key": "dead_bug",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_bench": {
+          "key": "dumbbell_bench",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_curl": {
+          "key": "dumbbell_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_fly": {
+          "key": "dumbbell_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_rdl": {
+          "key": "dumbbell_rdl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_row": {
+          "key": "dumbbell_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_shoulder_press": {
+          "key": "dumbbell_shoulder_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_split_squat": {
+          "key": "dumbbell_split_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "dumbbell_triceps_extension": {
+          "key": "dumbbell_triceps_extension",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "ez_curl": {
+          "key": "ez_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "face_pull": {
+          "key": "face_pull",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "glute_bridge": {
+          "key": "glute_bridge",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "goblet_squat": {
+          "key": "goblet_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hammer_curl": {
+          "key": "hammer_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hanging_leg_raise": {
+          "key": "hanging_leg_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "hip_thrust": {
+          "key": "hip_thrust",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_barbell_press": {
+          "key": "incline_barbell_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_dumbbell_press": {
+          "key": "incline_dumbbell_press",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "incline_push_up": {
+          "key": "incline_push_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "inverted_row": {
+          "key": "inverted_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lat_pulldown": {
+          "key": "lat_pulldown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "lateral_raise": {
+          "key": "lateral_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pike_push_up": {
+          "key": "pike_push_up",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "pull_up": {
+          "key": "pull_up",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "push_up": {
+          "key": "push_up",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "rear_delt_fly": {
+          "key": "rear_delt_fly",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "reverse_crunch": {
+          "key": "reverse_crunch",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "sliding_leg_curl": {
+          "key": "sliding_leg_curl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "split_squat": {
+          "key": "split_squat",
+          "cost": 8,
+          "reasons": [
+            {
+              "cost": 8,
+              "reason": "Externally tracked progression alternatives are available; unweighted major movement needs contextual justification.",
+              "status": "experimental engineering preference, not physiological evidence"
+            }
+          ],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "standing_calf_raise": {
+          "key": "standing_calf_raise",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "triceps_pushdown": {
+          "key": "triceps_pushdown",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "back_squat": {
+          "key": "back_squat",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_rdl": {
+          "key": "barbell_rdl",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "barbell_row": {
+          "key": "barbell_row",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        },
+        "deadlift": {
+          "key": "deadlift",
+          "cost": 0,
+          "reasons": [],
+          "eligibility_changed": false,
+          "limitations": "Not a clinical suitability classifier. Existing readiness/limitations/eligibility remain authoritative."
+        }
+      },
+      "policy": "Coverage/pattern/role classes plus stability/skill/systemic representatives, preferred and familiar variants retained."
+    },
+    "canonical_focus": {
+      "version": 1,
+      "groups": [],
+      "regions": [],
+      "broad_groups": [],
+      "unsupported_detail": [],
+      "provenance": "Experimental canonical alias interpretation; no shared budget, anatomy or validator change."
+    }
+  }
+}

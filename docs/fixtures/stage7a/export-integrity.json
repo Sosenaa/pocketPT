@@ -1,0 +1,14 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage7A_Hypertrophy_Coaching_Quality_Review.zip",
+  "sha256": "2f87b3e2e8d3e591c69f09074d45e42a622540b4b68fe3667eb1e1d1eb9ab6aa",
+  "bytes": 33466898,
+  "members": 856,
+  "hashed_payload_members": 855,
+  "recursive_members_audited": 4511,
+  "crc_sha256_verified": true,
+  "original_stage6e6_archive_sha256": "7b11608913e837e7a4e5e0e9d25db0a5a9bbcc3df1eaf695aecb5a3650d49708",
+  "frozen_source_and_journals_verified": true,
+  "paid_calls": 0,
+  "professional_assessment": null,
+  "acceptance_gate": "CLOSED"
+}

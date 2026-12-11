@@ -1,0 +1,216 @@
+{
+  "backend/resistance_policy.py": {
+    "sha256": "455b9de33b3ca338699fdb64a98a9e691d7af0d3b007df06f3b06160252f6897",
+    "functions": {
+      "reported_baseline": 21,
+      "priorities": 46,
+      "phase": 60,
+      "make_budget": 71,
+      "credits": 132,
+      "count_groups": 138,
+      "validate_budget": 156
+    }
+  },
+  "backend/exercise_catalogue.py": {
+    "sha256": "3a65eb909f64dc1464255103e1c41bcde66ba1d543affdf206adfdfab3cfe0dd",
+    "functions": {
+      "entry": 13,
+      "normalise": 86,
+      "resolve": 90,
+      "available": 96
+    }
+  },
+  "backend/coaching/disciplines/hypertrophy_catalogue.py": {
+    "sha256": "4ec83f8f4e988b143dd7c4effda8f70d765b77ee89ccb9bed1c8cd29b7da0dde",
+    "functions": {
+      "enrich": 14,
+      "candidates": 35,
+      "compact": 59,
+      "rank": 42
+    }
+  },
+  "backend/coaching/disciplines/hypertrophy_programming.py": {
+    "sha256": "8ba603282bb3ee0b3e66216172ad3aa2f1afe13dbdd61031ecb9c8ea1fad2ba0",
+    "functions": {
+      "PrescriptionIssues": 16,
+      "proposal_schema": 22,
+      "observations": 50,
+      "propose": 63,
+      "materialise": 123,
+      "quality_issues": 185,
+      "useful_set_fits": 225,
+      "validate_exceptions": 252,
+      "validate": 301,
+      "__init__": 17
+    }
+  },
+  "backend/coaching/disciplines/hypertrophy.py": {
+    "sha256": "8a043655b39e383685662d239177c83f9bafc003f242fc27a57f7153fdced2b3",
+    "functions": {
+      "Hypertrophy": 10,
+      "__init__": 16,
+      "read_history": 19,
+      "assess": 21,
+      "constraints": 56,
+      "propose_roadmap": 79,
+      "validate_roadmap": 98,
+      "propose_block": 104,
+      "validate_block": 113,
+      "review_block": 117,
+      "review_readiness": 155,
+      "review_lifecycle": 164,
+      "review_performance": 168
+    }
+  },
+  "backend/coaching/resistance/prescriptions.py": {
+    "sha256": "7d0e9e55a0d161b3e8abc59b7befdfcb2cb518b5949ed74c9cc9a009d96d4174",
+    "functions": {
+      "external_load_supported": 7,
+      "sync_typed": 19,
+      "working_sets": 29,
+      "change_working_set": 32,
+      "clone_block": 42,
+      "expand_template": 49
+    }
+  },
+  "backend/coaching/resistance/progression.py": {
+    "exists": false
+  },
+  "experiments/stage6c/optimizer.py": {
+    "sha256": "5c53a4cdf0c754b027e3f752f286ab2dfaaf94ec46c442e14aa18d7f4ecc09bd",
+    "functions": {
+      "catalogue_audit": 35,
+      "prescription_options": 49,
+      "warmup_reservation": 59,
+      "Model": 68,
+      "build": 95,
+      "construct": 180,
+      "optimise": 208,
+      "__init__": 69,
+      "var": 70,
+      "add": 72,
+      "solve": 73,
+      "exact_incumbent": 86
+    }
+  },
+  "experiments/stage6c/roadmap.py": {
+    "sha256": "09c1cf62614b494150f9dbf412d9a32d37d9e33e70b3a27b9b6de84578d65c0f",
+    "functions": {
+      "semantic_findings": 6,
+      "criteria": 19,
+      "validate_criteria": 33,
+      "make_roadmap": 45,
+      "frozen_contract": 56,
+      "attach_explanation": 63
+    }
+  },
+  "experiments/stage6c1/optimizer.py": {
+    "sha256": "5f34c34fa02501711513c01f6ff34af48c1799576f877491ad1a673fea6740bc",
+    "functions": {
+      "_add_cost": 23,
+      "build": 26,
+      "coaching_findings": 146,
+      "optimise": 168,
+      "compatible": 78,
+      "vector": 137,
+      "preferred": 182
+    }
+  },
+  "experiments/stage6c1/focus.py": {
+    "sha256": "7ae95a6d26dc0216c9fd671040d8e986fab60736e18d51268c2c2bfe6a56e12c",
+    "functions": {
+      "parse_focus": 16,
+      "regional_findings": 32
+    }
+  },
+  "experiments/stage6c1/suitability.py": {
+    "sha256": "45ccffc2a318e1bafed8394e164129820b979c2038f984a833c8654ce2700c27",
+    "functions": {
+      "suitability": 6,
+      "reduce_candidates": 27,
+      "add": 10
+    }
+  },
+  "experiments/stage6c2/policy.py": {
+    "sha256": "7df34b468d31f1360840402f3ef5150d85588deca998481bd5eeb8e3434af354",
+    "functions": {
+      "dose_envelope": 22,
+      "change_limit": 49,
+      "purpose_requirements": 55,
+      "weekly_requirements": 65,
+      "findings": 74
+    }
+  },
+  "experiments/stage6c2/engine.py": {
+    "sha256": "b247fc4612470b7fcd81eaea83ebad7d5c1e74ffc9ed2025f7c7e042294b8d02",
+    "functions": {
+      "build": 20,
+      "assess": 88,
+      "optimise": 104,
+      "compatible": 65
+    }
+  },
+  "experiments/stage6c2/calibration.py": {
+    "sha256": "0455127a2cd1d3139b6069b3428b3da02bdfb08505601e460afc7ece0afc2934",
+    "functions": {
+      "history": 8,
+      "reuse": 34
+    }
+  },
+  "experiments/stage6e1/domain.py": {
+    "sha256": "8222e0f5d09be1d7a4344f179ff995ccf4e1703f23443857bd14be0ee5109c63",
+    "functions": {
+      "verify_baseline": 15,
+      "Domain": 21,
+      "__init__": 22,
+      "snapshot": 67,
+      "verify": 68
+    }
+  },
+  "experiments/stage6e1/compiler.py": {
+    "sha256": "ec981f6f33c8ddc5aa76dd6b205a2ae659b486160914f8a5e35e89b4a3771f51",
+    "functions": {
+      "compile_strategy": 7
+    }
+  },
+  "experiments/stage6e1/provider.py": {
+    "sha256": "34ea1ecc7e218adcceca4463bab97eb1bc481278f3bd1404a083d2b2ff248772",
+    "functions": {
+      "task": 23,
+      "request_options": 33,
+      "Adapter": 38,
+      "__init__": 39,
+      "get": 42
+    }
+  },
+  "experiments/stage6e1/schema.py": {
+    "exists": false
+  },
+  "experiments/stage6e2/config.py": {
+    "sha256": "df2de5460a42940dbe9557a3a1a808c446c5f2b52168479352f3653f81c8bf35",
+    "functions": {
+      "options": 13,
+      "reservation": 21,
+      "usage_cost": 28,
+      "integer": 29
+    }
+  },
+  "experiments/stage6e2/schedule.py": {
+    "sha256": "f9a4dea92c8028d293a8c635ee95936ee9442129b864e528a66d76352d10e0d0",
+    "functions": {
+      "plan": 10,
+      "frozen_contract": 37,
+      "compile_for_plan": 41,
+      "construct_for_plan": 45
+    }
+  },
+  "experiments/stage6d/critique.py": {
+    "sha256": "9e1ca993c0d821365220cd610cec22a1ec83fe1f2885820eb1c272954ccb9055",
+    "functions": {
+      "make_task": 10,
+      "CritiqueAdapter": 24,
+      "__init__": 25,
+      "review": 28
+    }
+  }
+}

@@ -1,0 +1,3920 @@
+{
+  "all_canonical_entries": [
+    {
+      "key": "barbell_bench",
+      "name": "Barbell Bench Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "aliases": [
+        "Bench press",
+        "Flat barbell bench press"
+      ]
+    },
+    {
+      "key": "dumbbell_bench",
+      "name": "Dumbbell Bench Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "aliases": [
+        "DB bench press"
+      ]
+    },
+    {
+      "key": "dumbbell_floor_press",
+      "name": "Dumbbell Floor Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "DB floor press"
+      ]
+    },
+    {
+      "key": "incline_barbell_press",
+      "name": "Incline Barbell Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "incline_dumbbell_press",
+      "name": "Incline Dumbbell Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "aliases": [
+        "Incline press",
+        "Incline DB press"
+      ]
+    },
+    {
+      "key": "machine_chest_press",
+      "name": "Machine Chest Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "chest_press_machine"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "push_up",
+      "name": "Push-up",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [],
+      "aliases": [
+        "Push ups",
+        "Press-up"
+      ]
+    },
+    {
+      "key": "incline_push_up",
+      "name": "Incline Push-up",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "stable_surface"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "cable_fly",
+      "name": "Cable Chest Fly",
+      "pattern": "chest_adduction",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [
+        "Cable fly"
+      ]
+    },
+    {
+      "key": "dumbbell_fly",
+      "name": "Dumbbell Chest Fly",
+      "pattern": "chest_adduction",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "pec_deck",
+      "name": "Pec Deck",
+      "pattern": "chest_adduction",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [],
+      "equipment": [
+        "pec_deck_machine"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "barbell_overhead_press",
+      "name": "Barbell Overhead Press",
+      "pattern": "vertical_push",
+      "primary": [
+        "front_delts"
+      ],
+      "supporting": [
+        "side_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "aliases": [
+        "Overhead press",
+        "Military press"
+      ]
+    },
+    {
+      "key": "dumbbell_shoulder_press",
+      "name": "Dumbbell Shoulder Press",
+      "pattern": "vertical_push",
+      "primary": [
+        "front_delts"
+      ],
+      "supporting": [
+        "side_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "Seated shoulder press",
+        "DB shoulder press"
+      ]
+    },
+    {
+      "key": "pike_push_up",
+      "name": "Pike Push-up",
+      "pattern": "vertical_push",
+      "primary": [
+        "front_delts"
+      ],
+      "supporting": [
+        "triceps"
+      ],
+      "equipment": [],
+      "aliases": []
+    },
+    {
+      "key": "lateral_raise",
+      "name": "Dumbbell Lateral Raise",
+      "pattern": "shoulder_abduction",
+      "primary": [
+        "side_delts"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "DB lateral raise",
+        "Lateral raise"
+      ]
+    },
+    {
+      "key": "cable_lateral_raise",
+      "name": "Cable Lateral Raise",
+      "pattern": "shoulder_abduction",
+      "primary": [
+        "side_delts"
+      ],
+      "supporting": [],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "machine_lateral_raise",
+      "name": "Machine Lateral Raise",
+      "pattern": "shoulder_abduction",
+      "primary": [
+        "side_delts"
+      ],
+      "supporting": [],
+      "equipment": [
+        "lateral_raise_machine"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "rear_delt_fly",
+      "name": "Dumbbell Rear Delt Fly",
+      "pattern": "reverse_fly",
+      "primary": [
+        "rear_delts"
+      ],
+      "supporting": [
+        "upper_back"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "Rear delt fly"
+      ]
+    },
+    {
+      "key": "face_pull",
+      "name": "Cable Face Pull",
+      "pattern": "reverse_fly",
+      "primary": [
+        "rear_delts"
+      ],
+      "supporting": [
+        "upper_back"
+      ],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [
+        "Face pull"
+      ]
+    },
+    {
+      "key": "pull_up",
+      "name": "Pull-up",
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ],
+      "supporting": [
+        "biceps",
+        "upper_back"
+      ],
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "aliases": [
+        "Pull ups"
+      ]
+    },
+    {
+      "key": "assisted_pull_up",
+      "name": "Assisted Pull-up",
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ],
+      "supporting": [
+        "biceps",
+        "upper_back"
+      ],
+      "equipment": [
+        "assisted_pull_up_machine"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "chin_up",
+      "name": "Chin-up",
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ],
+      "supporting": [
+        "biceps",
+        "upper_back"
+      ],
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "lat_pulldown",
+      "name": "Lat Pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ],
+      "supporting": [
+        "biceps",
+        "upper_back"
+      ],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [
+        "Lat pull-down"
+      ]
+    },
+    {
+      "key": "barbell_row",
+      "name": "Barbell Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "aliases": [
+        "Bent-over row"
+      ]
+    },
+    {
+      "key": "dumbbell_row",
+      "name": "Dumbbell Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "One-arm dumbbell row"
+      ]
+    },
+    {
+      "key": "chest_supported_row",
+      "name": "Chest Supported Dumbbell Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "aliases": [
+        "Chest supported row"
+      ]
+    },
+    {
+      "key": "cable_row",
+      "name": "Seated Cable Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [
+        "Cable row"
+      ]
+    },
+    {
+      "key": "machine_row",
+      "name": "Machine Seated Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "row_machine"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "band_row",
+      "name": "Resistance Band Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "band"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "band_pulldown",
+      "name": "Resistance Band Pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ],
+      "supporting": [
+        "biceps",
+        "upper_back"
+      ],
+      "equipment": [
+        "band",
+        "safe_anchor"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "inverted_row",
+      "name": "Inverted Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "safe_bar"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "back_squat",
+      "name": "Barbell Back Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "barbell",
+        "rack"
+      ],
+      "aliases": [
+        "Squat",
+        "Back squat"
+      ]
+    },
+    {
+      "key": "front_squat",
+      "name": "Barbell Front Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "barbell",
+        "rack"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "goblet_squat",
+      "name": "Dumbbell Goblet Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "Goblet squat"
+      ]
+    },
+    {
+      "key": "bodyweight_squat",
+      "name": "Bodyweight Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": []
+    },
+    {
+      "key": "split_squat",
+      "name": "Bodyweight Split Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": [
+        "Split squat"
+      ]
+    },
+    {
+      "key": "dumbbell_split_squat",
+      "name": "Dumbbell Split Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "leg_press",
+      "name": "Leg Press",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "leg_press_machine"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "hack_squat",
+      "name": "Hack Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "hack_squat_machine"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "barbell_rdl",
+      "name": "Barbell Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "barbell"
+      ],
+      "aliases": [
+        "Romanian deadlift",
+        "RDL"
+      ]
+    },
+    {
+      "key": "dumbbell_rdl",
+      "name": "Dumbbell Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "deadlift",
+      "name": "Barbell Deadlift",
+      "pattern": "hinge",
+      "primary": [
+        "glutes",
+        "hamstrings"
+      ],
+      "supporting": [
+        "quads"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "aliases": [
+        "Deadlift"
+      ]
+    },
+    {
+      "key": "hip_thrust",
+      "name": "Barbell Hip Thrust",
+      "pattern": "hip_extension",
+      "primary": [
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "aliases": [
+        "Hip thrust"
+      ]
+    },
+    {
+      "key": "glute_bridge",
+      "name": "Glute Bridge",
+      "pattern": "hip_extension",
+      "primary": [
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": []
+    },
+    {
+      "key": "leg_extension",
+      "name": "Leg Extension",
+      "pattern": "knee_extension",
+      "primary": [
+        "quads"
+      ],
+      "supporting": [],
+      "equipment": [
+        "leg_extension_machine"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "seated_leg_curl",
+      "name": "Seated Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+        "hamstrings"
+      ],
+      "supporting": [],
+      "equipment": [
+        "leg_curl_machine"
+      ],
+      "aliases": [
+        "Leg curl"
+      ]
+    },
+    {
+      "key": "lying_leg_curl",
+      "name": "Lying Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+        "hamstrings"
+      ],
+      "supporting": [],
+      "equipment": [
+        "leg_curl_machine"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "sliding_leg_curl",
+      "name": "Sliding Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+        "hamstrings"
+      ],
+      "supporting": [],
+      "equipment": [
+        "sliders"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "standing_calf_raise",
+      "name": "Standing Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+        "calves"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": []
+    },
+    {
+      "key": "seated_calf_raise",
+      "name": "Seated Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+        "calves"
+      ],
+      "supporting": [],
+      "equipment": [
+        "calf_machine"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "dumbbell_curl",
+      "name": "Dumbbell Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "DB curl"
+      ]
+    },
+    {
+      "key": "hammer_curl",
+      "name": "Dumbbell Hammer Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "DB hammer curl",
+        "Hammer curl"
+      ]
+    },
+    {
+      "key": "ez_curl",
+      "name": "EZ Bar Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "ez_bar"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "barbell_curl",
+      "name": "Barbell Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "barbell"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "cable_curl",
+      "name": "Cable Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "band_curl",
+      "name": "Resistance Band Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "band"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "triceps_pushdown",
+      "name": "Triceps Rope Pushdown",
+      "pattern": "elbow_extension",
+      "primary": [
+        "triceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [
+        "Triceps pushdown"
+      ]
+    },
+    {
+      "key": "dumbbell_triceps_extension",
+      "name": "Dumbbell Overhead Triceps Extension",
+      "pattern": "elbow_extension",
+      "primary": [
+        "triceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "close_grip_push_up",
+      "name": "Close-grip Push-up",
+      "pattern": "elbow_extension",
+      "primary": [
+        "triceps"
+      ],
+      "supporting": [
+        "chest",
+        "front_delts"
+      ],
+      "equipment": [],
+      "aliases": []
+    },
+    {
+      "key": "cable_crunch",
+      "name": "Cable Crunch",
+      "pattern": "core_flexion",
+      "primary": [
+        "core"
+      ],
+      "supporting": [],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "reverse_crunch",
+      "name": "Reverse Crunch",
+      "pattern": "core_flexion",
+      "primary": [
+        "core"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": []
+    },
+    {
+      "key": "hanging_leg_raise",
+      "name": "Hanging Leg Raise",
+      "pattern": "core_flexion",
+      "primary": [
+        "core"
+      ],
+      "supporting": [],
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "aliases": []
+    },
+    {
+      "key": "dead_bug",
+      "name": "Dead Bug",
+      "pattern": "core_stability",
+      "primary": [
+        "core"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": []
+    }
+  ],
+  "all_enriched_entries": [
+    {
+      "key": "barbell_bench",
+      "name": "Barbell Bench Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "aliases": [
+        "Bench press",
+        "Flat barbell bench press"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_bench",
+        "dumbbell_floor_press",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "machine_chest_press",
+        "push_up",
+        "incline_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "dumbbell_bench",
+      "name": "Dumbbell Bench Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "aliases": [
+        "DB bench press"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_bench",
+        "dumbbell_floor_press",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "machine_chest_press",
+        "push_up",
+        "incline_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "dumbbell_floor_press",
+      "name": "Dumbbell Floor Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "DB floor press"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "supported",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "floor",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_bench",
+        "dumbbell_bench",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "machine_chest_press",
+        "push_up",
+        "incline_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "incline_barbell_press",
+      "name": "Incline Barbell Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "incline",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_bench",
+        "dumbbell_bench",
+        "dumbbell_floor_press",
+        "incline_dumbbell_press",
+        "machine_chest_press",
+        "push_up",
+        "incline_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "incline_dumbbell_press",
+      "name": "Incline Dumbbell Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "aliases": [
+        "Incline press",
+        "Incline DB press"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "incline",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_bench",
+        "dumbbell_bench",
+        "dumbbell_floor_press",
+        "incline_barbell_press",
+        "machine_chest_press",
+        "push_up",
+        "incline_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "machine_chest_press",
+      "name": "Machine Chest Press",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "chest_press_machine"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "supported",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_bench",
+        "dumbbell_bench",
+        "dumbbell_floor_press",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "push_up",
+        "incline_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "push_up",
+      "name": "Push-up",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [],
+      "aliases": [
+        "Push ups",
+        "Press-up"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_bench",
+        "dumbbell_bench",
+        "dumbbell_floor_press",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "machine_chest_press",
+        "incline_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "incline_push_up",
+      "name": "Incline Push-up",
+      "pattern": "horizontal_push",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [
+        "front_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "stable_surface"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "incline",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_bench",
+        "dumbbell_bench",
+        "dumbbell_floor_press",
+        "incline_barbell_press",
+        "incline_dumbbell_press",
+        "machine_chest_press",
+        "push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "cable_fly",
+      "name": "Cable Chest Fly",
+      "pattern": "chest_adduction",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [
+        "Cable fly"
+      ],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_fly",
+        "pec_deck"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "dumbbell_fly",
+      "name": "Dumbbell Chest Fly",
+      "pattern": "chest_adduction",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "cable_fly",
+        "pec_deck"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "pec_deck",
+      "name": "Pec Deck",
+      "pattern": "chest_adduction",
+      "primary": [
+        "chest"
+      ],
+      "supporting": [],
+      "equipment": [
+        "pec_deck_machine"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "supported",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "chest"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "cable_fly",
+        "dumbbell_fly"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "barbell_overhead_press",
+      "name": "Barbell Overhead Press",
+      "pattern": "vertical_push",
+      "primary": [
+        "front_delts"
+      ],
+      "supporting": [
+        "side_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "aliases": [
+        "Overhead press",
+        "Military press"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "front_delts"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_shoulder_press",
+        "pike_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "dumbbell_shoulder_press",
+      "name": "Dumbbell Shoulder Press",
+      "pattern": "vertical_push",
+      "primary": [
+        "front_delts"
+      ],
+      "supporting": [
+        "side_delts",
+        "triceps"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "Seated shoulder press",
+        "DB shoulder press"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "front_delts"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_overhead_press",
+        "pike_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "pike_push_up",
+      "name": "Pike Push-up",
+      "pattern": "vertical_push",
+      "primary": [
+        "front_delts"
+      ],
+      "supporting": [
+        "triceps"
+      ],
+      "equipment": [],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "front_delts"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_overhead_press",
+        "dumbbell_shoulder_press"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "lateral_raise",
+      "name": "Dumbbell Lateral Raise",
+      "pattern": "shoulder_abduction",
+      "primary": [
+        "side_delts"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "DB lateral raise",
+        "Lateral raise"
+      ],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "side_delts"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "cable_lateral_raise",
+        "machine_lateral_raise"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "cable_lateral_raise",
+      "name": "Cable Lateral Raise",
+      "pattern": "shoulder_abduction",
+      "primary": [
+        "side_delts"
+      ],
+      "supporting": [],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "side_delts"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "lateral_raise",
+        "machine_lateral_raise"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "machine_lateral_raise",
+      "name": "Machine Lateral Raise",
+      "pattern": "shoulder_abduction",
+      "primary": [
+        "side_delts"
+      ],
+      "supporting": [],
+      "equipment": [
+        "lateral_raise_machine"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "supported",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "side_delts"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "lateral_raise",
+        "cable_lateral_raise"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "rear_delt_fly",
+      "name": "Dumbbell Rear Delt Fly",
+      "pattern": "reverse_fly",
+      "primary": [
+        "rear_delts"
+      ],
+      "supporting": [
+        "upper_back"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "Rear delt fly"
+      ],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "rear_delts"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "face_pull"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "face_pull",
+      "name": "Cable Face Pull",
+      "pattern": "reverse_fly",
+      "primary": [
+        "rear_delts"
+      ],
+      "supporting": [
+        "upper_back"
+      ],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [
+        "Face pull"
+      ],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "rear_delts"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "rear_delt_fly"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "pull_up",
+      "name": "Pull-up",
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ],
+      "supporting": [
+        "biceps",
+        "upper_back"
+      ],
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "aliases": [
+        "Pull ups"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "lats"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "assisted_pull_up",
+        "chin_up",
+        "lat_pulldown",
+        "band_pulldown"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "assisted_pull_up",
+      "name": "Assisted Pull-up",
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ],
+      "supporting": [
+        "biceps",
+        "upper_back"
+      ],
+      "equipment": [
+        "assisted_pull_up_machine"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "supported",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "lats"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "pull_up",
+        "chin_up",
+        "lat_pulldown",
+        "band_pulldown"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "chin_up",
+      "name": "Chin-up",
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ],
+      "supporting": [
+        "biceps",
+        "upper_back"
+      ],
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "lats"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "neutral",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "pull_up",
+        "assisted_pull_up",
+        "lat_pulldown",
+        "band_pulldown"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "lat_pulldown",
+      "name": "Lat Pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ],
+      "supporting": [
+        "biceps",
+        "upper_back"
+      ],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [
+        "Lat pull-down"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "lats"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "pull_up",
+        "assisted_pull_up",
+        "chin_up",
+        "band_pulldown"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "barbell_row",
+      "name": "Barbell Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "aliases": [
+        "Bent-over row"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "higher",
+      "lumbar_demand": "higher",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "upper_back"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_row",
+        "chest_supported_row",
+        "cable_row",
+        "machine_row",
+        "band_row",
+        "inverted_row"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "dumbbell_row",
+      "name": "Dumbbell Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "One-arm dumbbell row"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "upper_back"
+      ],
+      "angle": "standard",
+      "unilateral": true,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_row",
+        "chest_supported_row",
+        "cable_row",
+        "machine_row",
+        "band_row",
+        "inverted_row"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "chest_supported_row",
+      "name": "Chest Supported Dumbbell Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "aliases": [
+        "Chest supported row"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "supported",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "upper_back"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_row",
+        "dumbbell_row",
+        "cable_row",
+        "machine_row",
+        "band_row",
+        "inverted_row"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "cable_row",
+      "name": "Seated Cable Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [
+        "Cable row"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "upper_back"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_row",
+        "dumbbell_row",
+        "chest_supported_row",
+        "machine_row",
+        "band_row",
+        "inverted_row"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "machine_row",
+      "name": "Machine Seated Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "row_machine"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "supported",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "upper_back"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_row",
+        "dumbbell_row",
+        "chest_supported_row",
+        "cable_row",
+        "band_row",
+        "inverted_row"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "band_row",
+      "name": "Resistance Band Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "band"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "upper_back"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_row",
+        "dumbbell_row",
+        "chest_supported_row",
+        "cable_row",
+        "machine_row",
+        "inverted_row"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "band_pulldown",
+      "name": "Resistance Band Pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+        "lats"
+      ],
+      "supporting": [
+        "biceps",
+        "upper_back"
+      ],
+      "equipment": [
+        "band",
+        "safe_anchor"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "lats"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "pull_up",
+        "assisted_pull_up",
+        "chin_up",
+        "lat_pulldown"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "inverted_row",
+      "name": "Inverted Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+        "upper_back"
+      ],
+      "supporting": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "safe_bar"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "upper_back"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_row",
+        "dumbbell_row",
+        "chest_supported_row",
+        "cable_row",
+        "machine_row",
+        "band_row"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "back_squat",
+      "name": "Barbell Back Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "barbell",
+        "rack"
+      ],
+      "aliases": [
+        "Squat",
+        "Back squat"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "higher",
+      "lumbar_demand": "higher",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "quads",
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "front_squat",
+        "goblet_squat",
+        "bodyweight_squat",
+        "split_squat",
+        "dumbbell_split_squat",
+        "leg_press",
+        "hack_squat"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "front_squat",
+      "name": "Barbell Front Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "barbell",
+        "rack"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "higher",
+      "lumbar_demand": "higher",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "quads",
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "back_squat",
+        "goblet_squat",
+        "bodyweight_squat",
+        "split_squat",
+        "dumbbell_split_squat",
+        "leg_press",
+        "hack_squat"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "goblet_squat",
+      "name": "Dumbbell Goblet Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "Goblet squat"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "quads",
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "back_squat",
+        "front_squat",
+        "bodyweight_squat",
+        "split_squat",
+        "dumbbell_split_squat",
+        "leg_press",
+        "hack_squat"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "bodyweight_squat",
+      "name": "Bodyweight Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "quads",
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "back_squat",
+        "front_squat",
+        "goblet_squat",
+        "split_squat",
+        "dumbbell_split_squat",
+        "leg_press",
+        "hack_squat"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "split_squat",
+      "name": "Bodyweight Split Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": [
+        "Split squat"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "quads",
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": true,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "back_squat",
+        "front_squat",
+        "goblet_squat",
+        "bodyweight_squat",
+        "dumbbell_split_squat",
+        "leg_press",
+        "hack_squat"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "dumbbell_split_squat",
+      "name": "Dumbbell Split Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "quads",
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": true,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "back_squat",
+        "front_squat",
+        "goblet_squat",
+        "bodyweight_squat",
+        "split_squat",
+        "leg_press",
+        "hack_squat"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "leg_press",
+      "name": "Leg Press",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "leg_press_machine"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "supported",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "quads",
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "back_squat",
+        "front_squat",
+        "goblet_squat",
+        "bodyweight_squat",
+        "split_squat",
+        "dumbbell_split_squat",
+        "hack_squat"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "hack_squat",
+      "name": "Hack Squat",
+      "pattern": "squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "hack_squat_machine"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "supported",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "quads",
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "back_squat",
+        "front_squat",
+        "goblet_squat",
+        "bodyweight_squat",
+        "split_squat",
+        "dumbbell_split_squat",
+        "leg_press"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "barbell_rdl",
+      "name": "Barbell Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "barbell"
+      ],
+      "aliases": [
+        "Romanian deadlift",
+        "RDL"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "higher",
+      "lumbar_demand": "higher",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "hamstrings",
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_rdl",
+        "deadlift"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "dumbbell_rdl",
+      "name": "Dumbbell Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "moderate",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "hamstrings",
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_rdl",
+        "deadlift"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "deadlift",
+      "name": "Barbell Deadlift",
+      "pattern": "hinge",
+      "primary": [
+        "glutes",
+        "hamstrings"
+      ],
+      "supporting": [
+        "quads"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "aliases": [
+        "Deadlift"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "higher",
+      "lumbar_demand": "higher",
+      "systemic_demand": "higher",
+      "local_demand": [
+        "glutes",
+        "hamstrings"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare RDL/curl alternatives and established tolerance for a pure muscle-growth goal; retain when specifically justified.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "barbell_rdl",
+        "dumbbell_rdl"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "hip_thrust",
+      "name": "Barbell Hip Thrust",
+      "pattern": "hip_extension",
+      "primary": [
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "aliases": [
+        "Hip thrust"
+      ],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "glute_bridge"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "glute_bridge",
+      "name": "Glute Bridge",
+      "pattern": "hip_extension",
+      "primary": [
+        "glutes"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": [],
+      "role_options": [
+        "primary_compound",
+        "secondary_compound"
+      ],
+      "stability": "self_stabilised",
+      "skill": "moderate",
+      "lumbar_demand": "lower",
+      "systemic_demand": "moderate",
+      "local_demand": [
+        "glutes"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "hip_thrust"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          6,
+          10
+        ],
+        "rest_example_seconds": 120,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "leg_extension",
+      "name": "Leg Extension",
+      "pattern": "knee_extension",
+      "primary": [
+        "quads"
+      ],
+      "supporting": [],
+      "equipment": [
+        "leg_extension_machine"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "supported",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "quads"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "seated_leg_curl",
+      "name": "Seated Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+        "hamstrings"
+      ],
+      "supporting": [],
+      "equipment": [
+        "leg_curl_machine"
+      ],
+      "aliases": [
+        "Leg curl"
+      ],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "supported",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "hamstrings"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "lying_leg_curl",
+        "sliding_leg_curl"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "lying_leg_curl",
+      "name": "Lying Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+        "hamstrings"
+      ],
+      "supporting": [],
+      "equipment": [
+        "leg_curl_machine"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "supported",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "hamstrings"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "seated_leg_curl",
+        "sliding_leg_curl"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "sliding_leg_curl",
+      "name": "Sliding Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+        "hamstrings"
+      ],
+      "supporting": [],
+      "equipment": [
+        "sliders"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "hamstrings"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "seated_leg_curl",
+        "lying_leg_curl"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "standing_calf_raise",
+      "name": "Standing Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+        "calves"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": [],
+      "role_options": [
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "calves"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "seated_calf_raise"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "seated_calf_raise",
+      "name": "Seated Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+        "calves"
+      ],
+      "supporting": [],
+      "equipment": [
+        "calf_machine"
+      ],
+      "aliases": [],
+      "role_options": [
+        "accessory"
+      ],
+      "stability": "supported",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "calves"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "standing_calf_raise"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "dumbbell_curl",
+      "name": "Dumbbell Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "DB curl"
+      ],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "biceps"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "hammer_curl",
+        "ez_curl",
+        "barbell_curl",
+        "cable_curl",
+        "band_curl"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "hammer_curl",
+      "name": "Dumbbell Hammer Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [
+        "DB hammer curl",
+        "Hammer curl"
+      ],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "biceps"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "neutral",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_curl",
+        "ez_curl",
+        "barbell_curl",
+        "cable_curl",
+        "band_curl"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "ez_curl",
+      "name": "EZ Bar Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "ez_bar"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "biceps"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_curl",
+        "hammer_curl",
+        "barbell_curl",
+        "cable_curl",
+        "band_curl"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "barbell_curl",
+      "name": "Barbell Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "barbell"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "biceps"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_curl",
+        "hammer_curl",
+        "ez_curl",
+        "cable_curl",
+        "band_curl"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "cable_curl",
+      "name": "Cable Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "biceps"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_curl",
+        "hammer_curl",
+        "ez_curl",
+        "barbell_curl",
+        "band_curl"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "band_curl",
+      "name": "Resistance Band Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+        "biceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "band"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "biceps"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_curl",
+        "hammer_curl",
+        "ez_curl",
+        "barbell_curl",
+        "cable_curl"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "triceps_pushdown",
+      "name": "Triceps Rope Pushdown",
+      "pattern": "elbow_extension",
+      "primary": [
+        "triceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [
+        "Triceps pushdown"
+      ],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "triceps"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "dumbbell_triceps_extension",
+        "close_grip_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "dumbbell_triceps_extension",
+      "name": "Dumbbell Overhead Triceps Extension",
+      "pattern": "elbow_extension",
+      "primary": [
+        "triceps"
+      ],
+      "supporting": [],
+      "equipment": [
+        "dumbbells"
+      ],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "triceps"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "triceps_pushdown",
+        "close_grip_push_up"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "close_grip_push_up",
+      "name": "Close-grip Push-up",
+      "pattern": "elbow_extension",
+      "primary": [
+        "triceps"
+      ],
+      "supporting": [
+        "chest",
+        "front_delts"
+      ],
+      "equipment": [],
+      "aliases": [],
+      "role_options": [
+        "isolation",
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "triceps"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "triceps_pushdown",
+        "dumbbell_triceps_extension"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "cable_crunch",
+      "name": "Cable Crunch",
+      "pattern": "core_flexion",
+      "primary": [
+        "core"
+      ],
+      "supporting": [],
+      "equipment": [
+        "cable"
+      ],
+      "aliases": [],
+      "role_options": [
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "core"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "reverse_crunch",
+        "hanging_leg_raise"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "reverse_crunch",
+      "name": "Reverse Crunch",
+      "pattern": "core_flexion",
+      "primary": [
+        "core"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": [],
+      "role_options": [
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "core"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "cable_crunch",
+        "hanging_leg_raise"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "hanging_leg_raise",
+      "name": "Hanging Leg Raise",
+      "pattern": "core_flexion",
+      "primary": [
+        "core"
+      ],
+      "supporting": [],
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "aliases": [],
+      "role_options": [
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "core"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [
+        "cable_crunch",
+        "reverse_crunch"
+      ],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    },
+    {
+      "key": "dead_bug",
+      "name": "Dead Bug",
+      "pattern": "core_stability",
+      "primary": [
+        "core"
+      ],
+      "supporting": [],
+      "equipment": [],
+      "aliases": [],
+      "role_options": [
+        "accessory"
+      ],
+      "stability": "self_stabilised",
+      "skill": "lower",
+      "lumbar_demand": "lower",
+      "systemic_demand": "lower",
+      "local_demand": [
+        "core"
+      ],
+      "angle": "standard",
+      "unilateral": false,
+      "grip": "standard",
+      "suitability_note": "Compare against goal, facilities, prior response and complementary movements.",
+      "metadata_version": "hypertrophy-candidates-2026-12-09.1",
+      "metadata_status": "engineering_heuristic; specialist_review_pending",
+      "alternatives": [],
+      "prescription_preferences": {
+        "rep_examples": [
+          10,
+          15
+        ],
+        "rest_example_seconds": 75,
+        "status": "existing_product_examples_not_mandatory_ranges"
+      }
+    }
+  ],
+  "keys_used_in_reviewed_programmes": [
+    "assisted_pull_up",
+    "band_curl",
+    "barbell_bench",
+    "barbell_curl",
+    "barbell_overhead_press",
+    "cable_crunch",
+    "cable_fly",
+    "cable_lateral_raise",
+    "cable_row",
+    "chest_supported_row",
+    "close_grip_push_up",
+    "dead_bug",
+    "deadlift",
+    "dumbbell_floor_press",
+    "dumbbell_rdl",
+    "dumbbell_shoulder_press",
+    "dumbbell_split_squat",
+    "dumbbell_triceps_extension",
+    "face_pull",
+    "hack_squat",
+    "hanging_leg_raise",
+    "leg_extension",
+    "leg_press",
+    "lying_leg_curl",
+    "machine_chest_press",
+    "machine_row",
+    "pec_deck",
+    "seated_calf_raise",
+    "sliding_leg_curl",
+    "triceps_pushdown"
+  ],
+  "production_catalogue_modified": false,
+  "metadata_status": "Canonical records versus engineering overlay, not validated biological stimulus measurements."
+}

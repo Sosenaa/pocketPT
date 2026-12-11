@@ -1,0 +1,21 @@
+test_all_outcomes_retained_and_no_acceptance (__main__.EvidenceReview.test_all_outcomes_retained_and_no_acceptance) ... ok
+test_balanced_accepted_arithmetic_does_not_imply_regions (__main__.EvidenceReview.test_balanced_accepted_arithmetic_does_not_imply_regions) ... ok
+test_current_questionable_metadata_preserved_not_silently_fixed (__main__.EvidenceReview.test_current_questionable_metadata_preserved_not_silently_fixed) ... ok
+test_every_historical_week_accounted_for (__main__.EvidenceReview.test_every_historical_week_accounted_for) ... ok
+test_evidence_has_access_and_uncertainty_not_just_urls (__main__.EvidenceReview.test_evidence_has_access_and_uncertainty_not_just_urls) ... ok
+test_exact_source_index_resolves_existing_lifecycle_and_contract (__main__.EvidenceReview.test_exact_source_index_resolves_existing_lifecycle_and_contract) ... ok
+test_full_programmes_and_readable_exports_exist (__main__.EvidenceReview.test_full_programmes_and_readable_exports_exist) ... ok
+test_holdout_input_binding_and_no_retuning (__main__.EvidenceReview.test_holdout_input_binding_and_no_retuning) ... ok
+test_infeasibility_not_timeouts_or_repaired_passes (__main__.EvidenceReview.test_infeasibility_not_timeouts_or_repaired_passes) ... ok
+test_missing_actuals_hold_before_strategy_or_solve (__main__.EvidenceReview.test_missing_actuals_hold_before_strategy_or_solve) ... ok
+test_neutral_packets_preserved_and_human_results_unfilled (__main__.EvidenceReview.test_neutral_packets_preserved_and_human_results_unfilled) ... ok
+test_original_source_history_and_journals_unchanged (__main__.EvidenceReview.test_original_source_history_and_journals_unchanged) ... ok
+test_phase_and_regional_circumstances_have_effect (__main__.EvidenceReview.test_phase_and_regional_circumstances_have_effect) ... ok
+test_relevant_candidates_not_missing_from_balanced_domain (__main__.EvidenceReview.test_relevant_candidates_not_missing_from_balanced_domain) ... ok
+test_restricted_equipment_not_invented_and_clarification_no_solve (__main__.EvidenceReview.test_restricted_equipment_not_invented_and_clarification_no_solve) ... ok
+test_typed_working_sets_reconcile_and_warmups_separate (__main__.EvidenceReview.test_typed_working_sets_reconcile_and_warmups_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.804s
+
+OK

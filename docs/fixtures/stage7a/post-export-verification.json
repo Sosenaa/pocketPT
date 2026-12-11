@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "archive_sha256": "2f87b3e2e8d3e591c69f09074d45e42a622540b4b68fe3667eb1e1d1eb9ab6aa",
+  "crc": true,
+  "payload_checksums": 855,
+  "explicit_reports_present": [
+    "FINDINGS",
+    "COACHING_SPECIFICATION",
+    "EVIDENCE_REGISTER",
+    "REGIONAL_COVERAGE",
+    "CATALOGUE_AUDIT",
+    "SELECTION_AND_ORDERING",
+    "REPETITIONS_REST_EFFORT",
+    "AI_AUTHORITY",
+    "REVIEW_RUBRIC",
+    "CALIBRATION_AND_PROGRESSION",
+    "HOLDOUT_SPECIFICATION",
+    "QUALIFIED_COACH_GUIDE",
+    "STAGE7B_PROPOSAL",
+    "VERIFICATION"
+  ],
+  "prior_mistaken_count_retained": "post-export-first-check.json",
+  "archive_modified": false,
+  "original_source_and_journals_unchanged": true
+}
