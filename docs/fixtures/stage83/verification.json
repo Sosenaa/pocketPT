@@ -1,0 +1,22 @@
+{
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "seconds": 59.4808672000072,
+  "output": "test_brief_concise_and_all_guidelines_remain_soft (__main__.Focused.test_brief_concise_and_all_guidelines_remain_soft) ... ok\ntest_existing_operational_code_objects_and_shared_globals_unchanged (__main__.Focused.test_existing_operational_code_objects_and_shared_globals_unchanged) ... ok\ntest_final_recomputed_and_operational_failures_stop_without_retry (__main__.Focused.test_final_recomputed_and_operational_failures_stop_without_retry) ... ok\ntest_historical_manifest_sources_programmes_and_paid_journals_unchanged (__main__.Focused.test_historical_manifest_sources_programmes_and_paid_journals_unchanged) ... ok\ntest_manifest_and_ungranted_template_have_exact_smaller_scope (__main__.Focused.test_manifest_and_ungranted_template_have_exact_smaller_scope) ... ok\ntest_old_medium_ungranted_and_excess_cap_grants_rejected (__main__.Focused.test_old_medium_ungranted_and_excess_cap_grants_rejected) ... ok\ntest_only_brief_changes_in_exact_historical_request_and_authority (__main__.Focused.test_only_brief_changes_in_exact_historical_request_and_authority) ... ok\ntest_small_pair_budget_and_reservations_are_unchanged (__main__.Focused.test_small_pair_budget_and_reservations_are_unchanged) ... ok\ntest_two_complete_recorded_pairs_exact_bound_diagnostics_and_fresh_validation (__main__.Focused.test_two_complete_recorded_pairs_exact_bound_diagnostics_and_fresh_validation) ... ok\ntest_wrong_order_third_profile_duplicate_scope_and_extra_dispatch_forbidden (__main__.Focused.test_wrong_order_third_profile_duplicate_scope_and_extra_dispatch_forbidden) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 56.366s\n\nOK\n",
+  "paid_calls": 0,
+  "sdk_network_database_solver_blocked": true,
+  "manifest_sha256": "5f378ffbab7a7039356b22d07628688adcb82f5360ad331fd6cae48a93207245",
+  "unchanged_bytes": {
+    "sources": 1633,
+    "runtime": 318,
+    "historical_evidence": 199,
+    "journals": 5
+  },
+  "canonical_paid_events": 46,
+  "canonical_paid_tip": "c4094aa80f2de1bbf119a7677aa9e469bea0c0c7f4186b639726c91c6a5a4963",
+  "canonical_paid_sha256": "7afe56b6b089fb09558e321689cddbd926d81feaed16cf40e6199b17ba2c7bdc",
+  "approved": false,
+  "gates": "CLOSED"
+}

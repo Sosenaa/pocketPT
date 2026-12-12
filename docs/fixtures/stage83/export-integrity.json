@@ -1,0 +1,21 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage8_3_Focused_Coaching_Readiness_Technical_Review.zip",
+  "sha256": "13430e6a226f2ce6add2e3549ed36d92ebc30dfbda042018a4ac8b6c74322d1f",
+  "bytes": 1906311,
+  "members": 480,
+  "payload_hashes": 479,
+  "retained_files": 144,
+  "retention_sha256": "31f7b4c9622753e2f24b5a966df90276a3b5b85d6fa8e678e5197c75d478e293",
+  "crc_and_complete_sha256_verified": true,
+  "source_sha256_count": 321,
+  "manifest_sha256": "5f378ffbab7a7039356b22d07628688adcb82f5360ad331fd6cae48a93207245",
+  "preservation": {
+    "sources": 1633,
+    "runtime": 318,
+    "historical_evidence": 199,
+    "journals": 5
+  },
+  "paid_calls": 0,
+  "approval": "UNGRANTED",
+  "gates": "CLOSED"
+}
