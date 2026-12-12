@@ -1,0 +1,14 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage7C_Qualitative_Coaching_Technical_Review.zip",
+  "sha256": "750d1114eb1f456a0ef274bd10f8b403848476e7275f34383726fce7715d2fcc",
+  "bytes": 90033671,
+  "members": 2825,
+  "hashed_payloads": 2824,
+  "recursive_members_audited": 6480,
+  "crc_and_all_sha256_verified": true,
+  "prior_stage7b2_archive_sha256": "d93b46aa2f8ea6443696af149991be460e1a9e1b6b612a7603ec9419d06177e0",
+  "retention_tar_sha256": "76dd13dbf45e230256433f88256ad72cc76238ab8e937893c4a8971f6ffd0837",
+  "retention_files": 268,
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}
