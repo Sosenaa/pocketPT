@@ -1,0 +1,14 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage7C1_AI_Led_Prescription_Benchmark_Technical_Review.zip",
+  "sha256": "a9c07a3917073b7378c959411374ba02062841a4e403cb72838dad42cbcec28b",
+  "bytes": 93058813,
+  "members": 3195,
+  "hashed_payloads": 3194,
+  "recursive_members_audited": 6850,
+  "crc_and_all_sha256_verified": true,
+  "prior_stage7c_archive_sha256": "750d1114eb1f456a0ef274bd10f8b403848476e7275f34383726fce7715d2fcc",
+  "retention_tar_sha256": "5e4d85e73e472be93cbdaccc0c1421430035b480782ef4be96fbfecd550c0f20",
+  "retention_files": 343,
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}
