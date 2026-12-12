@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "eac5214298e1f41e80b6db6bf3b513231d501f4da49bb5ff859915b5544c7265",
+  "crc_and_complete_hash_set": true,
+  "source_and_report_bytes_match": true,
+  "all_retention_hashes_verified": true,
+  "current_manifests": {
+    "low": "4d79118cd6ece56f68e834d45cebdf29d7ad1cedc9c8a5115256a042d408a276",
+    "medium": "dc7495e96901e91a16328256caf94eb7d36beedd8354a91d5129c570ecc2b0f0"
+  },
+  "grants": false,
+  "live_journal_exists": false,
+  "paid_calls": 0,
+  "historical_bytes_preserved": true,
+  "transport_guarded": true,
+  "gate": "CLOSED"
+}

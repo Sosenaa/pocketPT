@@ -1,0 +1,13 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage7C4_Tool_Assisted_Coaching_Readiness_Technical_Review.zip",
+  "sha256": "eac5214298e1f41e80b6db6bf3b513231d501f4da49bb5ff859915b5544c7265",
+  "bytes": 95678216,
+  "members": 285,
+  "payload_hashes": 284,
+  "crc_and_all_sha256_verified": true,
+  "recursive_members_audited": 8673,
+  "retained_files": 263,
+  "retention_tar_sha256": "f1192170d4f519c051f08f8cc414ed2cc7171cdb8302459807dce9ecb8c3a4e3",
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}
