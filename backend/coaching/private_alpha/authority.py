@@ -1,0 +1,79 @@
+"""Caller-owned actual assessment adapter to the frozen Stage8.4 policy.
+
+No proposal/generation/optimisation. Catalogue derivation is independent of imports.
+"""
+from copy import deepcopy
+from pathlib import Path
+from types import SimpleNamespace
+import hashlib,json
+from coaching.adapters.bootstrap import default_registry
+from coaching.contracts import Request
+from training_audit import starting_volume_caps
+from . import catalogue,strategy
+from .wire import fingerprint
+from .timing import duration
+from .purposes import purpose_requirements
+from .screening_contract import screening
+from .frozen import VERSION,schema
+
+POLICY='pocketpt.private-alpha.stage84.v1'
+
+def verify_frozen():
+    root=Path(__file__).parent
+    inventory=json.loads((root/'frozen_provenance.json').read_text(encoding='utf-8'))
+    for name,digest in inventory['runtime_sha256'].items():
+        if Path(name).name!=name or hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:
+            raise ValueError('Frozen experimental policy source changed; review a new version before importing.')
+
+class Authority:
+    def __init__(self,input_context,roadmap,screen,*,flexibility=False):
+        verify_frozen();self.input=deepcopy(input_context)
+        module=default_registry().resolve('hypertrophy')
+        if input_context['profile']['primary_goal']!='hypertrophy' or input_context['profile']['sport']!='resistance':
+            raise ValueError('This isolated alpha supports reviewed hypertrophy only.')
+        ctx=module.constraints(Request('hypertrophy',deepcopy(input_context)))
+        domain=strategy.default(ctx,catalogue.historical.candidates(ctx));focus=domain['focus']
+        if focus['unsupported_detail']:raise ValueError('The requested regional detail requires review: '+str(focus['unsupported_detail']))
+        entries,_=catalogue.pool(ctx,focus,catalogue.ALIGNED);patterns={e['pattern'] for e in entries}
+        purposes={d:[p for p in domain['session_purposes'][d] if all(required & patterns for required in purpose_requirements(p,focus))]
+                  for d in ctx['profile']['available_days']}
+        if any(not p for p in purposes.values()):raise ValueError('Equipment does not represent the selected session purposes.')
+        data={'matched_catalogue':entries,'catalogue_contract':catalogue.contract(ctx,catalogue.ALIGNED),
+              'purposes':purposes,'roadmap':deepcopy(roadmap)}
+        self.base=SimpleNamespace(context=ctx,data=data,p={'domain':SimpleNamespace(base={'focus':focus})})
+        self._base_hash=fingerprint({'context':ctx,'data':data})
+        self.base.verify=self.verify_base
+        self.times={}
+        for day in ctx['profile']['available_days']:
+            explicit=ctx.get('session_time_limits',{}).get(day)
+            if not flexibility:explicit=min(v for v in (explicit,ctx['profile']['session_minutes']) if v is not None)
+            self.times[day]=duration(ctx['profile']['session_minutes'],explicit)
+        self.screen=screening(ctx,screen)
+        self.safeguards={'group_maxima':{g:s['max_sets'] for g,s in ctx['workload_budget']['groups'].items()},
+            'direct_muscle_maxima':starting_volume_caps(ctx)}
+        self.token=fingerprint(self.state())
+    def verify_base(self):
+        if self._base_hash!=fingerprint({'context':self.base.context,'data':self.base.data}):raise ValueError('Athlete authority changed.')
+        catalogue.verify(self.base.context,catalogue.ALIGNED,self.base.data['catalogue_contract'])
+    def state(self):
+        return {'adapter':POLICY,'policy':VERSION,'input':self.input,'base':self._base_hash,'times':self.times,'screen':self.screen,'safeguards':self.safeguards}
+    def verify(self):
+        self.verify_base()
+        if fingerprint(self.state())!=self.token:raise ValueError('Caller-owned alpha authority changed.')
+    def export(self):
+        self.verify()
+        return {'policy_version':POLICY,'assessment':deepcopy(self.input),'authority_fingerprint':self.token,
+            'catalogue_fingerprint':fingerprint(self.base.data['catalogue_contract']),
+            'catalogue':deepcopy(self.base.data['matched_catalogue']),'schema':schema(self),
+            'times':self.times,'screening':self.screen,'coaching_brief':Path(__file__).with_name('coaching_brief.txt').read_text(encoding='utf-8'),
+            'generation_enabled':False,'automatic_progression':False}
+
+def units_for(key):
+    from exercise_catalogue import BY_KEY
+    gear=set(BY_KEY[key]['equipment'])
+    if key=='assisted_pull_up':return ('kg_assistance',)
+    if 'band' in gear:return ('band_setup',)
+    if 'dumbbells' in gear:return ('kg_per_hand','kg_total')
+    if not gear:return ('bodyweight','kg_added')
+    if 'cable' in gear or any('machine' in g for g in gear):return ('kg_stack','kg_total')
+    return ('kg_total',)

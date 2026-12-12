@@ -1,0 +1,185 @@
+{
+  "version": "stage9.frozen-stage84.1",
+  "policy": "hypertrophy-simplified-experimental-8.1",
+  "records": [
+    {
+      "source": "experiments/stage6d/contracts.py",
+      "name": "SandboxError",
+      "source_file_sha256": "16c17e2bde772bcf684135596c57b30c92952a9d2ed165996817848e74e60007",
+      "body_sha256": "d1f70ab9a905593dac7afd7603bb747b2faeb276b7e535d1c7c95a5f36750065"
+    },
+    {
+      "source": "experiments/stage6d/contracts.py",
+      "name": "canonical",
+      "source_file_sha256": "16c17e2bde772bcf684135596c57b30c92952a9d2ed165996817848e74e60007",
+      "body_sha256": "e27e223965cce3b4a28883f4e250a91344889789d7dedc17312e4d06ae99e5d9"
+    },
+    {
+      "source": "experiments/stage6d/contracts.py",
+      "name": "fingerprint",
+      "source_file_sha256": "16c17e2bde772bcf684135596c57b30c92952a9d2ed165996817848e74e60007",
+      "body_sha256": "2673b82992bfb6265cc465ee06b8d257d9d0437d98775f046528e2f9de6e62e0"
+    },
+    {
+      "source": "experiments/stage6d/contracts.py",
+      "name": "obj",
+      "source_file_sha256": "16c17e2bde772bcf684135596c57b30c92952a9d2ed165996817848e74e60007",
+      "body_sha256": "228c6db1096e84e5c9ff74c77ef174efb5e9710b7ffff7639140a09bb94c89a4"
+    },
+    {
+      "source": "experiments/stage6d/contracts.py",
+      "name": "array",
+      "source_file_sha256": "16c17e2bde772bcf684135596c57b30c92952a9d2ed165996817848e74e60007",
+      "body_sha256": "3609e03f5e364d8f4aaefd5e661e94277b25b104e8eacb5d314173b1c182ef2c"
+    },
+    {
+      "source": "experiments/stage6d/contracts.py",
+      "name": "enum",
+      "source_file_sha256": "16c17e2bde772bcf684135596c57b30c92952a9d2ed165996817848e74e60007",
+      "body_sha256": "6acb805a96c992bbf817255bd06cdc9868f95d538c6e3192f8b732b0431398b4"
+    },
+    {
+      "source": "experiments/stage6d/contracts.py",
+      "name": "text",
+      "source_file_sha256": "16c17e2bde772bcf684135596c57b30c92952a9d2ed165996817848e74e60007",
+      "body_sha256": "9a913a6932f00178162a80959f6fd610e7daabfec874d7be84e37284a42852ad"
+    },
+    {
+      "source": "experiments/stage6e1/wire.py",
+      "name": "check",
+      "source_file_sha256": "ce301aa3f5cfcb977672d9902109b52cb89b90afe4f5544a946815f88628f6af",
+      "body_sha256": "c8b13e6dd4b5816e8edab801bd4b41e0e9f4b2976c2200717adf0d5373ff1ce5"
+    },
+    {
+      "source": "experiments/stage7c1/independent.py",
+      "name": "unpack",
+      "source_file_sha256": "4678adff375c9467f7810cd1e6824de3afd14598d1c5002ccbc0cd5e32bea069",
+      "body_sha256": "18e89b1bddc86563ce3347683a5071393d8c9f9a1a7aba9cf233be064583235d"
+    },
+    {
+      "source": "experiments/stage7c4/contracts.py",
+      "name": "parse",
+      "source_file_sha256": "c3df0cf0c1a3b192528f464602744631f4b1b7ff5e9e957577cec43ccebeb9ba",
+      "body_sha256": "85582a342398ed61a41868b64d60b6cb67150584891bda8e01f8d0907f89747a"
+    },
+    {
+      "source": "experiments/stage6c1/focus.py",
+      "target": "focus.py",
+      "source_file_sha256": "7ae95a6d26dc0216c9fd671040d8e986fab60736e18d51268c2c2bfe6a56e12c",
+      "import_replacements": {}
+    },
+    {
+      "source": "experiments/stage6c1/suitability.py",
+      "target": "suitability.py",
+      "source_file_sha256": "45ccffc2a318e1bafed8394e164129820b979c2038f984a833c8654ce2700c27",
+      "import_replacements": {}
+    },
+    {
+      "source": "experiments/stage6c2/calibration.py",
+      "target": "calibration.py",
+      "source_file_sha256": "0455127a2cd1d3139b6069b3428b3da02bdfb08505601e460afc7ece0afc2934",
+      "import_replacements": {}
+    },
+    {
+      "source": "experiments/stage7b2/catalogue.py",
+      "target": "catalogue.py",
+      "source_file_sha256": "b2421f163a812d1c24df28504c526334275eb9752716ba97b9753e43c21af36f",
+      "import_replacements": {
+        "from experiments.stage6c1.suitability": "from .suitability"
+      }
+    },
+    {
+      "source": "experiments/stage6c2/strategy.py",
+      "target": "strategy.py",
+      "source_file_sha256": "406e189325addaa3508c7895d76c58e66dc1717d7515a8cd270a35b329e0fd37",
+      "import_replacements": {
+        "from experiments.stage6c1.focus": "from .focus",
+        "from .policy import PURPOSES": "PURPOSES=('full','upper','lower','push','pull','regional','restricted','calibration')"
+      }
+    },
+    {
+      "source": "experiments/stage6c/optimizer.py",
+      "name": "warmup_reservation",
+      "source_file_sha256": "5c53a4cdf0c754b027e3f752f286ab2dfaaf94ec46c442e14aa18d7f4ecc09bd",
+      "body_sha256": "5ea1dc33774a554c9b9dc0fb75aed9b91bb4b6f548836168f58303a41b6f2f74"
+    },
+    {
+      "source": "experiments/stage7c1/prescription.py",
+      "name": "raw_from_wire",
+      "source_file_sha256": "322e869dffbd2253d5d27ef9a4dd6ab3d4b92ee0004553ca2da8fe92642bde1f",
+      "body_sha256": "17655fb155d691e1941f9de07a38c887e3fc9b892266b8b9a9e81148e868cedd"
+    },
+    {
+      "source": "experiments/stage8/diagnostics.py",
+      "name": "schema",
+      "source_file_sha256": "fd7db507db64277e99d4c7701e69e94152dcd605417d89aa8346fe31d5d9bf43",
+      "body_sha256": "071654a2482a4b297caf0a0fb31360eb9f50daf9aed91ed4b19dd6f06c0c279f"
+    },
+    {
+      "source": "experiments/stage8/diagnostics.py",
+      "name": "tool",
+      "source_file_sha256": "fd7db507db64277e99d4c7701e69e94152dcd605417d89aa8346fe31d5d9bf43",
+      "body_sha256": "840a307009762549d6c9015865f07e12352a444507626122da9189af72bafbc7"
+    },
+    {
+      "source": "experiments/stage8/diagnostics.py",
+      "name": "project",
+      "source_file_sha256": "fd7db507db64277e99d4c7701e69e94152dcd605417d89aa8346fe31d5d9bf43",
+      "body_sha256": "febe460b6ebbceb561ade45a9b53c6715a916aab431aec0c548b72ddef9db59b"
+    },
+    {
+      "source": "experiments/stage8/diagnostics.py",
+      "name": "validate_structural",
+      "source_file_sha256": "fd7db507db64277e99d4c7701e69e94152dcd605417d89aa8346fe31d5d9bf43",
+      "body_sha256": "6dea4027bf739356a93dfd998f59e4b5d04ebf13fb73a29daf195991f7d4e839"
+    },
+    {
+      "source": "experiments/stage8/diagnostics.py",
+      "name": "assess",
+      "source_file_sha256": "fd7db507db64277e99d4c7701e69e94152dcd605417d89aa8346fe31d5d9bf43",
+      "body_sha256": "d74024c8e1716742fdff7e7115f1b5735fd29a61ff62629e64e52f903c98f219"
+    },
+    {
+      "source": "experiments/stage8/diagnostics.py",
+      "name": "check_programme_draft",
+      "source_file_sha256": "fd7db507db64277e99d4c7701e69e94152dcd605417d89aa8346fe31d5d9bf43",
+      "body_sha256": "c9bb841e25e713ba88a93ad4e14d8e767c1443b4231fbf9649307f6b4f15d9f6"
+    },
+    {
+      "source": "experiments/stage8/policy.py",
+      "name": "duration",
+      "source_file_sha256": "e99bf0b9dca2dbec4197c6f1caa36db98dadba4f21ab9c63385583dd687b0ab3",
+      "body_sha256": "fd6713cb01adb31d51328cdc8f54f9db18fefd0c40986514c3c80ed90ca34910"
+    },
+    {
+      "source": "experiments/stage6c2/policy.py",
+      "name": "purpose_requirements",
+      "source_file_sha256": "7df34b468d31f1360840402f3ef5150d85588deca998481bd5eeb8e3434af354",
+      "body_sha256": "cf182ea06f72ec233b86dfabd0f6fb768b722e4ff78eb96dcbcb691b73bda79e"
+    },
+    {
+      "source": "experiments/stage7c4/contracts.py",
+      "name": "screening",
+      "source_file_sha256": "c3df0cf0c1a3b192528f464602744631f4b1b7ff5e9e957577cec43ccebeb9ba",
+      "body_sha256": "12c02edff14864d6f1acade6e32f49c559e4caff2fc933fc2f9ca83ce25e5b8c"
+    }
+  ],
+  "runtime_sha256": {
+    "wire.py": "ce600e91d21ef0c8d04ae0af6e75693b1582bdf5199989a9e10a0c30363403bf",
+    "focus.py": "ad74582aa0b8db9efb80de73581d54829667d93dcc7513dadf53a5bc4909c2d2",
+    "suitability.py": "2f43f0399706705887a1b3ba8e163e9f80bb90c2bba16ab1f8d6ca221e422c21",
+    "calibration.py": "3c52dc55ef656a7720bdcf3f5f49efb76ec639d2978c9064c91a9bea3f0ce18c",
+    "catalogue.py": "98f87524e87ea5b1299d47f3a310ab23e6963d1dc39939962974d4b3b8d56a2f",
+    "strategy.py": "c56e827cbf34b356e9e0278cc63fe20888c9fc29a44efbb855a6ff672a54e2b4",
+    "materialise.py": "2e9c1b7a50699c99b78d08d546eb3f49f2718ff0cbd6ac90eec0e87d042d56a0",
+    "frozen.py": "14d0eeda5ad5a07b69fb4ac0856e17fddaec344ae6fce3fb1c21fffaba19a080",
+    "timing.py": "975f96ef97afffe9b16321c41f77afb734557622e92388f729472c831cc47bba",
+    "purposes.py": "4efc8de9fcb4243be8022adb1ededb1a8a8967a15c58257dd8fe3d346b2a5060",
+    "screening_contract.py": "4ce5e775cd9593df6c8d4155e92924266ac7d5c917120faf290c889ffcb6caf0",
+    "__init__.py": "6df6b267f8c28c847a29c5a5da316ed16ed167bf20615275c568627bd099981d",
+    "coaching_brief.txt": "fe8eaa8a403ded325b6b8ccc2ba5b4a4ce3b738f27016bdd50272b0152754901"
+  },
+  "application_imports_research_tree": false,
+  "solver_dependency": false,
+  "provider_calls": false
+}

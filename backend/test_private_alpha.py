@@ -1,0 +1,277 @@
+"""Isolated owner journey with synthetic data; no provider or real account activation."""
+from pathlib import Path
+import sys,tempfile,gzip,json,unittest,sqlite3,io,time
+from copy import deepcopy
+from contextlib import closing,ExitStack
+from unittest.mock import patch
+from datetime import date
+ROOT=Path(__file__).resolve().parents[1]
+from coaching.private_alpha.store import initialise,Store,restore_snapshot
+from coaching.private_alpha.http import create_preview
+from coaching.private_alpha.authority import Authority,POLICY,units_for
+from coaching.private_alpha.frozen import assess
+from coaching.private_alpha.wire import fingerprint
+
+FIX=json.loads(gzip.decompress((ROOT/'docs/fixtures/stage9/stage84-policy-parity.json.gz').read_bytes()))
+PASSWORD='Synthetic-testing-only-123'
+TODAY=date(2026,12,12)
+
+class AlphaTests(unittest.TestCase):
+    def setUp(self):
+        self.stack=ExitStack();self.addCleanup(self.stack.close)
+        for name in ('openai.OpenAI.__init__','socket.socket.connect','socket.socket.connect_ex','socket.getaddrinfo'):
+            self.stack.enter_context(patch(name,side_effect=AssertionError('No provider/network permitted')))
+        self.stack.enter_context(patch('coaching.private_alpha.service.current_day',return_value=TODAY))
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name)/'.private-alpha'
+        self.store=initialise(self.root/'test'/'alpha.sqlite3','test-owner',PASSWORD,synthetic=True,root=self.root)
+        self.app=create_preview(self.store.path,secret='synthetic-session-secret-is-not-a-real-secret',root=self.root,enabled=True,acceptance_allowed=True)
+        self.app.testing=True;self.client=self.app.test_client()
+        logged=self.client.post('/api/private-alpha/login',json={'username':'test-owner','password':PASSWORD})
+        self.assertEqual(logged.status_code,200);self.csrf=logged.json['csrf']
+        self.service=self.app.extensions['alpha_service']
+    def request(self,method,path,body=None,**kwargs):
+        return self.client.open('/api/private-alpha/'+path,method=method,json=body,headers={'X-Alpha-CSRF':self.csrf},**kwargs)
+    def assessment(self,flex=True):
+        raw=FIX[1]['state']['original']['input']
+        return {'body_details':deepcopy(raw['body_details']),'profile':deepcopy(raw['profile']),'allow_time_flexibility':flex,'session_time_limits':{}}
+    def prepare(self,flex=True):
+        r=self.request('PUT','assessment',{'assessment':self.assessment(flex),'expected_revision':self.service.status()['state']['revision']});self.assertEqual(r.status_code,200,r.json)
+        s=self.service.status();screen={'answers':{k:'no' for k in ('symptoms','clinician_limits','pain_injury_illness','other_uncertainty')},'restrictions':'','attested':True,'observed_on':TODAY.isoformat()}
+        r=self.request('PUT','screening',{'screening':screen,'expected_revision':s['state']['revision']});self.assertEqual(r.status_code,200,r.json)
+    def packet(self):
+        roadmap=deepcopy(FIX[1]['base_data']['roadmap']);start='2026-12-14'
+        a,token,_=self.service.authority(roadmap,start)
+        wire=deepcopy(FIX[1]['wire']);wire.update(authority_fingerprint=a.token,catalogue_fingerprint=fingerprint(a.base.data['catalogue_contract']))
+        keys={e['exercise_key'] for s in wire['sessions'].values() for e in s['exercises']}
+        return {'version':'alpha.reviewed-import.v1','policy_version':POLICY,'assessment_token':token,'start_date':start,'roadmap':roadmap,
+            'prescription':wire,'units':{k:units_for(k)[0] for k in keys},'provenance':{'kind':'synthetic_fixture','reference':'Authored test use of a retained synthetic prescription; no human suitability claim.'}}
+    def imported(self,key='synthetic-import-key-0001'):
+        r=self.request('POST','import',{'request_key':key,'raw_bundle':json.dumps(self.packet())});self.assertEqual(r.status_code,201,r.json)
+        self.assertEqual(r.json['status'],'validated_pending_human_review',r.json.get('validation'));return r.json
+    def reviewed(self,c):
+        r=self.request('POST',f'candidates/{c["id"]}/review',{'candidate_digest':c['digest'],'reviewer_name':'Synthetic reviewer',
+            'reviewer_role':'Test fixture, not a qualified assessment','source_reference':'synthetic-test-review-0001','notes':'Authored fixture to test access and transactions only.',
+            'whole_programme_reviewed':True,'matches_current_athlete':True});self.assertEqual(r.status_code,200,r.json);return r.json
+    def accepted(self,c):
+        self.reviewed(c);r=self.request('POST',f'candidates/{c["id"]}/accept',{'expected_revision':self.service.status()['state']['revision'],'confirm_acceptance':True})
+        self.assertEqual(r.status_code,200,r.json);return self.service.plan()
+    def actuals(self,exercise):
+        p=exercise['prescription'];return [{'id':f'set-{i+1}','weight':20 if p['measurement_unit'] not in ('bodyweight','band_setup') else None,
+            'reps':t['reps_min'],'seconds':None,'rir':0 if t['set_type']=='working' else None,'completed':t['set_type']=='working','setup_note':'blue band, same anchor'} for i,t in enumerate(p['targets'])]
+    def log_first(self,plan):
+        w=next(w for w in plan['workouts'] if w['exercises']);e=w['exercises'][0]
+        with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
+            r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':self.actuals(e),'expected_revision':0})
+        self.assertEqual(r.status_code,200,r.json);return w,e,r.json
+    def test_frozen_policy_exact_parity_for_four_retained_outputs(self):
+        for row in FIX:
+            a=Authority(row['state']['original']['input'],row['base_data']['roadmap'],row['state']['screening']['receipt'],flexibility=True)
+            wire=deepcopy(row['wire']);wire.update(authority_fingerprint=a.token,catalogue_fingerprint=fingerprint(a.base.data['catalogue_contract']))
+            result=assess(a,wire)
+            self.assertEqual(fingerprint(a.base.context),fingerprint(row['base_context']))
+            self.assertEqual(fingerprint(a.base.data['matched_catalogue']),fingerprint(row['base_data']['matched_catalogue']))
+            for key in ('measurements','block','preparation','calibration','mandatory_failures'):
+                self.assertEqual(fingerprint(result[key]),fingerprint(row['result'][key]),(row['id'],row['phase'],key))
+    def test_default_off_and_separate_activation_gate(self):
+        self.assertFalse(create_preview(self.store.path,secret='x'*40,root=self.root).config['ALPHA_ENABLED'])
+        self.app.config['ALPHA_ENABLED']=False
+        self.assertEqual(self.request('PUT','assessment',{'assessment':self.assessment(),'expected_revision':0}).status_code,503)
+        self.assertEqual(self.request('GET','status').status_code,200)
+        self.app.config['ALPHA_ENABLED']=True;self.prepare();c=self.imported();self.reviewed(c)
+        self.app.config['ALPHA_ACCEPTANCE_ALLOWED']=False
+        self.assertEqual(self.request('POST',f'candidates/{c["id"]}/accept',{'expected_revision':2,'confirm_acceptance':True,'override':True}).status_code,403)
+        self.assertIsNone(self.service.plan())
+    def test_owner_authentication_csrf_origin_and_client_flags(self):
+        guest=self.app.test_client()
+        for path in ('status','plan','candidates/1','manual-review','diary?date=2026-12-12'):
+            self.assertEqual(guest.get('/api/private-alpha/'+path).status_code,401)
+        with guest.session_transaction() as s:s['id']=2;s['alpha_csrf']='forged'
+        self.assertEqual(guest.get('/api/private-alpha/status?owner_id=1').status_code,401)
+        self.assertEqual(self.client.put('/api/private-alpha/assessment',json={}).status_code,403)
+        self.assertEqual(self.client.post('/api/private-alpha/login',json={'username':'test-owner','password':PASSWORD},headers={'Origin':'https://other.example'}).status_code,403)
+    def test_database_path_and_startup_migration_guards(self):
+        with self.assertRaises(ValueError):Store(Path(self.tmp.name)/'users.db',root=self.root)
+        with self.assertRaises(ValueError):initialise(self.store.path,'test-owner',PASSWORD,root=self.root)
+        with patch('database.create_tables',side_effect=AssertionError('No startup migrations')):
+            create_preview(self.store.path,secret='z'*40,root=self.root)
+        import database
+        before=database._connection_factory.get()
+        with self.store.scope():self.assertIsNotNone(database._connection_factory.get())
+        self.assertIs(database._connection_factory.get(),before)
+    def test_import_independent_validation_idempotency_and_rejected_candidate(self):
+        self.prepare();c=self.imported();again=self.imported();self.assertEqual(c['id'],again['id'])
+        packet=self.packet();packet['prescription']['sessions']['Monday']['exercises'][0]['working'][0]['repeat']=30
+        r=self.request('POST','import',{'request_key':'synthetic-import-key-0001','raw_bundle':json.dumps(packet)})
+        self.assertEqual(r.status_code,409)
+        r=self.request('POST','import',{'request_key':'synthetic-import-key-rejected','raw_bundle':json.dumps(packet)})
+        self.assertEqual(r.status_code,201);self.assertEqual(r.json['status'],'validation_rejected');self.assertTrue(r.json['validation']['mandatory_failures'])
+        self.assertIsNone(self.service.plan())
+    def test_unknown_policy_identity_units_and_original_benchmark_rejected(self):
+        self.prepare()
+        for change in ('policy','authority','units','provenance'):
+            packet=self.packet()
+            if change=='policy':packet['policy_version']='legacy'
+            elif change=='authority':packet['prescription']['authority_fingerprint']='old-benchmark-identity'
+            elif change=='units':packet['units']['barbell_bench']='bodyweight'
+            else:packet['provenance']['kind']='individual_programme'
+            r=self.request('POST','import',{'request_key':'negative-import-key-'+change,'raw_bundle':json.dumps(packet)})
+            self.assertIn(r.status_code,(201,422))
+            if r.status_code==201:self.assertEqual(r.json['status'],'validation_rejected')
+        self.assertIsNone(self.service.plan())
+    def test_explicit_human_review_and_acceptance_then_duplicate_rejected(self):
+        self.prepare();c=self.imported()
+        self.assertEqual(self.request('POST',f'candidates/{c["id"]}/accept',{'expected_revision':2,'confirm_acceptance':True}).status_code,409)
+        self.reviewed(c)
+        self.assertEqual(self.request('POST',f'candidates/{c["id"]}/accept',{'expected_revision':2,'confirm_acceptance':False}).status_code,422)
+        self.assertEqual(self.request('POST',f'candidates/{c["id"]}/accept',{'expected_revision':2,'confirm_acceptance':True}).status_code,200)
+        self.assertEqual(self.request('POST',f'candidates/{c["id"]}/accept',{'expected_revision':2,'confirm_acceptance':True}).status_code,409)
+    def test_changed_assessment_invalidates_screening_and_review(self):
+        self.prepare();c=self.imported();self.reviewed(c)
+        self.service.save_assessment(self.assessment(),2)
+        self.assertIsNone(self.service.status()['screening'])
+        self.assertEqual(self.request('POST',f'candidates/{c["id"]}/accept',{'expected_revision':3,'confirm_acceptance':True}).status_code,409)
+    def test_readiness_concern_prevents_publication(self):
+        self.prepare();s=self.service.status();screen=deepcopy(s['screening'])
+        raw={k:screen[k] for k in ('answers','restrictions','attested','observed_on')};raw['answers']['symptoms']='yes'
+        self.service.save_screen(raw,s['state']['revision']);self.assertEqual(self.service.status()['screening']['status'],'requires_review')
+        r=self.request('POST','import',{'request_key':'screening-block-test-0001','raw_bundle':json.dumps(self.packet())})
+        self.assertEqual(r.status_code,201);self.assertEqual(r.json['status'],'validation_rejected');self.assertIsNone(self.service.plan())
+    def test_exact_workout_order_warmups_rir_unknown_loads_and_logging(self):
+        self.prepare();p=self.accepted(self.imported());wire=FIX[1]['wire']
+        for w in p['workouts']:
+            if not w['exercises']:continue
+            self.assertEqual([e['prescription']['exercise_key'] for e in w['exercises']],[e['exercise_key'] for e in wire['sessions'][w['day_name']]['exercises']])
+            for e in w['exercises']:
+                self.assertTrue(all(t['load_kg'] is None for t in e['prescription']['targets']))
+                self.assertTrue(all('rir' in t for t in e['prescription']['targets']))
+        w,e,saved=self.log_first(p);entry=saved['completions'][0]
+        self.assertEqual(entry['measurement_unit'],'kg_total');self.assertEqual(entry['exercise_key'],'barbell_bench')
+        self.assertTrue(entry['is_complete']);self.assertEqual(saved['day_totals']['completed_sets'],3)
+        self.assertEqual([s['rir'] for s in entry['sets'] if s['set_type']=='working'],[0,0,0])
+        self.assertTrue(all(not s['completed'] for s in entry['sets'] if s['set_type']=='warmup'))
+    def test_tick_without_actuals_rejected_optional_effort_and_stale_edits(self):
+        self.prepare();p=self.accepted(self.imported());w=next(w for w in p['workouts'] if w['exercises']);e=w['exercises'][0];sets=self.actuals(e)
+        for s in sets:s['weight']=None;s['reps']=None
+        with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
+            self.assertEqual(self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':sets,'expected_revision':0}).status_code,422)
+        _,_,saved=self.log_first(p);sets=self.actuals(e)
+        for s in sets:s['rir']=None
+        with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
+            self.assertEqual(self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':sets,'expected_revision':0}).status_code,409)
+            r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':sets,'expected_revision':1});self.assertEqual(r.status_code,200,r.json)
+        self.assertTrue(self.service.manual_review()['incomplete_performance_evidence']);self.assertEqual(self.service.manual_review()['action'],'hold')
+    def test_actual_corrections_keep_audit_and_incomplete_logs_never_progress(self):
+        self.prepare();p=self.accepted(self.imported());w,e,saved=self.log_first(p);sets=self.actuals(e);sets[-1]['completed']=False
+        with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
+            r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':sets,'expected_revision':1});self.assertEqual(r.status_code,200,r.json)
+        review=self.service.manual_review();self.assertTrue(review['incomplete_performance_evidence']);self.assertFalse(review['automatic_progression']);self.assertEqual(review['provider_calls'],0)
+        events=[json.loads(e['body_json']) for e in review['decision_history'] if e['kind']=='actual_sets_saved']
+        self.assertEqual(len(events),2);self.assertEqual(events[1]['before']['revision'],1)
+    def test_bodyweight_band_and_assistance_units_are_not_total_kg(self):
+        self.prepare();p=self.accepted(self.imported());w=next(w for w in p['workouts'] if w['exercises']);e=next(e for e in w['exercises'] if e['prescription']['exercise_key']=='assisted_pull_up')
+        with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
+            r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':self.actuals(e),'expected_revision':0})
+        self.assertEqual(r.status_code,200,r.json);self.assertEqual(r.json['day_totals']['logged_volume_kg'],0)
+        self.assertEqual(r.json['completions'][0]['measurement_unit'],'kg_assistance')
+    def test_pause_denies_writes_but_retains_plan_and_logs(self):
+        self.prepare();p=self.accepted(self.imported());w,e,saved=self.log_first(p)
+        self.assertEqual(self.request('POST','pause',{}).status_code,200)
+        self.assertEqual(self.request('GET','plan').status_code,200)
+        self.assertEqual(self.request('GET',f'diary?date={w["date"]}&workout_id={w["id"]}').json['completions'],saved['completions'])
+        self.assertEqual(self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{}).status_code,503)
+    def test_rollback_and_snapshot_restore_preserve_dated_history(self):
+        self.prepare();a=self.imported();self.accepted(a);b=self.imported('synthetic-import-key-0002');p=self.accepted(b);w,e,saved=self.log_first(p)
+        state=self.service.status()['state'];self.service.rollback(state['revision'],a['id'])
+        self.assertEqual(self.service.plan()['candidate_id'],a['id'])
+        with self.store.scope():
+            from training_diary import get_training_diary
+            self.assertEqual(get_training_diary(1,w['date'],w['id'])['completions'],saved['completions'])
+        snapshot=self.store.backup(self.store.path.parent/'snapshot.sqlite3')
+        restored=restore_snapshot(snapshot,self.root/'restored'/'alpha.sqlite3',root=self.root)
+        with closing(restored.connect()) as con:self.assertEqual(con.execute('SELECT count(*) FROM exercise_completions').fetchone()[0],1)
+    def test_generation_disabled_and_no_import_startup_activation(self):
+        self.assertEqual(self.request('POST','generate',{}).status_code,403)
+        self.assertIsNone(self.service.plan());self.assertFalse(self.service.status()['autonomous_generation'])
+    def test_persisted_kill_switch_survives_server_restart(self):
+        self.prepare();self.request('POST','pause',{})
+        restarted=create_preview(self.store.path,secret='another-synthetic-session-secret-of-sufficient-length',root=self.root,enabled=True,acceptance_allowed=True)
+        c=restarted.test_client();token=c.post('/api/private-alpha/login',json={'username':'test-owner','password':PASSWORD}).json['csrf']
+        self.assertFalse(c.get('/api/private-alpha/status').json['enabled'])
+        self.assertEqual(c.put('/api/private-alpha/assessment',json={},headers={'X-Alpha-CSRF':token}).status_code,503)
+    def test_bodyweight_and_band_truthful_logs_no_fake_zero_kg(self):
+        self.prepare();p=self.accepted(self.imported())
+        for key in ('band_curl','dead_bug'):
+            w=next(w for w in p['workouts'] if any(e['prescription']['exercise_key']==key for e in w['exercises']))
+            e=next(e for e in w['exercises'] if e['prescription']['exercise_key']==key);sets=self.actuals(e)
+            with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
+                bad=deepcopy(sets);bad[0]['weight']=0
+                self.assertEqual(self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':bad,'expected_revision':0}).status_code,422)
+                if key=='band_curl':
+                    bad=deepcopy(sets)
+                    for row in bad:row['setup_note']=''
+                    self.assertEqual(self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':bad,'expected_revision':0}).status_code,422)
+                r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':sets,'expected_revision':0})
+            self.assertEqual(r.status_code,200,r.json);self.assertEqual(r.json['day_totals']['logged_volume_kg'],0)
+    def test_exact_set_identity_optional_rir_zero_and_wrong_scales(self):
+        self.prepare();p=self.accepted(self.imported());w=next(w for w in p['workouts'] if w['exercises']);e=w['exercises'][0]
+        for bad in ('id','rir','rpe','rows'):
+            sets=self.actuals(e)
+            if bad=='id':sets[0]['id']='a-different-target'
+            elif bad=='rir':sets[0]['rir']=11
+            elif bad=='rpe':sets[0]['rpe']=8
+            else:sets=sets[:-1]
+            with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
+                self.assertEqual(self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':sets,'expected_revision':0}).status_code,422)
+    def test_partial_workout_remains_incomplete_even_one_exercise_fully_logged(self):
+        self.prepare();p=self.accepted(self.imported());w,_,_=self.log_first(p)
+        with patch('coaching.private_alpha.service.current_day',return_value=date.fromisoformat(w['date'])):
+            self.assertTrue(self.service.manual_review()['incomplete_performance_evidence'])
+    def test_actuals_make_pending_import_stale_without_changing_history(self):
+        self.prepare();p=self.accepted(self.imported());pending=self.imported('synthetic-pending-key-0002');self.reviewed(pending)
+        self.log_first(p)
+        r=self.request('POST',f'candidates/{pending["id"]}/accept',{'expected_revision':self.service.status()['state']['revision'],'confirm_acceptance':True})
+        self.assertEqual(r.status_code,409);self.assertEqual(self.service.plan()['candidate_id'],p['candidate_id'])
+    def test_observations_report_concerns_without_paid_or_automatic_changes(self):
+        self.prepare();p=self.accepted(self.imported());before=fingerprint(p)
+        raw={'schema_version':1,'observed_on':TODAY.isoformat(),'recovery':'poor','technique':'unsure','energy':'low',
+            'limitations':{'status':'active','avoid_exercises':[]},'notes':'Reported training limitation, not a clearance.'}
+        r=self.request('POST','observations',{'request_key':'synthetic-review-report-0001','report':raw});self.assertEqual(r.status_code,200,r.json)
+        self.assertEqual(self.service.manual_review()['action'],'manual_review_required');self.assertEqual(fingerprint(self.service.plan()),before)
+        r=self.request('POST','rollback',{'expected_revision':self.service.status()['state']['revision'],'candidate_id':p['candidate_id']})
+        self.assertEqual(r.status_code,422,r.json)
+        r=self.request('POST','import',{'request_key':'synthetic-concern-import-0002','raw_bundle':json.dumps(self.packet())})
+        self.assertEqual(r.status_code,201);self.assertEqual(r.json['status'],'validation_rejected')
+    def test_explicit_time_limit_and_flexibility_are_not_inferred(self):
+        self.prepare(False);packet=self.packet();a,_,_=self.service.authority(packet['roadmap'],packet['start_date'])
+        self.assertTrue(all(float(v['maximum_seconds'])==3600 for v in a.times.values()))
+        result=assess(a,packet['prescription']);self.assertEqual(result['status'],'mandatory_rejection')
+        self.assertTrue(any(f['id']=='maximum_duration' for f in result['mandatory_failures']))
+    def test_interrupted_import_never_publishes_or_overwrites_history(self):
+        self.prepare()
+        with patch.object(self.service.repo,'finish',side_effect=ValueError('Synthetic interrupted import')):
+            r=self.request('POST','import',{'request_key':'synthetic-interrupted-key-001','raw_bundle':json.dumps(self.packet())})
+        self.assertEqual(r.status_code,422);self.assertIsNone(self.service.plan())
+        with closing(self.store.connect()) as con:
+            self.assertEqual(con.execute('SELECT count(*) FROM training_plans').fetchone()[0],0)
+            self.assertEqual(con.execute('SELECT state FROM coaching_requests').fetchone()[0],'failed')
+    def test_connection_scope_does_not_leak_between_threads_or_production(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        import database
+        second=initialise(self.root/'second'/'alpha.sqlite3','second-owner',PASSWORD,owner_id=2,synthetic=True,root=self.root)
+        barrier=Barrier(2)
+        def lookup(store):
+            with store.scope():
+                barrier.wait(timeout=10)
+                with closing(database.get_db_connection()) as con:return con.execute('SELECT owner_id FROM alpha_meta').fetchone()[0]
+        with ThreadPoolExecutor(2) as pool:self.assertEqual(list(pool.map(lookup,[self.store,second])),[1,2])
+        self.assertIsNone(database._connection_factory.get())
+
+def run(label):
+    stream=io.StringIO();start=time.perf_counter();result=unittest.TextTestRunner(stream=stream,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(AlphaTests))
+    out=ROOT/'.training-evaluation/stage9-private-alpha/tests';out.mkdir(parents=True,exist_ok=True)
+    with (out/(label+'.json')).open('x',encoding='utf-8') as f:json.dump({'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skips':len(result.skipped),'seconds':time.perf_counter()-start,'output':stream.getvalue(),'paid_calls':0},f,indent=2)
+    print(stream.getvalue());raise SystemExit(0 if result.wasSuccessful() else 1)
+
+if __name__=='__main__':run(sys.argv[1])

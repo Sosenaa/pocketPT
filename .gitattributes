@@ -1,0 +1,2 @@
+# Frozen policy identity must survive Windows and Linux checkouts byte-for-byte.
+backend/coaching/private_alpha/* text eol=lf

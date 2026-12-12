@@ -1,6 +1,23 @@
-import sqlite3 
+import sqlite3
+from contextvars import ContextVar
+from contextlib import contextmanager
+
+# Explicit request/test-scoped injection. Default production behaviour is unchanged.
+# The isolated preview never changes a module-global connection or DATABASE_URL.
+_connection_factory = ContextVar('pocketpt_connection_factory', default=None)
+
+@contextmanager
+def connection_scope(factory):
+     token = _connection_factory.set(factory)
+     try:
+          yield
+     finally:
+          _connection_factory.reset(token)
 
 def get_db_connection():
+     factory = _connection_factory.get()
+     if factory is not None:
+          return factory()
      con = sqlite3.connect("users.db")
      con.row_factory = sqlite3.Row
      return con

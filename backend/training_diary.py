@@ -24,7 +24,8 @@ def _workout(con, user_id, workout_id):
 
 def recorded_sets(entry):
     if 'sets' in entry:
-        return [item for item in entry['sets'] if item['completed']]
+        return [item for item in entry['sets'] if item['completed']
+                and (not entry.get('alpha_policy') or item.get('set_type') == 'working')]
     if entry.get('sets_completed') is not None:
         return [{'weight': entry['weight'], 'reps': entry['reps'], 'seconds': None, 'completed': True}
                 for _ in range(entry['sets_completed'])]
@@ -32,6 +33,10 @@ def recorded_sets(entry):
 
 
 def recorded_volume(entry):
+    # Assistance, band settings and per-hand loads are not total lifted kilograms.
+    # Their exact observations remain in the snapshot, never converted implicitly.
+    if entry.get('alpha_policy') and entry.get('measurement_unit') not in ('kg_total', 'kg_stack', 'kg_added'):
+        return 0
     return sum(item['weight'] * item['reps'] for item in recorded_sets(entry)
                if item.get('weight') is not None and item.get('reps') is not None)
 
@@ -229,10 +234,19 @@ def set_exercise_sets(user_id, exercise_id, payload):
             exercise = effective_exercise(con, user_id, day, _exercise(con, user_id, exercise_id))
             assert_revision(exercise, payload)
             prescription = json.loads(exercise['prescription_json']) if exercise['prescription_json'] else None
+            alpha = bool(prescription and prescription.get('alpha_policy') == 'pocketpt.private-alpha.stage84.v1')
+            if alpha and con.execute('SELECT paused FROM alpha_state WHERE owner_id=?',(user_id,)).fetchone()['paused']:
+                raise ValueError('Private alpha is paused; saved history remains readable.')
             if prescription:
                 from training_coach import week_index, WEEKDAYS
                 scheduled = con.execute('SELECT p.*,w.week_index,w.day_name FROM training_plans p JOIN workouts w ON w.plan_id=p.id WHERE w.id=?', (exercise['workout_id'],)).fetchone()
                 active = con.execute('SELECT id FROM training_plans WHERE user_id=? AND (effective_from IS NULL OR effective_from<=?) ORDER BY id DESC LIMIT 1', (user_id, day)).fetchone()
+                if alpha:
+                    # Experimental routing is explicit and rollback-safe. Never
+                    # infer it from the numerically newest historical plan ID.
+                    active = con.execute('''SELECT c.plan_id AS id FROM alpha_state s JOIN alpha_candidates c ON c.id=s.active_candidate
+                        JOIN training_plans p ON p.id=c.plan_id WHERE s.owner_id=? AND c.owner_id=? AND p.user_id=? AND p.effective_from<=?''',
+                        (user_id,user_id,user_id,day)).fetchone()
                 if active is None or active['id'] != scheduled['id'] or week_index(scheduled, day) != scheduled['week_index'] or WEEKDAYS[validate_date(day).weekday()] != scheduled['day_name']:
                     raise ValueError('This session is not scheduled for that date. Reload your Training tab.')
             old = con.execute('SELECT snapshot_json FROM exercise_completions WHERE user_id=? AND exercise_id=? AND entry_date=?', (user_id, exercise_id, day)).fetchone()
@@ -242,17 +256,21 @@ def set_exercise_sets(user_id, exercise_id, payload):
             count = int(planned) if str(planned).isdigit() else 1
             if len(raw) < count:
                 raise ValueError('Keep the prescribed sets. Unfinished sets can remain unchecked.')
+            if alpha and len(raw) != len(prescription['targets']):
+                raise ValueError('Keep the exact reviewed warmup and working-set rows.')
             timed = bool(re.search(r'\b(sec(?:ond)?s?|min(?:ute)?s?)\b|\d\s*s\b', effective['reps'], re.I))
             endurance = prescription is not None and prescription['kind'] != 'resistance'
             timed = endurance if prescription else timed
             sets, identifiers = [], set()
-            for item in raw:
+            for index,item in enumerate(raw):
                 if not isinstance(item, dict) or not isinstance(item.get('completed'), bool):
                     raise ValueError('Provide a completion state for each set.')
                 key = item.get('id')
                 if not isinstance(key, str) or not 1 <= len(key) <= 80 or key in identifiers:
                     raise ValueError('Each set needs a unique ID.')
                 identifiers.add(key)
+                if alpha and key != f'set-{index+1}':
+                    raise ValueError('Keep the reviewed set identities and order.')
                 completed = item['completed']
                 values = {}
                 for field in ('weight', 'reps', 'seconds'):
@@ -267,11 +285,26 @@ def set_exercise_sets(user_id, exercise_id, payload):
                     values['rpe'] = number(item['rpe'], 'effort out of ten', minimum=1)
                     if values['rpe'] > 10:
                         raise ValueError('Rate effort between 1 and 10.')
+                if alpha:
+                    if item.get('rpe') is not None:
+                        raise ValueError('Record optional actual RIR here; no RPE conversion is inferred.')
+                    values['rir'] = None if item.get('rir') is None else number(item['rir'], 'actual RIR', minimum=0)
+                    if values['rir'] is not None and values['rir'] > 10:
+                        raise ValueError('Actual RIR must be between0and10, or unknown.')
+                    values['set_type'] = prescription['targets'][index]['set_type']
+                    values['setup_note'] = item.get('setup_note', '')
+                    if not isinstance(values['setup_note'], str) or len(values['setup_note']) > 250:
+                        raise ValueError('Keep the actual equipment setup concise.')
                 if ((values['weight'] is not None and values['weight'] > 2000)
                         or (values['reps'] is not None and values['reps'] > 1000)
                         or (values['seconds'] is not None and values['seconds'] > 86400)):
                     raise ValueError('Check the entered load, reps or duration.')
-                if completed and (values['seconds'] is None and values.get('distance_m') is None if endurance else values['seconds'] is None if timed else values['weight'] is None or values['reps'] is None):
+                unweighted = alpha and prescription['measurement_unit'] in ('bodyweight', 'band_setup')
+                if unweighted and values['weight'] is not None:
+                    raise ValueError('Log bodyweight or band setup explicitly; do not enter invented kilograms.')
+                if completed and unweighted and prescription['measurement_unit'] == 'band_setup' and not values['setup_note'].strip():
+                    raise ValueError('Record the actual band/setup so this variant remains interpretable.')
+                if completed and (values['seconds'] is None and values.get('distance_m') is None if endurance else values['seconds'] is None if timed else values['reps'] is None or (values['weight'] is None and not unweighted)):
                     raise ValueError('Enter seconds for timed work, or load and reps, before completing a set.')
                 if timed:
                     values.update(weight=None, reps=None)
@@ -292,8 +325,17 @@ def set_exercise_sets(user_id, exercise_id, payload):
                         'revision': previous.get('revision', 0) + 1, 'is_complete': all(item['completed'] for item in sets),
                         'weight': done[0]['weight'] if uniform else None, 'reps': done[0]['reps'] if uniform else None,
                         'sets_completed': len(done) if uniform else None}
+            if alpha:
+                working = [s for s in sets if s['set_type'] == 'working']
+                snapshot.update(alpha_policy=prescription['alpha_policy'], exercise_key=prescription['exercise_key'],
+                    measurement_unit=prescription['measurement_unit'],is_complete=all(s['completed'] for s in working),
+                    weight=None,reps=None,sets_completed=None)
             if prescription:
                 snapshot['prescription'] = previous.get('prescription', prescription)
+            if alpha:
+                # Retain the full dated prescription with both versions of actuals.
+                con.execute('INSERT INTO alpha_events(owner_id,kind,from_candidate,to_candidate,body_json) VALUES (?, ?, NULL, NULL, ?)',
+                    (user_id,'actual_sets_saved',json.dumps({'date':day,'exercise_id':exercise_id,'before':previous,'after':snapshot})))
             _save_completion(con, user_id, day, exercise, snapshot)
             con.execute('DELETE FROM completed_workouts WHERE user_id=? AND workout_id=? AND COALESCE(completed_on,date(create_at))=?', (user_id, exercise['workout_id'], day))
             remaining = []

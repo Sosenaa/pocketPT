@@ -1,0 +1,294 @@
+"""Provider-free reviewed import, explicit publication and manual-review lifecycle."""
+from contextlib import closing
+from copy import deepcopy
+from datetime import date,timedelta
+import json,re
+from coaching.contracts import Owner,CoachingError
+from coaching.adapters.lifecycle_store import LifecycleRepository
+from coaching.roadmaps import validate_roadmap
+from coaching.resistance.assessment import validate_report
+from progress_storage import current_day
+from tracking_dates import number,validate_date
+from training_coach import validate_profile,save_programme,WEEKDAYS,week_index
+from .authority import Authority,POLICY,units_for
+from .wire import fingerprint,unpack
+from .frozen import assess,VERSION
+from coaching.disciplines.hypertrophy_readiness import normalise,ABSENT
+
+def fail(code,message):raise CoachingError(code,message)
+def text(value,label,low=1,high=2000):
+    if not isinstance(value,str) or not low<=len(value.strip())<=high:fail('invalid_input','Check '+label+'.')
+    return value.strip()
+
+class Repository(LifecycleRepository):
+    def _state_token(self,con,user_id):
+        state=dict(con.execute('SELECT * FROM alpha_state WHERE owner_id=?',(user_id,)).fetchone())
+        return fingerprint({'legacy':super()._state_token(con,user_id),'alpha':state})
+
+class Service:
+    def __init__(self,store):self.store=store;self.owner=Owner(store.owner_id);self.repo=Repository(store.connect)
+    def state(self,con):return dict(con.execute('SELECT * FROM alpha_state WHERE owner_id=?',(self.owner.user_id,)).fetchone())
+    def writable(self,state):
+        if state['paused']:fail('engine_disabled','Private alpha is paused; existing history remains readable.')
+    def _row(self,con,table,identity):
+        if table not in ('alpha_assessments','alpha_screens','alpha_candidates'):raise ValueError('Unknown alpha record.')
+        row=con.execute('SELECT * FROM '+table+' WHERE id=? AND owner_id=?',(identity,self.owner.user_id)).fetchone()
+        if not row:fail('not_found','Owned alpha record not found.')
+        return dict(row)
+    def event(self,con,kind,body,before=None,after=None):
+        con.execute('INSERT INTO alpha_events(owner_id,kind,from_candidate,to_candidate,body_json) VALUES (?,?,?,?,?)',
+            (self.owner.user_id,kind,before,after,json.dumps(body)))
+    def save_assessment(self,raw,expected):
+        if not isinstance(raw,dict) or set(raw)!={'body_details','profile','allow_time_flexibility','session_time_limits'}:fail('invalid_input','Complete the declared alpha assessment.')
+        body=raw['body_details'];profile=validate_profile(raw['profile'])
+        if profile['primary_goal']!='hypertrophy' or profile['sport']!='resistance':fail('invalid_input','This alpha supports resistance hypertrophy only.')
+        if not isinstance(body,dict) or set(body)!={'age','weight','height','gender','goal','trainingEnvironment','activity'}:fail('invalid_input','Complete your body and facility details.')
+        if body['trainingEnvironment'] not in ('full_gym','home','limited_gym') or body['goal']!='gain_muscle':fail('invalid_input','Confirm the hypertrophy objective and facilities.')
+        for key in ('age','weight','height'):number(body[key],key,minimum=1,integer=key=='age')
+        for key in ('gender','activity'):text(body[key],key,1,50)
+        if type(raw['allow_time_flexibility']) is not bool:fail('invalid_input','Choose whether extra session time is available.')
+        limits=raw['session_time_limits']
+        if not isinstance(limits,dict) or set(limits)-set(profile['available_days']):fail('invalid_input','Match any explicit day limits to your training days.')
+        for v in limits.values():number(v,'day time limit',minimum=1)
+        value={**deepcopy(raw),'profile':profile,'source':'synthetic_test' if self.store.synthetic else 'owner_report'}
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE');state=self.state(con)
+            self.writable(state)
+            if type(expected) is not int or expected!=state['revision']:fail('stale_revision','Assessment changed. Reload before saving.')
+            cur=con.execute('INSERT INTO alpha_assessments(owner_id,body_json,digest) VALUES (?,?,?)',(self.owner.user_id,json.dumps(value),fingerprint(value)))
+            con.execute('UPDATE alpha_state SET assessment_id=?,screen_id=NULL,revision=revision+1 WHERE owner_id=?',(cur.lastrowid,self.owner.user_id))
+            self.event(con,'assessment_saved',{'assessment_id':cur.lastrowid,'previous':state['assessment_id']})
+        return self.status()
+    def save_screen(self,raw,expected):
+        fields={'answers','restrictions','attested','observed_on'}
+        if not isinstance(raw,dict) or set(raw)!=fields or raw['attested'] is not True:fail('invalid_input','Complete and attest the readiness questions.')
+        answers=raw['answers'];keys={'symptoms','clinician_limits','pain_injury_illness','other_uncertainty'}
+        if not isinstance(answers,dict) or set(answers)!=keys or any(v not in ('no','yes','unknown') for v in answers.values()):fail('invalid_input','Answer each readiness question.')
+        observed=validate_date(raw['observed_on'])
+        if observed>current_day():fail('invalid_input','Readiness is a dated observation, not a future prediction.')
+        restrictions=raw['restrictions']
+        if not isinstance(restrictions,str) or len(restrictions)>2000:fail('invalid_input','Keep restrictions concise.')
+        concern=any(v!='no' for v in answers.values()) or normalise(restrictions) not in ABSENT
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE');state=self.state(con)
+            self.writable(state)
+            if not state['assessment_id']:fail('invalid_input','Save the actual athlete assessment first.')
+            if type(expected) is not int or expected!=state['revision']:fail('stale_revision','Assessment or screening changed. Reload first.')
+            a=json.loads(self._row(con,'alpha_assessments',state['assessment_id'])['body_json'])
+            concern=concern or normalise(a['profile']['limitations']) not in ABSENT
+            value={**deepcopy(raw),'source':'synthetic_test' if self.store.synthetic else 'owner_self_report',
+                'schema_version':'alpha.readiness.v1','assessment_id':state['assessment_id'],
+                'status':'requires_review' if concern else 'completed_no_reported_concerns',
+                'medical_certification':False,'external_professional_clearance_verified':False,
+                'guidance_source':'https://www.gha.gi/public-health/physical-activity-guidelines/safety/'}
+            cur=con.execute('INSERT INTO alpha_screens(owner_id,assessment_id,body_json,digest) VALUES (?,?,?,?)',
+                (self.owner.user_id,state['assessment_id'],json.dumps(value),fingerprint(value)))
+            con.execute('UPDATE alpha_state SET screen_id=?,revision=revision+1 WHERE owner_id=?',(cur.lastrowid,self.owner.user_id))
+            self.event(con,'readiness_saved',{'screen_id':cur.lastrowid,'status':value['status']})
+        return self.status()
+    def _context(self,con,start):
+        state=self.state(con)
+        if not state['assessment_id'] or not state['screen_id']:fail('invalid_input','Save your assessment and readiness screening first.')
+        a=self._row(con,'alpha_assessments',state['assessment_id']);s=self._row(con,'alpha_screens',state['screen_id'])
+        body=json.loads(a['body_json']);screen=json.loads(s['body_json'])
+        if s['assessment_id']!=a['id']:fail('stale_revision','Screening does not match the current assessment.')
+        actuals=[{**json.loads(r['snapshot_json']),'date':r['entry_date']} for r in con.execute('SELECT entry_date,snapshot_json FROM exercise_completions WHERE user_id=? ORDER BY entry_date,exercise_id',(self.owner.user_id,))]
+        reports=[json.loads(r['body_json']) for r in con.execute('SELECT body_json FROM coaching_review_reports WHERE user_id=? ORDER BY id',(self.owner.user_id,))]
+        structured_restriction=bool(reports and reports[-1]['limitations']['status']=='active')
+        context={'body_details':body['body_details'],'profile':body['profile'],'effective_from':start,
+            'session_time_limits':body['session_time_limits'],'recent_results':actuals,'checkins':[{**r,'week_end':r['observed_on']} for r in reports],
+            'feedback':'','previous_programme':None,'replaces_plan_id':None}
+        ready=screen['status']=='completed_no_reported_concerns' and not structured_restriction
+        receipt={'version':1,'status':'completed_passed' if ready else 'reported_restrictions',
+            'source':'Persisted alpha owner readiness self-report; not medical certification.',
+            'evidence_ref':f'alpha_screen:{s["id"]}:{s["digest"]}','reported_restrictions':screen['restrictions'] if ready else (screen['restrictions'] or 'Unresolved screening or structured limitation concern')}
+        token=fingerprint({'assessment':a['digest'],'screen':s['digest'],'ids':[a['id'],s['id']]})
+        return state,body,context,receipt,token
+    def authority(self,roadmap,start):
+        validate_roadmap(roadmap)
+        if roadmap['feasibility']!='supported':fail('invalid_input','Import requires a reviewed supported roadmap.')
+        start=validate_date(start).isoformat()
+        with closing(self.store.connect()) as con:
+            state,body,ctx,receipt,token=self._context(con,start)
+            authority=Authority(ctx,roadmap,receipt,flexibility=body['allow_time_flexibility'])
+            return authority,token,state
+    def import_programme(self,key,raw):
+        if not isinstance(key,str) or not re.fullmatch(r'[A-Za-z0-9_-]{16,100}',key):fail('invalid_input','Use an immutable16–100character import key.')
+        packet=unpack(raw)
+        required={'version','policy_version','assessment_token','start_date','roadmap','prescription','units','provenance'}
+        if not isinstance(packet,dict) or set(packet)!=required or packet['version']!='alpha.reviewed-import.v1' or packet['policy_version']!=POLICY:
+            fail('invalid_input','Use the explicitly versioned Stage8.4 alpha import contract.')
+        provenance=packet['provenance']
+        if not isinstance(provenance,dict) or set(provenance)!={'kind','reference'}:fail('invalid_input','Supply reviewed programme provenance.')
+        if provenance['kind'] not in (('synthetic_fixture',) if self.store.synthetic else ('individual_programme',)):
+            fail('invalid_input','Synthetic benchmark programmes cannot be imported as an owner programme.')
+        text(provenance['reference'],'programme source',10,500)
+        a,token,state=self.authority(packet['roadmap'],packet['start_date'])
+        if token!=packet['assessment_token']:fail('stale_revision','The programme was not prepared for this exact assessment and screening.')
+        result=assess(a,packet['prescription'])
+        units=packet['units'];keys={e['exercise_key'] for s in packet['prescription'].get('sessions',{}).values() for e in s.get('exercises',[])}
+        if not isinstance(units,dict) or set(units)!=keys or any(unit not in units_for(k) for k,unit in units.items()):fail('invalid_input','Review the measurement convention for every exact exercise variant.')
+        digest=fingerprint(packet)
+        with closing(self.store.connect()) as con:
+            existing=con.execute('SELECT id,digest FROM alpha_candidates WHERE owner_id=? AND request_key=?',(self.owner.user_id,key)).fetchone()
+            if existing:
+                if existing['digest']!=digest:fail('idempotency_conflict','Import key belongs to different programme data.')
+                return self.candidate(existing['id'])
+        roadmap_id=None
+        if result['status']=='valid_awaiting_qualitative_review':
+            context={**a.base.context,'_state_token':None}
+            with closing(self.store.connect()) as con:context['_state_token']=self.repo._state_token(con,self.owner.user_id)
+            claim=self.repo.claim(self.owner,key,digest,'hypertrophy-private-alpha',context)
+            if claim['existing']:fail('invalid_state','An earlier import was interrupted; retain it and review before using a new key.')
+            try:
+                goal={'schema_version':1,'objective':'build_muscle','priority':'primary','target_date':None,'parameters':{'focus':context['profile']['specific_focus']}}
+                roadmap_id=self.repo.save_roadmap(self.owner,claim['id'],goal,packet['roadmap'],context)
+                self.repo.finish(self.owner,claim['id'],{'status':'proposal','block':result['block'],'policy_version':POLICY,'provider_mode':'disabled-reviewed-import'})
+            except BaseException:
+                self.repo.fail(self.owner,claim['id'],'interrupted_import');raise
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE');now=self.state(con)
+            self.writable(now)
+            if now!=state:fail('stale_revision','Assessment, screening or active routing changed during import; nothing was activated.')
+            cur=con.execute('INSERT INTO alpha_candidates(owner_id,request_key,digest,assessment_id,screen_id,state_revision,roadmap_id,status,bundle_json,validation_json) VALUES (?,?,?,?,?,?,?,?,?,?)',
+                (self.owner.user_id,key,digest,state['assessment_id'],state['screen_id'],state['revision'],roadmap_id,
+                 'validated_pending_human_review' if roadmap_id else 'validation_rejected',json.dumps(packet),json.dumps(result)))
+            self.event(con,'programme_imported',{'candidate':cur.lastrowid,'digest':digest,'policy':POLICY,'mandatory_status':result['status']})
+        return self.candidate(cur.lastrowid)
+    def candidate(self,identity):
+        with closing(self.store.connect()) as con:
+            row=self._row(con,'alpha_candidates',identity)
+            reviews=[{**dict(r),'body':json.loads(r['body_json'])} for r in con.execute('SELECT * FROM alpha_human_reviews WHERE owner_id=? AND candidate_id=? ORDER BY id',(self.owner.user_id,identity))]
+        return {**row,'bundle':json.loads(row['bundle_json']),'validation':json.loads(row['validation_json']),'human_reviews':reviews}
+    def review(self,identity,raw):
+        if not isinstance(raw,dict) or set(raw)!={'candidate_digest','reviewer_name','reviewer_role','source_reference','notes','whole_programme_reviewed','matches_current_athlete'}:
+            fail('invalid_input','Provide the complete individual human-review receipt.')
+        if raw['whole_programme_reviewed'] is not True or raw['matches_current_athlete'] is not True:fail('invalid_input','Explicitly review the full programme for this athlete.')
+        for field in ('reviewer_name','reviewer_role','source_reference'):text(raw[field],field,3,500)
+        text(raw['notes'],'review notes',10)
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE');row=self._row(con,'alpha_candidates',identity);state=self.state(con)
+            self.writable(state)
+            if row['status']!='validated_pending_human_review' or row['digest']!=raw['candidate_digest']:fail('invalid_state','Review the exact validated pending candidate.')
+            if (row['assessment_id'],row['screen_id'],row['state_revision'])!=(state['assessment_id'],state['screen_id'],state['revision']):fail('stale_revision','The programme requires review for the latest assessment.')
+            body={**raw,'schema_version':'alpha.human-review.v1','source':'synthetic_fixture' if self.store.synthetic else 'owner-attested_individual_human_review',
+                  'professional_credentials_independently_verified':False}
+            con.execute('INSERT INTO alpha_human_reviews(owner_id,candidate_id,digest,body_json) VALUES (?,?,?,?)',(self.owner.user_id,identity,row['digest'],json.dumps(body)))
+            con.execute('UPDATE alpha_candidates SET status="reviewed_pending_acceptance" WHERE id=?',(identity,))
+            self.event(con,'human_review_recorded',{'candidate':identity,'digest':row['digest']})
+        return self.candidate(identity)
+    def accept(self,identity,expected,confirmed):
+        if confirmed is not True:fail('invalid_input','Explicit programme acceptance is required.')
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE');row=self._row(con,'alpha_candidates',identity);state=self.state(con)
+            self.writable(state)
+            if row['status']!='reviewed_pending_acceptance':fail('invalid_state','Only an individually reviewed, unaccepted candidate can be accepted.')
+            if type(expected) is not int or expected!=state['revision'] or row['state_revision']!=expected or row['assessment_id']!=state['assessment_id'] or row['screen_id']!=state['screen_id']:
+                fail('stale_revision','The current assessment, screening or programme changed.')
+            screen=json.loads(self._row(con,'alpha_screens',row['screen_id'])['body_json'])
+            if screen['status']!='completed_no_reported_concerns':fail('screening_required','Unresolved readiness concerns require qualified review; acceptance remains blocked.')
+            review=con.execute('SELECT * FROM alpha_human_reviews WHERE owner_id=? AND candidate_id=? AND digest=?',(self.owner.user_id,identity,row['digest'])).fetchone()
+            if not review:fail('review_required','Individual human review is required.')
+            roadmap=con.execute('SELECT request_id FROM coaching_roadmaps WHERE user_id=? AND id=?',(self.owner.user_id,row['roadmap_id'])).fetchone()
+            request=self.repo._request(con,self.owner,roadmap['request_id'])
+            if request['context_token']!=self.repo._state_token(con,self.owner.user_id):
+                fail('stale_revision','Actual results or recovery reports changed after import; individual review is required.')
+            packet=json.loads(row['bundle_json']);start=validate_date(packet['start_date'])
+            if start<=current_day():fail('stale_revision','Choose a future start, then prepare and review a fresh import.')
+            # Rebuild trusted authority within the publication transaction; no provider.
+            _,body,ctx,receipt,token=self._context(con,start.isoformat())
+            if token!=packet['assessment_token']:fail('stale_revision','Assessment identity changed.')
+            a=Authority(ctx,packet['roadmap'],receipt,flexibility=body['allow_time_flexibility']);valid=assess(a,packet['prescription'])
+            if valid['status']!='valid_awaiting_qualitative_review':fail('validation_failed','The complete imported programme no longer passes independent validation.')
+            from coaching.resistance.prescriptions import clone_block
+            block=clone_block(valid['block'],packet['roadmap']['phases'][0]['horizon_weeks'])
+            block['plan_name']='Private alpha · reviewed hypertrophy'
+            block['coaching_metadata']={'engine_version':4,'module_id':'hypertrophy-private-alpha','module_version':POLICY,'policy_version':VERSION,
+                'effective_from':start.isoformat(),'block_horizon_weeks':len(block['weeks']),'repeat_stable_template':False,
+                'model_policy':'provider-free-reviewed-import','provider_mode':'disabled','roadmap_id':row['roadmap_id'],
+                'profile':ctx['profile'],'training_environment':ctx['body_details']['trainingEnvironment']}
+            for week in block['weeks']:
+                for workout in week['workouts']:
+                    for e in workout['exercises']:
+                        e.update(alpha_policy=POLICY,measurement_unit=packet['units'][e['exercise_key']])
+                        typed=[t for t in e['typed_prescription']['sets'] for _ in range(t['repeat'])]
+                        # Preserve planned RIR in the legacy expanded target projection.
+                        e['targets']=[{**t,'rir':typed[i]['rir']} for i,t in enumerate(t for t in e['targets'] for _ in range(t['repeat']))]
+                        for t in e['targets']:t['repeat']=1
+            plan_id=save_programme(con,self.owner.user_id,block,start.isoformat())
+            con.execute('UPDATE coaching_roadmaps SET status="superseded" WHERE user_id=? AND status="active"',(self.owner.user_id,))
+            con.execute('UPDATE coaching_roadmaps SET status="active",plan_id=? WHERE id=? AND user_id=?',(plan_id,row['roadmap_id'],self.owner.user_id))
+            con.execute('UPDATE alpha_candidates SET status="accepted",plan_id=? WHERE id=?',(plan_id,identity))
+            con.execute('UPDATE alpha_state SET active_candidate=?,revision=revision+1 WHERE owner_id=?',(identity,self.owner.user_id))
+            self.event(con,'explicit_acceptance',{'candidate':identity,'plan_id':plan_id,'review_id':review['id'],'expected_revision':expected},state['active_candidate'],identity)
+        return self.status()
+    def rollback(self,expected,target=None):
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE');state=self.state(con)
+            if type(expected) is not int or expected!=state['revision']:fail('stale_revision','Reload current routing before rollback.')
+            row=self._row(con,'alpha_candidates',target) if target is not None else None
+            if row:self.writable(state)
+            if row and (row['status']!='accepted' or not row['plan_id']):fail('invalid_input','Rollback can only restore an already reviewed and accepted version.')
+            if row and (row['assessment_id'],row['screen_id'])!=(state['assessment_id'],state['screen_id']):
+                fail('stale_revision','The previous programme needs review against the current assessment before restoring routing.')
+            if row:
+                latest=con.execute('SELECT body_json FROM coaching_review_reports WHERE user_id=? ORDER BY id DESC LIMIT 1',(self.owner.user_id,)).fetchone()
+                if latest:
+                    report=json.loads(latest['body_json'])
+                    if report['recovery']=='poor' or report['technique']=='unsure' or report['limitations']['status']=='active':
+                        fail('review_required','Reported concerns require individual review before restoring a programme.')
+            con.execute('UPDATE coaching_roadmaps SET status="superseded" WHERE user_id=? AND status="active"',(self.owner.user_id,))
+            if row:con.execute('UPDATE coaching_roadmaps SET status="active" WHERE id=?',(row['roadmap_id'],))
+            con.execute('UPDATE alpha_state SET active_candidate=?,revision=revision+1 WHERE owner_id=?',(target,self.owner.user_id))
+            self.event(con,'rollback',{'preserved_all_history':True},state['active_candidate'],target)
+        return self.status()
+    def status(self):
+        with closing(self.store.connect()) as con:
+            state=self.state(con)
+            assessment=json.loads(self._row(con,'alpha_assessments',state['assessment_id'])['body_json']) if state['assessment_id'] else None
+            screen=json.loads(self._row(con,'alpha_screens',state['screen_id'])['body_json']) if state['screen_id'] else None
+            candidates=[dict(r) for r in con.execute('SELECT id,digest,status,plan_id,created_at FROM alpha_candidates WHERE owner_id=? ORDER BY id DESC',(self.owner.user_id,))]
+        return {'policy_version':POLICY,'synthetic':self.store.synthetic,'state':state,'assessment':assessment,'screening':screen,
+            'candidates':candidates,'autonomous_generation':False,'automatic_progression':False,'public_gate':'CLOSED'}
+    def plan(self,identity=None):
+        with closing(self.store.connect()) as con:
+            state=self.state(con);identity=identity if identity is not None else state['active_candidate']
+            if identity is None:return None
+            row=self._row(con,'alpha_candidates',identity)
+            if not row['plan_id']:fail('invalid_state','This candidate has no accepted workout history.')
+            p=con.execute('SELECT * FROM training_plans WHERE user_id=? AND id=?',(self.owner.user_id,row['plan_id'])).fetchone()
+            start=validate_date(p['effective_from']);workouts=[]
+            for w in con.execute('SELECT * FROM workouts WHERE plan_id=? ORDER BY id',(p['id'],)):
+                day=start+timedelta(days=(w['week_index']-1)*7+(WEEKDAYS.index(w['day_name'])-start.weekday())%7)
+                exercises=[{'exercise_id':e['id'],'name':e['exercise_name'],'sets':e['sets'],'reps':e['reps'],'prescription':json.loads(e['prescription_json'])}
+                    for e in con.execute('SELECT * FROM exercises WHERE workout_id=? ORDER BY id',(w['id'],))]
+                workouts.append({'id':w['id'],'day_name':w['day_name'],'date':day.isoformat(),'focus':w['focus'],'duration':w['exercise_duration'],'exercises':exercises})
+        return {'plan_id':p['id'],'candidate_id':identity,'active':identity==state['active_candidate'],'name':p['plan_name'],
+                'roadmap':json.loads(row['bundle_json'])['roadmap'],'workouts':workouts}
+    def save_observation(self,raw,key):
+        report=validate_report(raw,current_day());return self.repo.save_report(self.owner,key,report)
+    def paused(self):
+        with closing(self.store.connect()) as con:return bool(self.state(con)['paused'])
+    def pause(self):
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE')
+            con.execute('UPDATE alpha_state SET paused=1,revision=revision+1 WHERE owner_id=?',(self.owner.user_id,))
+            self.event(con,'kill_switch',{'history_preserved':True,'operator_required_to_resume':True})
+    def manual_review(self):
+        with closing(self.store.connect()) as con:
+            logs=[{'date':r['entry_date'],'exercise_id':r['exercise_id'],'workout_id':r['workout_id'],**json.loads(r['snapshot_json'])} for r in con.execute('SELECT entry_date,exercise_id,workout_id,snapshot_json FROM exercise_completions WHERE user_id=? ORDER BY entry_date,exercise_id',(self.owner.user_id,))]
+            reports=[json.loads(r['body_json']) for r in con.execute('SELECT body_json FROM coaching_review_reports WHERE user_id=? ORDER BY id',(self.owner.user_id,))]
+            events=[dict(r) for r in con.execute('SELECT * FROM alpha_events WHERE owner_id=? ORDER BY id',(self.owner.user_id,))]
+        incomplete=not logs or any(not r.get('is_complete') or any(s.get('completed') and (s.get('rir') is None or s.get('reps') is None) for s in r.get('sets',[]) if s.get('set_type')=='working') for r in logs)
+        # A complete single exercise is not a complete evidence window. Keep
+        # unlogged scheduled exercises visible rather than inferring adherence.
+        active=self.plan();actual={(r['date'],r['exercise_id']):r for r in logs}
+        for w in active['workouts'] if active else []:
+            if validate_date(w['date'])>current_day():continue
+            for e in w['exercises']:
+                if e['prescription'].get('optional'):continue
+                if not actual.get((w['date'],e['exercise_id']),{}).get('is_complete'):incomplete=True
+        concern=any(r['recovery']=='poor' or r['technique']=='unsure' or r['limitations']['status']=='active' for r in reports[-1:])
+        return {'action':'manual_review_required' if concern else 'hold','incomplete_performance_evidence':incomplete,
+            'automatic_progression':False,'provider_calls':0,'reason':'Reported concern needs individual review.' if concern else 'Keep the reviewed prescription. Completion or missing logs alone never authorise progression.',
+            'logs':logs,'reports':reports,'decision_history':events}
