@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "71bd246d8b3168d28ac0720aaafcb3a491bf137701e9600566bc1c0b8ecd32fa",
+  "crc_and_complete_hash_set": true,
+  "retention_files_verified": 77,
+  "source_and_reports_match": true,
+  "owner_brief_byte_identical": true,
+  "previous_review_archive_byte_identical": true,
+  "frozen_low_manifest_still_exact": true,
+  "live_journal_unchanged_since_completion": true,
+  "events": 24,
+  "medium_approved": false,
+  "actual_requests": 4,
+  "extra_requests": 0,
+  "historical_preservation": {
+    "sources": 1572,
+    "stage7c4_evidence": 263
+  },
+  "network_sdk_database_blocked": true,
+  "public_gate": "CLOSED",
+  "private_alpha_activation": "UNGRANTED"
+}
