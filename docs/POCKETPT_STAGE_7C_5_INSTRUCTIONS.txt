@@ -1,0 +1,645 @@
+# PocketPT Stage 7C.5 — Live Tool-Assisted Coaching, Flexible Constraints and Private Alpha Preparation
+
+## 1. Objective
+
+Execute the prepared Stage 7C.4 tool-assisted revision benchmark using Luna Low exclusively.
+
+Evaluate whether AI can use deterministic Python diagnostic calculations to improve its own hypertrophy prescriptions while retaining meaningful coaching authority.
+
+Following the live benchmark:
+
+- Review mandatory constraints versus flexible coaching preferences.
+- Investigate unnecessary programming restrictions.
+- Assess opportunities to simplify model-facing instructions.
+- Establish a provisional coaching architecture recommendation.
+- Prepare the minimum practical private-alpha implementation scope.
+
+The owner intends to begin controlled personal PocketPT testing during the coming week.
+
+Avoid another prolonged architectural development cycle.
+
+This specification supersedes all previous Stage 7C.5 instructions.
+
+## 2. Explicit owner spending approval
+
+The owner approves the following single frozen experimental scope:
+
+- Scope: stage7c4-tool-revision-low-v1
+- Model: gpt-6-luna
+- Reasoning effort: low
+- Original prescriptions: Balanced Low, followed by Lower Low.
+- Maximum paired interactions: two.
+- Maximum provider requests: four.
+- Maximum authorised expenditure: USD2.3925.
+- Maximum output allowance per request: 25,000 tokens, including reasoning.
+- Frozen canonical manifest SHA-256:
+
+  4d79118cd6ece56f68e834d45cebdf29d7ad1cedc9c8a5115256a042d408a276
+
+This is a conservative maximum spending authorisation, not an expenditure target.
+
+Luna Medium is explicitly UNGRANTED.
+
+Do not execute Medium, even if Low produces unsuccessful results.
+
+No additional profiles, repeated initial generations, paid repairs, additional revisions or paid qualitative critique are authorised.
+
+Unused spending allowance does not constitute authority for further calls.
+
+## 3. Pre-execution verification
+
+Follow the reviewed Stage 7C.4 operator procedure.
+
+Before execution verify:
+
+- Exact frozen manifest identity.
+- Original request, response and prescription identities.
+- Current runtime source and environment.
+- Same-day official model, function-calling and pricing documentation.
+- Unexpired explicit owner approval.
+- Canonical journal integrity.
+- Available credentials without disclosure.
+- Absence of consumed or conflicting scope identities.
+- Correct model and reasoning configuration.
+- Unchanged numerical requirements and workload policies.
+
+Create a new unique single-use approval record.
+
+If date, source, environment, pricing or provider requirements invalidate the frozen manifest, stop and report the required refresh for owner review.
+
+Do not silently change frozen prompts, schemas or spending reservations.
+
+## 4. Execution order
+
+Execute the following two paired attempts serially:
+
+1. Balanced Low.
+2. Lower Low.
+
+An independently rejected final prescription is useful experimental evidence and may permit the next authorised attempt.
+
+Operational, protocol, accounting, integrity or unexpected implementation failures must terminate the affected scope according to existing safeguards.
+
+Do not automatically retry, change reasoning configuration or invoke another model.
+
+After Low execution, proceed directly to the offline analysis and private-alpha preparation.
+
+Do not wait for Medium results.
+
+## 5. Preserve the exact tool-assisted interaction
+
+Each evaluated original prescription receives:
+
+1. One model response containing exactly one complete draft diagnostic function call.
+2. One trusted Python diagnostic calculation.
+3. One final model response incorporating the exact correlated tool result.
+4. Fresh independent final validation.
+
+Retain the established 25,000 total output-token allowance per provider request, including reasoning.
+
+Reserve the complete USD1.19625 pair before the first dispatch.
+
+Retain individual USD0.598125 request reservations and existing durable accounting.
+
+The second request must preserve all required original context, returned reasoning items, exact function-call identity and correlated diagnostic output.
+
+Freeze its actual dynamically assembled request identity before dispatch.
+
+Tools must be disabled during finalisation.
+
+No third provider request, second diagnostic invocation, recursive revision, retry or fallback is permitted.
+
+## 6. Preserve AI coaching authority
+
+AI remains responsible for:
+
+- Session purposes.
+- Exercise selection.
+- Exercise order.
+- Working-set allocation.
+- Permitted prescription options.
+- Coaching rationale.
+
+Python remains responsible for authoritative calculations, diagnostic feedback and independent final validation.
+
+Python tools must remain read-only.
+
+Do not invoke the optimiser to repair, redistribute or replace AI-authored prescriptions.
+
+Do not provide the matched Python control to the model as a hidden solution.
+
+Do not silently change exercises, working sets, timing, repetition ranges or other prescription options.
+
+The purpose is to evaluate AI using Python as a mathematical assistant, not Python designing another workout on behalf of AI.
+
+## 7. Preserve screening and acceptance boundaries
+
+Both historical profiles have incomplete screening receipts.
+
+Research drafts are permitted under the existing diagnostic-only contract.
+
+Do not invent:
+
+- Passed screening results.
+- Known working loads.
+- Completed readiness assessments.
+- Recovery observations.
+- Earned progression.
+- Medical or exercise clearance.
+
+No generated programme may automatically become accepted, published or active.
+
+Appropriate completed screening and individual human review remain mandatory before private-alpha activation.
+
+## 8. Complete programme comparison
+
+For each evaluated prescription, retain and compare:
+
+- Original Stage 7C.3 rejected AI prescription.
+- New AI-authored draft.
+- Complete Python diagnostic results.
+- Final AI-authored prescription.
+- Matched Python-led Architecture A control.
+
+Assess:
+
+- Correction of original mandatory violations.
+- New or unresolved violations.
+- Differences between draft and final prescription.
+- Whether AI correctly acted on diagnostic feedback.
+- Exercise selection.
+- Exercise sequencing.
+- Training split and session organisation.
+- Regional muscle development.
+- Direct and supporting muscle workload.
+- Arm and shoulder coverage.
+- Complementary lower-body movement patterns.
+- Working-set distribution.
+- Single-set exercise choices.
+- Redundant movements.
+- Demanding exercise allocation.
+- Local and systemic demand considerations.
+- Practical exercise execution.
+- Calculated session duration.
+- Calibration and progression compatibility.
+- Whole-programme coaching suitability.
+- Token usage.
+- API expenditure.
+- Generation and validation latency.
+
+Present complete readable workouts, including unsuccessful outcomes.
+
+Do not rely solely on aggregate numerical metrics.
+
+A mathematically valid programme is not automatically a high-quality coaching programme.
+
+## 9. Evaluate the actual benefit of Python assistance
+
+For each attempt establish:
+
+- Which original problems were corrected before the diagnostic call.
+- Which problems were identified by Python.
+- Which problems were corrected after AI received the tool result.
+- Whether the final response introduced new violations.
+- Whether AI ignored or misunderstood correct diagnostic information.
+- Whether the diagnostic output was sufficiently actionable.
+- Whether one tool interaction was sufficient.
+
+Distinguish ordinary revision effects from observable responses to tool feedback where possible.
+
+This experiment combines ordinary revision feedback with tool assistance.
+
+It does not independently establish the causal benefit of tools over ordinary revision, fresh-generation reliability or population-level success rates.
+
+Do not overstate conclusions from two profiles.
+
+## 10. Investigate remaining generation limitations
+
+Where failures occur, determine whether they arise from:
+
+- Incomplete communication of mandatory requirements.
+- Contradictory model-facing instructions.
+- Excessive prompt complexity.
+- Incorrect model calculations.
+- Insufficient diagnostic detail.
+- Failure to act on correct diagnostic information.
+- Conflicting requirements.
+- Infeasible exercise or workload combinations.
+- Newly introduced final-prescription violations.
+- Insufficient diagnostic interactions.
+
+If justified, prepare a separate future proposal for:
+
+- Additional bounded diagnostic interactions.
+- Mathematical feasibility checking.
+- Remaining workload-allocation checks.
+- More concise diagnostic feedback.
+- Fresh tool-assisted programme generation.
+
+Do not implement additional paid interactions during this stage.
+
+Do not assume that Luna Medium is the solution to every failure.
+
+## 11. Mandatory constraints versus flexible preferences review
+
+After completing the frozen Low benchmark, conduct a focused offline review of existing programming and validation requirements.
+
+The owner believes some current rejection conditions may represent excessively strict interpretations of user preferences rather than genuine mandatory constraints.
+
+Classify existing requirements into four categories.
+
+### Category A — Mandatory constraints
+
+Examples:
+
+- Safety and readiness requirements.
+- Exercise restrictions and exclusions.
+- Equipment availability.
+- Explicit maximum available training duration.
+- Mandatory workload ceilings.
+- Supported numerical prescription requirements.
+- Valid athlete and catalogue identities.
+- Confirmed training-day commitments.
+
+Violations prevent programme acceptance unless the underlying authority is legitimately updated.
+
+### Category B — Flexible athlete preferences
+
+Examples:
+
+- Preferred session duration.
+- Preferred training split.
+- Preferred exercises.
+- Exercise variety.
+- Preferred session organisation.
+- Preferred workload targets where flexibility is supported by reviewed coaching policy.
+
+Reasonable deviations may be acceptable within documented boundaries.
+
+Do not allow preferences to override safety requirements or explicit restrictions.
+
+### Category C — Contextual coaching considerations
+
+Examples:
+
+- Exercise sequencing.
+- Exercise redundancy.
+- Regional muscle development.
+- Local and systemic demand.
+- Exercise setup complexity.
+- Meaningful accessory dosage.
+- Practical fatigue distribution.
+
+These require contextual evaluation rather than arbitrary universal rejection thresholds.
+
+### Category D — Experimental restrictions
+
+Examples:
+
+- Matched reference-volume caps.
+- Restricted exercise domains.
+- Fixed repetition/rest/RIR options.
+- Artificially restricted comparison conditions.
+
+These remain mandatory for the corresponding historical experiments but must not automatically become permanent commercial product requirements.
+
+For every identified requirement document:
+
+- Current source and validator.
+- Current model-facing communication.
+- Current rejection behaviour.
+- Intended product purpose.
+- Proposed future classification.
+- Required evidence or user consent.
+- Consequences of allowing deviation.
+- Proposed future validation disposition.
+
+Do not weaken requirements simply to increase AI pass rates.
+
+## 12. Proposed flexible workout-duration policy
+
+The owner considers a preferred workout duration different from an explicit maximum available duration.
+
+A user selecting 60 minutes should not automatically receive a rejected programme because its estimated duration is 65 or 70 minutes, provided the user has permitted appropriate flexibility.
+
+Investigate a versioned policy distinguishing:
+
+1. Preferred workout duration with permitted flexibility.
+2. Explicit strict maximum duration.
+3. Unknown or ambiguous duration preference.
+
+For flexible duration preferences, investigate an initial tolerance of up to 20% with user consent.
+
+Illustrative examples:
+
+| Preference | Estimated duration | Proposed outcome |
+|---|---:|---|
+| Preferred 60 minutes | 55 minutes | Within target |
+| Preferred 60 minutes | 60 minutes | Within target |
+| Preferred 60 minutes | 60.5 minutes | Acceptable deviation |
+| Preferred 60 minutes | 65 minutes | Acceptable deviation |
+| Preferred 60 minutes | 70 minutes | Acceptable deviation |
+| Preferred 60 minutes | 72 minutes | Tolerance boundary |
+| Preferred 60 minutes | 73 minutes | Revision required |
+| Strict maximum 60 minutes | 60.5 minutes | Mandatory violation |
+
+Continue targeting the preferred duration rather than routinely consuming the entire tolerance.
+
+Unknown consent must not silently create additional available training time.
+
+Use exact duration arithmetic at boundaries.
+
+Consider:
+
+- Warmup and preparation.
+- Working-set execution.
+- Rest periods.
+- Exercise transitions.
+- Equipment setup.
+- Unilateral exercise timing.
+- Practical uncertainty in estimated durations.
+
+Do not treat calculated duration as guaranteed real-world completion time.
+
+Investigate whether the 20% tolerance remains sensible across shorter and longer training sessions.
+
+Prepare a simple user-facing distinction, such as:
+
+"Preferred workout duration: 60 minutes."
+
+"I can train slightly longer if it improves my programme."
+
+"I cannot exceed my selected duration."
+
+The 20% tolerance is a proposed initial product policy requiring separate review, not an established existing requirement.
+
+## 13. Proposed future validation outcomes
+
+Investigate a versioned validation model that distinguishes:
+
+- Fully compliant.
+- Acceptable preference deviation.
+- Material coaching concern.
+- Mandatory rejection.
+- Clarification required.
+- Human review required.
+
+An acceptable preference deviation should not automatically invalidate an otherwise suitable programme.
+
+A material coaching concern should remain visible and may require reconsideration before activation.
+
+Mandatory violations must continue to block acceptance.
+
+AI must receive these classifications and permitted boundaries before programme generation.
+
+Python diagnostic tools must communicate the same classifications.
+
+Final independent validation must remain authoritative.
+
+Prepare example boundary tests and a future implementation proposal.
+
+Do not change shared production validation behaviour during this stage.
+
+## 14. Review and simplify model-facing instructions
+
+The current AI requests contain substantial athlete, catalogue, programming, validation and experimental information.
+
+Investigate whether this information can be communicated more efficiently without hiding mandatory restrictions.
+
+Separate:
+
+- Information AI needs for coaching decisions.
+- Mandatory requirements AI must respect.
+- Flexible preferences AI may negotiate.
+- Contextual coaching considerations.
+- Calculations Python can perform accurately.
+- Internal implementation details AI does not need.
+- Output-format requirements.
+
+Investigate whether the future prompt could resemble a professional coaching brief rather than a large software engineering specification.
+
+Every mandatory requirement must remain available to the model.
+
+AI should understand what it is trying to achieve, which limits it must respect and which Python tools are available to assist it.
+
+Do not remove authoritative exercise information merely to reduce token consumption.
+
+Do not remove numerical limits simply because Python can detect violations afterwards.
+
+Prepare a proposed concise prompt structure and identify measurable opportunities to reduce duplication and unnecessary cognitive workload.
+
+Do not modify the frozen Stage 7C.4 live requests.
+
+No paid prompt-simplification experiment is authorised.
+
+## 15. Preserve historical comparability
+
+The original Balanced53 and Lower56 working-set caps remain mandatory for this live benchmark.
+
+Existing hard60-minute availability remains mandatory for the frozen historical profiles.
+
+Existing numerical prescription options remain unchanged.
+
+Do not retrospectively reclassify historical rejected programmes as valid.
+
+Any future flexible-policy analysis must be separately labelled and versioned.
+
+Preserve original results alongside proposed new-policy assessments.
+
+Clearly distinguish:
+
+- Genuine athlete constraints.
+- Evidence-supported workload safeguards.
+- Engineering assumptions.
+- Experimental comparison restrictions.
+- Proposed commercial product preferences.
+
+Do not confuse improved pass rates under relaxed requirements with improved model capability.
+
+## 16. Provisional architecture recommendation
+
+Following the Low benchmark, assess:
+
+- Architecture A: Python-led construction.
+- Architecture B: independent AI-led construction.
+- Architecture C: AI-led construction with bounded revision.
+- Architecture D: tool-assisted AI construction or revision.
+
+Use retained evidence rather than unsupported assumptions.
+
+Consider:
+
+- Mandatory constraint compliance.
+- Actual whole-programme coaching quality.
+- AI coaching authority.
+- Practical generation latency.
+- API expenditure.
+- Operational complexity.
+- Maintainability.
+- Application integration requirements.
+- Behaviour when no suitable programme can be generated.
+
+Architecture C has not received a genuine independent live comparison and must not be presented as demonstrated evidence.
+
+Architecture D has only a small revision benchmark and must not be presented as established fresh-generation reliability.
+
+Recommend the most practical provisional architecture for continued development.
+
+Do not automatically select an architecture merely because it achieves the highest numerical pass count.
+
+If the evidence remains insufficient, explain the uncertainty and recommend a safe provisional private-alpha pathway.
+
+## 17. Private alpha implementation specification
+
+Use the completed Stage 7C.4 application gap analysis.
+
+The owner wishes to begin controlled personal hypertrophy testing during the coming week.
+
+Prepare the smallest practical implementation scope.
+
+Prioritise:
+
+1. Server-side owner allowlist.
+2. Off-by-default experimental feature flag.
+3. Isolated experimental programme preview and storage.
+4. Persisted appropriate readiness screening.
+5. Individually reviewed, independently valid programme import.
+6. Explicit programme acceptance.
+7. Existing workout display.
+8. Actual weight and repetition logging.
+9. Supported measurement-unit handling.
+10. Actual RIR and effort feedback.
+11. Recovery and restriction reporting.
+12. Conservative progression and hold behaviour.
+13. Validated exercise substitutions.
+14. Linux preview-environment verification.
+15. Kill switch and rollback.
+
+Reuse existing application functionality wherever practical.
+
+Identify existing components, missing requirements and necessary modifications.
+
+Do not unnecessarily rebuild existing authentication, workout display, persistence or logging.
+
+Do not require completion of every advanced coaching feature before controlled personal testing.
+
+## 18. Reviewed-programme private alpha pathway
+
+Consider importing an independently validated and individually reviewed programme as the initial private-alpha pathway.
+
+This allows the owner to test:
+
+- Workout presentation.
+- Exercise suitability.
+- Practical session duration.
+- Actual training performance.
+- Weight and repetition logging.
+- Effort and recovery feedback.
+- Exercise substitutions.
+- Supported progression behaviour.
+
+The experimental autonomous provider may remain disabled initially.
+
+Application-specific generation spending and job-control safeguards must be implemented and verified before enabling paid autonomous generation through the app.
+
+Preserve existing production programmes and training history.
+
+Collecting actual training observations should support future longitudinal coaching development.
+
+Do not treat personal testing as sufficient evidence of commercial coaching effectiveness.
+
+## 19. Private alpha acceptance criteria
+
+Prepare an explicit private-alpha gate requiring:
+
+- Appropriate completed readiness screening.
+- Independently valid training prescription.
+- Individual human review.
+- Correct exercise and measurement-unit interpretation.
+- Reliable workout display.
+- Reliable dated training logging.
+- Safe handling of incomplete observations.
+- No unsupported automatic progression.
+- Restricted owner-only access.
+- Production data preservation.
+- Functional kill switch.
+- Tested rollback.
+- Clear experimental status.
+
+Identify which criteria are already supported and which remain unverified.
+
+Private-alpha activation requires separate owner authorisation.
+
+Public commercial acceptance remains a separate gate requiring broader evidence and appropriate professional review.
+
+## 20. Focused offline verification
+
+Run targeted transport-free checks relevant to this stage.
+
+Verify:
+
+- Frozen benchmark evidence preservation.
+- Original, draft, diagnostic and final response identity.
+- Final independent validation.
+- Exact spending reconciliation.
+- Scope consumption and prohibition of Medium execution.
+- Proposed preference-policy boundary examples.
+- Mandatory versus flexible requirement classification consistency.
+- Private-alpha implementation dependencies.
+
+Do not initiate another broad optimiser construction matrix unless a demonstrated regression requires it.
+
+Do not weaken tests or shared requirements to obtain favourable results.
+
+Keep proposed future-policy tests separate from current authoritative benchmark validation.
+
+## 21. Deliverables
+
+Produce a concise but complete technical review package containing:
+
+1. Live Luna Low tool-assisted benchmark verification report.
+2. Complete original, draft and final AI prescriptions.
+3. Matched Python-led control programmes.
+4. Exact tool arguments and complete diagnostic outputs.
+5. Independent validation and rejection evidence.
+6. Draft-versus-final correction analysis.
+7. Whole-programme coaching comparison.
+8. Actual token, expenditure and latency report.
+9. Remaining tool-assisted generation limitations.
+10. Evidence-supported provisional architecture recommendation.
+11. Mandatory constraints versus flexible preferences classification.
+12. Proposed versioned workout-duration policy.
+13. Proposed validation dispositions and boundary tests.
+14. Model-facing prompt simplification proposal.
+15. Minimum private-alpha implementation specification.
+16. Private-alpha acceptance criteria and rollback plan.
+17. Explicit remaining blockers and recommended next action.
+18. Standalone technical review ZIP with verified checksums.
+
+Prioritise actual workouts, material findings and actionable implementation decisions.
+
+Avoid excessive research documentation.
+
+## 22. Authority restrictions
+
+Only the exact frozen Luna Low tool-assisted revision scope is authorised for paid execution.
+
+Maximum four provider requests.
+
+Maximum authorised expenditure USD2.3925.
+
+Luna Medium remains explicitly UNGRANTED.
+
+No additional paid experimentation, ordinary revision comparison, fresh-generation benchmark, extra tool loops or paid qualitative critique.
+
+No shared-policy changes, validator weakening, optimiser redesign, production model replacement, automatic programme acceptance, production integration, database migration, branch push, deployment, Expo release or additional training disciplines.
+
+Preserve all historical source, programmes, failures, approvals and spending journals.
+
+The public hypertrophy acceptance gate remains CLOSED.
+
+Private-alpha activation remains separately ungranted.
+
+The intended next action is an evidence-supported provisional architecture decision and focused private-alpha implementation.
+
+We should now prioritise practical product development and meaningful personal testing rather than indefinite synthetic experimentation.

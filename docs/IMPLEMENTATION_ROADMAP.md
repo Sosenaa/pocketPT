@@ -523,3 +523,26 @@ preview/store/screening/reviewed import, effort/units/logging, spend controls an
 Linux journey/rollback; none is activated. Existing production model/flags/history,
 shared policies and optimiser unchanged. No push, deployment, migration, Expo or
 new sports. All programmes remain unaccepted; hypertrophy gate CLOSED.
+
+## 12 December 2026 — Stage7C.5 Low tool-assisted benchmark and alpha preparation
+
+[Actual verification](STAGE7C5_LIVE_VERIFICATION.md): exact approved Low scope4requests,
+Balanced clarification and Lower rejection with unchanged clinical allocation after
+one diagnostic check each. Both original caps/hard60 and all frozen interfaces
+unchanged. No accepted/active programme. Scope consumed, USD0.013685475standard
+usage/USD0.015054024conservative accounted, not invoices; Medium ungranted. Full
+original/draft/final/A weeks, raw responses, arguments/results, independent replay,
+Decimal accounting, neutral packets and failed local analysis/test evidence retained.
+44focused tests pass; no broad optimiser matrix.
+
+[Coaching/architecture review](STAGE7C5_COACHING_AND_ARCHITECTURE.md) finds genuine
+draft improvements but no successful post-tool programme correction; A also has
+qualitative limitations. C remains untested, D not fresh-generation evidence.
+[Constraint/duration/prompt proposal](STAGE7C5_CONSTRAINTS_AND_PROMPT_PROPOSAL.md)
+classifies21requirements and tests separately labelled consent/strict/unknown
+boundaries; no historical/shared policy changes. [Private-alpha specification](STAGE7C5_PRIVATE_ALPHA_SPECIFICATION.md)
+prioritises owner allowlist/off flag/isolated store/screening/reviewed import/explicit
+acceptance, existing logging with effort/units/recovery, Linux journey and rollback.
+Autonomous provider remains disabled. Implementation and activation require new
+owner approval; no production integration/migration/model change, push/deploy/Expo
+or new sports. Both public acceptance and private-alpha activation gates closed.
