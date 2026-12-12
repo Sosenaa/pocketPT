@@ -10,7 +10,7 @@ export type FoodDiary = {
   ingredient_slots?: string[];
   date: string; entries: FoodEntry[]; totals: Nutrition; targets: Nutrition | null; remaining: Nutrition | null;
 };
-export type LoggedSet = { id: string; weight: number | null; reps: number | null; seconds: number | null; distance_m?: number | null; rpe?: number | null; completed: boolean };
+export type LoggedSet = { id: string; weight: number | null; reps: number | null; seconds: number | null; distance_m?: number | null; rpe?: number | null; rir?: number | null; setup_note?: string; set_type?: string; completed: boolean };
 export type ExercisePerformance = { weight: number; reps: number; sets_completed: number } | { sets: LoggedSet[]; expected_revision: number };
 export type ExerciseCompletion = {
   sets?: LoggedSet[]; revision?: number;

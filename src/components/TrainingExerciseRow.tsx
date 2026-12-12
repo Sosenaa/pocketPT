@@ -4,7 +4,7 @@ import CoachedExerciseRow from './CoachedExerciseRow';
 import UiIcon from "./UiIcon";
 
 export type TrainingExercise = { exercise_id: number; name: string; sets: string; reps: string; target_weight_kg?: number | null;
-  prescription?: { kind: string; instructions: string; optional?: boolean; targets: { reps_min: number | null; reps_max: number | null; load_kg: number | null; seconds: number | null; distance_m: number | null; rest_seconds: number; effort: string }[] };
+  prescription?: { kind: string; instructions: string; optional?: boolean; alpha_policy?: string; measurement_unit?: string; targets: { reps_min: number | null; reps_max: number | null; load_kg: number | null; seconds: number | null; distance_m: number | null; rest_seconds: number; effort: string; rir?: number | null; set_type?: string }[] };
   adjustment?: { id: number; reason: string; before: { sets: string; reps: string; weight_kg: number | null } } };
 export type ExerciseLog = LatestExerciseLog;
 type Props = {

@@ -20,8 +20,10 @@ import Plan from "./components/Plan";
 import DietPlan from "./components/DietPlan";
 import ShoppingListPage from "./components/ShoppingListPage";
 import Progress from "./components/Progress";
+import PrivateAlpha from "./components/PrivateAlpha";
 
 function App() {
+  if (window.location.pathname === '/PrivateAlpha') return <PrivateAlpha />;
   return (
     <div className="pt-app-shell">
       <BrowserRouter>

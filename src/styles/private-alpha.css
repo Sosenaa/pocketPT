@@ -1,0 +1,20 @@
+.pt-alpha {min-height:100vh;background:#090e08;color:#f1f3ed;padding:24px max(18px,calc((100vw - 1120px)/2));font-family:system-ui,sans-serif;}
+.pt-alpha-header {display:flex;align-items:center;gap:24px;flex-wrap:wrap;border-bottom:1px solid #37412e;padding-bottom:20px;margin-bottom:20px;}
+.pt-alpha-header strong {font-size:28px;}.pt-alpha-header strong span {color:#c6ff00;}
+.pt-alpha .pt-panel {padding:24px;margin:18px 0;background:#141b11;border:1px solid #37412e;border-radius:16px;}
+.pt-alpha h1 {font-size:26px;margin-bottom:14px;}.pt-alpha h2 {font-size:23px;}.pt-alpha h3 {font-size:19px;}
+.pt-alpha label {display:flex;flex-direction:column;gap:8px;margin:14px 0;}.pt-alpha .pt-alpha-check {flex-direction:row;align-items:center;}
+.pt-alpha input,.pt-alpha select,.pt-alpha textarea {background:#090e08;color:inherit;border:1px solid #5a674f;border-radius:7px;padding:10px;max-width:100%;}
+.pt-alpha input[type=checkbox] {width:20px;height:20px;flex-shrink:0;accent-color:#c6ff00;}
+.pt-alpha button {background:#192313;color:#ebf0e6;border:1px solid #5a674f;border-radius:7px;padding:10px 14px;margin:5px 5px 5px 0;min-height:44px;}
+.pt-alpha button[aria-current=page],.pt-alpha .pt-primary-button {background:#c6ff00;color:#111;}
+.pt-alpha button:disabled {opacity:.45;cursor:not-allowed;}.pt-alpha fieldset {border:0;padding:0;}
+.pt-alpha .pt-alpha-status,.pt-alpha .pt-alpha-nav {display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.pt-alpha-status span {border:1px solid #37412e;border-radius:6px;padding:8px;font-size:13px;}
+.pt-alpha .pt-alpha-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 20px;}
+.pt-alpha table {width:100%;border-collapse:collapse;}.pt-alpha td,.pt-alpha th {text-align:left;border-bottom:1px solid #37412e;padding:10px;vertical-align:top;}
+.pt-alpha .pt-alpha-table {overflow:auto;}.pt-alpha pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#090e08;padding:12px;}
+.pt-alpha-error {border-left:4px solid #edb668;background:#2b2112;padding:14px;}.pt-alpha details {margin:20px 0;}.pt-alpha summary {cursor:pointer;min-height:36px;}
+.pt-alpha-login {max-width:580px;margin:50px auto!important;}
+.pt-alpha :focus-visible {outline:3px solid #c6ff00;outline-offset:3px;}
+@media(max-width:650px){.pt-alpha{padding:16px 12px;}.pt-alpha .pt-panel{padding:16px 12px;}.pt-alpha-header{gap:12px;}.pt-alpha td,.pt-alpha th{padding:7px;}}

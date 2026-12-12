@@ -18,7 +18,7 @@ def run():
             records.append({'source':source,'name':name,'source_file_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'body_sha256':hashlib.sha256(value.encode()).hexdigest()})
         return '\n\n'.join(chunks)+'\n'
     def emit(name,header,body):
-        (DEST/name).write_text('"""Frozen Stage8.4 dependency; opt-in isolated alpha, no provider or solver."""\n'+header+'\n'+body,encoding='utf-8')
+        (DEST/name).write_text('"""Frozen Stage8.4 dependency; opt-in isolated alpha, no provider or solver."""\n'+header+'\n'+body,encoding='utf-8',newline='\n')
     emit('wire.py','from copy import deepcopy\nimport hashlib,json\n',
         select('experiments/stage6d/contracts.py',['SandboxError','canonical','fingerprint','obj','array','enum','text'])+
         select('experiments/stage6e1/wire.py',['check'])+select('experiments/stage7c1/independent.py',['unpack'])+
@@ -42,16 +42,16 @@ def run():
     emit('timing.py','from decimal import Decimal,InvalidOperation\n',select('experiments/stage8/policy.py',['duration']))
     emit('purposes.py',"MAJOR_PUSH={'horizontal_push','vertical_push'}\nMAJOR_PULL={'horizontal_pull','vertical_pull'}\nKNEE={'squat','knee_extension'}\nPOSTERIOR={'hinge','knee_flexion','hip_extension'}\nMAJOR_LOWER={'squat','hinge','hip_extension'}\n",select('experiments/stage6c2/policy.py',['purpose_requirements']))
     emit('screening_contract.py','from copy import deepcopy\nfrom coaching.disciplines.hypertrophy_readiness import readiness_concern\n',select('experiments/stage7c4/contracts.py',['screening']))
-    (DEST/'__init__.py').write_text('"""Off-by-default private alpha. Never registered as a public coaching engine."""\n',encoding='utf-8')
+    (DEST/'__init__.py').write_text('"""Off-by-default private alpha. Never registered as a public coaching engine."""\n',encoding='utf-8',newline='\n')
     script=ast.parse((ROOT/'scripts/stage83_binding.py').read_text(encoding='utf-8'))
     brief=next(ast.literal_eval(n.value) for n in script.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='BRIEF' for t in n.targets))
-    (DEST/'coaching_brief.txt').write_text(brief,encoding='utf-8')
+    (DEST/'coaching_brief.txt').write_text(brief,encoding='utf-8',newline='\n')
     inventory={'version':'stage9.frozen-stage84.1','policy':'hypertrophy-simplified-experimental-8.1','records':records,
         'runtime_sha256':{name:hashlib.sha256((DEST/name).read_bytes()).hexdigest() for name in
             ('wire.py','focus.py','suitability.py','calibration.py','catalogue.py','strategy.py','materialise.py','frozen.py',
              'timing.py','purposes.py','screening_contract.py','__init__.py','coaching_brief.txt')},
         'application_imports_research_tree':False,'solver_dependency':False,'provider_calls':False}
-    (DEST/'frozen_provenance.json').write_text(json.dumps(inventory,indent=2)+'\n',encoding='utf-8')
+    (DEST/'frozen_provenance.json').write_text(json.dumps(inventory,indent=2)+'\n',encoding='utf-8',newline='\n')
     print('Static frozen policy generated; no application activation or provider calls.')
 
 if __name__=='__main__':run()

@@ -65,6 +65,10 @@ class AlphaTests(unittest.TestCase):
             r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':self.actuals(e),'expected_revision':0})
         self.assertEqual(r.status_code,200,r.json);return w,e,r.json
     def test_frozen_policy_exact_parity_for_four_retained_outputs(self):
+        policy_root=ROOT/'backend/coaching/private_alpha'
+        manifest=json.loads((policy_root/'frozen_provenance.json').read_text())
+        for name in manifest['runtime_sha256']:
+            self.assertNotIn(b'\r\n',(policy_root/name).read_bytes(),name)
         for row in FIX:
             a=Authority(row['state']['original']['input'],row['base_data']['roadmap'],row['state']['screening']['receipt'],flexibility=True)
             wire=deepcopy(row['wire']);wire.update(authority_fingerprint=a.token,catalogue_fingerprint=fingerprint(a.base.data['catalogue_contract']))
