@@ -1,0 +1,12 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage7C2_AI_Led_Live_Readiness_Technical_Review.zip",
+  "sha256": "120d4c5263babaf86588d02d56fbd19b719e388417a1b7a1b1f82cc5deee3627",
+  "bytes": 93686771,
+  "members": 791,
+  "crc_and_all_payload_sha256_verified": true,
+  "recursive_exclusion_audit": true,
+  "retained_files": 493,
+  "retention_tar_sha256": "2136b2197236cad668d6b7d8b989454f3cd13140d9fe8c9e0a262b660478c20c",
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}

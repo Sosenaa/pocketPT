@@ -1,0 +1,13 @@
+{
+  "implementation_commit": "6f12f259ed17c28777c73209c655861c2df367ef",
+  "zip_sha256": "120d4c5263babaf86588d02d56fbd19b719e388417a1b7a1b1f82cc5deee3627",
+  "second_crc_and_all_payload_hash_check": true,
+  "current_source_and_reports_equal_export": true,
+  "both_frozen_manifests_revalidated": true,
+  "historical_sources_preserved": 1515,
+  "historical_evidence_preserved": 343,
+  "operating_journals_preserved": 2,
+  "live_journal_exists": false,
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}
