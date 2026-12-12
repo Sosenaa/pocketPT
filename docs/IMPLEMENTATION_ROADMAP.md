@@ -586,3 +586,25 @@ policy restriction, scoring or broad matrix. No paid call, key lookup, productio
 change, migration, deployment/push/Expo or extra functionality. Next action: separate
 owner paid approval and same-day preflight for the frozen live benchmark; both
 acceptance/activation gates remain closed.
+
+
+## 12 December 2026 - Stage8.2 live simplified benchmark completed
+
+[Actual verification](STAGE82_LIVE_VERIFICATION.md), [all draft/final workouts](STAGE82_COMPLETE_WORKOUTS.md),
+[historical workload/duration comparisons](STAGE82_PROGRAMME_COMPARISONS.md),
+[recent Low tool comparison](STAGE82_RECENT_TOOL_COMPARISON.md), [accounting](STAGE82_REQUEST_ACCOUNTING.md)
+and [qualitative assessment](STAGE82_COACHING_ASSESSMENT.md). Eight serial Luna Low provider
+requests/four Python checks under the exact d82ac166... manifest and new single-use
+stage81-owner-stage82-low-20261212-01 grant; terminal complete_awaiting_review.
+Four first-pass drafts/four finals pass mandatory validation. No final changed
+exercise identity, order, working sets/reps/rest/RIR; explanations changed only.
+Final weekly working sets50/51/50/24. All screening incomplete; no working load,
+recovery or performance fabricated. Four paired offline replays and eight independent
+Decimal reconciliations match; final8focused evidence checks pass. Failed evidence
+analysis/harness runs retained separately. No runtime/application source changed.
+Actual usage-derived USD0.021467325, accounted upper USD0.023614060 against USD4.785cap.
+Approval CONSUMED; unused cap is not authority. Both gates CLOSED. Review actual
+programmes, modest lower priority, shorter intermediate sessions and side-delt
+tradeoffs before any separately authorised isolated owner application test.
+No new paid experiments, production integration/model change, policy changes,
+optimisation, push/deployment/migration/Expo or acceptance authorised.
