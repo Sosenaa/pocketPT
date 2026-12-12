@@ -463,3 +463,22 @@ USD5 each remains UNGRANTED. ExistingUSD1.25 qualitative pilot deferred. Same7
 human-review packets preserved;4 new blinded fixture pairs unassessed. Expanded
 numbers await reviewed policy. No paid calls, production/shared/model changes,
 push/deploy/Expo, migration or new sports. Gate CLOSED.
+
+## 12 December 2026 — Stage7C.2 isolated live execution readiness
+
+[Audit](STAGE7C2_REQUIREMENTS_AUDIT.md) exposes existing parent credits, tolerance,
+frequency/regional/purpose, preparation and timing requirements without changing
+policies, validators, matched numbers or the four fresh A controls. A separate
+Responses sender and canonical single-use journal retain raw evidence before
+interpretation, full reservations, validated usage and terminal operational stops.
+Ordinary candidate rejection may proceed to the next exact initial after verified
+completion/accounting. [Readiness](STAGE7C2_READINESS.md) and
+[operator procedure](STAGE7C2_OPERATOR_PROCEDURE.md) govern newly frozen Low/Medium
+identities and independent UNGRANTED USD0.75 scopes (combined USD1.50), retaining
+USD0.598125 full reservation and cap-before-completion. Old USD5 initial proposal
+superseded; USD5 revision and USD1.25 qualitative proposals remain ungranted.
+Transport-free regressions, original test-setup error, interrupted performance
+investigations and exact historical strategy-envelope replay are retained. No live
+AI-led programme evidence, paid request, production/shared-policy/model change,
+push/deployment/Expo, migration or new discipline. Gate CLOSED; separate exact
+scope approval and same-day public preflight precede any actual live benchmark.

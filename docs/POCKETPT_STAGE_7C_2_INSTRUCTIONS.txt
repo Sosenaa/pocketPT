@@ -1,0 +1,263 @@
+# PocketPT Stage 7C.2 — AI-Led Live Benchmark Readiness
+
+## 1. Objective
+
+Stage 7C.1 successfully implemented the isolated AI-led prescription benchmark and independent actual-order validation.
+
+Prepare the smallest coherent operational live adapter necessary to evaluate genuine Luna-generated complete training prescriptions.
+
+Do not initiate another broad architecture, coaching-policy or optimiser-development cycle.
+
+The priority is now obtaining actual AI-led workout evidence.
+
+## 2. Preserve the competing architectures
+
+Retain:
+
+- Architecture A: existing Python-led hybrid construction.
+- Architecture B: complete AI-led prescription with independent Python validation.
+- Architecture C: exact Architecture B initial response followed by at most one separately authorised revision.
+
+Do not replace the existing optimiser or select a preferred architecture prematurely.
+
+Preserve the four fresh matched Architecture A controls.
+
+## 3. Final model-facing requirement audit
+
+Review the exact eight prepared Low and Medium requests.
+
+Ensure that every material requirement enforced by independent validation is sufficiently communicated to the model.
+
+Specifically investigate:
+
+- Canonical parent-muscle mapping.
+- Direct and supporting workload credits.
+- Existing half-set target tolerance.
+- Priority and frequency requirements.
+- Regional priority requirements.
+- Session-purpose requirements.
+- Permitted exercise roles.
+- Working-set envelopes.
+- Matched repetition/rest/RIR options.
+- Mechanical preparation and warmup accounting.
+- Session-duration calculation.
+- Complementary movement requirements.
+- Reference-volume caps.
+
+Where a mandatory requirement is not adequately represented, expose the smallest necessary authoritative information.
+
+Do not change the underlying rules.
+
+Do not provide AI with the Architecture A workout as a solution.
+
+Do not require AI to return duplicate workload totals or independently calculated session-duration summaries.
+
+Keep the request concise and avoid unnecessary source-code or historical-evidence duplication.
+
+Any request modification must be explicitly documented, regression-tested and included in newly frozen identities.
+
+Low and Medium must receive identical substantive instructions.
+
+## 4. Implement the isolated live sender
+
+Reuse proven Stage 6E operational concepts wherever compatible.
+
+Implement:
+
+- Responses API integration.
+- Strict structured-output request handling.
+- Exact frozen request verification.
+- Model and reasoning-effort verification.
+- Explicit provider completion handling.
+- Raw response retention before interpretation.
+- Complete usage retention.
+- Durable pre-dispatch spending reservations.
+- Usage reconciliation.
+- Independent prescription assessment.
+- Terminal scope dispositions.
+- Crash and interruption protection.
+- Single-use approvals.
+
+Do not modify historical operational ledgers or reuse historical approvals.
+
+The transport-free simulation must remain distinct from genuine live execution.
+
+No automatic retry, model fallback, continuation or repair request.
+
+## 5. Model configurations
+
+Prepare:
+
+- GPT-6 Luna Low.
+- GPT-6 Luna Medium.
+
+Retain the 25,000-token total output allowance, including reasoning.
+
+Verify current official model documentation, availability, pricing, structured-output requirements and cache-accounting dimensions.
+
+Retain separate reasoning configurations and exact frozen request identities.
+
+Do not change the production model.
+
+## 6. Revised initial spending proposal
+
+Replace the proposed USD5.00 initial benchmark with:
+
+- Luna Low initial scope: maximum USD0.75.
+- Luna Medium initial scope: maximum USD0.75.
+- Combined proposed initial maximum: USD1.50.
+
+Retain the reviewed conservative USD0.598125 per-request reservation unless current official documentation invalidates its assumptions.
+
+Requests must execute serially.
+
+Release unused reservations only through validated usage reconciliation.
+
+The scope cap takes precedence over completion of all four requests.
+
+Do not reduce reservations merely to fit additional requests into the budget.
+
+No revision spending is authorised.
+
+The previous USD1.25 qualitative pilot and USD5.00 revision proposal remain ungranted.
+
+## 7. Frozen initial benchmark
+
+Prepare four independent initial requests per reasoning configuration:
+
+1. Balanced intermediate.
+2. Lower-body priority.
+3. Side-delt priority.
+4. Beginner calibration.
+
+Retain the verified reference caps:
+
+- Balanced: 53 working sets.
+- Lower: 56 working sets.
+- Regional: 56 working sets.
+- Beginner: 34 working sets.
+
+Preserve exact athlete inputs, authoritative assessment, catalogue version and matched numerical domain.
+
+No additional profiles, repeats or expanded numerical options.
+
+## 8. Preserve AI prescription authority
+
+AI must directly select:
+
+- Session purposes.
+- Eligible exercise identities.
+- Exercise order.
+- Working-set distribution.
+- Permitted prescription options.
+- Coaching rationale.
+
+Python must independently assess those decisions.
+
+Do not invoke the optimiser to silently repair AI's proposed exercises, order or working-set allocation.
+
+Python may only derive the already disclosed mechanical preparation, supported calibration and current-phase expansion.
+
+## 9. Candidate failures versus operational failures
+
+Ordinary independently assessed prescription rejection is an intended benchmark outcome.
+
+Preserve rejected prescriptions and their exact diagnostics. After valid provider completion and accounting, the next independently authorised initial slot may proceed according to the frozen benchmark rules.
+
+Do not stop the entire experiment merely because one athlete's prescription fails a workload requirement.
+
+However, stop the affected scope on:
+
+- Provider errors or ambiguous completion.
+- Refusal or incomplete response.
+- Malformed or ambiguous JSON.
+- Accounting incompatibility.
+- Authority or catalogue integrity failure.
+- Unexpected implementation failure.
+- Insufficient spending reservation.
+- Unapproved request, retry or revision.
+- Changed frozen source or configuration.
+
+Do not weaken any mandatory acceptance requirement.
+
+Preserve unresolved contextual concerns and shared strict-validation rejection separately from clean first-pass success.
+
+## 10. Independent validation
+
+Retain all existing matched-domain requirements.
+
+Independently calculate:
+
+- Exercise eligibility and role compatibility.
+- Actual working-set allocation.
+- Broad and regional workload.
+- Priority and frequency requirements.
+- Warmups and preparation.
+- Actual session duration.
+- Training-day commitments.
+- Dose and contextual demand findings.
+- Reference-volume cap compliance.
+- Supported calibration.
+- Programme fingerprints.
+
+A favourable AI explanation cannot override a failed independent requirement.
+
+All programmes remain unaccepted and unpublished.
+
+## 11. Focused transport-free verification
+
+Test the live adapter without transmitting paid requests.
+
+Cover:
+
+- Correct request dispatch configuration.
+- Completed provider envelope.
+- Known cache-write dimensions.
+- Usage reconciliation.
+- Reasoning-token accounting.
+- Raw response retention.
+- Ordinary prescription rejection followed by the next authorised slot.
+- Operational scope stops.
+- Interrupted requests.
+- Duplicate execution.
+- Invalid model/effort.
+- Changed authority/catalogue identities.
+- Insufficient reservations.
+- Revision attempts during an initial scope.
+- Historical evidence preservation.
+
+Replay previously recorded provider envelope formats where useful, clearly distinguishing compatibility replay from AI-led prescription generation.
+
+Run the relevant regression suites.
+
+Do not perform another large construction matrix.
+
+## 12. Prepare concise live readiness evidence
+
+Produce:
+
+1. Live adapter implementation.
+2. Final model-facing requirements audit.
+3. Exact request and manifest identities.
+4. Separate Low and Medium spending proposals.
+5. Operational and transport-free test results.
+6. Remaining execution blockers.
+7. Standalone technical review ZIP with verified checksums.
+
+Prepare a concise operator procedure for actual execution.
+
+Do not generate additional large research reports or redundant coaching specifications.
+
+## 13. Authority restrictions
+
+This stage authorises operational preparation and offline verification only.
+
+No paid API request is authorised until the owner separately approves the exact frozen live scope.
+
+No revisions, live qualitative critique, production changes, shared-policy changes, validator weakening, model replacement, migrations, pushes, deployments, Expo releases or additional training disciplines.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Once the operational adapter is ready, present the exact initial execution proposal for immediate owner review.
+
+The next intended action is actual live AI-led prescription generation, not another general offline refinement stage.
