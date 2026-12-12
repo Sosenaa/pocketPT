@@ -1,0 +1,23 @@
+{
+  "archive_sha256": "595d2f2eed03fa2db5eec9fbea9c19bb44e5d27d8d8fe7ff405b54dcebd52a78",
+  "all_54_payload_hashes_crc_and_local_reports_scripts_evidence_verified": true,
+  "retained_files": 39,
+  "previous_zip_byte_identical": true,
+  "manifest_reconstruction_exact": true,
+  "new_scope_consumed": true,
+  "post_run_journal_seal_unchanged": true,
+  "preservation": {
+    "sources": 1647,
+    "frozen_runtime": 321,
+    "readiness_evidence": 163,
+    "old_journals": 4,
+    "old_scope_files": 33,
+    "canonical_before_events": 46,
+    "canonical_after_events": 70,
+    "original_journal_prefix_byte_identical": true,
+    "old_scope_states_unchanged": true,
+    "manifest_reconstruction_exact": true
+  },
+  "new_paid_calls": 0,
+  "gates": "CLOSED"
+}

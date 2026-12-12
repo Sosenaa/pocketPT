@@ -1,0 +1,28 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage8_4_Focused_Live_Coaching_Benchmark_Technical_Review.zip",
+  "sha256": "595d2f2eed03fa2db5eec9fbea9c19bb44e5d27d8d8fe7ff405b54dcebd52a78",
+  "bytes": 2242368,
+  "members": 55,
+  "payload_hashes": 54,
+  "recursive_members_audited": 534,
+  "retained_files": 39,
+  "retention_sha256": "bc64599a7de200a96e27f99f8136beec7631a19fd5fb9e7c8c7f986217da4433",
+  "crc_and_all_payload_sha256_verified": true,
+  "manifest": "5f378ffbab7a7039356b22d07628688adcb82f5360ad331fd6cae48a93207245",
+  "preservation": {
+    "sources": 1647,
+    "frozen_runtime": 321,
+    "readiness_evidence": 163,
+    "old_journals": 4,
+    "old_scope_files": 33,
+    "canonical_before_events": 46,
+    "canonical_after_events": 70,
+    "original_journal_prefix_byte_identical": true,
+    "old_scope_states_unchanged": true,
+    "manifest_reconstruction_exact": true
+  },
+  "paid_requests_in_scope": 4,
+  "new_provider_calls_during_export": 0,
+  "approval_consumed": true,
+  "gates": "CLOSED"
+}
