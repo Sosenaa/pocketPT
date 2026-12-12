@@ -1,0 +1,281 @@
+# PocketPT Stage 7C.4 — Tool-Assisted AI Coaching and Private Alpha Readiness
+
+## 1. Objective
+
+Investigate tool-assisted AI prescription generation as an alternative to both Python-led construction and unsupported AI-led construction.
+
+Stage 7C.3 established that AI can make potentially useful exercise-selection decisions but struggles with precise workload allocation and simultaneous constraints.
+
+Allow AI to use deterministic Python calculation tools while retaining responsibility for the complete coaching prescription.
+
+This specification supersedes the previous Stage 7C.4 instructions.
+
+Keep the implementation focused. Reuse existing components rather than redesigning the architecture.
+
+No paid execution is authorised during preparation.
+
+## 2. Preserve existing architectures
+
+Retain:
+
+- Architecture A: Python-led construction.
+- Architecture B: AI-led construction with final independent validation.
+- Architecture C: AI-led construction with one structured revision.
+- Architecture D: Tool-assisted AI construction or revision.
+
+Preserve all historical programmes, rejected responses, validators, catalogue versions, workload policies, approvals and spending journals.
+
+Do not replace the production engine or declare an architectural winner.
+
+## 3. Correct known interface problems
+
+Resolve the demonstrated mismatch between the 250-character session-rationale allowance and the existing 120-character shared validator limit.
+
+Communicate the existing minimum exercise-rationale length consistently.
+
+Resolve readiness-screening ambiguity by distinguishing completed screening, incomplete screening, reported restrictions and missing nonessential observations.
+
+Do not invent screening results or retrospectively change historical dispositions.
+
+Explicitly instruct AI to check its proposed prescription before final submission.
+
+Clarify that AI may calculate and use diagnostic information but Python remains the authoritative calculation and validation source.
+
+## 4. Implement bounded Python calculation tools
+
+Reuse the existing independent assessment and diagnostic infrastructure.
+
+Investigate the smallest practical tool interface capable of reporting:
+
+- Total weekly working sets.
+- Remaining reference-volume allowance.
+- Direct and supporting muscle workload.
+- Broad and regional workload deficits or excesses.
+- Exercise eligibility.
+- Exercise-specific dosage violations.
+- Required movement-pattern coverage.
+- Session duration, including mechanical preparation.
+- Training-day commitment violations.
+- Other independently identifiable mandatory failures.
+
+Prefer one comprehensive `check_programme_draft` tool over numerous separate calls where practical.
+
+Its input must be a structured proposed prescription.
+
+Its output must contain concise, factual, actionable diagnostics, including actual and permitted values and affected exercises or sessions.
+
+Do not return a Python-designed replacement programme.
+
+## 5. Authority boundaries
+
+Python tools are read-only diagnostic tools.
+
+They must not:
+
+- Change athlete requirements.
+- Change workload targets or ceilings.
+- Modify exercise eligibility.
+- Rewrite the AI prescription.
+- Invoke the optimiser to repair allocation.
+- Modify database records.
+- Execute arbitrary code.
+- Change saved training history.
+- Accept or activate a programme.
+
+AI must retain exercise-selection, sequencing and working-set allocation authority within the existing matched prescription domain.
+
+The tool must use trusted caller-owned athlete and catalogue authority, not model-supplied replacements.
+
+## 6. Tool-assisted interaction
+
+Implement an isolated OpenAI Responses API function-calling adapter.
+
+Review official documentation:
+
+https://developers.openai.com/api/docs/guides/function-calling
+
+Verify actual Luna compatibility, strict function schemas and tool-result handling.
+
+The proposed interaction is:
+
+1. Provide authoritative athlete requirements, existing prescription and relevant feedback.
+2. AI constructs a revised draft.
+3. AI submits the draft to the Python diagnostic tool.
+4. Python independently calculates and returns findings.
+5. AI considers those findings and submits its final prescription.
+6. Python independently performs complete final validation.
+
+Retain exact tool arguments, tool results, provider responses and final prescriptions.
+
+The final validator must not trust an earlier favourable tool result because the model may subsequently change its proposal.
+
+## 7. Strict execution limits
+
+For the initial experiment, permit at most:
+
+- One diagnostic-tool call per evaluated prescription.
+- One subsequent model response to finalise the prescription.
+- Two paid API requests per evaluated revision.
+
+Do not allow parallel tool calls, arbitrary tool names, recursive revisions or unlimited tool loops.
+
+The explicitly authorised tool-result continuation is not an automatic retry.
+
+Unexpected tool calls, operational failures, invalid tool arguments or exhausted execution allowances must terminate the affected attempt appropriately.
+
+A final invalid prescription remains rejected.
+
+Do not silently repair it.
+
+## 8. Focused initial benchmark
+
+Reuse the four rejected Stage 7C.3 initial prescriptions:
+
+- Balanced Low.
+- Lower Low.
+- Balanced Medium.
+- Lower Medium.
+
+Bind each attempt to its exact original request, response and athlete authority.
+
+Supply the independently verified original rejection diagnostics.
+
+Retain original model and reasoning effort.
+
+Do not regenerate the original responses.
+
+Exclude the valid Regional Medium proposal and the three clarification cases.
+
+This is a tool-assisted revision experiment. It does not establish fresh tool-assisted generation reliability or isolate the benefit of tools from ordinary revision feedback.
+
+Retain Architecture C as a possible future control, but do not implement a redundant paid comparison merely to complete this stage.
+
+## 9. Preserve matched requirements
+
+Retain the original numerical prescription domain, catalogue, workload targets and comparison caps.
+
+Balanced: maximum53 weekly working sets.
+
+Lower: maximum56 weekly working sets.
+
+Do not introduce new regional quotas, fatigue penalties, exercise bans or arbitrary coaching scores.
+
+The objective is to determine whether AI can make better decisions using accurate calculations, not whether relaxed requirements improve success.
+
+## 10. Spending and operational controls
+
+Prepare separate ungranted Low and Medium scopes.
+
+Maximum proposed execution:
+
+- Two original rejected prescriptions per reasoning configuration.
+- Two provider requests per prescription.
+- Eight provider requests combined.
+
+Target a combined spending ceiling of USD1.50 if compatible with verified conservative reservation requirements.
+
+Calculate the complete cost bounds for tool arguments, tool results, repeated context, visible output and reasoning tokens.
+
+Retain the established 25,000-token output allowance per provider request unless a separately reviewed proposal establishes a better bound.
+
+Reserve sufficient expenditure before every paid dispatch.
+
+Account for reasoning tokens once.
+
+Do not reduce conservative reservations merely to fit the proposed budget.
+
+If the proposed cap cannot support a complete bounded interaction, stop and present the exact spending requirement for owner review.
+
+Reuse durable single-use approvals, raw response retention, usage reconciliation and interruption protection.
+
+No paid execution is authorised by this instruction.
+
+## 11. Transport-free verification
+
+Test:
+
+- Valid draft calculation.
+- Exact workload deficits and excesses.
+- Accurate duration diagnostics.
+- Invalid exercise and dose detection.
+- Trusted authority reconstruction.
+- Correct tool-call identity and result correlation.
+- Malformed and duplicate tool calls.
+- Unknown tool names.
+- Multiple-tool-call rejection.
+- Execution-limit enforcement.
+- Final prescription changes after favourable draft assessment.
+- Successful and unsuccessful final validation.
+- Spending and interruption safeguards.
+- Historical evidence preservation.
+
+Use the exact retained Stage 7C.3 rejected prescriptions as regression fixtures.
+
+Do not describe authored or mocked tool interactions as demonstrated live AI coaching intelligence.
+
+Run focused relevant regression suites.
+
+Do not repeat broad historical construction matrices.
+
+## 12. Evaluation requirements
+
+For every eventual tool-assisted result, compare:
+
+- Original rejected AI prescription.
+- Tool-assisted draft.
+- Tool diagnostics.
+- Final AI prescription.
+- Matched Python control.
+
+Assess actual correction of constraints, new violations, regional muscle development, complementary movements, working-set distribution, exercise sequencing, practical duration and demanding exercise allocation.
+
+Measure API requests, token usage, cost and latency.
+
+A numerically corrected programme is not automatically a better coaching programme.
+
+Retain all unsuccessful outcomes.
+
+## 13. Private alpha readiness
+
+In parallel, inspect the existing PocketPT application and identify the minimum changes needed for owner-only hypertrophy testing.
+
+Review authenticated access, feature flags, programme generation, persistence, workout display, exercise logging, RIR, recovery feedback, substitutions, calibration, progression safeguards, Linux hosting, spending controls and rollback.
+
+Reuse existing application functionality.
+
+Propose a private-alpha gate requiring appropriate screening, independently valid and individually reviewed prescriptions, reliable logging, supported measurement units and safe behaviour when evidence is incomplete.
+
+Do not require completion of every advanced coaching capability before proposing controlled personal testing.
+
+Public commercial acceptance remains separate.
+
+## 14. Deliverables
+
+Produce:
+
+1. Minimal tool-assisted coaching adapter.
+2. Exact tool schemas and authority boundaries.
+3. Interface and screening corrections.
+4. Transport-free tool-interaction demonstrations.
+5. Targeted regression evidence.
+6. Frozen proposed live request scopes.
+7. Complete spending and reservation proposal.
+8. Private alpha gap analysis and implementation plan.
+9. Explicit remaining blockers.
+10. Standalone verified technical review ZIP.
+
+Avoid redundant research reports and unnecessary infrastructure.
+
+## 15. Authority restrictions
+
+No paid requests during preparation.
+
+No production model change, automatic programme acceptance, shared-policy weakening, optimiser redesign, deployment, branch push, database migration, Expo release or new training disciplines.
+
+Preserve all historical evidence.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Present the bounded live tool-assisted revision proposal for separate owner approval.
+
+Prioritise obtaining useful live coaching evidence and progressing towards the private PocketPT alpha.

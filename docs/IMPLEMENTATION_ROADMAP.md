@@ -501,3 +501,25 @@ does not prove coaching superiority; controls also retain qualitative concerns.
 Four neutral whole-profile packets and blank qualified forms, exact-initial C
 revision proposal UNGRANTED. No corrective engine work, extra spend, production/
 model/policy change, migrations, push/deploy/Expo or new sport. Gate CLOSED.
+
+## 12 December 2026 — Stage7C.4 offline tool-assisted revision readiness
+
+[Readiness](STAGE7C4_READINESS.md): new unregistered one-check/one-final Responses
+adapter, caller-owned authority, corrected120-character session rationale and
+explicit screening receipts. Python returns factual workload/eligibility/dose/
+coverage/preparation/timing/day diagnostics, never replacement programmes; final
+validation is fresh. Actual108focused tests pass, original SQL-fixture guard failure
+retained; four authored mock pairs include two rejections and prove fresh checking,
+not live AI quality. Historical1548source/656evidence files and consumed journal
+remain byte-identical. No broad construction matrix rerun.
+
+[Separate proposed scopes](STAGE7C4_SPENDING_AND_OPERATOR_PROPOSAL.md) bind only
+Balanced/Lower rejected Low and Medium initials, original bodies/authority and
+conditional correlated continuation. Both UNGRANTED; no key lookup or paid call.
+USD0.598125/request and USD1.19625pair reserved beforefirst; guaranteed eight-request
+capacity USD4.785 exceeds USD1.50target. Do not lower reservations or borrow old caps.
+[Owner-alpha plan](STAGE7C4_PRIVATE_ALPHA_GAPS.md) proposes narrow authenticated
+preview/store/screening/reviewed import, effort/units/logging, spend controls and
+Linux journey/rollback; none is activated. Existing production model/flags/history,
+shared policies and optimiser unchanged. No push, deployment, migration, Expo or
+new sports. All programmes remain unaccepted; hypertrophy gate CLOSED.
