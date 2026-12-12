@@ -626,3 +626,26 @@ New proposed scope stage83-focused-fresh-low-v1, final manifest
 Balanced then Lower, Luna Low, max4requests/USD2.3925 remains UNGRANTED.
 Next intended step is separately approved Stage8.4 actual programme comparison,
 not more architecture or automatic alpha activation. Both gates remain CLOSED.
+
+
+## 12 December 2026 - Stage8.4 focused live benchmark completed
+
+[Actual verification](STAGE84_LIVE_VERIFICATION.md), [all actual workouts](STAGE84_COMPLETE_WORKOUTS.md),
+[Stage8.2 comparison](STAGE84_PROGRAMME_COMPARISON.md), [coaching assessment](STAGE84_COACHING_ASSESSMENT.md)
+and [accounting](STAGE84_REQUEST_ACCOUNTING.md). Exact5f378ffb...7245 Luna Low scope,
+new grant stage81-owner-stage84-low-20261212-01, four paid requests/two diagnostics,
+all first drafts/finals independently valid, no retry or extra tools. Grant consumed;
+no residual authority. Usage-derived USD0.012855350/accounted upper USD0.014140886.
+Balanced71/Lower69working sets, clearer direct coverage and quads12/14; broader
+leg priority, busier upper sessions, recoverability and real gym duration remain
+unverified. Balanced final replaces chin-up with assisted pull-up; dose unchanged.
+Lower final clinical choices unchanged. Two complete exact offline replays/four
+Decimal reconciliations and eight evidence groups/96readable exercise rows pass.
+No engine/policy/validator/source change; canonical46event prefix/old states preserved
+in70event journal. Archived cold whole-file journal guard is stale by authorised
+append; post-run checks rebuild full manifest and verify prefix, never edit old
+baseline or seed a cache. No broad application regression matrix was necessary.
+Both gates CLOSED. Recommended next step is separately approved focused private-alpha
+implementation after reviewing actual prescriptions/screening, not an extended
+synthetic experimentation cycle. No new paid calls, integration/deploy/migration,
+push, Expo or alpha activation authorised. Technical package verified and retained.
