@@ -446,3 +446,20 @@ Luna Low qualitative requests and separate USD1.25 cap proposal, approved false.
 No live sender, paid execution, new weights, production/shared-policy/model change,
 push/deployment/Expo, migration or new sports. Gate CLOSED; genuine review and any
 future paid execution need separate owner decisions.
+
+## 12 December 2026 — Stage7C.1 architecture-neutral prescription benchmark
+
+[Audit](STAGE7C1_ARCHITECTURES_AND_VALIDATION_AUDIT.md) separates mandatory facts,
+workload/resources and evidence guards from constructor ordering/options and
+uncertain contextual policies. Unregistered A/B/C benchmark preserves the optimiser;
+B/C exercise/order/working prescriptions are independently materialised without
+silent solving or dose replacement. C shares B's exact initial and one request-bound
+revision. [Results](STAGE7C1_BENCHMARK_RESULTS.md):4 original6E profiles,4 fresh A
+controls, authored B order controls, successful/failed correction demonstrations,
+336 relevant tests passed. Old scope-alias/replay defects/source remain; no live
+quality or architectural superiority established. [Proposal/protocol](STAGE7C1_LIVE_READINESS_AND_REVIEW_PROTOCOL.md)
+prepares8 Low/Medium initial requests and separately conditional revision scope;
+USD5 each remains UNGRANTED. ExistingUSD1.25 qualitative pilot deferred. Same7
+human-review packets preserved;4 new blinded fixture pairs unassessed. Expanded
+numbers await reviewed policy. No paid calls, production/shared/model changes,
+push/deploy/Expo, migration or new sports. Gate CLOSED.

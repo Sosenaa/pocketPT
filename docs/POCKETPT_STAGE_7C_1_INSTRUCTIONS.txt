@@ -1,0 +1,509 @@
+# PocketPT Stage 7C.1 — AI-Led Prescription Benchmark
+
+## 1. Objective
+
+Investigate whether granting AI greater coaching authority produces better hypertrophy programmes than the current Python-led hybrid architecture.
+
+Previous development has demonstrated:
+
+- Reliable deterministic prescription construction.
+- Independent numerical and contextual validation.
+- Sixteen successful live Luna strategy-to-prescription executions.
+- Versioned catalogue alignment.
+- Multiple-candidate construction.
+- Evidence-bound qualitative review.
+- Bounded strategic revision.
+
+However, repeated evaluations have exposed undesirable programme trade-offs resulting from mathematical allocation and restricted AI authority.
+
+The owner wishes to investigate alternative architectures rather than commit prematurely to the existing approach.
+
+Stage 7C.1 authorises offline implementation, benchmark preparation and transport-free testing only.
+
+No paid API execution is authorised.
+
+## 2. Architectural neutrality
+
+Prepare three competing approaches:
+
+### Architecture A — Existing Python-led hybrid
+
+Python establishes athlete requirements.
+
+AI recommends a bounded coaching strategy.
+
+The deterministic optimiser constructs the complete programme.
+
+Independent validators assess the prescription.
+
+### Architecture B — AI-led prescription
+
+Python establishes authoritative athlete requirements.
+
+AI proposes the complete training prescription within those requirements.
+
+Python independently materialises, recalculates and validates the proposed programme.
+
+The optimiser must not silently replace AI's exercise selection, working-set allocation or exercise order.
+
+### Architecture C — AI-led prescription with bounded feedback
+
+Use Architecture B's exact initial proposal.
+
+Where a material and actionable validation or coaching concern exists, provide structured feedback to AI and permit one revised prescription.
+
+Independently validate the revision.
+
+Retain the original response, all failures and the complete revised response.
+
+Do not generate a different initial programme for Architecture C merely to improve comparative results.
+
+No architecture is presumed superior.
+
+## 3. Preserve existing development
+
+Preserve:
+
+- All Stage 6–7C source and evidence.
+- Existing Python-led construction.
+- Existing production configuration.
+- Independent athlete assessment.
+- Versioned exercise catalogue.
+- Workload policies and credits.
+- Recovery and eligibility safeguards.
+- Training-day commitments.
+- Hard availability.
+- Calibration and progression safeguards.
+- Durable spending journals.
+- Qualified-review materials.
+- Existing qualitative-review implementation.
+
+Do not replace or remove the mathematical optimiser.
+
+It remains a valuable independent construction approach, feasibility tool and comparison baseline.
+
+Defer the proposed Stage 7C $1.25 live qualitative pilot.
+
+## 4. Separate mandatory requirements from implementation preferences
+
+Audit the existing independent validation contracts.
+
+Explicitly distinguish:
+
+A. Mandatory athlete, workload, safety, eligibility and data-integrity requirements.
+
+B. Existing deterministic constructor-specific conventions.
+
+C. Contextual coaching preferences and review findings.
+
+D. Uncertain engineering and physiological assumptions.
+
+Pay particular attention to:
+
+- Deterministic exercise ordering.
+- Fixed prescription-option domains.
+- Exercise-role assignments.
+- Warmup reservation and preparation reuse.
+- Working-set dosage envelopes.
+- Contextual fatigue policies.
+- Session-purpose restrictions.
+
+Do not mistake the current optimiser's chosen implementation for the only valid form of coaching.
+
+Conversely, do not remove legitimate mandatory safeguards merely to accommodate AI-generated programmes.
+
+Document every proposed experimental contract difference and its justification.
+
+## 5. Establish authoritative AI inputs
+
+Python must independently establish the athlete's:
+
+- Objective.
+- Training experience.
+- Current training phase.
+- Muscle and regional priorities.
+- Available and committed training days.
+- Hard session durations.
+- Eligible exercises and equipment.
+- Recorded preferences and exclusions.
+- Relevant limitations and recovery information.
+- Workload targets and ceilings.
+- Supported recent performance evidence.
+- Calibration requirements.
+- Unknown or missing information.
+
+Retain explicit clarification and existing-programme hold outcomes.
+
+Do not ask AI to regenerate facts already established by Python.
+
+Do not provide hidden historical engineering preference labels as coaching ground truth.
+
+## 6. Develop the AI-led prescription contract
+
+Create a new isolated, versioned, closed structured-output contract.
+
+Permit AI to make meaningful decisions concerning:
+
+- Session structure within committed days.
+- Eligible exercise identities.
+- Exercise ordering.
+- Working-set allocation.
+- Repetition prescriptions.
+- Rest periods.
+- Proximity to failure.
+- Complementary movement selection.
+- Muscle and regional distribution.
+- Practical coaching rationale.
+
+The AI response should represent a complete coherent prescription, not merely a list of soft preferences.
+
+Use canonical exercise identities.
+
+Do not require AI to calculate duplicate authoritative workload totals or session-duration summaries.
+
+Python must calculate those independently.
+
+Keep the wire representation concise and avoid unnecessarily duplicating catalogue and programme information.
+
+Retain all exact request and response evidence.
+
+## 7. Prescription authority boundaries
+
+The AI must not be permitted to:
+
+- Invent available equipment.
+- Select ineligible exercises.
+- Alter saved athlete goals or priorities.
+- Waive mandatory workload requirements.
+- Exceed workload ceilings.
+- Alter committed training days.
+- Exceed hard session duration.
+- Invent previous training observations.
+- Invent starting working weights.
+- Transfer unsupported loads between variants.
+- Override readiness or recovery safeguards.
+- Authorise automatic progression without evidence.
+- Accept or publish a programme.
+
+Exercise eligibility, factual metadata, workload calculations and acceptance authority remain independently controlled by Python.
+
+## 8. Fair prescription-domain comparison
+
+Prepare two clearly distinguished experimental comparisons where appropriate.
+
+### Matched-domain comparison
+
+AI and Python use the same reviewed catalogue, workload requirements, dosage constraints and permitted numerical prescription options.
+
+AI selects the exercises, working-set distribution and order.
+
+This establishes whether greater prescription authority alone provides value.
+
+### Expanded coaching-domain comparison
+
+Investigate a separately labelled version permitting additional reviewed repetition, rest and effort choices.
+
+Retain exact bounds, contextual restrictions and independent timing checks.
+
+Do not invent universal physiological limits.
+
+Do not compare an expanded AI domain against a restricted Python domain and attribute every improvement solely to AI intelligence.
+
+Where appropriate, identify which expanded options would also be available to a future Python-led constructor.
+
+If the numerical-domain expansion requires unresolved qualified policy decisions, keep it as a separate proposal rather than blocking the initial matched-domain experiment.
+
+## 9. Independent materialisation and validation
+
+Reuse the strongest applicable existing independent validators.
+
+Develop an isolated version-aware assessment path for AI-authored prescriptions.
+
+Independently reconstruct:
+
+- Eligible exercise metadata.
+- Programming roles.
+- Actual exercise order.
+- Working sets.
+- Direct and supporting muscle credits.
+- Regional representation.
+- Weekly workload.
+- Exercise frequency.
+- Preparation requirements.
+- Warmup sets.
+- Session duration.
+- Contextual dosage and demand findings.
+- Calibration and supported load information.
+- Programme and catalogue fingerprints.
+
+Do not trust AI-calculated values or favourable AI validity flags.
+
+Where existing validators enforce deterministic constructor-specific ordering, implement a separately versioned experimental check that independently verifies the actual proposed order and its preparation consequences.
+
+Do not simply disable ordering, preparation or timing validation.
+
+Python may derive required mechanical preparation and calibration information from authoritative policy, but must not silently alter AI's coaching prescription to make it pass.
+
+If necessary changes cannot be isolated without weakening shared safeguards, stop that implementation path and document the exact blocker.
+
+## 10. Reference volume and fairness
+
+Preserve independent workload targets and ceilings.
+
+Where the benchmark uses matched reference-volume caps, establish them from trusted independently valid references before generation.
+
+Use the corrected Stage 7B v2 reference contract.
+
+Do not permit an AI proposal to increase total training volume merely to improve regional coverage statistics.
+
+Do not create arbitrary reference caps when no valid reference exists.
+
+Distinguish matched comparative restrictions from actual athlete requirements.
+
+A failed Python construction does not establish that every alternative prescription is impossible.
+
+Record any comparison limitations explicitly.
+
+## 11. Bounded feedback and revision
+
+Prepare a structured diagnostic format for Architecture C.
+
+Feedback should identify:
+
+- Exact rejected exercise or prescription.
+- Applicable requirement.
+- Actual calculated value.
+- Required or permitted value.
+- Relevant programme location.
+- Whether the issue is factual, mandatory, contextual or uncertain.
+
+Allow AI to reconsider the complete programme within unchanged requirements.
+
+Do not provide a hidden Python-designed replacement workout.
+
+Permit at most one revision per initial proposal in the eventual live benchmark.
+
+A valid initial proposal should not automatically require a revision.
+
+Preserve the distinction between:
+
+- Initial first-pass success.
+- Successful correction after feedback.
+- Failed correction.
+- Valid prescription with unresolved qualitative concerns.
+- Clarification required.
+- No suitable prescription.
+
+Do not fabricate improvement or silently repair invalid outputs.
+
+## 12. Model configurations
+
+Prepare GPT-6 Luna with:
+
+- Low reasoning.
+- Medium reasoning.
+
+The previous reasoning comparison used a highly restricted strategy interface.
+
+This new comparison should investigate whether Medium provides additional value when AI controls the complete prescription.
+
+Verify current official model identifiers, Responses API compatibility, Structured Outputs support, pricing, cache dimensions, reasoning behaviour and output limits.
+
+Do not change the production model.
+
+Do not execute paid calls during preparation.
+
+## 13. Focused benchmark cohort
+
+Predeclare a small representative cohort.
+
+Recommended initial profiles:
+
+1. Balanced intermediate hypertrophy.
+2. Lower-body specialisation.
+3. Regional shoulder specialisation.
+4. Beginner calibration.
+
+Reuse the original Stage 6E athlete inputs wherever compatible.
+
+Include additional offline-only adversarial contexts for:
+
+- Restricted equipment.
+- Hard time conflicts.
+- Established exercise preferences.
+- Missing athlete information.
+- Unsupported load evidence.
+- Recovery limitations.
+- Existing-programme hold.
+
+Do not regenerate hundreds of programmes.
+
+Prepare fresh matched Architecture A references where required to ensure equivalent catalogue versions and constraints.
+
+Label historical controls separately from newly generated comparisons.
+
+## 14. Proposed live execution scope
+
+Prepare an initial live proposal covering:
+
+- Four athlete profiles.
+- One independent AI-led initial generation per profile with Luna Low.
+- One independent AI-led initial generation per profile with Luna Medium.
+
+Maximum eight initial AI-led prescription requests.
+
+Prepare a separately identifiable optional revision scope using the retained initial responses.
+
+Maximum one additional revision per initial response where justified, giving up to eight further requests only if separately authorised.
+
+Where additional repeats are desirable for reliability assessment, propose them as a later bounded extension.
+
+Do not represent one generation per profile as a reliable population success-rate estimate.
+
+Maintain separate authorisation and accounting for initial generation and revision.
+
+Review all outputs under the approved stop conditions; do not continue after provider, integrity, accounting or implementation failures.
+
+Ordinary prescription rejection is an intended benchmark outcome. Define explicitly how these expected candidate failures are retained and distinguished from scope-stopping infrastructure failures.
+
+Do not weaken operational stop conditions indiscriminately.
+
+## 15. Cost and output preparation
+
+Review the previous 25,000-token total output allowance, including reasoning.
+
+Estimate the requirements of a complete structured prescription rather than the substantially smaller strategy response.
+
+Measure request bytes and representative authored response sizes.
+
+Use documented token limits and conservative reservation calculations.
+
+Do not confuse byte sizes with billable token counts.
+
+Prepare a separate numeric spending proposal for the initial benchmark.
+
+Retain durable single-use approvals, pre-dispatch reservations, actual usage reconciliation and complete raw-response retention.
+
+Reuse proven accounting components where compatible.
+
+Do not implement unbounded retries, automatic fallback or autonomous spending.
+
+The Stage 7C qualitative pilot approval must remain ungranted.
+
+## 16. Offline evaluation and adversarial testing
+
+Use transport-free authored or mocked complete prescriptions to demonstrate the new interface.
+
+Include:
+
+- Valid complete AI-authored programme.
+- Missing mandatory muscle workload.
+- Excessive workload.
+- Invalid exercise identity.
+- Unavailable equipment.
+- Unsupported exercise role.
+- Invalid ordering or preparation.
+- Hard duration violation.
+- Missing committed training day.
+- Unsupported repetition/rest/effort values.
+- Fabricated working loads.
+- Unsupported previous performance.
+- Regional priority failure.
+- Duplicate exercise accounting.
+- Forged catalogue or programme identity.
+- Reference-volume cap violation.
+- Legitimate contextual omissions.
+- Valid alternative exercise sequencing.
+- Corrective feedback and successful single revision.
+- Failed revision.
+- Unnecessary revision avoided.
+- No suitable programme.
+
+Verify independently that a favourable AI rationale cannot override a failed mandatory check.
+
+Retain all failures and their correction history.
+
+Do not describe authored or mocked prescriptions as demonstrated live AI coaching quality.
+
+## 17. Whole-programme comparative assessment
+
+Prepare a neutral comparison protocol addressing:
+
+- Overall coaching suitability.
+- Exercise selection.
+- Regional muscle development.
+- Useful working-set distribution.
+- Complementary movement patterns.
+- Exercise sequencing.
+- Repetition, rest and effort suitability.
+- Local and systemic demand.
+- Recovery considerations.
+- Practical exercise execution.
+- Individualisation.
+- Calibration.
+- Progression compatibility.
+- First-pass reliability.
+- Correction effectiveness.
+- Repeat consistency when tested.
+- API expenditure.
+- Generation and validation latency.
+
+Do not use arbitrary aggregate quality scores as professional certification.
+
+Compare complete programmes, not isolated attractive exercises.
+
+Account for differences in permitted decision domains and finite solver variability.
+
+Retain no-clear-preference and all-programmes-unsuitable outcomes.
+
+## 18. Qualified review
+
+Preserve the existing seven prioritised reviewer packets.
+
+Prepare a concise protocol for eventual blind comparisons between Python-led and AI-led programmes.
+
+Do not expose architecture, model or reasoning labels to reviewers where practical.
+
+Keep professional review fields empty unless genuine qualified assessment occurs.
+
+AI-led programming is not presumed professionally superior merely because it appears more natural.
+
+Qualified review and real-athlete evaluation remain separate acceptance prerequisites.
+
+## 19. Deliverables
+
+Produce:
+
+1. Architecture A/B/C comparison specification.
+2. Mandatory-versus-constructor-specific validation audit.
+3. Versioned AI-led prescription contract.
+4. Independent materialisation and validation implementation.
+5. Exact authority and catalogue boundaries.
+6. Bounded structured-feedback and revision implementation.
+7. Complete authored/mock programme demonstrations.
+8. Adversarial and regression results.
+9. Frozen matched benchmark cohort.
+10. Proposed Low and Medium request manifests.
+11. Request-size, token-budget and spending analysis.
+12. Proposed initial and separate revision execution scopes.
+13. Neutral whole-programme comparison protocol.
+14. Remaining blockers and limitations.
+15. Standalone technical review ZIP with verified checksums.
+
+Keep the implementation focused on the smallest coherent benchmark.
+
+Do not start another prolonged mathematical objective-refinement cycle.
+
+## 20. Authority restrictions
+
+No paid API calls.
+
+No production model replacement, shared workload-policy changes, validator weakening, historical evidence modification, production integration, database migrations, branch pushes, deployment, Expo releases or additional training disciplines.
+
+No automatic programme acceptance or publication.
+
+Preserve the existing architecture and all previous evidence.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+The objective is to discover which architecture produces the best defensible coaching outcomes, not to prove that either AI-led or Python-led construction is superior.
