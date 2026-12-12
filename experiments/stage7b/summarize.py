@@ -85,16 +85,22 @@ def run():
                 save(folder/(label+'.json'),{'status':records[cfg]['status'],'prescription':c.get('block'),'raw_proposal':c.get('raw'),'roadmap':c.get('roadmap'),'calibration':c.get('calibration'),'independent_valid':c.get('independent_valid'),'accepted':False})
                 (folder/(label+'.md')).write_bytes((programme/(case['id']+'-'+cfg+'.md')).read_bytes().replace((case['id']+' '+cfg+' complete OFFLINE proposal').encode(),('Neutral variant '+label).encode()))
             save(folder/'qualified-review-blank.json',{'reviewer':None,'credentials':None,'findings':[],'preferred_variant':None,'uncertainty':None,'alternative_recommendations':[],'acceptance':None,'professional_assessment_complete':False})
-    repeats=[]
+    repeats=[];repeat_programmes=0
     for f in sorted((OUT/'repeats').glob('*.json')):
         r=read(f);first=read(OUT/'runs'/f.name);a=first.get('result',{}).get('construction',{});b=r.get('result',{}).get('construction',{})
+        if b.get('block'):
+            repeat_programmes+=1
+            times=r['compiled']['compiled']['authoritative_facts']['availability']
+            (programme/(r['id']+'-'+r['configuration']+'-repeat.md')).write_text(render(b,r['id']+' '+r['configuration']+' complete CONTROLLED repeat',times,'Separate predeclared repeated construction; no replacement of first outcome or qualified approval'),encoding='utf-8',newline='\n')
         repeats.append({'id':r['id'],'configuration':r['configuration'],'first_status':first['status'],'repeat_status':r['status'],
+            'first_wall_seconds':first['wall_seconds'],'repeat_wall_seconds':r['wall_seconds'],
             'model':model_diff(a.get('named_model'),b.get('named_model')),'same_raw_programme':a.get('programme_sha256')==b.get('programme_sha256') if a.get('raw') and b.get('raw') else None,
             'first_gap':a.get('attempts',[{}])[-1].get('gap'),'repeat_gap':b.get('attempts',[{}])[-1].get('gap')})
     save(dest/'comparisons.json',comparisons);save(dest/'repeat-comparisons.json',repeats);save(dest/'neutral-mapping-SEPARATE.json',mapping)
     summary={'counts_by_configuration':{cfg:dict(Counter(r['status'] for r in allrows if r['configuration']==cfg)) for cfg in 'ABCDE'},
         'first_contexts':len(spec['cases']),'first_outcomes':len(allrows),'repeats':len(repeats),'paid_calls':0,'accepted':0,'professional_assessments':0,'gate':'CLOSED',
-        'sum_worker_wall_seconds':sum(r['wall_seconds'] for r in allrows),'full_programmes':sum('observations' in r for r in allrows)}
+        'sum_worker_wall_seconds':sum(r['wall_seconds'] for r in allrows),'full_programmes':sum('observations' in r for r in allrows),
+        'repeat_full_programmes':repeat_programmes,'all_full_programmes':sum('observations' in r for r in allrows)+repeat_programmes}
     save(dest/'summary.json',summary);verify();print(json.dumps(summary,indent=2))
 
 if __name__=='__main__':run()

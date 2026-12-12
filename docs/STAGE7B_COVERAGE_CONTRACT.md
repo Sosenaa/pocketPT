@@ -52,7 +52,18 @@ historical programme can supply the predeclared reference. No arbitrary cap is
 invented: without a valid matched reference, D/E construction is not attempted.
 Review-only D/E contexts also retain any valid matched cap.
 
-This boundary forces redistribution/substitution rather than adding total weekly
+The initial v1 boundary controls total sets against the matched fresh reference.
+Direct comparison with original retained programmes exposed three caps that could
+still exceed the older valid prescription: MANUAL_REGIONAL, Q06 and Q13. This is
+a reference-selection flaw, not permission to add historical volume. A separately
+predeclared **`stage7b-cap-reference-2`** follow-up uses the minimum across **all**
+valid fresh A/C and exact original retained references. Its six D/E outcomes are
+retained separately; none replaces a first result. All six are independently
+valid at57/55/65sets respectively. No objective weight, workload target, ceiling,
+athlete input or validator changed. Future approved experiments should use v2;
+the v1 evaluator remains frozen solely to reproduce the first study.
+
+This corrected boundary forces redistribution/substitution rather than adding total weekly
 working sets. It can cause conflict or search exhaustion, which must be retained.
 It does **not** hold every muscle's achieved volume or fatigue constant; changes
 in group credits, dose, preparation, frequency and practical execution still need
@@ -90,6 +101,12 @@ For each applicable proposal expose separate ledgers:
 Credits remain the original `1.0 direct / 0.5 supporting` bookkeeping. They are
 not measured biological stimulus. Parent and region totals are separate views
 of overlapping work and must never be summed as extra volume.
+
+Available-alternative lists describe the entries supplied to that review: the
+original validator candidate pool for A, and the compatible construction pool for
+B–E. They are not an exhaustive facilities inventory. Full canonical/overlay/
+blocked/modelled lists remain separately available in the candidate audit, so
+pruning must not be misreported as anatomical inability or necessary omission.
 
 Omission observations distinguish a context not prioritising direct accessories,
 a present constraint whose causal necessity is unknown, candidate/metadata

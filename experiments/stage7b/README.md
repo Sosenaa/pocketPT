@@ -17,6 +17,15 @@ and evaluation protocol before using these tools.
 - `summarize.py`: full programmes, all outcomes, model/repeat comparisons and
   neutral packets with unfilled professional fields.
 - `evidence.py`: write-once records and original-source/journal seal.
+- `cap_correction.py`: separate v2 minimum across all valid fresh/original before
+  totals. The initial v1 evaluator omits the original reference when fresh totals
+  exist; keep it frozen for reproduction, use v2 for future approved experiments.
+  Six corrected outcomes remain separate, never replacing the initial matrix.
+- `historical_regressions.py`: explicit historical-fixture clock for old offline
+  tests, current-date rejection checks and strictly confined synthetic child paths.
+  This is not a live approval or preflight refresh.
+- `verify_comparisons.py`, `finalize.py`, `package.py`: whole-matrix checks,
+  metadata/runtime/trade-off exports and SHA256-verified standalone evidence.
 
 Existing research environment only; no application dependency change. The fresh
 comparison regime is6s/1000nodes, not the historical12s live regime. Do not relabel

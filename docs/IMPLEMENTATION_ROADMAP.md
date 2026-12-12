@@ -366,3 +366,22 @@ contexts, five configurations and nine repeats; historical inputs/source unchang
 This entry records authorised implementation/preparation, not completed comparative
 results or coaching acceptance. No paid requests, production/model/shared-policy
 changes, push/deployment/mobile or new disciplines. Gate CLOSED.
+
+### Stage7B verified results and bounded reference correction
+
+[Findings](STAGE7B_FINDINGS_AND_NEXT_SCOPE.md) report225 first outcomes:195 valid
+proposals,12 finite conflicts,8 missing-reference dependencies,5 information and5
+holds;9 controlled repeats match their first model/programme. A v1 reference bug
+allowed fresh caps above original prescriptions in3contexts;6 separate predeclared
+v2 corrections include ALL valid before references and pass tighter caps. All
+first evidence is retained. [Verification](STAGE7B_VERIFICATION.md) records368
+backend passes,58 targeted/evidence passes,265 historical prototypes under explicit
+fixture clock and current-date/confinement guards. Original clock-dependent failed
+run and new test-fixture fixes remain. The historical helper is never live readiness.
+Quality remains mixed: regional presence improves in many cases but demanding
+allocation often rises; do not promote D/E or treat counts as qualified approval.
+Local metadata incompatibilities remain blocked.210 valid numerical outcomes
+include repeats/corrections, all unaccepted. Qualified review and a separately
+approved narrow stimulus/fatigue policy scope are proposed; no automatic next
+stage. No paid calls, shared/application changes, push, deployment, release,
+migration or new sport. Gate CLOSED.

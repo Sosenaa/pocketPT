@@ -1,0 +1,14 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage7B_Contextual_Hypertrophy_Review.zip",
+  "sha256": "d9a861ae37205f2e1b42a8ae07dcf97ebd4c5a2b0dab47dd1c8011adc53f2d5b",
+  "bytes": 72796628,
+  "members": 1985,
+  "hashed_payloads": 1984,
+  "recursive_members_audited": 5640,
+  "crc_and_sha256_verified": true,
+  "original_source_and_journals_unchanged": true,
+  "evidence_tar_sha256": "d2b5b7068ccf4650c14ce1714317da4936963ccf9b93ac674d62200c8df1eaa9",
+  "evidence_tar_files": 1101,
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}

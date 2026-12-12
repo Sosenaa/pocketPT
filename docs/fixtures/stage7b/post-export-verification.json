@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "archive_sha256": "d9a861ae37205f2e1b42a8ae07dcf97ebd4c5a2b0dab47dd1c8011adc53f2d5b",
+  "payload_members": 1984,
+  "tar_members": 1101,
+  "first_outcomes": 225,
+  "repeats": 9,
+  "separate_corrections": 6,
+  "crc_all_member_hashes_and_tar_verified": true,
+  "source_and_journals_unchanged": true,
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}
