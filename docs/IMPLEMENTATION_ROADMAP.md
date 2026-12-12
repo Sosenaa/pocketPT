@@ -546,3 +546,24 @@ acceptance, existing logging with effort/units/recovery, Linux journey and rollb
 Autonomous provider remains disabled. Implementation and activation require new
 owner approval; no production integration/migration/model change, push/deploy/Expo
 or new sports. Both public acceptance and private-alpha activation gates closed.
+
+## 12 December 2026 — replacement Stage8 simplified benchmark preparation
+
+Latest [owner brief](POCKETPT_STAGE_8_SIMPLIFIED_BENCHMARK_INSTRUCTIONS.txt) supersedes
+prior Stage8 private-alpha/scoring scope. No partial alpha code existed; nothing
+blindly reverted. New unregistered experimental [policy/brief](STAGE8_SIMPLIFIED_POLICY_AND_BRIEF.md)
+removes historical whole-body reference caps, precise minima, working tuples and
+routine dose envelopes while retaining existing mandatory safeguards. Explicit new
+preferred-plus20pct scenarios preserve original facts and old hard-time results.
+No minimum time, scoring or volume-reward objective.
+
+[Readiness](STAGE8_SIMPLIFIED_READINESS.md):43focused tests pass after retained
+regional-priority diagnostic/preflight-test failures; four authored mock transcripts
+are not live AI evidence. Four fresh Low requests/authorities and311-source/runtime
+manifest frozen; no A solution sent. UNGRANTED USD4.785conservative eight-request
+scope; no live sender. Minimal fresh manifest/request/tool/final-assessor binding
+into a verified version of the existing durable adapter remains before paid use;
+no general orchestration rewrite or old grant reuse.1586prior files,539evidence
+files and4journals protected. No paid calls, Medium, shared/production policy or
+UI change, alpha implementation/activation, migration, push/deployment/Expo or
+new sports. Both acceptance/activation gates remain closed.

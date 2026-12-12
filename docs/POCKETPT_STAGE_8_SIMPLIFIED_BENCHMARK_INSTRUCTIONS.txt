@@ -1,0 +1,378 @@
+# PocketPT Stage 8 — Simplified Hypertrophy Coaching Benchmark
+
+## 1. Objective
+
+Evaluate whether removing unnecessarily restrictive programming requirements improves AI-generated hypertrophy programmes.
+
+Our objective is to produce effective, practical, evidence-informed training programmes that maximise productive training stimulus within the athlete's available time and recovery capacity.
+
+We are not attempting to generate a mathematically perfect workout.
+
+This specification supersedes all previous Stage 8 instructions.
+
+No scoring system or new optimiser.
+
+## 2. Preserve existing functionality
+
+Retain all existing:
+
+- Exercise catalogue and muscle classifications.
+- Athlete assessment.
+- Muscle workload calculations.
+- Session-duration calculations.
+- Python diagnostic tools.
+- Independent validation infrastructure.
+- API communication and spending controls.
+- Programme storage and training history.
+- Progression safeguards.
+- Historical experiments and test evidence.
+
+Review any partial changes from previous Stage 8 instructions. Preserve useful work without blindly reverting files.
+
+Introduce a separate, versioned experimental coaching policy.
+
+Do not modify production behaviour or historical validation results.
+
+## 3. Agreed programming changes
+
+### A. Total weekly working sets
+
+Remove artificial experimental caps such as 53 and 56 from the new experimental coaching policy.
+
+There is no universal optimal total number of weekly working sets for the entire body.
+
+Allow AI to determine appropriate volume based on:
+
+- Training experience.
+- Athlete goals.
+- Training frequency.
+- Available time.
+- Exercise selection.
+- Recovery capacity.
+- Previous training exposure where known.
+
+Retain total working-set calculations as useful coaching information.
+
+Retain safeguards against clearly inappropriate workloads.
+
+### B. Weekly muscle group volume
+
+Replace unnecessarily precise requirements, such as a minimum of 9.5 equivalent sets, with flexible evidence-informed recommendations.
+
+Approximately 10–20 weekly sets per muscle group can be used as a general reference range, not a universal requirement.
+
+Lower or higher volumes may be appropriate depending on experience, priorities, indirect stimulus and recovery.
+
+Do not require every muscle group to receive the same amount of work.
+
+Priority muscles should receive meaningful attention without unnecessarily increasing volume everywhere else.
+
+### C. Repetition ranges
+
+Remove fixed compound and isolation repetition combinations from the experimental policy.
+
+Allow AI to select appropriate repetition ranges according to:
+
+- Exercise mechanics.
+- Stability.
+- Training goal.
+- Athlete experience.
+- Exercise demand.
+- Fatigue considerations.
+
+Retain supported numerical representation and appropriate safety safeguards.
+
+A legitimate repetition range must not cause rejection simply because it differs from previous fixed options.
+
+### D. Rest periods
+
+Allow AI to determine appropriate rest periods based on exercise demand, intensity and recovery.
+
+Do not enforce fixed 120-second compound or 75-second isolation rest periods.
+
+Python remains responsible for calculating estimated session duration.
+
+Do not reject a programme solely because its rest periods differ from previous defaults.
+
+Do not shorten necessary rest periods merely to fit additional exercises into a session.
+
+### E. Workout duration and productive use of available time
+
+Treat the selected workout duration as a preferred target with up to 20% permitted additional time.
+
+| Selected duration | Maximum estimated duration |
+|---|---:|
+| 30 minutes | 36 minutes |
+| 45 minutes | 54 minutes |
+| 60 minutes | 72 minutes |
+| 90 minutes | 108 minutes |
+
+Available training time is an opportunity, not merely a restriction.
+
+AI should aim to make productive use of the time the athlete has committed to training.
+
+For example, when an intermediate athlete selects 60 minutes, an unnecessarily short 25-minute workout should prompt reconsideration.
+
+The objective is to maximise beneficial, recoverable training stimulus within the available time.
+
+AI should:
+
+- Aim reasonably close to the selected duration.
+- Allocate meaningful volume according to athlete experience, goals and recovery capacity.
+- Consider additional productive sets where appropriate.
+- Prioritise important muscles and complementary exercises.
+- Allow sufficient rest between working sets.
+- Avoid redundant exercises and unnecessary exercise changes.
+- Explain significantly shorter sessions where justified.
+- Avoid routinely consuming the full 20% additional allowance.
+
+Do not add unnecessary volume simply to fill the available time.
+
+Beginners, calibration sessions, recovery sessions and athletes with limited training tolerance may legitimately require shorter workouts.
+
+Where recovery capacity is unknown, use a sensible starting workload rather than assuming maximum recoverable volume.
+
+Illustrative interpretation for a 60-minute preference:
+
+- 25 minutes: investigate significant underutilisation.
+- 45 minutes: acceptable where justified.
+- 55–60 minutes: preferred when appropriate.
+- Over 60 through 72 minutes: permitted flexibility.
+- Above 72 minutes: revision required.
+
+These are coaching examples, not new mandatory minimum-duration thresholds.
+
+Do not introduce a time-utilisation score, minimum-duration validator or mathematical objective that rewards additional sets.
+
+The future user assessment form should communicate:
+
+"Your workouts may be up to 20% longer than your selected duration to accommodate appropriate exercises, rest periods and training volume for your goals."
+
+For experimental profiles, explicitly record that this new duration policy applies.
+
+Do not retrospectively reinterpret historical hard availability limits or override an explicitly reported restriction.
+
+No user-interface change is required during this benchmark.
+
+### F. Sets per exercise
+
+Use three to four working sets as a conventional bodybuilding starting guideline, not a mandatory limit.
+
+Allow:
+
+- Fewer sets when justified.
+- Five or six sets when appropriate.
+- Other appropriate allocations supported by coaching reasoning and applicable safety safeguards.
+
+Do not reject an exercise solely because its working-set allocation differs from a fixed default.
+
+Consider the complete weekly workload.
+
+Do not artificially fragment training volume across multiple exercises when additional sets of an existing exercise would be more beneficial.
+
+### G. Complementary exercise selection
+
+Prioritise exercises that serve a meaningful purpose within the programme.
+
+Recognise similar exercises as potential alternatives rather than automatically including all variations.
+
+For example:
+
+- Flat barbell bench press and flat dumbbell press may serve similar purposes.
+- Incline pressing provides a different emphasis.
+- Cable fly and pec deck may serve similar isolation purposes.
+
+Avoid unnecessarily fragmenting working sets across numerous redundant exercises.
+
+Prefer additional meaningful sets of an existing exercise over introducing another exercise solely to satisfy mathematical coverage.
+
+Exercise variety should serve the athlete's goals.
+
+Do not introduce another rigid redundancy formula.
+
+### H. Indirect muscle stimulus
+
+Retain existing calculations:
+
+- Primary muscle: 1.0 set credit.
+- Supporting muscle: 0.5 set credit.
+
+These are useful approximations supported by research, not exact measurements of physiological stimulus.
+
+Report direct and indirect workload separately.
+
+Use these calculations to inform coaching decisions rather than enforce precise muscle-volume targets.
+
+Do not allow indirect stimulus to conceal meaningful neglect of an athlete's priority muscle.
+
+## 4. Simplify AI instructions
+
+Prepare a concise professional coaching brief.
+
+AI should understand:
+
+- Who the athlete is.
+- What the athlete wants to achieve.
+- Available equipment and training days.
+- Relevant restrictions.
+- Preferred workout duration and permitted flexibility.
+- The importance of productive time utilisation.
+- Evidence-informed hypertrophy principles.
+- Available exercise choices.
+- Available Python diagnostic tools.
+- Mandatory safeguards.
+
+Remove unnecessary duplicated instructions and internal implementation details.
+
+Do not hide mandatory requirements from the model.
+
+AI should design the programme as a competent personal trainer would.
+
+Python should assist with accurate calculations rather than dictate the complete prescription.
+
+## 5. Validation approach
+
+Distinguish between mandatory requirements and coaching guidelines.
+
+### Mandatory requirements
+
+- Safety and readiness boundaries.
+- Exercise exclusions.
+- Equipment availability.
+- Explicit athlete restrictions.
+- Valid exercise identities.
+- Valid and supported prescription data.
+- Permitted maximum duration.
+- Existing applicable safeguards against clearly inappropriate or unsafe workloads.
+
+Mandatory violations prevent acceptance.
+
+### Coaching guidelines
+
+- Recommended weekly muscle volume.
+- Exercise-specific repetition ranges.
+- Rest-period recommendations.
+- Sets per exercise.
+- Complementary exercise selection.
+- Regional muscle development.
+- Practical fatigue distribution.
+- Productive use of available training time.
+
+These should inform coaching decisions and produce meaningful observations where appropriate.
+
+Do not automatically reject minor deviations from recommended guidelines.
+
+Do not invent new arbitrary numerical safety limits. Where existing safeguards require policy clarification, report the issue.
+
+Do not implement numerical scoring, weighted penalties or another mathematical optimisation objective.
+
+## 6. Focused benchmark preparation
+
+Prepare fresh-generation requests using Luna Low.
+
+Use the four existing representative athlete profiles:
+
+1. Balanced intermediate.
+2. Lower-body priority.
+3. Side-delt priority.
+4. Beginner.
+
+Apply the new experimental coaching policy explicitly.
+
+Retain historical athlete facts and clearly identify unknown information.
+
+Do not invent passed readiness screening, working loads or recovery observations.
+
+Permit research-only prescriptions where supported by the existing diagnostic screening contract.
+
+Reuse the existing Python diagnostic tool and bounded interaction mechanism where compatible.
+
+Allow no more than one diagnostic call and one finalisation response per programme.
+
+If the existing adapter requires unnecessary architectural changes to support fresh generation, report the smallest necessary modification.
+
+Do not provide previous Python-generated programmes as hidden solutions.
+
+## 7. Evaluate actual coaching quality
+
+Compare the eventual new programmes against retained historical programmes.
+
+Review:
+
+- Exercise selection.
+- Complementary movements.
+- Weekly muscle workload.
+- Priority muscle development.
+- Sets per exercise.
+- Repetition ranges.
+- Rest periods.
+- Estimated session duration.
+- Productive utilisation of available time.
+- Exercise sequencing.
+- Practical workout structure.
+- Mandatory constraint compliance.
+
+Pay particular attention to whether AI provides meaningful training volume rather than unnecessarily short sessions.
+
+Determine whether additional productive training could reasonably be accommodated without creating excessive workload.
+
+Present complete readable workouts.
+
+Identify whether they resemble sensible bodybuilding programmes rather than mathematically fragmented exercise allocations.
+
+Use straightforward qualitative observations.
+
+Do not create a scoring system.
+
+Improved pass rates under a more flexible policy must not be presented as proof of improved AI capability.
+
+## 8. Verification and deliverables
+
+Run focused offline tests covering:
+
+- New experimental policy boundaries.
+- Flexible prescription options.
+- Duration tolerance, including exact boundaries.
+- Appropriate handling of shorter sessions.
+- Preservation of mandatory safeguards.
+- Accurate workload and timing calculations.
+- Historical evidence preservation.
+- Production isolation.
+
+Verify that shorter sessions can remain valid where appropriate and that time utilisation does not encourage unnecessary volume.
+
+Produce:
+
+1. Concise experimental coaching policy.
+2. Simplified AI coaching brief.
+3. Description of changed experimental rejection conditions.
+4. Focused regression results.
+5. Four prepared fresh-generation requests.
+6. Proposed Luna Low live execution scope and spending limit.
+7. Technical review ZIP.
+
+Do not run another broad optimiser matrix.
+
+## 9. Authority restrictions
+
+No paid API requests during preparation.
+
+No Luna Medium execution.
+
+No scoring system.
+
+No new optimiser.
+
+No minimum-duration rejection rule.
+
+No production policy replacement, deployment, database migration, branch push or Expo release.
+
+Preserve historical results.
+
+Prepare the live benchmark for separate owner approval.
+
+Both public acceptance and private-alpha activation gates remain closed.
+
+Keep this stage small, practical and focused on generating good hypertrophy workouts.
+
+Do not introduce additional architectural complexity without a demonstrated requirement.
