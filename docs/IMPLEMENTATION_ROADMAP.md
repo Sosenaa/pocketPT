@@ -567,3 +567,22 @@ no general orchestration rewrite or old grant reuse.1586prior files,539evidence
 files and4journals protected. No paid calls, Medium, shared/production policy or
 UI change, alpha implementation/activation, migration, push/deployment/Expo or
 new sports. Both acceptance/activation gates remain closed.
+
+## 12 December 2026 — Stage8.1 final execution readiness
+
+[Bounded scope](STAGE81_SCOPE.md)/[readiness](STAGE81_READINESS.md): truthful exact
+calculated duration, separate preference, private whole-minute structural view
+with no second tolerance; unchanged shared validator code/globals. Complete65–72min
+passes,72:01and strict maxima reject, shorter sessions remain valid. Only Stage8
+experimental diagnostic changed; pre-correction source/outcomes retained.
+
+Proven Stage7C.4 receive/sender/journal/session controls reused, with narrow fresh
+callback/cardinality/root/grant binding under experiments/stage81.63focused tests
+pass; four-profile/eight-response mock is not live quality evidence. Final manifest
+d82ac166f79414475fe2a0cf20e4a754fc3f56c698c9efe1520a5d0012cf8a88 and
+USD4.785maximum Low scope UNGRANTED. First request bodies equal Stage8 preparation.
+1602prior files,30prior evidence files and4journals preserved. No new architecture,
+policy restriction, scoring or broad matrix. No paid call, key lookup, production
+change, migration, deployment/push/Expo or extra functionality. Next action: separate
+owner paid approval and same-day preflight for the frozen live benchmark; both
+acceptance/activation gates remain closed.

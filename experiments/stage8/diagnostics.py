@@ -1,6 +1,8 @@
 """Fresh independent assessment: mandatory safeguards vs coaching observations."""
 from copy import deepcopy
 from decimal import Decimal
+from math import ceil
+from types import FunctionType
 from experiments.stage6d.contracts import obj,array,enum,text,fingerprint
 from experiments.stage7c4.contracts import parse
 from experiments.stage7c1.prescription import raw_from_wire
@@ -35,9 +37,33 @@ def project(a,w):
                 'selection_reason':e['selection_reason'],'instructions':e['selection_reason'],'load_reference':None,'optional':False,'targets':targets,
                 'typed_prescription':{'schema':'resistance.sets','version':1,'sets':deepcopy(e['sets'])}})
         sessions.append({'day_name':day,'focus':s['focus'],'duration_minutes':s['duration_minutes'],'optional':False,'session_type':'training' if exercises else 'rest','exercises':exercises})
+        seconds=calculations.session_seconds(sessions[-1])
+        sessions[-1].update(duration_seconds=seconds,duration_minutes=seconds/60,
+            preferred_duration_minutes=a.times[day]['preferred_minutes'] if exercises else 0)
     block={'decision':'programme','plan_name':'Stage8 research week','assessment':w['assessment'],'questions':[],
         'weeks':[{'week':1,'intent':a.base.data['roadmap']['phases'][0]['purpose'],'workouts':sessions}]}
     return block,prep,calibration
+
+def validate_structural(a,block):
+    """Private validation view: exact estimates retained, no second tolerance.
+
+    The unchanged legacy code requires whole labelled minutes. Round UP only in
+    this disclosed structural view; final timing uses exact seconds/authority.
+    Bind its timing callback privately, never mutate a shared module or context.
+    """
+    from training_coach import validate_programme
+    context=deepcopy(a.base.context);limits={d:ceil(Decimal(t['maximum_seconds'])/60) for d,t in a.times.items()}
+    context['profile']={**context['profile'],'session_minutes':max(limits.values()),'weekly_minutes':sum(limits.values())}
+    context.update(session_time_limits=limits,_block_horizon_weeks=1)
+    view=deepcopy(block)
+    for s in view['weeks'][0]['workouts']:s['duration_minutes']=ceil(Decimal(s['duration_seconds'])/60)
+    def already_bounded(planned,available,allocated=None):return min(v for v in (planned,available,allocated) if v is not None)
+    namespace={**validate_programme.__globals__,'estimated_limit_minutes':already_bounded}
+    private=FunctionType(validate_programme.__code__,namespace,validate_programme.__name__,validate_programme.__defaults__,validate_programme.__closure__)
+    private(view,context)
+    return {'version':'stage81.duration-integration.1','exact_seconds_authoritative':True,'structural_minutes_rounded_up_only':True,
+        'validation_only_day_ceilings':limits,'extra_tolerance_in_structural_validator':False,
+        'original_athlete_context_modified':False,'shared_code_and_globals_modified':False}
 
 def assess(a,response):
     a.verify();base={'policy':VERSION,'authority':a.token,'accepted':False,'publication':None,'private_alpha_eligible':False,'screening':a.screen,'mandatory_failures':[],'coaching_observations':[]}
@@ -67,8 +93,8 @@ def assess(a,response):
     block,prep,calibration=project(a,w);sessions=block['weeks'][0]['workouts']
     # Existing structural/numerical validator is reused unchanged. No target or
     # quality validator is falsely called/presented as passed under the new policy.
-    from training_coach import validate_programme
-    try:validate_programme(deepcopy(block),{**a.base.context,'_block_horizon_weeks':1})
+    structural=None
+    try:structural=validate_structural(a,block)
     except ValueError as e:fail('existing_structural_validator',str(e),'Unchanged supported data and applicable timing safeguards','/programme')
     groups=calculations.count_groups(sessions)
     muscles={m:{'direct_sets':0,'supporting_sets':0,'equivalent_sets':0} for m in MUSCLES};details={};total=0
@@ -100,7 +126,7 @@ def assess(a,response):
     for m in sorted(priorities):
         if muscles[m]['direct_sets']==0:observations.append({'id':'priority_neglect:'+m,'kind':'material_coaching_concern','actual_direct_sets':0,'message':'Confirmed priority has no direct exposure; indirect credits cannot establish meaningful attention. Individual review required; no automatic acceptance.'})
     observations.append({'id':'whole_week_review','kind':'contextual_review_only','message':'Review regional balance, complementary versus redundant exercises, concentration, actual sequencing, local/systemic demand, beginner effort, practical setup and recoverability. No universal redundancy or fatigue score; missing recovery is unknown.'})
-    return {**base,'status':'mandatory_rejection' if failures else 'valid_awaiting_qualitative_review','block':block,'preparation':prep,'calibration':calibration,
+    return {**base,'status':'mandatory_rejection' if failures else 'valid_awaiting_qualitative_review','block':block,'preparation':prep,'calibration':calibration,'structural_duration_integration':structural,
         'measurements':{'weekly_working_sets':total,'artificial_total_cap':None,'groups':groups,'muscles':muscles,'sessions':details},
         'shared_old_quality_validator_executed':False,'meaning':'Separate experimental policy. Numerical representation/ceilings preserved; historical precise minima/tuple/dose/reference rules not claimed passed. No physiological or professional validation.'}
 
