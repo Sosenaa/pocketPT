@@ -1,0 +1,289 @@
+# PocketPT Stage 7C.3 — Live AI-Led Prescription Benchmark
+
+## 1. Objective
+
+Execute the prepared Stage 7C.2 live benchmark to investigate whether greater AI prescription authority produces more suitable hypertrophy programmes than the existing Python-led architecture.
+
+The priority is actual coaching quality, independent validity and meaningful whole-programme comparison.
+
+No further general offline development cycle is requested.
+
+## 2. Separate owner approvals
+
+The owner explicitly approves the following two independent initial-generation scopes.
+
+### Scope A — Luna Low
+
+- Scope: stage7c2-initial-low-v1
+- Model: gpt-6-luna
+- Reasoning effort: low
+- Maximum expenditure: USD0.75
+- Maximum initial requests: four
+- Maximum output allowance: 25,000 tokens, including reasoning
+- Frozen canonical manifest SHA-256:
+  ed231f9c711bdb99acbc691e0b39500a5a25db6cd650afab9d2d1b641e3cbae6
+
+### Scope B — Luna Medium
+
+- Scope: stage7c2-initial-medium-v1
+- Model: gpt-6-luna
+- Reasoning effort: medium
+- Maximum expenditure: USD0.75
+- Maximum initial requests: four
+- Maximum output allowance: 25,000 tokens, including reasoning
+- Frozen canonical manifest SHA-256:
+  836c75d7eac8237952d06f7f5f5774ca74c54e77033b3135023c94ca80f1fd8e
+
+Combined maximum authorised expenditure: USD1.50.
+
+Create separate unique single-use approval records and preserve the exact reviewed scope identities.
+
+Unused allowance must not be transferred between scopes.
+
+No revision, repair or critique expenditure is authorised.
+
+## 3. Pre-execution verification
+
+Follow the reviewed Stage 7C.2 operator procedure.
+
+Before each scope:
+
+- Verify exact canonical manifest and request identities.
+- Verify frozen runtime source and environment.
+- Confirm current official model and pricing documentation.
+- Verify same-day public preflight and unexpired approval.
+- Confirm API-key availability without exposing credentials.
+- Verify canonical journal integrity.
+- Confirm no conflicting active, interrupted or consumed scope.
+- Verify preserved Architecture A controls.
+- Retain the existing conservative USD0.598125 per-request reservation.
+
+Do not modify the reviewed implementation, prompts, schema, numerical options, athlete profiles or coaching policies.
+
+If the reviewed manifest is no longer valid, stop and report the required identity refresh before paid execution.
+
+## 4. Execution order
+
+Execute Luna Low first.
+
+Within each scope, execute the following frozen initial slots serially:
+
+1. BALANCED
+2. LOWER
+3. REGIONAL
+4. BEGINNER
+
+Each slot receives exactly one independent initial prescription request.
+
+Review Low's operational disposition before deliberately invoking the separately approved Medium scope.
+
+Do not automatically transition to Medium through the sender.
+
+If Low encounters an operational, accounting, integrity or implementation failure, defer Medium and report the failure for owner review.
+
+Ordinary independently assessed prescription rejections are expected benchmark outcomes and do not themselves prevent the remaining authorised slots or the separate Medium comparison.
+
+The spending caps and existing stop conditions take precedence over completing all eight requests.
+
+## 5. Preserve AI prescription authority
+
+Luna must directly determine:
+
+- Session purposes.
+- Eligible exercise identities.
+- Exercise order.
+- Working-set allocation.
+- Permitted prescription options.
+- Coaching rationale.
+
+Python must independently calculate and assess the submitted prescription.
+
+Do not invoke the optimiser to repair, replace, reorder or redistribute AI-authored working prescriptions.
+
+Only the disclosed mechanical preparation, supported calibration and current-phase expansion may be independently derived.
+
+Retain every original AI proposal, including rejected programmes.
+
+## 6. Mandatory validation
+
+Apply the complete frozen matched-domain validation contract.
+
+Verify:
+
+- Athlete and catalogue identity.
+- Exercise eligibility.
+- Programming roles.
+- Committed training days.
+- Exercise dosage.
+- Direct and supporting muscle workload.
+- Broad targets and ceilings.
+- Priority and frequency requirements.
+- Regional requirements.
+- Complementary movement requirements.
+- Warmup and preparation.
+- Repetition, rest and effort options.
+- Calculated session duration.
+- Contextual demand and recovery findings.
+- Reference-volume caps.
+- Supported calibration and load evidence.
+
+Do not waive a mandatory requirement because the proposed programme appears attractive.
+
+Distinguish clean first-pass validity, shared strict rejection, unresolved qualitative concerns, clarification and no-suitable-programme outcomes.
+
+## 7. Failure handling
+
+Preserve the reviewed distinction between candidate failure and operational failure.
+
+A successfully completed and accounted provider response that fails independent prescription requirements must be retained as a benchmark rejection.
+
+Continue only to the next frozen authorised initial slot where permitted.
+
+Stop the affected scope on applicable:
+
+- Provider error or ambiguous completion.
+- Refusal or incomplete output.
+- Malformed, duplicate or nonfinite JSON.
+- Model or reasoning configuration mismatch.
+- Unknown or inconsistent usage.
+- Accounting failure.
+- Insufficient full reservation.
+- Integrity or authority failure.
+- Unexpected implementation failure.
+- Unapproved repetition, revision or request.
+
+No automatic retries, continuation, fallback or correction.
+
+Do not silently fix an invalid response.
+
+## 8. Complete execution evidence
+
+For every executed request retain:
+
+- Exact request and complete raw provider response.
+- Provider model identity and reasoning configuration.
+- Input, cache-read and cache-write token counts.
+- Total output and included reasoning tokens.
+- Standard usage-derived and conservative accounted cost.
+- Provider response-path latency.
+- Independent materialisation and validation time.
+- Complete original AI-authored prescription.
+- Independently calculated workload and duration.
+- Every validation finding.
+- Final candidate disposition.
+
+Keep all rejected and interrupted attempts.
+
+Do not present usage-derived costs as confirmed invoices.
+
+## 9. Whole-programme coaching comparison
+
+Compare each actual AI-authored programme against its corresponding fresh matched Architecture A Python-led control.
+
+Compare Low against Medium using the same athlete requirements.
+
+Assess:
+
+- Overall suitability for the athlete.
+- Training split and session organisation.
+- Exercise selection.
+- Exercise order.
+- Regional muscle development.
+- Direct and indirect muscle exposure.
+- Working-set distribution.
+- Complementary movements.
+- Exercise redundancy.
+- Single-set exercise choices.
+- Conventional deadlift and other demanding exercise allocation.
+- Local and systemic demand considerations.
+- Practical exercise execution.
+- Repetition, rest and effort suitability.
+- Calibration and progression compatibility.
+- Hard time compliance.
+- First-pass validity.
+- Actual generation and validation latency.
+- Actual token usage and expenditure.
+
+Report the complete programme rather than highlighting only favourable metrics.
+
+Do not assume a higher direct-set count or lower deadlift count establishes superior coaching.
+
+Do not attribute every difference to AI capability where matched-domain restrictions, retained strategies or finite solver variation also matter.
+
+The sample contains one generation per profile and reasoning configuration. It is not a repeat-reliability or population success-rate estimate.
+
+## 10. Rejected prescription analysis
+
+For every rejected AI prescription, identify:
+
+- Exact failed requirement.
+- Actual submitted or independently calculated value.
+- Permitted or required value.
+- Relevant exercise, day or workload domain.
+- Whether the failure is an arithmetic, structural, eligibility, semantic or contextual issue.
+- Whether the requirement was adequately communicated.
+- Whether specific validator feedback could plausibly support a bounded revision.
+
+Retain the complete rejected prescription.
+
+Do not execute that revision.
+
+Prepare a separately ungranted revision proposal only where the initial evidence justifies it.
+
+Architecture C must later use the exact retained Architecture B initial response.
+
+## 11. Neutral coaching review
+
+Prepare concise neutral whole-programme comparison packets covering the actual AI-led results and their matched Python-led controls.
+
+Mask architecture, model and reasoning configuration where practical without altering the actual clinical/programming content.
+
+Preserve the identity mapping separately.
+
+Allow:
+
+- Python-led preference.
+- AI-led preference.
+- No clear preference.
+- All programmes requiring reconsideration.
+
+Keep qualified reviewer fields empty unless genuine professional assessment occurs.
+
+Do not fabricate professional approval or use numerical validation as coaching certification.
+
+## 12. Deliverables
+
+Produce:
+
+1. Complete live benchmark verification report.
+2. Slot-by-slot Low and Medium outcomes.
+3. Complete readable AI-authored programmes, including rejected proposals.
+4. Matched Python-led versus AI-led programme comparisons.
+5. Low versus Medium coaching comparison.
+6. Direct and supporting regional workload breakdowns.
+7. Full independent validation and rejection diagnostics.
+8. Actual token, cost and latency report.
+9. Neutral whole-programme review packets.
+10. Evidence-supported architecture recommendation.
+11. Separate ungranted revision proposal where justified.
+12. Standalone technical review ZIP with verified checksums.
+
+Keep the report focused on actual workouts and material findings.
+
+Do not initiate another architecture redesign before presenting these results.
+
+## 13. Authority restrictions
+
+No additional profiles, repeats, retries, paid repairs, revisions, qualitative critique, fallback models or expanded numerical prescription domains.
+
+The previous USD1.25 qualitative pilot and USD5 revision proposal remain ungranted.
+
+No production model replacement, shared-policy changes, validator weakening, production integration, migrations, branch pushes, deployments, Expo releases or new training disciplines.
+
+Preserve all historical source, programmes, failures, approvals and spending journals.
+
+All generated programmes remain unaccepted and unpublished.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Proceed with the two separately approved controlled initial scopes, subject to the pre-execution checks and operational stop conditions.

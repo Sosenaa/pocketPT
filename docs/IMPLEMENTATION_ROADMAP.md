@@ -482,3 +482,22 @@ investigations and exact historical strategy-envelope replay are retained. No li
 AI-led programme evidence, paid request, production/shared-policy/model change,
 push/deployment/Expo, migration or new discipline. Gate CLOSED; separate exact
 scope approval and same-day public preflight precede any actual live benchmark.
+
+## 12 December 2026 — Stage7C.3 actual live AI-led prescription benchmark
+
+[Actual verification](STAGE7C3_LIVE_VERIFICATION_2026-12-12.md): eight exact approved
+initial calls, Low2rejections+2clarifications; Medium2rejections+1clean numerical
+Regional candidate+1clarification. No retries, repairs, fallback or paid critique.
+Both independent scopes complete and consumed; residual caps cannot be reused.
+[Cost](STAGE7C3_COST_AND_LATENCY.md): standard usage-derived USD0.028878150,
+conservative accounted USD0.031765966, not invoices. All raw bytes, complete weeks,
+questions, exact inputs, approvals/journal and timings retained. Eight offline
+replays/Decimal reconciliations agree; original frozen implementation unchanged.
+[Comparison](STAGE7C3_PROGRAMME_COMPARISON.md) retains matched fresh A controls;
+allocation failures, missed120/250 focus contract, explicit short-cue/dose failures
+and ambiguous screening clarifications remain distinct. Supplemental unmodified-
+choice arithmetic does not repair or accept rejected programmes. One valid week
+does not prove coaching superiority; controls also retain qualitative concerns.
+Four neutral whole-profile packets and blank qualified forms, exact-initial C
+revision proposal UNGRANTED. No corrective engine work, extra spend, production/
+model/policy change, migrations, push/deploy/Expo or new sport. Gate CLOSED.
