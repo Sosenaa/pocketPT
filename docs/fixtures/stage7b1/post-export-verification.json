@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "archive_sha256": "0110fe05e1c1a52b0d43d230ac3a3aa8b9402d7c8a4f678311b857fb326e592d",
+  "zip_crc_all_sha256_verified": true,
+  "zip_payloads": 2258,
+  "retention_files": 244,
+  "first_outcomes": 48,
+  "repeats": 4,
+  "neutral_packets": 7,
+  "old_working_evidence_unchanged": 1101,
+  "source_and_journals_unchanged": true,
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}

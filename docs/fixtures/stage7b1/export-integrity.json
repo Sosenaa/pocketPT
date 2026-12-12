@@ -1,0 +1,15 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage7B1_Programme_Selection_Technical_Review.zip",
+  "sha256": "0110fe05e1c1a52b0d43d230ac3a3aa8b9402d7c8a4f678311b857fb326e592d",
+  "bytes": 80072646,
+  "members": 2259,
+  "hashed_payloads": 2258,
+  "recursive_members_audited": 5914,
+  "crc_sha256_verified": true,
+  "original_source_and_journals_unchanged": true,
+  "prior_stage7b_archive_sha256": "d9a861ae37205f2e1b42a8ae07dcf97ebd4c5a2b0dab47dd1c8011adc53f2d5b",
+  "retention_tar_sha256": "1aaa1e63c63886dc1646ff96875bf58b8eff3fd02ce022cfbfd537c37bbf5a15",
+  "retention_files": 244,
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}

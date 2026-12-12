@@ -398,3 +398,18 @@ and cannot override constraints or accept/publish. Compatibility boundaries stay
 quarantined. Full results/verification and neutral review remain separate from
 professional/real-world acceptance. No paid calls, production/shared/model changes,
 push/release/migration or new discipline. Gate CLOSED.
+
+### Stage7B.1 verified focused results
+
+[Results](STAGE7B1_SELECTION_AND_FEASIBILITY_RESULTS.md):48 first outcomes across16
+contexts,33 valid records incl2 model reuses,31 different raw prescriptions within
+contexts;4 selected repeats match. No broad225 construction rerun. One fixed soft
+reference-demand term reduces that diagnostic in5 pairs, leaves5 equal and raises1,
+but singleton choices rise8→16. Qualified whole-programme preference is unresolved;
+no candidate becomes a default. [Verification](STAGE7B1_VERIFICATION.md) records124
+relevant passes, unchanged1404 prior files/two journals and1101 working hashes.
+Failed adversaries, metadata/comparison repairs and an explicit old-report erratum
+remain; numerical construction is unchanged and source-snapshotted. Seven priority
+review packets and authored comparison fixtures are not professional/AI coaching
+validation. No paid calls or production/shared/model/push/release/new-sport action.
+Qualified review and separately approved next scope remain pending; gate CLOSED.
