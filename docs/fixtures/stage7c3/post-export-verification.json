@@ -1,0 +1,17 @@
+{
+  "implementation_and_report_commit": "e6d065b2b56251d5321a84835ff55df556e94263",
+  "zip_sha256": "a8b3a91bc1f137977e9898a0940a98d68db893e0d2874434aa89beaf652b2b93",
+  "second_crc_and_all_sha256_verified": true,
+  "source_and_reports_match_archive": true,
+  "canonical_journal_matches_export_exactly": true,
+  "both_original_frozen_manifests_still_valid": true,
+  "preservation": {
+    "tracked": 1535,
+    "readiness_evidence": 493
+  },
+  "actual_paid_initial_calls": 8,
+  "additional_calls": 0,
+  "all_reservations_reconciled": true,
+  "all_scopes_terminal": true,
+  "gate": "CLOSED"
+}
