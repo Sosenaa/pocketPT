@@ -1,0 +1,15 @@
+.git
+.env*
+**/.env*
+**/.venv
+**/__pycache__
+**/*.pyc
+**/*.db
+**/*.db-*
+**/*.sqlite*
+node_modules
+dist
+.private-alpha
+.training-evaluation
+.codex-attachments
+pocketpt-mobile

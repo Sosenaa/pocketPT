@@ -1,0 +1,37 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage9_Private_Alpha_Technical_Review.zip",
+  "sha256": "28102332f90aaf682246db2b2e7c21b30f5732f1fddc99ceb1d0c4b207214abe",
+  "files": 254,
+  "crc_verified": true,
+  "all_payload_hashes_verified": true,
+  "excluded_real_data_and_environment": true,
+  "source_preservation": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+    "base_commit": "69dad490055f4218c82617f6ed41463d97c3fcaf",
+    "implementation_commits": [
+      "d6d5c37",
+      "cc5d667"
+    ],
+    "original_source_changes": [
+      ".gitignore",
+      "backend/database.py",
+      "backend/training_diary.py",
+      "src/App.tsx",
+      "src/components/CoachedExerciseRow.tsx",
+      "src/components/TrainingExerciseRow.tsx",
+      "src/types/tracking.ts",
+      "vite.config.ts"
+    ],
+    "unchanged_original_files": 1653,
+    "unchanged_paid_journals": 5,
+    "stage84_archive_unchanged": true,
+    "committed_policy_bytes_verified": true,
+    "paid_calls": 0,
+    "browser_verification": "blocked: loopback timed out in IAB, Opera and shell; test servers stopped",
+    "linux_execution": "not performed: Docker absent; WSL inventory inaccessible",
+    "owner_programme_generated": false,
+    "owner_programme_active": false,
+    "gates": "CLOSED"
+  }
+}

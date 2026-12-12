@@ -649,3 +649,21 @@ Both gates CLOSED. Recommended next step is separately approved focused private-
 implementation after reviewing actual prescriptions/screening, not an extended
 synthetic experimentation cycle. No new paid calls, integration/deploy/migration,
 push, Expo or alpha activation authorised. Technical package verified and retained.
+
+## 12 December 2026 — Stage9 private-alpha foundation
+
+Authorised bounded local implementation now supports in-app actual assessment and
+readiness, provider-free versioned reviewed import, individual review and separately
+locked explicit acceptance. Reuses roadmap/history/projection and actual-set logging
+with exact units, optional actual RIR and warmup/work distinctions. Missing evidence
+holds; no automatic progression or AI calls. Separate owner auth/storage, persistent
+pause, rollback and snapshot restore preserve existing production functionality.
+25 focused alpha +43 existing regression tests pass; frontend build/lint pass.
+Frozen Stage8.4 results/brief preserved with exact four-programme parity and LF hash
+identity. Browser loopback connectivity and actual Linux execution remain blocked;
+real-device and qualified/individual review still pending. Both gates CLOSED.
+Owner will supply actual information via the app; no personal preferences or owner
+programme were generated or activated. CLI acceptance remains locked.
+See STAGE9_PRIVATE_ALPHA_FOUNDATION.md and STAGE9_PREVIEW_AND_IMPORT_GUIDE.md.
+No push/deploy/Expo/paid generation authorised. Local implementation milestones:
+d6d5c37 (services/logging) and cc5d667 (interface/checksum portability).

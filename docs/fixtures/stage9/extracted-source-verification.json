@@ -1,0 +1,15 @@
+{
+  "exact_final_archive_tested_source_files": 116,
+  "alpha": {
+    "tests": 25,
+    "failures": 0,
+    "errors": 0
+  },
+  "legacy": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0
+  },
+  "platform": "Windows; not Linux",
+  "zip_sha256": "28102332f90aaf682246db2b2e7c21b30f5732f1fddc99ceb1d0c4b207214abe"
+}
