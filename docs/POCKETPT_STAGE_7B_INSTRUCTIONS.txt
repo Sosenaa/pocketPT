@@ -1,0 +1,383 @@
+# PocketPT Stage 7B — Catalogue Semantics and Contextual Hypertrophy Coverage
+
+## 1. Objective
+
+Improve the actual coaching quality of PocketPT hypertrophy programmes through a bounded specialist-local implementation.
+
+Stage 7A established that broad muscle workload targets can pass while meaningful regional coverage remains underrepresented.
+
+The objective is to investigate and demonstrate better contextual muscle coverage, exercise selection and session ordering without weakening independent safeguards or arbitrarily increasing training volume.
+
+This stage remains offline.
+
+## 2. Owner coaching direction
+
+Adopt the following as the proposed product intent for experimental evaluation:
+
+- Beginner programmes prioritise manageable whole-body exposure, exercise familiarisation, technique and calibration.
+- Balanced intermediate bodybuilding programmes should consider comprehensive muscle development, including anterior, lateral and posterior deltoid regions and direct versus indirect arm stimulus.
+- Specialisation programmes should emphasise the requested muscles or regions while preserving contextually appropriate development elsewhere.
+- Experienced physique athletes require more detailed individualisation based on established priorities, history and observed response.
+- Restricted time, equipment and recovery may justify reduced or alternative coverage.
+- Missing coverage should be deliberate, identifiable and explainable rather than an accidental consequence of broad workload accounting.
+
+These are owner product objectives for isolated experimentation, not qualified professional approval of specific physiological requirements.
+
+Do not establish universal isolation quotas or mandatory regional set minimums.
+
+Where qualified review is required but unavailable, retain the proposal as experimental or review-only.
+
+## 3. Preserve the verified architecture
+
+Retain the frozen Stage 6E engine as the historical comparison baseline.
+
+Preserve:
+
+- Existing production application.
+- GPT-6 Luna Low as provisional development configuration.
+- V3 strategic authority separation.
+- Independent workload policies and targets.
+- Training-day commitments.
+- Hard session availability.
+- Independent validation.
+- Existing recovery and progression safeguards.
+- Historical exercise identities and prescriptions.
+- Durable spending journals.
+- Original failed and successful evaluation evidence.
+
+Implement new behaviour within a versioned, isolated hypertrophy specialist experiment.
+
+Do not modify shared production coaching policies.
+
+## 4. Catalogue semantic corrections
+
+Implement and evaluate the two demonstrated factual classification corrections in the isolated specialist metadata layer.
+
+### CAT01 — Close-grip push-up
+
+Separate:
+
+- Multi-joint exercise classification.
+- Movement pattern.
+- Triceps emphasis.
+- Programming role.
+
+Investigate and implement the smallest coherent compound-push representation.
+
+Preserve the canonical exercise identity.
+
+Review all affected consumers, including eligibility, session purposes, warmup preparation, repetition/rest options, dose envelopes, duration, ordering and redundancy.
+
+Do not change physiological muscle-credit weights merely to accompany the classification correction.
+
+Where the existing canonical catalogue and independent validators would disagree with experimental metadata, retain explicit versioned semantics and identify the incompatibility.
+
+Do not bypass independent validation.
+
+### CAT02 — Chin-up
+
+Correct the canonical chin-up's specialist grip metadata to supinated.
+
+Preserve distinct neutral-grip variants where explicitly defined.
+
+Do not infer equivalent loading or transfer performance records between variants.
+
+Retain historical prescriptions and their original metadata interpretation.
+
+## 5. Meaningful exercise-variant preservation
+
+Investigate the demonstrated loss of seated leg curls and incline presses during candidate reduction.
+
+Evaluate the smallest appropriate experimental distinctions involving:
+
+- Joint position.
+- Pressing angle.
+- Equipment setup.
+- Movement function.
+- Meaningful execution differences.
+- Established athlete preferences and familiarity.
+
+Do not preserve every exercise variant indiscriminately.
+
+Do not force incline presses or seated curls into every programme.
+
+Measure candidate-pool size, search complexity, runtime and actual selection effects.
+
+Treat candidate-pool modification as a separately identifiable experimental change.
+
+## 6. Contextual regional coverage contract
+
+Design a specialist-owned coverage-intent representation derived from authoritative athlete information.
+
+It should distinguish:
+
+- General muscle development.
+- Balanced physique development.
+- Explicit muscle specialisation.
+- Explicit regional specialisation.
+- Beginner skill/calibration priorities.
+- Recovery-constrained programming.
+- Time and equipment limitations.
+- Established exercise preferences.
+- Unknown or insufficient evidence.
+
+For applicable programmes, expose:
+
+- Broad muscle workload.
+- Represented regional workload.
+- Direct sets.
+- Supporting sets.
+- Equivalent accounting credits.
+- Exercise identities providing relevant exposure.
+- Weekly distribution.
+- Coverage omissions.
+- Available alternatives.
+- Relevant constraints and uncertainty.
+
+Do not represent software accounting credits as measured biological stimulus.
+
+Do not double-count parent and regional volumes.
+
+## 7. Experimental coverage-aware construction
+
+Using the proposed balanced physique intent, evaluate a bounded construction preference for complementary regional coverage.
+
+Prioritise redistribution and substitution within unchanged workload anchors and ceilings before adding volume.
+
+Investigate whether existing working sets can be allocated more comprehensively through eligible exercises.
+
+Examples for investigation include:
+
+- Complementary deltoid-region exposure.
+- Direct versus indirect arm work.
+- Horizontal and vertical pulling distribution.
+- Appropriate pressing-angle alternatives.
+- Complementary knee-flexion and hip-hinge movements.
+
+These are candidate considerations, not universal mandatory movement lists.
+
+Keep the first experimental coverage changes soft or review-only where qualified policy decisions remain unresolved.
+
+Do not introduce unreviewed hard regional thresholds.
+
+The existing independent validator must remain mandatory.
+
+## 8. Explicit omission and trade-off assessment
+
+A programme should be able to retain a legitimate omission.
+
+Distinguish:
+
+- Region adequately represented by available complementary work under reviewed semantics.
+- Region not prioritised under the athlete's context.
+- Time or equipment constraints.
+- Recovery limitations.
+- Existing effective exercise choices.
+- Candidate availability or metadata uncertainty.
+- Unresolved coaching concern.
+
+Do not fabricate a justification unsupported by the actual programme and athlete context.
+
+Record an unresolved review finding where the system cannot justify an omission.
+
+Do not convert explanatory text into a substitute for validation.
+
+## 9. Narrow exercise selection and ordering review
+
+Implement only the selection and ordering changes necessary to support the approved experimental coverage intent.
+
+Investigate:
+
+- Explicit regional-priority placement.
+- Higher-priority work before lower-priority accessories where context supports it.
+- Complementary rather than unnecessarily overlapping exercise selection.
+- Purposeful repeated practice.
+- Practical setup and local/systemic fatigue.
+
+Preserve legitimate exceptions.
+
+Do not implement universal compound-first ordering.
+
+Do not assume every repeated exercise is redundant.
+
+Do not force exercise variation solely to produce different-looking workouts.
+
+Recalculate preparation, warmups, working-set distribution and session timing after every affected ordering decision.
+
+## 10. Isolate experimental effects
+
+Use controlled implementation and evaluation configurations to distinguish:
+
+A. Frozen Stage 6E baseline.
+
+B. Catalogue semantic corrections only.
+
+C. Catalogue corrections plus meaningful candidate preservation.
+
+D. Contextual coverage-aware construction.
+
+E. Narrow supporting selection/ordering adjustments.
+
+Only include a configuration where its dependencies and contracts are valid.
+
+Retain exact version identities and changed source.
+
+Do not attribute all prescription differences to coaching improvements.
+
+Account for the finite solver's incumbent variability through named mathematical-model comparisons and controlled repeated constructions where appropriate.
+
+## 11. Historical and holdout evaluation
+
+Evaluate against:
+
+- All sixteen retained live programmes and their original athlete/strategy inputs.
+- Five manual strategy controls.
+- Sixteen Stage 7A synthetic contexts.
+- Additional predeclared unseen contexts.
+
+Additional contexts should test legitimate accessory omissions, experienced physique objectives, exercise exclusions, meaningful equipment variants, recovery limitations and conflicting priorities.
+
+Freeze new inputs before evaluation.
+
+Do not tune rules exclusively around the existing balanced programmes.
+
+Do not regenerate AI strategies through paid requests.
+
+Use retained strategies or explicitly labelled authored synthetic strategies.
+
+Preserve clarification and existing-plan hold behaviours.
+
+## 12. Evaluation requirements
+
+For each applicable before/after comparison, retain:
+
+- Exact athlete and strategy input.
+- Candidate-pool differences.
+- Full numerical prescription.
+- Exercise order.
+- Typed working and warmup sets.
+- Repetitions, RIR and rest periods.
+- Broad and regional muscle workload.
+- Direct and supporting workload.
+- Actual committed training days.
+- Calculated session duration.
+- Exercise dosage and fatigue findings.
+- Selection and omission rationale.
+- Independent validation.
+- Contextual quality disposition.
+- Solver status, gap and runtime.
+- Explicit unresolved concerns.
+
+Compare complete programmes, not isolated improved metrics.
+
+Do not add arbitrary volume to obtain better coverage statistics.
+
+Do not claim that a higher direct-set count automatically establishes superior coaching.
+
+## 13. Regression and adversarial testing
+
+Test:
+
+- Correct compound classification of the close-grip push-up.
+- Correct chin-up grip metadata.
+- Stable canonical identities and history.
+- Dependent preparation, timing, ordering and eligibility.
+- Meaningful variant preservation.
+- Unavailable equipment rejection.
+- Balanced physique coverage.
+- Regional specialisation.
+- Legitimate beginner accessory omissions.
+- Recovery-constrained omissions.
+- Hard session-time conflicts.
+- Parent/region double-counting prevention.
+- Unchanged independent workload anchors and ceilings.
+- Training-day commitment preservation.
+- Explicit search exhaustion and infeasibility.
+- Missing observations and existing-plan hold.
+- Unsupported numeric load rejection.
+- Source and evidence preservation.
+
+Run the relevant existing backend and prototype regression suites.
+
+Retain every failed run and its correction history.
+
+Do not weaken tests, validators or thresholds to achieve passing results.
+
+## 14. Qualified coaching review
+
+Apply the Stage 7A qualitative review rubric to the complete experimental programmes.
+
+Distinguish engineering observations from actual professional assessment.
+
+Prepare neutral before/after review packets with complete athlete requirements, constraints and prescriptions.
+
+Keep professional reviewer fields unfilled unless genuine qualified assessment occurs.
+
+Identify unresolved decisions involving:
+
+- Regional and supporting muscle-credit assumptions.
+- Context-dependent coverage materiality.
+- Appropriate direct-accessory exposure.
+- Meaningful exercise alternatives.
+- Legitimate sequencing exceptions.
+- Fatigue trade-offs.
+
+Do not claim qualified approval or physiological effectiveness from offline comparisons.
+
+## 15. Scope exclusions
+
+Defer broad work on:
+
+- Repetition/rest/RIR option expansion.
+- AI prompt or response-schema changes.
+- Live qualitative critique.
+- Assistance/band/bodyweight logging.
+- Longitudinal progression and phase transitions.
+- Production runtime infrastructure.
+
+Existing behaviour in these areas must remain stable except for unavoidable, explicitly reviewed effects of corrected exercise semantics.
+
+Do not initiate another general optimiser redesign.
+
+## 16. Deliverables
+
+Produce:
+
+1. Versioned specialist catalogue correction implementation.
+2. Exact metadata and downstream-consumer differences.
+3. Candidate-reduction investigation and bounded preservation results.
+4. Contextual coverage-intent specification and implementation.
+5. Experimental coverage-aware construction.
+6. Narrow selection/ordering changes.
+7. Complete historical and unseen-holdout comparisons.
+8. Full readable before/after programmes.
+9. Independent validation and regression results.
+10. Solver variability, candidate-count and runtime analysis.
+11. Coverage omissions and unresolved coaching concerns.
+12. Neutral qualified-review packets.
+13. Recommended next focused implementation scope.
+14. Standalone technical review ZIP with verified SHA-256 manifest.
+
+## 17. Acceptance boundaries
+
+An experimental programme passing existing mandatory checks does not constitute coaching acceptance.
+
+An apparent improvement in regional coverage does not justify deterioration in other relevant programme characteristics.
+
+Report all trade-offs, regressions and unresolved constraints.
+
+If a proposed improvement requires a shared-policy modification, unsupported physiological assumption or unreviewed hard threshold, stop that specific implementation path and retain a proposal.
+
+## 18. Authority restrictions
+
+Stage 7B authorises bounded, versioned specialist-local offline experimentation only.
+
+No paid API requests, model changes, production configuration changes, shared catalogue changes, shared-policy changes, validator weakening, historical identity migration, branch pushes, deployment, database migration, Expo release or new training disciplines.
+
+Preserve all previous evidence and spending journals.
+
+All constructed programmes remain unaccepted and unpublished.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Prioritise demonstrably better coaching decisions over numerical appearance or additional architectural complexity.

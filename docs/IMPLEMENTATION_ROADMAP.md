@@ -353,3 +353,16 @@ recommends a bounded metadata/coverage-intent/necessary-selection slice, subject
 to owner and qualified decisions. It is not authorised implementation. No paid
 requests, production/model changes, pushes, deployment, release or new sports.
 Original neutral packets and blank qualified forms retained; gate CLOSED.
+
+## 12 December 2026 — Stage7B authorised offline experiment
+
+Versioned specialist-local semantics and coverage implementation is isolated under
+experiments/stage7b.19 focused tests pass after retaining two corrected test-fixture
+failures. [Architecture](STAGE7B_ARCHITECTURE_AND_SEMANTICS.md) exposes canonical
+compound-role/seated-candidate incompatibilities without changing validators.
+[Coverage](STAGE7B_COVERAGE_CONTRACT.md) remains contextual/soft, with matched
+total-working-set caps. [Evaluation](STAGE7B_EVALUATION_PROTOCOL.md) freezes45
+contexts, five configurations and nine repeats; historical inputs/source unchanged.
+This entry records authorised implementation/preparation, not completed comparative
+results or coaching acceptance. No paid requests, production/model/shared-policy
+changes, push/deployment/mobile or new disciplines. Gate CLOSED.
