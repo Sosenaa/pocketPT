@@ -1,0 +1,336 @@
+# PocketPT Stage 7C — Qualitative Coaching Intelligence and Bounded Programme Revision
+
+## 1. Objective
+
+Develop the next major PocketPT capability: qualitative assessment of complete training programmes and actionable coaching recommendations.
+
+Stage 6E demonstrated reliable live strategy generation. Stages 7A–7B.2 investigated coaching quality, alternative candidate construction and catalogue compatibility.
+
+The next objective is to establish whether qualitative coaching intelligence can improve programme decisions beyond numerical feasibility.
+
+Do not initiate another general optimiser refinement cycle.
+
+Stage 7C authorises offline implementation, mocked evaluation and preparation for a separately approved live qualitative pilot.
+
+No paid execution is authorised.
+
+## 2. Preserve existing architecture
+
+Retain:
+
+- Luna Low as the provisional primary development configuration.
+- V3 strategy authority separation.
+- Independent athlete assessment.
+- Independent workload targets and ceilings.
+- Deterministic prescription construction.
+- Versioned catalogue semantics.
+- Independent materialisation and validation.
+- Hard availability and training-day commitments.
+- Contextual quality safeguards.
+- Corrected v2 reference-volume cap.
+- Existing calibration and progression safeguards.
+- Historical evaluation evidence and spending journals.
+
+Do not promote Stage 7B or Stage 7B.1 experimental candidate configurations as production defaults.
+
+## 3. Version-aware qualitative review adapter
+
+Extend the isolated comparison architecture to support both legacy and Stage 7B.2 aligned catalogue interpretations.
+
+The expected catalogue version must come from trusted caller-owned evaluation authority.
+
+Independently reconstruct:
+
+- Athlete requirements.
+- Eligible exercise metadata.
+- Actual prescription.
+- Workload and regional coverage.
+- Exercise roles.
+- Warmups and preparation.
+- Session durations.
+- Contextual quality findings.
+- Relevant calibration and progression facts.
+
+Do not trust constructor-provided validity flags or favourable calculated summaries.
+
+Reject forged catalogue versions, context hashes, programme fingerprints and cross-version candidate substitutions.
+
+Keep historical comparison contracts and evidence unchanged.
+
+The existing experimental private catalogue bindings may be reused where appropriate, but must not be represented as a production integration API.
+
+## 4. Develop the qualitative coaching contract
+
+Review and extend the existing Stage 6D critique and Stage 7B.1 comparison contracts.
+
+The qualitative reviewer should assess complete programmes across:
+
+- Alignment with athlete objectives.
+- Regional muscle development.
+- Direct and indirect workload.
+- Useful exercise dosage.
+- Complementary movement selection.
+- Exercise redundancy.
+- Exercise sequencing.
+- Local and systemic demand.
+- Recovery considerations.
+- Repetition, rest and effort suitability.
+- Practical exercise execution.
+- Load calibration.
+- Progression readiness.
+- Individual preferences.
+- Available equipment and time.
+
+Distinguish factual programme observations from contextual coaching interpretations.
+
+A numerical pass does not establish overall coaching suitability.
+
+A qualitative reviewer must not claim measured fatigue, guaranteed growth, physiological superiority or individual exercise tolerance without supporting evidence.
+
+## 5. Supported qualitative decisions
+
+The review contract must support:
+
+- Suitable candidate pending acceptance.
+- Prefer one candidate over another.
+- No clear preference.
+- Revision required.
+- All candidates require reconsideration.
+- Additional athlete information required.
+
+A reviewer must be able to reject all available candidates.
+
+Do not force an automatic winner.
+
+No review outcome can directly accept, publish or activate a programme.
+
+## 6. Evidence-bound coaching rationale
+
+Every material coaching concern should reference relevant actual programme characteristics.
+
+Support references to:
+
+- Athlete requirements.
+- Muscle workload ledgers.
+- Specific exercises.
+- Specific training days.
+- Exercise sequence.
+- Set distribution.
+- Repetition, effort and rest prescriptions.
+- Relevant historical observations.
+- Equipment and time constraints.
+- Missing or uncertain evidence.
+
+Verify factual references independently.
+
+Recognise that a correctly cited fact does not automatically establish a correct coaching interpretation.
+
+Retain uncertainty and legitimate alternative interpretations.
+
+Do not create a universal numerical coaching-quality score.
+
+## 7. Actionable revision recommendations
+
+Investigate a bounded recommendation contract that translates qualitative findings into executable strategic changes.
+
+Potential supported recommendations include:
+
+- Prefer a different eligible exercise.
+- Reconsider overlapping exercise choices.
+- Recommend complementary movement families.
+- Reconsider session-purpose organisation within existing commitments.
+- Review regional exercise coverage.
+- Request additional relevant athlete information.
+- Request specialist policy review where the desired change cannot be expressed safely.
+
+Distinguish AI expert recommendations from recorded client preferences.
+
+Recommendations must not invent client facts.
+
+The qualitative reviewer must not directly overwrite working sets, repetitions, loads, rest periods, workload budgets or mandatory constraints.
+
+Where an improvement cannot currently be expressed through the existing approved strategy interface, report that limitation explicitly.
+
+Do not pretend explanatory text has an executable effect.
+
+## 8. Bounded revision feasibility
+
+Prepare an isolated offline review-and-revision path:
+
+1. Receive an independently valid candidate.
+2. Produce an authored or mocked qualitative assessment.
+3. Validate the assessment and its factual references.
+4. Translate supported recommendations into permitted strategic changes.
+5. Recompile the strategy.
+6. Construct a revised candidate where feasible.
+7. Independently revalidate it.
+8. Compare the original and revised complete programmes.
+9. Retain the original when improvement is not established, or return an unresolved review outcome.
+
+Allow at most one experimental revision construction per selected context in this stage.
+
+Do not introduce recursive revision loops.
+
+Do not silently repair invalid reviewer recommendations.
+
+Preserve all original candidates and unsuccessful revisions.
+
+Use the corrected reference-volume contract and test it explicitly at the adapter boundary.
+
+## 9. Candidate-selection boundaries
+
+Reuse the existing K/R/T comparison evidence.
+
+Investigate whether qualitative review can distinguish between materially different feasible alternatives.
+
+Do not regenerate three candidates for every athlete.
+
+Simple cases may need only one candidate.
+
+Duplicate or substantially equivalent mathematical models should not be represented as independent coaching alternatives.
+
+Where no existing candidate is preferable, report reconsideration rather than selecting the least objectionable programme automatically.
+
+Do not add new coverage, fatigue, redundancy or single-set objective weights during this stage.
+
+## 10. Qualitative pilot preparation
+
+Prepare a potential future Luna Low qualitative-review adapter using closed, evidence-bound Structured Outputs.
+
+Use existing durable spending, approval and response-retention concepts.
+
+Keep strategy generation and qualitative review as independently identifiable operations.
+
+Prepare:
+
+- Exact review input specification.
+- Prompt and response contract.
+- Model configuration.
+- Output-budget proposal.
+- Request-size measurements.
+- Conservative spending reservation.
+- Explicit stop conditions.
+- Raw response retention.
+- Fact-reference validation.
+- Invalid recommendation rejection.
+- Candidate and catalogue fingerprint verification.
+
+Do not execute the provider.
+
+Use transport-free mocks and authored reviewer responses.
+
+A future live evaluation requires separate explicit owner approval.
+
+## 11. Focused evaluation scope
+
+Reuse the seven prioritised Stage 7B.1 reviewer packets wherever applicable.
+
+Add a small number of aligned Stage 7B.2 candidates and predeclared adversarial cases.
+
+Include:
+
+- Balanced intermediate with limited regional coverage.
+- Excessive overlapping exercise choices.
+- Increased demanding compound allocation.
+- Fragmented single-set accessory allocation.
+- Lower-body specialisation.
+- Regional shoulder specialisation.
+- Legitimate beginner accessory omissions.
+- Established exercise preferences and tolerance.
+- Restricted time or equipment.
+- Two equally reasonable alternatives.
+- No suitable candidate.
+- Missing athlete information.
+
+Use the existing complete prescriptions rather than repeating broad historical construction matrices.
+
+Do not use known engineering preference labels as reviewer ground truth.
+
+## 12. Adversarial review testing
+
+Test rejection of:
+
+- Invented exercises or programme facts.
+- Incorrect workload claims.
+- References to another candidate.
+- Forged catalogue or programme identity.
+- Unsupported athlete observations.
+- False physiological certainty.
+- Recommendations violating equipment restrictions.
+- Recommendations changing immutable training commitments.
+- Numerical prescription overrides.
+- Favourable review of an independently invalid candidate.
+- Unsupported load suggestions.
+- Conflicting decision and rationale.
+- Unbounded revision requests.
+- Reference-volume cap violations.
+
+Also test legitimate uncertainty, no-preference outcomes and valid day-level concerns.
+
+Do not weaken the contract merely to make mocked responses pass.
+
+## 13. Assess actual recommendation effectiveness
+
+For each experimental revision, distinguish:
+
+- Recommendations that cannot be represented.
+- Recommendations that change only explanatory metadata.
+- Recommendations that change permitted strategic choices.
+- Recommendations that change mathematical constraints or objectives.
+- Recommendations that materially influence the constructed prescription.
+- Recommendations that introduce new trade-offs or conflicts.
+
+A different prescription is not automatically a better prescription.
+
+Compare full programmes against their original controls.
+
+Do not claim coaching improvement merely because a reviewer expresses approval or the programme passes existing validation.
+
+## 14. Qualified coaching review
+
+Retain all seven existing neutral reviewer packets.
+
+Prepare a concise guide for assessing the proposed qualitative-review decisions and revised programmes.
+
+Keep human and automated assessments clearly separated.
+
+Genuine qualified feedback may be recorded if supplied by the owner.
+
+Otherwise, all professional assessment fields remain empty.
+
+Qualified review is not required merely to implement and test the offline interface, but remains necessary before accepting experimental coaching policies or claiming professional validation.
+
+Do not fabricate professional judgement.
+
+## 15. Deliverables
+
+Produce:
+
+1. Version-aware qualitative review adapter.
+2. Closed qualitative coaching contract.
+3. Evidence-reference verification.
+4. Actionable recommendation specification.
+5. Bounded offline revision implementation.
+6. Focused mocked evaluation results.
+7. Complete original and revised programme comparisons.
+8. Recommendation-effectiveness analysis.
+9. Adversarial and regression results.
+10. Qualified-review guide.
+11. Remaining coaching and implementation limitations.
+12. Proposed bounded live qualitative evaluation.
+13. Separate proposed spending limit.
+14. Standalone technical review ZIP with verified checksums.
+
+Avoid unnecessary new infrastructure and redundant evidence generation.
+
+## 16. Authority restrictions
+
+No paid API requests, live AI critique, automatic revision loops, production model changes, production integration, shared-policy changes, new physiological thresholds, validator weakening, branch pushes, deployment, database migration, Expo release or new training disciplines.
+
+No automatic candidate acceptance or publication.
+
+All constructed and reviewed programmes remain experimental.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+The objective is to demonstrate actionable coaching intelligence, not merely generate favourable review text.
