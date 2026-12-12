@@ -1,0 +1,18 @@
+{
+  "zip_sha256": "805abb6d9f70c34c27e31a99974e9cfc1671e2d525e3d8532a606bb3aa92cca0",
+  "all_75_payload_hashes_verified": true,
+  "crc_verified": true,
+  "all_local_reports_scripts_and_evidence_match_export": true,
+  "retention_files_verified": 63,
+  "old_zip_byte_identical": true,
+  "journal_events": 46,
+  "chain_tip_matches": true,
+  "scope_consumed": true,
+  "preservation": {
+    "sources": 1619,
+    "readiness_evidence": 134,
+    "old_journals": 4
+  },
+  "additional_provider_calls": 0,
+  "gates": "CLOSED"
+}

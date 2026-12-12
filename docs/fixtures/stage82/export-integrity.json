@@ -1,0 +1,21 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage8_2_Live_Simplified_Hypertrophy_Benchmark_Technical_Review.zip",
+  "sha256": "805abb6d9f70c34c27e31a99974e9cfc1671e2d525e3d8532a606bb3aa92cca0",
+  "bytes": 98233470,
+  "members": 76,
+  "payload_hashes": 75,
+  "recursive_members_audited": 9033,
+  "retained_files": 63,
+  "retention_tar_sha256": "875c9881ce7ff196cac246b88ec3d559dcff55436d2baaf050dda2c122865ea9",
+  "crc_and_complete_sha256_verified": true,
+  "manifest": "d82ac166f79414475fe2a0cf20e4a754fc3f56c698c9efe1520a5d0012cf8a88",
+  "preservation": {
+    "sources": 1619,
+    "readiness_evidence": 134,
+    "old_journals": 4
+  },
+  "paid_requests": 8,
+  "new_paid_requests_during_export": 0,
+  "approval_consumed": true,
+  "gates": "CLOSED"
+}
