@@ -385,3 +385,16 @@ include repeats/corrections, all unaccepted. Qualified review and a separately
 approved narrow stimulus/fatigue policy scope are proposed; no automatic next
 stage. No paid calls, shared/application changes, push, deployment, release,
 migration or new sport. Gate CLOSED.
+
+## 12 December2026 — Stage7B.1 focused offline selection study
+
+[Root investigation](STAGE7B1_OBJECTIVE_INTERACTIONS.md) exactly rebuilds20 prior
+models/actual incumbents, with no solve. [Demand specification](STAGE7B1_EXERCISE_DEMAND_SPECIFICATION.md)
+separates metadata, preferences and unknowns; one fixed soft reference-relative
+term is evaluated without changing coverage weight, independent targets or v2caps.
+16 contexts/three types maximum/four repeats replace broad matrix expansion.
+[Authored comparison](STAGE7B1_COMPARISON_CONTRACT.md) revalidates actual records
+and cannot override constraints or accept/publish. Compatibility boundaries stay
+quarantined. Full results/verification and neutral review remain separate from
+professional/real-world acceptance. No paid calls, production/shared/model changes,
+push/release/migration or new discipline. Gate CLOSED.

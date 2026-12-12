@@ -1,0 +1,312 @@
+# PocketPT Stage 7B.1 — Stimulus, Fatigue and Programme Selection
+
+## 1. Objective
+
+Stage 7B demonstrated that improving represented regional coverage can introduce undesirable whole-programme trade-offs.
+
+The next objective is to investigate whether PocketPT can distinguish between mathematically feasible prescriptions and contextually preferable coaching prescriptions.
+
+Do not promote Stage 7B D or E as the default.
+
+Keep this stage focused, offline and experimental.
+
+## 2. Confirmed findings
+
+Preserve and investigate:
+
+- Increased conventional-deadlift allocation under the regional coverage objective.
+- Increased higher-lumbar-demand working sets.
+- Single-working-set exercise choices rewarded by binary coverage presence.
+- Incomplete regional representation despite improved aggregate metrics.
+- Trade-offs between coverage, volume, exercise demand and ordering.
+- Close-grip push-up materialiser incompatibility.
+- Ordinary seated-leg-curl candidate incompatibility.
+- The original v1 volume-cap reference defect and separate v2 correction.
+
+Distinguish observed prescription changes from hypothetical physiological effects.
+
+No measured athlete fatigue or qualified coaching approval exists.
+
+## 3. Preserve existing architecture and evidence
+
+Retain:
+
+- Frozen Stage 6E construction baseline.
+- Stage 7A coaching specification.
+- All Stage 7B A–E results.
+- All original and corrected cap-reference evidence.
+- Existing independent workload targets and ceilings.
+- Hard training availability and commitments.
+- Independent validators.
+- V3 strategy authority.
+- Existing calibration and progression safeguards.
+- Historical source, evidence and spending journals.
+- Luna Low as provisional development configuration.
+
+Use the corrected v2 volume-reference contract for new experiments.
+
+Do not modify historical results or silently reinterpret the original experiment.
+
+## 4. Investigate objective interactions
+
+Inspect the actual Stage 7B coverage-presence objective and inherited C2 optimisation objectives.
+
+Explain why increasing represented direct regional coverage results in:
+
+- Greater conventional-deadlift allocation.
+- Increased higher-lumbar-labelled work.
+- Single-working-set exercise choices.
+- Changes in complementary exercise selection.
+- Changes to unrelated muscle workload and exercise distribution.
+
+Trace the actual model variables, constraints and objective coefficients.
+
+Separate candidate-pool effects, catalogue changes, coverage incentives, volume caps, ordering and finite solver variability.
+
+Do not simply increase or decrease the coverage weight until selected examples look better.
+
+## 5. Contextual stimulus/fatigue specification
+
+Develop a reviewable engineering representation of exercise-demand trade-offs.
+
+Investigate:
+
+- Local muscular demand.
+- Whole-body demand.
+- Lumbar and stabilisation demand.
+- Exercise complexity.
+- Supported versus unsupported execution.
+- Complementary movement functions.
+- Repeated demanding exposures.
+- Adjacent-session fatigue.
+- Existing athlete experience and tolerance.
+- Practical setup and equipment.
+- Expected contribution to the stated training goal.
+
+Distinguish factual metadata, contextual coaching preferences and uncertain engineering approximations.
+
+Do not invent a scientifically precise universal stimulus-to-fatigue ratio.
+
+Do not establish a universal deadlift ban, arbitrary fatigue threshold or mandatory isolation quota.
+
+A demanding exercise can be appropriate when justified by the athlete's objective and tolerance.
+
+## 6. Investigate useful regional exposure
+
+Review the limitations of once-per-week binary representation.
+
+Determine whether regional coverage should remain:
+
+- An observational diagnostic.
+- A soft construction preference.
+- A contextual coaching-review criterion.
+- A combination of these approaches.
+
+Investigate whether the current objective disproportionately rewards token exposure.
+
+Do not assume one working set is always inadequate.
+
+Do not establish a universal minimum direct dose without qualified policy approval.
+
+Consider complete regional exposure, direct and indirect work, exercise choice, athlete context and practical alternatives.
+
+Any new quantitative dose assumptions must be separately identified as experimental.
+
+## 7. Bounded selection-policy experiment
+
+Prepare a small number of separately identifiable experimental alternatives using approved specialist-local semantics.
+
+Investigate whether regional representation can improve without systematically increasing demanding compound allocation.
+
+Prefer meaningful redistribution or substitution over increased total volume.
+
+Preserve unchanged broad workload anchors, ceilings, eligibility, hard time limits and mandatory validation.
+
+Evaluate whether reference-relative demand diagnostics or soft preferences improve whole-programme comparisons.
+
+Such reference-relative measures are engineering comparison tools, not established biological fatigue limits.
+
+Do not force every metric to improve simultaneously where legitimate trade-offs exist.
+
+Retain candidates that expose unresolved trade-offs and label them appropriately.
+
+Do not implement unreviewed hard physiological thresholds.
+
+## 8. Investigate alternative-candidate selection
+
+Prepare an offline feasibility study for generating a small bounded set of meaningfully distinct valid prescriptions from the same authoritative athlete input and strategy.
+
+Investigate up to three candidate types:
+
+- Conservative baseline.
+- Contextual coverage emphasis.
+- Alternative exercise-demand allocation.
+
+Do not generate cosmetic variations merely to populate multiple candidates.
+
+Every candidate must independently satisfy existing mandatory requirements.
+
+Retain complete numerical prescriptions and explicit differences.
+
+Measure construction cost, search bounds, memory where available and total runtime.
+
+Do not integrate multi-candidate generation into production.
+
+## 9. Qualitative comparison contract
+
+Review the existing Stage 6D critique interface against the candidate-selection proposal.
+
+Prepare an isolated comparison contract capable of expressing:
+
+- Preferred candidate.
+- Material coaching concerns.
+- Relevant exercise and workload trade-offs.
+- Contextual reasons for preference.
+- Missing athlete information.
+- No clearly preferable candidate.
+- All candidates requiring reconsideration.
+
+The reviewer must not invent athlete history or measured fatigue.
+
+A preference must reference actual programme characteristics.
+
+A qualitative review cannot override mandatory independent validation.
+
+Use authored or mocked reviewer decisions only.
+
+No paid AI critique is authorised.
+
+Do not describe mocked decisions as demonstrated AI coaching intelligence or qualified approval.
+
+## 10. Catalogue compatibility boundaries
+
+Investigate the unresolved CAT01 and seated-leg-curl contract incompatibilities.
+
+Produce an exact account of the independent materialisation, candidate and role contracts requiring alignment.
+
+Do not silently project corrected compound semantics back into the old isolation representation.
+
+Do not bypass the original candidate eligibility rules.
+
+If alignment requires shared catalogue or validator changes, retain a separate versioned implementation proposal for owner review.
+
+Do not broaden this stage into a shared catalogue migration.
+
+## 11. Evaluation scope
+
+Use a focused, predeclared subset of existing evidence representing:
+
+- Balanced intermediate bodybuilding.
+- Lower-body specialisation.
+- Side-delt and rear-delt specialisation.
+- Beginner calibration.
+- Experienced physique development.
+- Recovery-constrained programming.
+- Restricted time and equipment.
+- The most significant Stage 7B demanding-allocation regressions.
+- Corrected v2 volume-cap examples.
+
+Add a small number of genuinely unseen synthetic contexts.
+
+Freeze the evaluation scope before construction.
+
+Do not repeat the entire 225-outcome matrix for every exploratory change.
+
+Use the full historical evidence for regression comparisons and execute broader construction tests only when justified by the selected experimental scope.
+
+## 12. Evaluation requirements
+
+For every constructed candidate retain:
+
+- Complete athlete and strategy inputs.
+- Exact implementation identity.
+- Complete prescription.
+- Broad and regional workload.
+- Direct and supporting sets.
+- Single-working-set choices.
+- Total working sets.
+- Conventional-deadlift allocation.
+- Higher-lumbar-labelled workload.
+- Other relevant exercise-demand diagnostics.
+- Exercise order, warmups, reps, RIR and rest.
+- Calculated session duration.
+- Solver status, gap and runtime.
+- Independent validation.
+- Contextual quality findings.
+- Explicit trade-offs and unresolved concerns.
+
+Compare complete programmes rather than treating a coverage count as a quality score.
+
+Do not attribute incumbent variation exclusively to a policy change.
+
+## 13. Qualified coaching review
+
+Prepare a concise prioritised set of neutral reviewer packets.
+
+Focus on the most informative complete-programme comparisons, rather than overwhelming reviewers with hundreds of outputs.
+
+Ask qualified reviewers to assess:
+
+- Regional completeness.
+- Exercise selection.
+- Relative exercise demands.
+- Useful accessory dosage.
+- Appropriate repeated practice.
+- Exercise sequencing.
+- Legitimate omissions.
+- Relevant athlete-specific trade-offs.
+
+Retain disagreement and alternative recommendations.
+
+Leave professional review fields unfilled until genuine qualified assessment occurs.
+
+Do not fabricate coach approval.
+
+## 14. Regression requirements
+
+Preserve all existing mandatory validation.
+
+Test targeted objective interactions, cap-reference correctness, candidate identity, unsupported catalogue paths, hard time limits, recovery constraints, historical preservation and failure dispositions.
+
+Test that qualitative selection cannot accept an independently invalid candidate.
+
+Preserve historical-clock test confinement and current-date approval rejection.
+
+Retain failed checks and their correction history.
+
+Do not modify operational spending journals.
+
+## 15. Deliverables
+
+Produce:
+
+1. Stage 7B objective-interaction root-cause report.
+2. Contextual exercise-demand specification.
+3. Useful regional-exposure investigation.
+4. Bounded selection-policy experimental results.
+5. Alternative-candidate feasibility study.
+6. Mocked qualitative comparison contract and tests.
+7. Catalogue compatibility alignment proposal.
+8. Complete readable candidate programmes.
+9. Matched whole-programme comparisons.
+10. Runtime and search-bound analysis.
+11. Targeted regression results.
+12. Prioritised qualified-review packets.
+13. Recommended next focused implementation scope.
+14. Standalone technical review ZIP with verified checksums.
+
+## 16. Authority restrictions
+
+No paid API requests.
+
+No production model changes, shared catalogue modifications, shared workload-policy changes, validator weakening, historical identity migrations, deployment, branch pushes, database migrations, Expo release or new training disciplines.
+
+No live AI critique, automatic candidate acceptance or publication.
+
+Do not implement unsupported hard physiological thresholds.
+
+All qualified-review decisions remain outstanding unless genuine professional assessment is obtained.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+The objective is better whole-programme coaching judgment, not improvement of isolated numerical metrics.
