@@ -608,3 +608,21 @@ programmes, modest lower priority, shorter intermediate sessions and side-delt
 tradeoffs before any separately authorised isolated owner application test.
 No new paid experiments, production integration/model change, policy changes,
 optimisation, push/deployment/migration/Expo or acceptance authorised.
+
+
+## 12 December 2026 - Stage8.3 focused coaching-brief readiness
+
+[Brief comparison](STAGE83_BRIEF_COMPARISON.md), [readiness](STAGE83_READINESS.md),
+[exact manifest/spending proposal](STAGE83_EXECUTION_AND_SPENDING_PROPOSAL.md).
+Only instructions change in two fresh requests; same authority, build phase,
+roadmap, catalogue, policy/credits, timing, diagnostic/validators and operational
+code objects. New scripts privately bind the existing flow; no application changes.
+Final10focused checks pass; initial9pass/1test-exception error and first ungranted
+freeze retained. Old Stage8.2 response replay is not new model quality evidence.
+318existing sources,1633tracked-file hashes,199historical evidence and5journals
+preserved. Canonical paid journal46events unchanged; zero paid calls/key lookup.
+New proposed scope stage83-focused-fresh-low-v1, final manifest
+5f378ffbab7a7039356b22d07628688adcb82f5360ad331fd6cae48a93207245,
+Balanced then Lower, Luna Low, max4requests/USD2.3925 remains UNGRANTED.
+Next intended step is separately approved Stage8.4 actual programme comparison,
+not more architecture or automatic alpha activation. Both gates remain CLOSED.

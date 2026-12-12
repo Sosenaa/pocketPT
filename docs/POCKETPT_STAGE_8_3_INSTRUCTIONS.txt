@@ -1,0 +1,215 @@
+# PocketPT Stage 8.3 — Focused Coaching Quality Refinement
+
+## 1. Objective
+
+Improve the coaching quality of the successful Stage 8.2 simplified hypertrophy architecture.
+
+All four Stage 8.2 drafts and final prescriptions passed mandatory validation. However, the intermediate programmes were relatively conservative, underutilised available training time and predominantly contained two or three sets per exercise.
+
+The objective is to improve coaching judgement through clearer instructions, not additional mathematical restrictions.
+
+## 2. Preserve existing functionality
+
+Keep unchanged:
+
+- Simplified hypertrophy policy.
+- Exercise catalogue.
+- Workload calculations.
+- Direct and indirect muscle credits.
+- Session-duration calculations.
+- Python diagnostic tools.
+- Independent validators.
+- Existing operational adapter and spending safeguards.
+- Historical benchmark evidence.
+
+Do not redesign the architecture.
+
+## 3. Refine the coaching brief
+
+### Athlete experience
+
+Respect the athlete's stated training experience.
+
+An intermediate athlete with established resistance-training experience should not automatically receive beginner-level programming simply because PocketPT lacks recorded training history.
+
+Distinguish between:
+
+- Beginner calibration.
+- Experienced athlete beginning a new programme.
+- Athlete requiring reduced workload due to actual recovery concerns.
+
+Unknown recovery does not mean poor recovery.
+
+Use sensible experience-appropriate starting volume while acknowledging that individual tolerance remains unverified.
+
+Do not invent previous training performance, working loads or recovery observations.
+
+### Productive use of training time
+
+Make productive use of the athlete's selected session duration.
+
+For an intermediate athlete selecting 60 minutes, routinely generating 35–40-minute workouts should prompt reconsideration.
+
+Consider whether the available time could support:
+
+- Additional productive working sets.
+- Better muscle coverage.
+- More meaningful priority-muscle training.
+- Appropriate complementary exercises.
+- Sufficient rest between sets.
+
+Aim reasonably close to the selected duration where appropriate.
+
+Retain the existing 20% additional duration allowance.
+
+Do not introduce a mandatory minimum duration or add unnecessary volume simply to fill time.
+
+### Sets per exercise
+
+Use conventional bodybuilding programming principles.
+
+Three to four working sets per exercise are a reasonable starting guideline, not a mandatory requirement.
+
+Five or six sets may be appropriate.
+
+One or two sets may also be appropriate where justified by the overall programme.
+
+Avoid routinely prescribing two sets per exercise merely to remain conservative.
+
+Prefer meaningful additional sets of a suitable exercise over unnecessary exercise fragmentation.
+
+### Muscle coverage
+
+Consider the complete weekly programme.
+
+Stage 8.2 Balanced contained relatively modest direct chest, arm and shoulder volume compared with its glute workload.
+
+Encourage appropriate whole-body development without requiring identical volume across muscle groups.
+
+Use direct and indirect workload calculations as coaching information rather than exact targets.
+
+### Muscle prioritisation
+
+A selected muscle priority should meaningfully influence the programme.
+
+Consider:
+
+- Exercise selection.
+- Direct working-set allocation.
+- Exercise order.
+- Training frequency.
+- Distribution of available training time.
+
+Stage 8.2 successfully increased direct side-delt work, but lower-body prioritisation was modest and quad volume remained unchanged compared with the balanced programme.
+
+Improve the practical expression of athlete priorities without introducing mandatory specialisation quotas or arbitrary volume increases.
+
+## 4. Keep the instructions simple
+
+Review the existing coaching brief for wording that unnecessarily encourages conservative programming.
+
+Avoid repeatedly emphasising calibration and unknown recovery when the athlete is an experienced lifter in a build phase.
+
+Retain appropriate caution regarding unknown working loads, readiness screening and progression.
+
+Communicate the difference between cautious load selection and unnecessarily low training volume.
+
+Keep the revised model-facing brief concise and professional.
+
+Do not increase prompt complexity substantially.
+
+## 5. Prepare a focused live benchmark
+
+Prepare two fresh-generation requests using Luna Low:
+
+1. Balanced intermediate.
+2. Lower-body priority.
+
+Use the same athlete profiles, catalogue, simplified policy and duration flexibility as Stage 8.2.
+
+Only the coaching brief should change substantively.
+
+Reuse the existing diagnostic interaction:
+
+- One AI-authored draft.
+- One Python diagnostic call.
+- One final AI-authored prescription.
+- Fresh independent validation.
+
+Maximum four provider requests across both profiles.
+
+Retain existing conservative reservations:
+
+- USD0.598125 per request.
+- USD1.19625 per complete interaction.
+- Proposed maximum combined expenditure: USD2.3925.
+
+Prepare the exact frozen execution identity and spending proposal for separate approval.
+
+No paid execution during preparation.
+
+## 6. Evaluation criteria for the subsequent live test
+
+Compare the eventual programmes against their Stage 8.2 equivalents.
+
+Focus on:
+
+- Weekly working sets.
+- Direct and indirect muscle workload.
+- Sets per exercise.
+- Exercise selection and redundancy.
+- Repetitions, rest and RIR.
+- Estimated session duration.
+- Productive use of available time.
+- Meaningful lower-body prioritisation.
+- Appropriate workload for training experience.
+- Mandatory validation outcomes.
+- Overall practical coaching suitability.
+
+Present complete readable workouts.
+
+Do not introduce a scoring system or require a predetermined increase in training volume.
+
+More sets do not automatically mean a better programme.
+
+## 7. Verification and deliverables
+
+Perform only focused verification necessary to confirm:
+
+- Revised coaching brief.
+- Unchanged policy and validators.
+- Unchanged athlete authority.
+- Correct frozen requests.
+- Operational compatibility.
+- Historical evidence preservation.
+
+Produce:
+
+1. Original versus revised coaching brief.
+2. Concise explanation of the changes.
+3. Two frozen fresh-generation requests.
+4. Focused verification results.
+5. Proposed live execution manifest and spending approval.
+6. Technical review ZIP.
+
+Reuse existing test infrastructure.
+
+Do not run unnecessary broad regression matrices.
+
+## 8. Authority restrictions
+
+No paid API calls during preparation.
+
+No Luna Medium execution.
+
+No scoring systems, new optimisers, new diagnostic tools, additional validation layers or architectural redesign.
+
+No new mandatory volume targets, minimum-duration rules or fixed exercise dosage requirements.
+
+No production changes, deployment, database migration, branch push or Expo release.
+
+Both acceptance gates remain CLOSED.
+
+The intended next action is Stage 8.4: the focused live benchmark, followed by private-alpha development if the resulting programmes demonstrate suitable coaching quality.
+
+Keep this stage small and practical.
