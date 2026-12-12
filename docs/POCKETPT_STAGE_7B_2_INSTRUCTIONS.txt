@@ -1,0 +1,215 @@
+# PocketPT Stage 7B.2 — Catalogue Contract Alignment and Coaching Review Gate
+
+## 1. Objective
+
+Stage 7B.1 demonstrated bounded construction of multiple independently valid candidate programmes, but did not establish an overall coaching-quality winner.
+
+Do not initiate another coverage, fatigue or optimisation-weight refinement experiment.
+
+Focus on resolving the identified catalogue compatibility issues and preparing the existing architecture for evidence-supported coaching assessment.
+
+This stage remains offline.
+
+## 2. Preserve existing findings
+
+Retain:
+
+- Frozen Stage 6E live architecture.
+- Luna Low as provisional development configuration.
+- Stage 7A coaching-quality specification.
+- All Stage 7B A–E results.
+- Corrected v2 volume-reference contract.
+- Stage 7B.1 K/R/T candidates.
+- Existing demand and regional coverage observations.
+- Independent workload policies and validators.
+- All historical source, evidence, approvals and spending journals.
+
+Do not promote K, R or T as a new production default.
+
+## 3. Versioned catalogue contract alignment
+
+Investigate and implement an isolated, versioned specialist catalogue interpretation that can be consistently consumed by both construction and independent materialisation.
+
+Address only the demonstrated compatibility issues:
+
+- CAT01 close-grip push-up compound semantics.
+- Correct chin-up grip interpretation.
+- Meaningful seated versus prone leg-curl distinctions.
+- Existing supported incline-press distinctions.
+
+Preserve canonical exercise identities and historical prescription interpretation.
+
+Separate anatomical action, programming role, muscular emphasis, grip, equipment and execution position.
+
+Do not change direct/supporting muscle-credit weights.
+
+Do not introduce speculative anatomical, fatigue or physiological classifications.
+
+## 4. Independent materialisation
+
+Investigate how the isolated specialist interpretation can be explicitly supplied to independent materialisation and validation.
+
+The independent validator must independently verify the correct versioned catalogue contract.
+
+It must not simply trust constructor-provided eligibility, exercise roles, calculated workloads or favourable validation flags.
+
+Do not project corrected compound semantics back into the obsolete isolation representation.
+
+Do not reinsert exercises into the construction pool while allowing the independent materialiser to reject them under an undisclosed older interpretation.
+
+If coherent alignment cannot be achieved without shared production changes, stop that implementation path and provide an exact minimal change proposal for separate owner review.
+
+No production registration or shared-policy modification is authorised.
+
+## 5. Downstream semantic consistency
+
+For each corrected exercise, verify:
+
+- Equipment eligibility.
+- Candidate availability.
+- Permitted programming roles.
+- Session-purpose compatibility.
+- Working-set prescription options.
+- Warmup and preparation behaviour.
+- Exercise dosage envelopes.
+- Calculated duration.
+- Independent workload accounting.
+- Exercise ordering.
+- Calibration and load-unit interpretation.
+- Historical observation compatibility.
+
+Preserve legitimate exclusions.
+
+Correct catalogue semantics must not imply compulsory selection.
+
+## 6. Focused construction evaluation
+
+Use a small predeclared set of existing and unseen contexts specifically relevant to the corrected catalogue contracts.
+
+Include:
+
+- Full-gym balanced intermediate athlete.
+- Explicit seated-leg-curl preference.
+- Ordinary seated-leg-curl eligibility without an invented preference.
+- Incline-press familiarity.
+- Close-grip push-up suitability.
+- Chin-up and neutral-grip distinctions.
+- Restricted equipment.
+- Beginner calibration.
+- Historical prescription interpretation.
+
+Use retained or authored strategies only.
+
+Compare actual complete programmes where construction changes.
+
+Do not repeat the entire Stage 7B or Stage 7B.1 evaluation matrix unless a demonstrated regression justifies it.
+
+## 7. Preserve the existing candidate-selection experiment
+
+Retain the Stage 7B.1 K/R/T implementation and comparison evidence.
+
+Do not introduce new:
+
+- Coverage weights.
+- Fatigue weights.
+- Single-set penalties.
+- Direct-set quotas.
+- Mandatory isolation requirements.
+- Exercise bans.
+- Universal stimulus-to-fatigue ratios.
+- Automatic candidate winners.
+
+The reported increase in single-set choices and remaining demanding-exercise allocation are unresolved coaching questions, not authorisation to introduce arbitrary new mathematical penalties.
+
+## 8. Qualified review gate
+
+Use the seven existing prioritised reviewer packets.
+
+Do not generate another large set of reviewer materials.
+
+Ensure that each existing packet contains:
+
+- Exact athlete requirements and constraints.
+- Complete candidate prescriptions.
+- Warmups, working sets, repetitions, RIR and rest.
+- Relevant muscle coverage.
+- Calibration and progression instructions.
+- A neutral assessment form.
+
+Keep model, configuration and engineering preference mappings separate.
+
+If genuine qualified feedback is supplied by the owner, retain it without rewriting or filtering disagreement.
+
+Otherwise, keep all professional review fields empty.
+
+Do not fabricate approval, simulate professional credentials or treat automated assessments as genuine professional review.
+
+## 9. Comparative review readiness
+
+Review the existing mocked comparison contract.
+
+Identify any remaining limitations that would prevent a future live AI reviewer from making an evidence-bound qualitative assessment.
+
+Distinguish:
+
+- Correctly referenced programme facts.
+- Contextual coaching interpretation.
+- Unsupported physiological inference.
+- Material coaching concerns.
+- Legitimate alternatives.
+- Missing athlete evidence.
+
+Preserve the ability to reject all candidates or declare no clear preference.
+
+Do not implement or execute a paid AI critique during this stage.
+
+## 10. Regression requirements
+
+Test:
+
+- Versioned metadata consistency.
+- Stable exercise identities.
+- Historical prescription preservation.
+- Correct close-grip push-up compound interpretation.
+- Correct chin-up grip.
+- Seated/prone candidate distinction.
+- Legitimate restricted-equipment rejection.
+- Independent role and eligibility verification.
+- Recalculated preparation and timing.
+- Unchanged workload targets and ceilings.
+- Unchanged training-day commitments.
+- Unsupported measurement-unit safeguards.
+- Invalid candidate rejection.
+- Historical evidence and journal preservation.
+
+Run relevant existing regression suites.
+
+Retain all failed tests and correction history.
+
+## 11. Deliverables
+
+Produce:
+
+1. Exact catalogue compatibility implementation or explicit remaining blockers.
+2. Versioned specialist catalogue contract.
+3. Before/after metadata and consumer differences.
+4. Independent materialisation verification.
+5. Focused construction results.
+6. Complete affected programme comparisons.
+7. Regression evidence.
+8. Qualified-review readiness assessment.
+9. Remaining qualitative comparison limitations.
+10. Recommended next decision following genuine coaching review.
+11. Standalone technical review ZIP with verified checksums.
+
+Avoid generating redundant reports or unnecessary new infrastructure.
+
+## 12. Authority restrictions
+
+No paid API requests, model changes, production activation, shared-policy changes, validator weakening, catalogue identity migrations, broad optimiser redesign, new quality thresholds, branch pushes, deployment, database migration, Expo release or new training disciplines.
+
+No automatic candidate acceptance or publication.
+
+The hypertrophy acceptance gate remains CLOSED.
+
+Do not initiate another optimisation experiment simply because qualified coaching feedback is not yet available.

@@ -413,3 +413,19 @@ remain; numerical construction is unchanged and source-snapshotted. Seven priori
 review packets and authored comparison fixtures are not professional/AI coaching
 validation. No paid calls or production/shared/model/push/release/new-sport action.
 Qualified review and separately approved next scope remain pending; gate CLOSED.
+
+## 12 December 2026 — Stage7B.2 catalogue alignment and review gate
+
+[Contract](STAGE7B2_CATALOGUE_CONTRACT.md) implements an explicit isolated
+legacy/aligned specialist provider for CAT01 compound roles, chin-up grip,
+seated/prone distinctions and inherited incline semantics. Independent
+materialisation rederives eligibility without modifying shared sources. The
+existing v2 matched volume cap is preserved; initial omitted-cap results and
+ranking-import failure remain alongside exact source snapshots and corrections.
+[Verification](STAGE7B2_VERIFICATION.md): eight matched contexts,14 complete valid
+programmes,2 finite conflicts,178 relevant passes,21 exact historical packet
+replays. Same seven neutral packets/forms plus factual supplements; no professional
+assessment supplied. [Review gate](STAGE7B2_REVIEW_GATE.md) records the original
+comparison adapter's legacy-only limitation and unresolved coaching judgements.
+No new weights/quotas, K/R/T promotion, paid calls, production/shared/model change,
+push/release/migration or new sports. Qualified review first; gate CLOSED.
