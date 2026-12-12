@@ -1,0 +1,14 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage8_1_Final_Live_Readiness_Technical_Review.zip",
+  "sha256": "68e1252b2201096a5a9f6cc29959852224a6409c7997941f87cd44878408d1d4",
+  "bytes": 97132354,
+  "members": 149,
+  "payload_hashes": 148,
+  "recursive_members_audited": 8957,
+  "retained_files": 134,
+  "retention_tar_sha256": "69b029c8a7173c5c92a79d6ff720ad49ec4e656302efbccb0611fa1fb6a52791",
+  "crc_and_complete_sha256_verified": true,
+  "manifest": "d82ac166f79414475fe2a0cf20e4a754fc3f56c698c9efe1520a5d0012cf8a88",
+  "paid_calls": 0,
+  "gates": "CLOSED"
+}

@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "68e1252b2201096a5a9f6cc29959852224a6409c7997941f87cd44878408d1d4",
+  "crc_and_complete_hashes_verified": true,
+  "retention_files": 134,
+  "current_source_and_reports_match": true,
+  "historical_archive_byte_identical": true,
+  "execution_manifest": "d82ac166f79414475fe2a0cf20e4a754fc3f56c698c9efe1520a5d0012cf8a88",
+  "approved": false,
+  "live_ledger_exists": false,
+  "paid_calls": 0,
+  "historical_preservation": {
+    "sources": 1602,
+    "previous_evidence": 30,
+    "journals": 4
+  },
+  "network_sdk_database_blocked": true,
+  "gates": "CLOSED"
+}
