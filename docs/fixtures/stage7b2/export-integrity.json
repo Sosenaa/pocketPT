@@ -1,0 +1,14 @@
+{
+  "archive": "C:\\Users\\Kryst\\OneDrive\\pocketPT\\.training-evaluation\\exports\\PocketPT_Stage7B2_Catalogue_Contract_Technical_Review.zip",
+  "sha256": "d93b46aa2f8ea6443696af149991be460e1a9e1b6b612a7603ec9419d06177e0",
+  "bytes": 81649297,
+  "members": 2532,
+  "hashed_payloads": 2531,
+  "recursive_members_audited": 6187,
+  "crc_and_sha256_verified": true,
+  "prior_stage7b1_archive_sha256": "0110fe05e1c1a52b0d43d230ac3a3aa8b9402d7c8a4f678311b857fb326e592d",
+  "retention_tar_sha256": "6ae0bfc16c24b5264fbce2eed8c5bb7bb0f740ef157aeeae13255726ce4168a5",
+  "retention_files": 250,
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}

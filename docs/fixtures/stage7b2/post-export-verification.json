@@ -1,0 +1,9 @@
+{
+  "implementation_commit": "64ea79b887eede9466aac0501065499a87722791",
+  "zip_sha256": "d93b46aa2f8ea6443696af149991be460e1a9e1b6b612a7603ec9419d06177e0",
+  "second_crc_all_payload_hash_check": true,
+  "current_source_and_reports_byte_equal_to_zip": true,
+  "old_sources_working_evidence_and_two_journals_unchanged": true,
+  "paid_calls": 0,
+  "gate": "CLOSED"
+}
