@@ -2,6 +2,9 @@
 
 13 December 2026. Local implementation verified; remote hosting and APK publication pending.
 
+Local milestones: `e78f3eb` (backend/generation safeguards) and `8eeed49`
+(mobile journey, configuration and upload isolation). Neither commit was pushed.
+
 ## Actual behaviour
 
 The existing Expo SDK 54 application has a separate private-alpha variant. The
