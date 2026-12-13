@@ -6,7 +6,10 @@
       "developmentClient": false,
       "environment": "preview",
       "channel": "private-alpha-stage10",
-      "env": {"EXPO_PUBLIC_PRIVATE_ALPHA": "1"},
+      "env": {
+        "EXPO_PUBLIC_PRIVATE_ALPHA": "1",
+        "EXPO_PUBLIC_ALPHA_API_URL": "https://pocketpt.onrender.com/private-alpha"
+      },
       "android": {"buildType": "apk"}
     },
     "preview": {
