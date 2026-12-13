@@ -5,7 +5,7 @@ screening, personal preference or programme is fabricated. Never overwrite a sto
 """
 from pathlib import Path
 from contextlib import closing
-import os,json,secrets,argparse,base64,hashlib,sqlite3,tempfile
+import os,json,secrets,argparse,base64,hashlib,sqlite3,tempfile,shlex,sys
 from .store import initialise,Store
 from .generation import upgrade,require_tables,recover_interrupted
 from .service import Service
@@ -65,6 +65,13 @@ def _restore_production_backup(seed):
         if os.path.exists(tmp):os.unlink(tmp)
     return True
 
+def _print_seed_environment(seed_path):
+    seed=_load_seed(seed_path)
+    if not seed:return
+    for key,value in seed['alpha_environment'].items():
+        if key.replace('_','').isalnum() and key.upper()==key:
+            print('export '+key+'='+shlex.quote(str(value)))
+
 def install(seed_path=None):
     seed=_load_seed(seed_path)
     if seed:
@@ -115,9 +122,10 @@ def export_environment(store,destination):
     print('Private deployment environment prepared inside the isolated store directory; no values printed.')
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('action',choices=('install','upgrade','export-environment','restore-seed'));parser.add_argument('--store');parser.add_argument('--output');parser.add_argument('--seed');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('action',choices=('install','upgrade','export-environment','restore-seed','print-seed-environment'));parser.add_argument('--store');parser.add_argument('--output');parser.add_argument('--seed');args=parser.parse_args()
     if args.action=='install':install(args.seed);print('Isolated persistent alpha bootstrap complete. No programme generated or activated.')
     elif args.action=='upgrade':upgrade(Store(args.store));print('Explicit isolated generation schema upgrade complete.')
     elif args.action=='restore-seed':_restore_production_backup(_load_seed(args.seed));print('Approved production backup restored or already verified.')
+    elif args.action=='print-seed-environment':_print_seed_environment(args.seed)
     else:export_environment(Store(args.store),args.output)
 if __name__=='__main__':main()

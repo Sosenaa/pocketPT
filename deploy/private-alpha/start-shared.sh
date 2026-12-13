@@ -8,6 +8,8 @@ preserved=/var/data/production/users.db
 seed=${POCKETPT_ALPHA_BOOTSTRAP_FILE:-/etc/secrets/pocketpt-alpha-bootstrap.json}
 seed_args=()
 if [[ -s "$seed" ]]; then
+  # Safely quote and load only the owner-prepared, versioned seed variables.
+  eval "$(python -B -m coaching.private_alpha.bootstrap print-seed-environment --seed "$seed")"
   seed_args=(--seed "$seed")
 fi
 if [[ "${POCKETPT_PRIVATE_ALPHA_MOUNT:-0}" == '1' && ! -s "$preserved" && -s "$seed" ]]; then
