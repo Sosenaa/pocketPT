@@ -194,6 +194,8 @@ class Service:
             if request['context_token']!=self.repo._state_token(con,self.owner.user_id):
                 fail('stale_revision','Actual results or recovery reports changed after import; individual review is required.')
             packet=json.loads(row['bundle_json']);start=validate_date(packet['start_date'])
+            if any(unit not in units_for(key) for key,unit in packet['units'].items()):
+                fail('invalid_input','Measurement conventions need a fresh import and individual review. Existing history is unchanged.')
             if start<=current_day():fail('stale_revision','Choose a future start, then prepare and review a fresh import.')
             # Rebuild trusted authority within the publication transaction; no provider.
             _,body,ctx,receipt,token=self._context(con,start.isoformat())

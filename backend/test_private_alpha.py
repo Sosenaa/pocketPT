@@ -178,6 +178,47 @@ class AlphaTests(unittest.TestCase):
             r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':self.actuals(e),'expected_revision':0})
         self.assertEqual(r.status_code,200,r.json);self.assertEqual(r.json['day_totals']['logged_volume_kg'],0)
         self.assertEqual(r.json['completions'][0]['measurement_unit'],'kg_assistance')
+    def test_equipment_does_not_define_bodyweight_measurement(self):
+        from exercise_catalogue import BY_KEY
+        for key in ('pull_up','chin_up','inverted_row','hanging_leg_raise','incline_push_up','sliding_leg_curl'):
+            self.assertTrue(BY_KEY[key]['equipment'])
+            self.assertEqual(units_for(key),('bodyweight','kg_added'))
+        self.assertEqual(units_for('assisted_pull_up'),('kg_assistance',))
+        self.assertEqual(units_for('machine_row'),('kg_stack','kg_total'))
+        self.assertEqual(units_for('dumbbell_bench'),('kg_per_hand','kg_total'))
+        self.assertEqual(units_for('band_row'),('band_setup',))
+        self.assertEqual(units_for('barbell_bench'),('kg_total',))
+    def chin_packet(self,unit):
+        packet=self.packet()
+        for session in packet['prescription']['sessions'].values():
+            for exercise in session['exercises']:
+                if exercise['exercise_key']=='assisted_pull_up':exercise['exercise_key']='chin_up'
+        del packet['units']['assisted_pull_up'];packet['units']['chin_up']=unit
+        return packet
+    def test_bodyweight_apparatus_and_added_kg_actual_logging(self):
+        self.prepare()
+        for i,unit in enumerate(('bodyweight','kg_added')):
+            r=self.request('POST','import',{'request_key':f'synthetic-chin-unit-{i:04d}','raw_bundle':json.dumps(self.chin_packet(unit))})
+            self.assertEqual(r.status_code,201,r.json);self.assertEqual(r.json['status'],'validated_pending_human_review',r.json.get('validation'))
+            plan=self.accepted(r.json)
+            w=next(w for w in plan['workouts'] if any(e['prescription']['exercise_key']=='chin_up' for e in w['exercises']))
+            e=next(e for e in w['exercises'] if e['prescription']['exercise_key']=='chin_up');sets=self.actuals(e)
+            with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
+                saved=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':sets,'expected_revision':0})
+            self.assertEqual(saved.status_code,200,saved.json)
+            actual=saved.json['completions'][0]
+            self.assertEqual(actual['measurement_unit'],unit);self.assertEqual(actual['exercise_key'],'chin_up')
+            expected=sum((s['weight'] or 0)*s['reps'] for s in sets if s['completed'])
+            self.assertEqual(saved.json['day_totals']['logged_volume_kg'],expected)
+            self.assertTrue(all(s['weight'] is None for s in actual['sets']) if unit=='bodyweight' else all(s['weight']==20 for s in actual['sets']))
+    def test_legacy_pending_unit_mismatch_cannot_activate(self):
+        self.prepare()
+        old=lambda key:('kg_total',) if key=='chin_up' else units_for(key)
+        with patch('coaching.private_alpha.service.units_for',side_effect=old):
+            r=self.request('POST','import',{'request_key':'synthetic-old-unit-import-0001','raw_bundle':json.dumps(self.chin_packet('kg_total'))})
+        self.assertEqual(r.status_code,201,r.json);self.reviewed(r.json)
+        blocked=self.request('POST',f'candidates/{r.json["id"]}/accept',{'expected_revision':self.service.status()['state']['revision'],'confirm_acceptance':True})
+        self.assertEqual(blocked.status_code,422,blocked.json);self.assertIsNone(self.service.plan())
     def test_pause_denies_writes_but_retains_plan_and_logs(self):
         self.prepare();p=self.accepted(self.imported());w,e,saved=self.log_first(p)
         self.assertEqual(self.request('POST','pause',{}).status_code,200)

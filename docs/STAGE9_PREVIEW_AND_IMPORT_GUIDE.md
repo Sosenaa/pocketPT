@@ -6,6 +6,19 @@ credentials, users.db, Render, Vercel or Expo. All data stays in a dedicated ign
 
 ## Preview for the owner's in-app assessment
 
+Stage9.1 adds a one-command launcher for a **normal local terminal**:
+
+```powershell
+node scripts/start-private-alpha.mjs
+```
+
+It prompts for a separate preview login if needed and checks backend, frontend and
+proxy HTTP responses before printing the URL. Keep its terminal open; Ctrl+C stops
+its own preview processes. See STAGE91_LOCAL_VERIFICATION.md for the outstanding
+tool-environment connectivity issue. Generation and owner activation stay locked.
+
+The equivalent separate-terminal commands are retained below.
+
 Create an empty real-owner preview explicitly (does not activate anything):
 
 ```powershell

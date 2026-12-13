@@ -72,6 +72,13 @@ def units_for(key):
     from exercise_catalogue import BY_KEY
     gear=set(BY_KEY[key]['equipment'])
     if key=='assisted_pull_up':return ('kg_assistance',)
+    # Apparatus supports the movement; it does not make bodyweight a stack/barbell
+    # load. Canonical variants retain their own measured loading convention.
+    if key in {'push_up','incline_push_up','pike_push_up','close_grip_push_up',
+               'pull_up','chin_up','inverted_row','hanging_leg_raise',
+               'bodyweight_squat','split_squat','glute_bridge','sliding_leg_curl',
+               'standing_calf_raise','reverse_crunch','dead_bug'}:
+        return ('bodyweight','kg_added')
     if 'band' in gear:return ('band_setup',)
     if 'dumbbells' in gear:return ('kg_per_hand','kg_total')
     if not gear:return ('bodyweight','kg_added')
