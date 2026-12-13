@@ -1,7 +1,7 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "framework": "vite",
-    "git": { "deploymentEnabled": { "codex/stage5-hypertrophy-lifecycle": false, "codex/stage6-hypertrophy-validation": false } },
+    "git": { "deploymentEnabled": { "codex/stage5-hypertrophy-lifecycle": false, "codex/stage6-hypertrophy-validation": false, "codex/stage9-private-alpha-foundation": false } },
     "installCommand": "npm ci",
     "buildCommand": "npm run build",
     "outputDirectory": "dist",

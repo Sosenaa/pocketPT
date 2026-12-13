@@ -7,9 +7,10 @@ const KEY='pocketpt.private-alpha.stage10.session';
 let token: string | null=null;
 export function alphaBase() {
   const url=new URL(BASE);
-  if(url.protocol!=='https:' || url.username || url.password || url.pathname!=='/' || url.search || url.hash || url.hostname==='pocketpt.onrender.com')
-    throw new Error('This private build needs its dedicated HTTPS alpha backend. Production and desktop localhost are not allowed.');
-  return url.origin;
+  const namespaced=url.pathname==='/private-alpha';
+  if(url.protocol!=='https:' || url.username || url.password || (!namespaced&&url.pathname!=='/') || url.search || url.hash || (url.hostname==='pocketpt.onrender.com'&&!namespaced))
+    throw new Error('Use the verified HTTPS alpha endpoint. A shared host requires its isolated /private-alpha namespace.');
+  return url.origin+(namespaced?'/private-alpha':'');
 }
 export async function alphaToken(value?: string | null) {
   if(value===undefined)token=Platform.OS==='web'?sessionStorage.getItem(KEY):await SecureStore.getItemAsync(KEY);

@@ -1,0 +1,228 @@
+# PocketPT Stage 10.1 — Final Implementation and Private Expo Release
+
+## 1. Objective
+
+Complete the remaining essential implementation, deploy the private-alpha backend and release PocketPT Alpha through Expo so I can test it on my Android phone.
+
+My remaining Codex usage allowance is approximately 6%.
+
+Prioritise implementation, essential verification and release over documentation, research or additional experimentation.
+
+Repository:
+C:\Users\Kryst\OneDrive\pocketPT
+
+This instruction supersedes all previous Stage 10.1 instructions.
+
+## 2. Reuse existing Render infrastructure
+
+Before provisioning another Render service, investigate our existing PocketPT Render service and subscription.
+
+Check:
+
+- Current hosting plan.
+- Available compute capacity.
+- Existing persistent storage.
+- Backend configuration.
+- Deployment process.
+- Ability to isolate private-alpha functionality and data.
+
+The preferred solution is to reuse existing infrastructure without additional monthly expenditure.
+
+If feasible, integrate the private-alpha pathway into the existing backend while maintaining:
+
+- Server-side owner-only authorisation.
+- Separate private-alpha database storage.
+- Experimental feature flags.
+- Existing production functionality.
+- Secure authentication.
+- Generation spending controls.
+- Kill switch and rollback capability.
+
+Do not overwrite, migrate or corrupt existing production data.
+
+Do not compromise data isolation merely to avoid hosting charges.
+
+If reusing the existing service requires a shared backend deployment, verify compatibility, prepare a rollback and obtain approval for that specific deployment before making it.
+
+If safe reuse is not possible, explain the specific blocker and the cheapest suitable alternative.
+
+Do not create another paid Render service, purchase storage or upgrade the current subscription without separate approval.
+
+## 3. Complete essential implementation
+
+Review the existing Stage 10 implementation and resolve genuine release-blocking issues.
+
+Preserve the successful Stage 8.4 hypertrophy coaching approach:
+
+- Simplified coaching policy.
+- Refined AI coaching brief.
+- Flexible exercise sets, repetitions and rest.
+- Productive use of available training time.
+- Consented 20% duration flexibility.
+- Complementary exercise selection.
+- Direct and indirect muscle workload calculations.
+- Python diagnostic assistance.
+- Independent mandatory validation.
+
+Ensure the complete mobile application journey is functional:
+
+1. Login.
+2. Athlete assessment.
+3. Readiness screening.
+4. Personalised programme generation.
+5. Programme preview and review.
+6. Explicit programme acceptance.
+7. Weekly training schedule.
+8. Individual workout display.
+9. Weight, repetition and RIR logging.
+10. Workout completion.
+11. Training history.
+12. Recovery and technique feedback.
+
+Reuse existing components wherever possible.
+
+Do not introduce new optimisers, scoring systems, artificial programming restrictions or additional coaching architecture.
+
+## 4. Enable controlled AI generation
+
+Preserve the prepared Luna Low generation pathway:
+
+- One strategic roadmap request.
+- One programme draft request.
+- One Python diagnostic calculation.
+- One final prescription request.
+- Independent final validation.
+
+Maximum three provider requests for the first owner programme.
+
+Retain the proposed conservative reservation of USD1.794375, subject to current pricing and request verification.
+
+Prepare the exact owner generation job and its separate spending approval.
+
+Make generation accessible through the mobile application without requiring manual JSON editing, database changes or source-code modifications.
+
+Ensure:
+
+- Provider credentials remain exclusively on the backend.
+- Duplicate generation requests are prevented.
+- Spending controls remain enforced.
+- Generation progress and failures are displayed clearly.
+- No automatic retries or fallback.
+- Generated programmes require appropriate screening, individual review and explicit acceptance.
+
+Do not execute paid requests until I separately approve the exact generation job.
+
+Do not invent readiness clearance, working weights or recovery observations.
+
+## 5. Backend connectivity
+
+Configure the mobile alpha to communicate with the approved, securely accessible backend.
+
+Verify:
+
+- HTTPS connectivity.
+- Linux runtime compatibility.
+- Authentication and owner isolation.
+- Persistent private-alpha storage.
+- Programme persistence.
+- Generation controls.
+- Workout logging and history.
+- Rollback capability.
+
+Do not expose Flask development servers publicly.
+
+Do not use desktop localhost addresses in the released mobile application.
+
+Prevent unintended production or Vercel deployments.
+
+Do not transfer private assessment, readiness or account data to a hosted service until the destination and secure transfer procedure are approved.
+
+## 6. Private Expo release
+
+Use the existing Expo project and prepared private_alpha build profile.
+
+Expected configuration:
+
+- Application name: PocketPT Alpha.
+- Android package: com.sosenaa.pocketpt.alpha.
+- Dedicated private-alpha release channel.
+- Approved HTTPS backend.
+- Internal Android APK distribution.
+
+Verify the existing Expo account and available included build allowance.
+
+If an existing compatible private preview build supports the required changes through EAS Update, reuse it.
+
+Otherwise, create an internal Android preview build.
+
+Ensure the private-alpha application can coexist with the existing PocketPT application where supported.
+
+Do not overwrite the production release channel.
+
+Do not publish to public app stores.
+
+I authorise publication of the isolated private Expo preview within my existing account allowance, once the backend and essential verification requirements are satisfied.
+
+Request approval before incurring additional charges.
+
+Provide the actual installation link or QR code.
+
+## 7. Essential verification
+
+The Stage 10 implementation already reports 137 passing automated tests, TypeScript verification and Android bundle checks.
+
+Do not unnecessarily repeat all historical tests.
+
+Run focused verification for changed functionality and genuine release risks:
+
+- Backend connectivity.
+- Mobile authentication.
+- Owner isolation.
+- Assessment-to-generation integration using mocked provider responses.
+- Programme validation and acceptance.
+- Workout logging.
+- Data persistence.
+- Spending safeguards.
+- Rollback.
+
+Clearly distinguish automated verification from actual phone testing.
+
+I will perform physical-device testing after installation.
+
+## 8. Development restrictions
+
+Do not spend the remaining Codex allowance on:
+
+- Further synthetic workout experiments.
+- Coaching prompt refinement.
+- Additional validation architecture.
+- Scoring systems.
+- Optimiser development.
+- Advanced autonomous progression.
+- Strength or endurance programming.
+- Extensive technical documentation.
+
+Preserve the existing engineering work.
+
+Fix demonstrated problems and prioritise delivering a usable application.
+
+## 9. Final deliverables
+
+Provide only:
+
+1. Confirmation of whether existing Render infrastructure can be reused without additional cost.
+2. Working backend URL, if deployed.
+3. Private Expo installation link or QR code, if published.
+4. Essential steps to authorise my first AI-generated programme.
+5. Brief summary of completed fixes and verification.
+6. Any genuine remaining blockers.
+
+Do not produce another large technical review ZIP or extensive readiness report.
+
+Proceed as far as possible without unnecessary interruptions.
+
+Stop only where additional spending, production deployment, sensitive data transfer, missing permissions or genuine technical blockers require my intervention.
+
+The public commercial acceptance gate remains closed.
+
+The immediate objective is getting a functional PocketPT Alpha onto my phone so I can begin controlled personal testing.

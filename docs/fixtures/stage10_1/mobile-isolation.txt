@@ -1,0 +1,16 @@
+
+> pocketpt-mobile@0.4.0 test
+> jest --runInBand --watch=false alpha-isolation
+
+PASS __tests__/alpha-isolation.test.tsx
+  √ normal application configuration remains unchanged (81 ms)
+  √ alpha has a separate package, runtime and HTTPS backend (13 ms)
+  √ native alpha authentication uses isolated SecureStore and never browser cookies (322 ms)
+  √ shared host is allowed only through its isolated private-alpha namespace (2 ms)
+  √ health rejects any backend lacking the isolated native identity (13 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        4.417 s
+Ran all test suites matching /alpha-isolation/i.

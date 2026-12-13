@@ -1,0 +1,8 @@
+{
+  "tests": 3,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 3.689946600003168,
+  "output": "test_kill_switch_reserves_namespace_and_preserves_legacy (__main__.SharedTests.test_kill_switch_reserves_namespace_and_preserves_legacy) ... ok\ntest_native_auth_namespace_and_connection_scope_do_not_leak (__main__.SharedTests.test_native_auth_namespace_and_connection_scope_do_not_leak) ... ok\ntest_preview_startup_failure_cannot_take_down_legacy_routes (__main__.SharedTests.test_preview_startup_failure_cannot_take_down_legacy_routes) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 3.690s\n\nOK\n",
+  "paid_calls": 0
+}

@@ -30,6 +30,11 @@ test('native alpha authentication uses isolated SecureStore and never browser co
   expect(fetcher).toHaveBeenCalledWith('https://alpha.example.invalid/api/private-alpha/health',expect.objectContaining({credentials:'omit',headers:expect.objectContaining({Authorization:'Bearer synthetic-alpha-token'})}));
   await api.alphaToken(null);expect(secure.deleteItemAsync).toHaveBeenCalledWith('pocketpt.private-alpha.stage10.session');
 });
+test('shared host is allowed only through its isolated private-alpha namespace',()=>{
+  process.env.EXPO_PUBLIC_PRIVATE_ALPHA='1';process.env.EXPO_PUBLIC_ALPHA_API_URL='https://pocketpt.onrender.com/private-alpha';
+  const result=config({config:original});expect(result.extra.alphaApiUrl).toBe('https://pocketpt.onrender.com/private-alpha');
+  process.env.EXPO_PUBLIC_ALPHA_API_URL='https://pocketpt.onrender.com';expect(()=>config({config:original})).toThrow();
+});
 test('health rejects any backend lacking the isolated native identity',async()=>{
   process.env.EXPO_PUBLIC_ALPHA_API_URL='https://alpha.example.invalid';jest.resetModules();
   const api=require('../src/alphaApi');jest.spyOn(global,'fetch').mockResolvedValue({ok:true,json:async()=>({service:'production',native_auth:true})} as Response);
