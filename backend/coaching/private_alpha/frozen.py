@@ -11,6 +11,7 @@ from resistance_policy import count_groups
 from resistance_structure import session_seconds
 calculations=SimpleNamespace(count_groups=count_groups,session_seconds=session_seconds)
 VERSION='hypertrophy-simplified-experimental-8.1'
+NAME='check_programme_draft'
 
 def schema(a):
     a.verify();entries=a.base.data['matched_catalogue']

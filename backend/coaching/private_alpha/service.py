@@ -159,7 +159,18 @@ class Service:
         with closing(self.store.connect()) as con:
             row=self._row(con,'alpha_candidates',identity)
             reviews=[{**dict(r),'body':json.loads(r['body_json'])} for r in con.execute('SELECT * FROM alpha_human_reviews WHERE owner_id=? AND candidate_id=? ORDER BY id',(self.owner.user_id,identity))]
-        return {**row,'bundle':json.loads(row['bundle_json']),'validation':json.loads(row['validation_json']),'human_reviews':reviews}
+        packet=json.loads(row['bundle_json'])
+        return {**row,'bundle':packet,'validation':json.loads(row['validation_json']),'human_reviews':reviews,
+            'unit_options':{k:list(units_for(k)) for k in packet['units']}}
+    def select_units(self,identity,raw):
+        if not isinstance(raw,dict) or set(raw)!={'candidate_digest','request_key','units'}:fail('invalid_input','Declare the exact candidate and measurement choices.')
+        candidate=self.candidate(identity)
+        if candidate['status']!='validated_pending_human_review' or candidate['digest']!=raw['candidate_digest']:fail('invalid_state','Choose measurement conventions before individual review and acceptance.')
+        if raw['units']==candidate['bundle']['units']:return candidate
+        packet=deepcopy(candidate['bundle']);packet['units']=raw['units']
+        # A new independently validated candidate preserves the original and
+        # cannot inherit its human review or accepted history.
+        return self.import_programme(raw['request_key'],json.dumps(packet))
     def review(self,identity,raw):
         if not isinstance(raw,dict) or set(raw)!={'candidate_digest','reviewer_name','reviewer_role','source_reference','notes','whole_programme_reviewed','matches_current_athlete'}:
             fail('invalid_input','Provide the complete individual human-review receipt.')
@@ -285,6 +296,7 @@ class Service:
         # A complete single exercise is not a complete evidence window. Keep
         # unlogged scheduled exercises visible rather than inferring adherence.
         active=self.plan();actual={(r['date'],r['exercise_id']):r for r in logs}
+        if not active or not any(w['exercises'] and validate_date(w['date'])<=current_day() for w in active['workouts']):incomplete=True
         for w in active['workouts'] if active else []:
             if validate_date(w['date'])>current_day():continue
             for e in w['exercises']:
@@ -294,3 +306,21 @@ class Service:
         return {'action':'manual_review_required' if concern else 'hold','incomplete_performance_evidence':incomplete,
             'automatic_progression':False,'provider_calls':0,'reason':'Reported concern needs individual review.' if concern else 'Keep the reviewed prescription. Completion or missing logs alone never authorise progression.',
             'logs':logs,'reports':reports,'decision_history':events}
+
+    def propose_adjustment(self,raw):
+        """A human-authored, evidence-bound note; never changes a prescription."""
+        if not isinstance(raw,dict) or set(raw)!={'kind','reason','proposed_change'}:fail('invalid_input','Declare the adjustment kind, observed reason and proposed change.')
+        if raw['kind'] not in ('maintain','reduce','substitute','progress'):fail('invalid_input','Choose a supported manual-review proposal kind.')
+        reason=text(raw['reason'],'observed reason',10,2000);change=text(raw['proposed_change'],'proposed change',10,2000)
+        evidence=self.manual_review()
+        if not evidence['logs'] and not evidence['reports']:fail('invalid_state','Save actual training or recovery observations before proposing an adjustment.')
+        if raw['kind']=='progress' and (evidence['incomplete_performance_evidence'] or evidence['action']=='manual_review_required'):
+            fail('invalid_state','Incomplete performance or unresolved concerns hold progression. Record and review the evidence first.')
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE');state=self.state(con);self.writable(state)
+            if not state['active_candidate']:fail('invalid_state','An accepted programme is required for an adjustment proposal.')
+            note={'kind':raw['kind'],'reason':reason,'proposed_change':change,'candidate_id':state['active_candidate'],
+                'source':'owner_manual_proposal','status':'awaiting_individual_review','applied':False,
+                'evidence':{'logs':evidence['logs'],'reports':evidence['reports']},'automatic_progression':False}
+            self.event(con,'manual_adjustment_proposed',note)
+        return {'status':'awaiting_individual_review','applied':False,'prescription_unchanged':True}

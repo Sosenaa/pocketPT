@@ -1,0 +1,203 @@
+# PocketPT Stage 10 — Functional Mobile Alpha
+
+## 1. Objective
+
+Move beyond isolated component testing and deliver a functional PocketPT mobile alpha that the owner can use on their actual phone.
+
+The owner has completed local assessment testing. Further testing of isolated assessment forms offers limited practical value.
+
+The objective is a complete journey from athlete assessment through programme generation, review, acceptance, training and performance logging.
+
+Prioritise implementation and usability over further theoretical experimentation.
+
+Repository:
+C:\Users\Kryst\OneDrive\pocketPT
+
+## 2. Integrate the successful coaching engine
+
+Use the Stage 8.4 coaching architecture as the current hypertrophy generation baseline.
+
+Preserve:
+
+- Simplified coaching policy.
+- Refined AI coaching brief.
+- Flexible sets, repetitions and rest periods.
+- Productive use of training time.
+- 20% duration flexibility with informed consent.
+- Complementary exercise selection.
+- Direct and indirect muscle workload calculations.
+- Python diagnostic tools.
+- Independent mandatory validation.
+
+Connect the actual saved athlete assessment to the generation pipeline.
+
+Remove dependencies on synthetic benchmark profiles.
+
+Support actual athlete goals, priorities, equipment, experience, readiness and availability.
+
+Do not introduce scoring systems, new optimisers or additional artificial programming restrictions.
+
+## 3. Enable controlled programme generation
+
+Implement the complete owner-only generation pathway using Luna Low.
+
+Reuse the established diagnostic-assisted interaction:
+
+1. AI generates a complete programme.
+2. Python calculates workload, timing and mandatory findings.
+3. AI finalises the programme.
+4. Independent validation checks the final prescription.
+5. The programme becomes available for individual review.
+
+Implement appropriate loading, failure and generation-status handling.
+
+Prevent duplicate generation requests and unexpected API expenditure.
+
+Retain server-side spending controls and explicit generation authorisation.
+
+Keep provider credentials exclusively on the backend.
+
+Prepare a separately bounded spending proposal for the first actual owner programme. Do not reuse consumed experimental approvals.
+
+Do not automatically activate generated programmes.
+
+## 4. Complete the mobile application journey
+
+Inspect and reuse the existing Expo/React Native application.
+
+Implement or connect the following journey:
+
+- Login.
+- Athlete assessment.
+- Readiness screening.
+- Programme generation.
+- Programme preview and review.
+- Explicit programme acceptance.
+- Weekly workout schedule.
+- Individual workout display.
+- Working-set and warmup tracking.
+- Actual weight, repetition and RIR logging.
+- Workout completion.
+- Training history.
+- Recovery and technique feedback.
+
+Reuse existing screens and styling wherever practical.
+
+Do not rebuild the mobile application unnecessarily.
+
+Ensure the owner can complete the journey without manually editing JSON files, databases or source code.
+
+## 5. Initial progression and adjustments
+
+Preserve existing progression safeguards.
+
+Ensure actual training observations are collected reliably.
+
+Initially allow manual coaching review and evidence-supported adjustment proposals.
+
+Do not regenerate the entire programme unnecessarily.
+
+Do not automatically increase workload or weight when performance and recovery evidence are insufficient.
+
+Advanced autonomous adaptation can be developed after real training observations become available.
+
+## 6. Prepare an isolated mobile backend
+
+The mobile application must communicate with a backend reachable from the actual phone.
+
+Do not rely on desktop localhost addresses.
+
+Prepare an isolated, securely accessible preview environment with:
+
+- Owner-only authentication and authorisation.
+- Separate persistent data storage.
+- HTTPS for remote access.
+- Server-side generation controls.
+- Appropriate native mobile authentication handling.
+- Kill switch and rollback.
+
+Do not expose Flask development servers publicly.
+
+Preserve production data and existing application functionality.
+
+Verify Linux compatibility as part of the preview environment.
+
+Use existing hosting infrastructure where suitable, but do not incur new hosting charges without approval.
+
+## 7. Practical verification
+
+Test the complete application journey using synthetic data and mocked generation before enabling paid generation.
+
+Prioritise:
+
+- Assessment-to-generation integration.
+- Correct programme validation and presentation.
+- Screening and acceptance safeguards.
+- Reliable workout logging.
+- Data persistence.
+- Authentication and ownership isolation.
+- Generation spending limits.
+- Mobile/backend connectivity.
+- Failure handling and rollback.
+
+Run relevant backend and frontend regression tests.
+
+Do not initiate another large synthetic coaching benchmark.
+
+Clearly distinguish automated tests from actual device verification.
+
+## 8. Expo private release
+
+Inspect the existing Expo configuration, project identity, application variants and release channels.
+
+Prepare a dedicated Android internal preview build or compatible private preview update using the existing Expo project.
+
+Keep production and private-alpha configurations separate.
+
+Do not overwrite the production release channel.
+
+Ensure the mobile preview uses only the isolated preview backend.
+
+Once the implementation and relevant verification pass, proceed with the private Expo release using the owner's existing authorised account and available allowance.
+
+Request approval before incurring additional charges or making production changes.
+
+Provide the actual installation link or QR code.
+
+If an existing compatible preview build can receive the changes through EAS Update, reuse it. Otherwise, prepare a new internal distribution build.
+
+## 9. Deliverables
+
+Provide:
+
+1. Functional mobile hypertrophy alpha.
+2. Integrated Stage 8.4 generation engine.
+3. Working assessment-to-programme journey.
+4. Workout tracking and recovery feedback.
+5. Isolated preview backend.
+6. Focused verification results.
+7. Private Expo installation link or QR code.
+8. Remaining genuine blockers, if any.
+9. Concise technical review package.
+
+## 10. Development discipline and authority
+
+The owner authorises implementation, relevant testing and preparation and publication of an isolated private Expo preview within existing account permissions and allowances.
+
+No public commercial release or production overwrite.
+
+No additional theoretical coaching architecture experiments.
+
+No new scoring systems or optimisers.
+
+No unapproved paid API requests or infrastructure expenditure.
+
+Do not bypass readiness screening, programme review or acceptance safeguards.
+
+The public acceptance gate remains closed.
+
+Real-owner programme activation requires the completed screening and individual review conditions.
+
+The primary objective is a usable PocketPT application on the owner's phone, not another readiness report.
+
+Proceed with implementation and resolve practical blockers wherever possible before requesting further owner intervention.

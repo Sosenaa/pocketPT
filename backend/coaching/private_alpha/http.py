@@ -4,7 +4,8 @@ from contextlib import closing
 from datetime import timedelta
 from secrets import token_urlsafe,compare_digest
 from urllib.parse import urlsplit
-import json
+import json,time,threading
+from collections import deque
 from flask import Flask,request,session,jsonify,g
 from werkzeug.security import check_password_hash
 from coaching.contracts import CoachingError,Owner
@@ -14,7 +15,7 @@ from training_diary import get_training_diary,set_exercise_sets,SetConflict
 from tracking_dates import TrackingNotFound
 from .authority import POLICY
 
-def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowed=False,owner_ids=None):
+def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowed=False,owner_ids=None,native=False,require_https=False,generation_options=None,operator_secret=None):
     if not isinstance(secret,str) or len(secret)<32:raise ValueError('Use a dedicated preview session secret of at least32characters.')
     store=Store(store_path,**({'root':root} if root is not None else {}))
     allow=frozenset(owner_ids if owner_ids is not None else (store.owner_id,))
@@ -24,17 +25,39 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
         MAX_CONTENT_LENGTH=2*1024*1024,SESSION_COOKIE_NAME='pocketpt_private_alpha',SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE='Strict',SESSION_COOKIE_SECURE=False,PERMANENT_SESSION_LIFETIME=timedelta(hours=8))
     service=Service(store);app.extensions['alpha_service']=service;app.extensions['alpha_store']=store
+    engine=None
+    if generation_options is not None:
+        from .generation import Generation
+        engine=Generation(service,**generation_options)
+    app.extensions['alpha_generation']=engine
+    # One-owner preview: bounded process-wide failed-login window. A single
+    # Gunicorn worker is required; do not trust client-controlled forwarded IPs.
+    login_failures=deque(maxlen=10);login_lock=threading.Lock()
+    login_paths=('/api/private-alpha/login','/api/private-alpha/mobile/login')
+    if require_https:
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app=ProxyFix(app.wsgi_app,x_proto=1)
+        app.config['SESSION_COOKIE_SECURE']=True
     @app.before_request
     def context():
         g.alpha_scope=store.scope();g.alpha_scope.__enter__()
+        if require_https and not request.is_secure and request.path!='/api/private-alpha/health':
+            return jsonify(error='Use the secure isolated preview endpoint.',code='https_required'),403
         origin=request.headers.get('Origin')
         if origin and origin.rstrip('/')!=request.host_url.rstrip('/'):
             return jsonify(error='Use the isolated same-origin preview.',code='forbidden'),403
+        if request.path in login_paths and request.method=='POST':
+            with login_lock:
+                while login_failures and login_failures[0]<=time.monotonic()-300:login_failures.popleft()
+                if len(login_failures)>=10:
+                    return jsonify(error='Too many failed preview logins. Wait five minutes before trying again.',code='rate_limited'),429
     @app.teardown_request
     def cleanup(error):
         if hasattr(g,'alpha_scope'):g.alpha_scope.__exit__(None,None,None)
     @app.after_request
     def headers(response):
+        if request.path in login_paths and response.status_code==401:
+            with login_lock:login_failures.append(time.monotonic())
         response.headers['Cache-Control']='no-store';response.headers['X-Content-Type-Options']='nosniff'
         response.headers['Content-Security-Policy']="default-src 'none'; frame-ancestors 'none'"
         return response
@@ -42,11 +65,16 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
         def decorate(fn):
             @wraps(fn)
             def wrapper(*args,**kwargs):
-                identity=session.get('id')
+                bearer=bool(native and request.headers.get('Authorization'))
+                if bearer:
+                    from mobile_auth import mobile_identity
+                    member=mobile_identity(request.headers.get('Authorization'))
+                    identity=member['id'] if member else None
+                else:identity=session.get('id')
                 if type(identity) is not int or identity not in allow:return jsonify(error='Owner-only preview.',code='unauthorized'),401
                 Owner(identity)
                 if write:
-                    if not compare_digest(request.headers.get('X-Alpha-CSRF',''),session.get('alpha_csrf','not-a-token')):
+                    if not bearer and not compare_digest(request.headers.get('X-Alpha-CSRF',''),session.get('alpha_csrf','not-a-token')):
                         return jsonify(error='Reload your preview session.',code='csrf'),403
                     if app.config['ALPHA_ENABLED'] is not True or service.paused():return jsonify(error='Private alpha is paused. History remains readable.',code='engine_disabled'),503
                     if activation and app.config['ALPHA_ACCEPTANCE_ALLOWED'] is not True:
@@ -72,7 +100,25 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
     @app.errorhandler(SetConflict)
     def conflict(e):return jsonify(error=str(e),code='stale_revision'),409
     @app.get('/api/private-alpha/health')
-    def health():return {'service':'isolated_private_alpha','public_gate':'CLOSED','generation_enabled':False}
+    def health():return {'service':'isolated_private_alpha','public_gate':'CLOSED','generation_enabled':bool(engine and engine.enabled),
+        'native_auth':native,'policy_version':POLICY,'automatic_progression':False}
+    if native:
+        @app.post('/api/private-alpha/mobile/login')
+        def native_login():
+            from mobile_auth import login_mobile,logout_mobile
+            try:result=login_mobile(payload())
+            except ValueError:return jsonify(error='Invalid preview username or password.',code='unauthorized'),401
+            if result['user']['id'] not in allow:
+                logout_mobile('Bearer '+result['token']);return jsonify(error='Owner-only preview.'),403
+            return {'token':result['token'],'expires_at':result['expires_at'],'user':result['user'],'synthetic':store.synthetic}
+        @app.get('/api/private-alpha/mobile/me')
+        @owned()
+        def native_me():return {'owner_id':store.owner_id,'synthetic':store.synthetic,'public_gate':'CLOSED'}
+        @app.post('/api/private-alpha/mobile/logout')
+        @owned()
+        def native_logout():
+            from mobile_auth import logout_mobile
+            logout_mobile(request.headers.get('Authorization'));return {'revoked':True}
     @app.post('/api/private-alpha/login')
     def login():
         data=payload()
@@ -92,8 +138,8 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
     @owned()
     def status():
         from progress_storage import current_day
-        return {**service.status(),'csrf':session['alpha_csrf'],'enabled':app.config['ALPHA_ENABLED'] and not service.paused(),
-            'acceptance_allowed':app.config['ALPHA_ACCEPTANCE_ALLOWED'],'generation_enabled':False,'today':current_day().isoformat()}
+        return {**service.status(),'csrf':session.get('alpha_csrf',''),'enabled':app.config['ALPHA_ENABLED'] and not service.paused(),
+            'acceptance_allowed':app.config['ALPHA_ACCEPTANCE_ALLOWED'],'generation_enabled':bool(engine and engine.enabled),'today':current_day().isoformat()}
     @app.put('/api/private-alpha/assessment')
     @owned(write=True)
     def assessment():
@@ -115,6 +161,9 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
     @app.get('/api/private-alpha/candidates/<int:identity>')
     @owned()
     def candidate(identity):return service.candidate(identity)
+    @app.post('/api/private-alpha/candidates/<int:identity>/units')
+    @owned(write=True)
+    def candidate_units(identity):return service.select_units(identity,payload()),201
     @app.post('/api/private-alpha/candidates/<int:identity>/review')
     @owned(write=True)
     def review(identity):return service.review(identity,payload())
@@ -138,6 +187,9 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
     @app.get('/api/private-alpha/manual-review')
     @owned()
     def manual_review():return service.manual_review()
+    @app.post('/api/private-alpha/manual-proposals')
+    @owned(write=True)
+    def manual_proposal():return service.propose_adjustment(payload()),201
     @app.post('/api/private-alpha/rollback')
     @owned(write=True,activation=True)
     def rollback():
@@ -150,5 +202,46 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
         return {'enabled':False,'history_readable':True,'reenable_requires_server_operator':True}
     @app.post('/api/private-alpha/generate')
     @owned(write=True)
-    def generation_disabled():return jsonify(error='Autonomous paid generation is disabled in this alpha.',code='generation_disabled'),403
+    def generation_disabled():
+        if engine is None:return jsonify(error='Autonomous paid generation is disabled in this alpha.',code='generation_disabled'),403
+        data=payload();return engine.prepare(data.get('request_key'),data.get('start_date')),201
+    @app.get('/api/private-alpha/generations')
+    @owned()
+    def generations():
+        if engine is None:return {'jobs':[]}
+        with closing(store.connect()) as con:
+            identities=[r[0] for r in con.execute('SELECT id FROM alpha_generation_jobs WHERE owner_id=? ORDER BY created_at DESC,rowid DESC LIMIT 20',(store.owner_id,))]
+        return {'jobs':[engine.job(i) for i in identities]}
+    @app.get('/api/private-alpha/generations/<identity>')
+    @owned()
+    def generation_status(identity):
+        if engine is None:raise ValueError('Generation is not configured.')
+        return engine.job(identity)
+    @app.post('/api/private-alpha/generations/<identity>/start')
+    @owned(write=True)
+    def generation_start(identity):
+        if engine is None:raise ValueError('Generation is not configured.')
+        if payload().get('confirm_paid_generation') is not True:raise ValueError('Explicit generation confirmation required.')
+        return engine.start(identity),202
+    if operator_secret is not None:
+        if not isinstance(operator_secret,str) or len(operator_secret)<48:raise ValueError('Use a separate strong backend-only operator secret.')
+        def operator_only(fn):
+            @wraps(fn)
+            def check(*args,**kwargs):
+                if not compare_digest(request.headers.get('X-Alpha-Operator',''),operator_secret):return jsonify(error='Operator authorisation required.'),401
+                return fn(*args,**kwargs)
+            return check
+        @app.get('/api/private-alpha/operator/jobs')
+        @operator_only
+        def operator_jobs():
+            if engine is None:return {'jobs':[]}
+            with closing(store.connect()) as con:
+                rows=[dict(r) for r in con.execute('SELECT id,input_digest,status,phase,created_at FROM alpha_generation_jobs WHERE owner_id=? ORDER BY rowid DESC LIMIT 20',(store.owner_id,))]
+            return {'jobs':rows,'max_requests':3,'reservation_nano':598125000,'public_gate':'CLOSED'}
+        @app.post('/api/private-alpha/operator/approve')
+        @operator_only
+        def operator_approve():
+            if engine is None:raise ValueError('Generation is not configured.')
+            data=payload()
+            return engine.approve(data['job_id'],data['approval_id'],data['cap_nano'],data['expires_at'],data['owner_authorisation_reference'])
     return app
