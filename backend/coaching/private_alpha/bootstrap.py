@@ -41,9 +41,17 @@ def _restore_production_backup(seed):
     if target.exists():
         if not target.is_file() or target.stat().st_size==0:
             raise ValueError('Persistent production database path is invalid.')
-        actual=hashlib.sha256(target.read_bytes()).hexdigest()
-        if actual!=expected:
-            raise ValueError('Persistent production database checksum does not match the approved backup.')
+        marker=target.parent/'approved-backup-origin.sha256'
+        with sqlite3.connect(target) as con:
+            if con.execute('PRAGMA integrity_check').fetchone()[0]!='ok':
+                raise ValueError('Persistent production database failed SQLite integrity verification.')
+        if marker.exists():
+            if marker.read_text(encoding='ascii').strip()!=expected:
+                raise ValueError('Persistent database restore marker does not match the approved backup.')
+        elif hashlib.sha256(target.read_bytes()).hexdigest()==expected:
+            _write_restore_marker(marker,expected)
+        else:
+            raise ValueError('Existing database has no verified-backup origin marker; refusing to assume its provenance.')
         return False
     try:
         raw=base64.b64decode(encoded,validate=True)
@@ -61,9 +69,19 @@ def _restore_production_backup(seed):
             raise ValueError('Approved production backup failed SQLite integrity verification.')
         os.chmod(tmp,0o600)
         os.replace(tmp,target)
+        _write_restore_marker(target.parent/'approved-backup-origin.sha256',expected)
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
     return True
+
+def _write_restore_marker(path,expected):
+    fd,tmp=tempfile.mkstemp(prefix='backup-origin.',suffix='.tmp',dir=path.parent)
+    try:
+        with os.fdopen(fd,'w',encoding='ascii') as handle:
+            handle.write(expected+'\n');handle.flush();os.fsync(handle.fileno())
+        os.chmod(tmp,0o600);os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp):os.unlink(tmp)
 
 def _print_seed_environment(seed_path):
     seed=_load_seed(seed_path)
