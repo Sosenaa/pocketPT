@@ -29,11 +29,12 @@ async function available(port) {
   await new Promise((ok,no)=>{const s=net.createServer();s.once('error',()=>no(new Error(`Port ${port} is already in use. Stop your previous local preview first; this launcher will not stop other services.`)));s.listen(port,'127.0.0.1',()=>s.close(ok));});
 }
 async function ready(url) {
-  const until=Date.now()+15000;
-  do {try {const r=await fetch(url,{signal:AbortSignal.timeout(1000)});if(r.status===200)return r;}catch {/* Wait for the child, without altering networking/security. */}
+  const until=Date.now()+30000;
+  let last='No response';
+  do {try {const r=await fetch(url,{signal:AbortSignal.timeout(5000)});if(r.status===200)return r;last=`HTTP ${r.status}`;await r.body?.cancel();}catch(e){last=String(e.cause || e.message);}
     await new Promise(ok=>setTimeout(ok,250));
   }while(Date.now()<until);
-  throw new Error(`No HTTP 200 from ${url}. See ${runtime}. No firewall/security settings were changed.`);
+  throw new Error(`No HTTP 200 from ${url}. Last result: ${last}. See ${runtime}. No firewall/security settings were changed.`);
 }
 function launch(label,exe,args,env) {
   const child=spawn(exe,args,{cwd:root,env,windowsHide:true,stdio:['ignore','pipe','pipe']});children.push(child);

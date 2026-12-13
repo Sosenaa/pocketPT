@@ -4,7 +4,9 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  ...(process.env.POCKETPT_ALPHA_PROXY === '1' ? {cacheDir: '.private-alpha/vite-cache'} : {}),
+  // Keep optimised dependencies under node_modules so React/Babel does not
+  // transform Vite's already-bundled React runtime a second time.
+  ...(process.env.POCKETPT_ALPHA_PROXY === '1' ? {cacheDir: '.private-alpha/node_modules/.vite'} : {}),
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {

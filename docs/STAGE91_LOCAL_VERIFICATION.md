@@ -72,3 +72,37 @@ those checks. The existing isolated Linux recipe remains available.
 No paid calls, production services/database changes, deployment, push or Expo.
 Both acceptance gates remain CLOSED. Historical Stage9/Stage8.4 reports, failed
 evidence, original programme sources and consumed spending journals are retained.
+
+## Follow-up — Windows connectivity resolved
+
+After the owner created the separate preview login, the launcher reached Flask
+but its proxied health check exceeded the original one-second request deadline.
+The frontend log also showed Babel processing optimised React from the custom
+cache outside `node_modules`. The alpha-only cache now lives at
+`.private-alpha/node_modules/.vite`, keeping prebundled dependencies under the
+normal transform exclusion. Startup requests have a five-second deadline and
+30-second overall window, and report the last HTTP/network error on failure.
+No success condition was removed: all three endpoints must still return HTTP200.
+The private-alpha component's incorrectly decoded UTF-8 punctuation was corrected.
+
+The existing owner store was reused without reading credentials or athlete records.
+An elevated local launcher completed successfully. Independently observed HTTP:
+
+| Endpoint | Status | Observed response time |
+| --- | --- | --- |
+| 127.0.0.1:5009/api/private-alpha/health | 200 | 0.022s |
+| 127.0.0.1:5173/PrivateAlpha | 200 | 0.008s |
+| 127.0.0.1:5173/api/private-alpha/health | 200 | 0.003s |
+
+Both health responses explicitly report generation disabled and the public gate
+CLOSED. The owner login screen was visibly rendered in local Opera at the exact
+PrivateAlpha URL. No owner login was performed by the agent; no assessment answers,
+screening clearance or programme were supplied/activated. The in-app browser still
+timed out, so use a normal local browser. The preview was left running on loopback
+ports5009/5173 for the owner. Do not launch a duplicate while these are running.
+
+Fresh scoped ESLint and TypeScript/Vite build pass (322modules,15.38s build).
+The earlier28 alpha checks remain the latest backend evidence; no new backend code
+changed in this follow-up. Full synthetic browser assessment-to-logging verification
+and Linux/physical-device checks remain outstanding; a login-screen observation
+does not establish those results. Both acceptance gates remain CLOSED.
