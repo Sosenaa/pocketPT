@@ -5,12 +5,74 @@ screening, personal preference or programme is fabricated. Never overwrite a sto
 """
 from pathlib import Path
 from contextlib import closing
-import os,json,secrets,argparse
+import os,json,secrets,argparse,base64,hashlib,sqlite3,tempfile
 from .store import initialise,Store
 from .generation import upgrade,require_tables,recover_interrupted
 from .service import Service
 
-def install():
+SEED_VERSION='stage10.1.operator-seed.v1'
+
+def _load_seed(seed_path):
+    """Load the operator seed without ever printing its sensitive values."""
+    if not seed_path:
+        return None
+    p=Path(seed_path).resolve()
+    if not p.is_file():
+        raise ValueError('Configured private-alpha bootstrap seed is missing.')
+    try:
+        seed=json.loads(p.read_text(encoding='utf-8'))
+    except (OSError,ValueError) as exc:
+        raise ValueError('Configured private-alpha bootstrap seed is unreadable.') from exc
+    if seed.get('version')!=SEED_VERSION:
+        raise ValueError('Unsupported private-alpha bootstrap seed version.')
+    env=seed.get('alpha_environment')
+    if not isinstance(env,dict) or not env.get('POCKETPT_ALPHA_ROOT') or not env.get('POCKETPT_ALPHA_STORE'):
+        raise ValueError('Private-alpha bootstrap seed has incomplete environment data.')
+    return seed
+
+def _restore_production_backup(seed):
+    """Restore the approved production copy only when the persistent target is absent."""
+    target=Path('/var/data/production/users.db')
+    expected=str(seed.get('production_sha256',''))
+    encoded=seed.get('production_backup_base64')
+    if len(expected)!=64 or not isinstance(encoded,str) or not encoded:
+        raise ValueError('Private-alpha bootstrap seed has incomplete database backup data.')
+    target.parent.mkdir(parents=True,exist_ok=True)
+    if target.exists():
+        if not target.is_file() or target.stat().st_size==0:
+            raise ValueError('Persistent production database path is invalid.')
+        actual=hashlib.sha256(target.read_bytes()).hexdigest()
+        if actual!=expected:
+            raise ValueError('Persistent production database checksum does not match the approved backup.')
+        return False
+    try:
+        raw=base64.b64decode(encoded,validate=True)
+    except (ValueError,TypeError) as exc:
+        raise ValueError('Private-alpha backup encoding is invalid.') from exc
+    if hashlib.sha256(raw).hexdigest()!=expected:
+        raise ValueError('Private-alpha backup checksum does not match its manifest.')
+    fd,tmp=tempfile.mkstemp(prefix='users.db.',suffix='.restore',dir=target.parent)
+    try:
+        with os.fdopen(fd,'wb') as handle:
+            handle.write(raw);handle.flush();os.fsync(handle.fileno())
+        with sqlite3.connect(tmp) as con:
+            result=con.execute('PRAGMA integrity_check').fetchone()[0]
+        if result!='ok':
+            raise ValueError('Approved production backup failed SQLite integrity verification.')
+        os.chmod(tmp,0o600)
+        os.replace(tmp,target)
+    finally:
+        if os.path.exists(tmp):os.unlink(tmp)
+    return True
+
+def install(seed_path=None):
+    seed=_load_seed(seed_path)
+    if seed:
+        # Environment variables supplied directly by the operator take precedence;
+        # the seed supplies only values intentionally omitted from Render settings.
+        for key,value in seed['alpha_environment'].items():
+            os.environ.setdefault(key,str(value))
+        _restore_production_backup(seed)
     root=Path(os.environ['POCKETPT_ALPHA_ROOT']).resolve()
     path=Path(os.environ['POCKETPT_ALPHA_STORE']).resolve()
     if path.exists():
@@ -53,8 +115,9 @@ def export_environment(store,destination):
     print('Private deployment environment prepared inside the isolated store directory; no values printed.')
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('action',choices=('install','upgrade','export-environment'));parser.add_argument('--store');parser.add_argument('--output');args=parser.parse_args()
-    if args.action=='install':install();print('Isolated persistent alpha bootstrap complete. No programme generated or activated.')
+    parser=argparse.ArgumentParser();parser.add_argument('action',choices=('install','upgrade','export-environment','restore-seed'));parser.add_argument('--store');parser.add_argument('--output');parser.add_argument('--seed');args=parser.parse_args()
+    if args.action=='install':install(args.seed);print('Isolated persistent alpha bootstrap complete. No programme generated or activated.')
     elif args.action=='upgrade':upgrade(Store(args.store));print('Explicit isolated generation schema upgrade complete.')
+    elif args.action=='restore-seed':_restore_production_backup(_load_seed(args.seed));print('Approved production backup restored or already verified.')
     else:export_environment(Store(args.store),args.output)
 if __name__=='__main__':main()

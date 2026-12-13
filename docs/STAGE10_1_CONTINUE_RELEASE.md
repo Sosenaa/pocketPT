@@ -12,7 +12,7 @@
   Vercel deployment disabled for this branch. No merge/main push.
 - Existing production service remains unchanged on deployed commit
   `5fe61e69266041ffda2a80e81b2acdfa7cd1727c`.
-- No disk attached, no backend deployment, no APK build submitted.
+- No disk attached, no backend deployment, no APK build submitted (last checked).
 - Owner manually added the dedicated Render SSH public key. SSH works; actual
   runtime is Linux, Python 3.14.10. This is not full deployed-alpha verification.
 
@@ -23,14 +23,15 @@ SQLite integrity: `ok`; size: 200704 bytes.
 SHA-256: `2fca0d0ca02157fb2192ad8c5e9239b8aa2819959d855a8f1781e1409af1d807`.
 No individual database records were printed.
 
-Automatic approval review REJECTED downloading this sensitive production database
-to the local PC because the payload/destination require explicit approval.
-Owner has been asked specifically to approve an encrypted SSH copy, including
-account/training records, to:
-`C:\Users\Kryst\OneDrive\pocketPT\.private-alpha\deployment\production-backup.sqlite3`.
-Do not bypass the rejection. Obtain that answer before retrying the download.
-The remote backup is on ephemeral storage: DO NOT redeploy or attach a disk while
-it is the only copy. Recheck for newer production writes before final cutover.
+The owner subsequently explicitly approved the local download. It completed over
+SSH; local SHA-256 matches the remote backup and SQLite integrity is `ok`.
+Private operator seed `.private-alpha/deployment/pocketpt-alpha-bootstrap.json`
+contains that backup plus the actual alpha environment. Never print, commit or
+send it to Expo. The owner entered it as a Render secret file; verify that it was
+saved with **Save only** before proceeding. The first-start consumer is now
+implemented in `bootstrap.py` and `start-shared.sh`: it verifies the seed version,
+SHA-256 and SQLite integrity, restores atomically only when the disk target is
+absent, and refuses a conflicting existing database. Focused tests: 22 passed.
 
 ## Existing private operator files (never Git, Expo or chat)
 
@@ -45,15 +46,10 @@ it is the only copy. Recheck for newer production writes before final cutover.
 
 ## Remaining essential sequence
 
-1. Resolve the explicit database-download approval. Verify the downloaded checksum
-   and SQLite integrity without printing records. Preserve the original backup.
-2. Prepare a durable restore seed for the FIRST disk deployment before changing
-   Render configuration. The existing shared start script intentionally refuses
-   a missing `/var/data/production/users.db`. Merely attaching the disk triggers
-   a redeploy and can discard the old filesystem. Do not create an empty database
-   or assume SSH to a not-yet-live instance is available.
-3. Provision only the authorised 1 GB disk; preserve production data and restore
-   the verified database without schema changes. Alpha has a different database
+1. Confirm the Render secret file is saved only. Recheck the latest production
+   backup immediately before cutover, since production may have newer writes.
+2. Provision only the authorised 1 GB disk; restore the verified database without
+   schema changes. Alpha has a different database
    at `/var/data/.private-alpha/owner/alpha.sqlite3`.
 4. Deploy reviewed source with `deploy/private-alpha/start-shared.sh`, one worker,
    four threads. Alpha namespace is `/private-alpha`. Preserve the existing
