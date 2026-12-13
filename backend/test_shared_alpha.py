@@ -31,9 +31,26 @@ class SharedTests(unittest.TestCase):
         r=client.post('/private-alpha/api/private-alpha/mobile/login',base_url='https://alpha.example.invalid',json={'username':'test-owner','password':base.PASSWORD})
         self.assertEqual(r.status_code,200,r.json)
         headers={'Authorization':'Bearer '+r.json['token']}
+        self.assertEqual(client.get('/private-alpha/api/private-alpha/access',base_url='https://alpha.example.invalid',headers=headers).json,{'enabled':True})
         self.assertEqual(client.get('/private-alpha/api/private-alpha/status',base_url='https://alpha.example.invalid',headers=headers).status_code,200)
         self.assertEqual(client.get('/api/existing',headers=headers).json,{'service':'synthetic-production','unchanged':True})
         self.assertIsNone(database._connection_factory.get())
+    def test_experimental_coaching_access_is_account_scoped(self):
+        from coaching.private_alpha.http import create_preview
+        from contextlib import closing
+        from werkzeug.security import generate_password_hash
+        alpha=create_preview(self.store.path,root=self.root,secret='synthetic-shared-secret-not-a-real-secret',native=True,enabled=True,require_https=True)
+        client=SharedTests.client(self,alpha)
+        import hashlib,time
+        token='x'*43
+        with closing(self.store.connect()) as con, con:
+            con.execute('INSERT INTO users(id,username,name,lastname,email,password) VALUES (2,?,?,?,?,?)',
+                ('other-test-user','Other','','','not-a-real-password-hash'))
+            con.execute('UPDATE users SET password=? WHERE id=2',(generate_password_hash('synthetic-password-only'),))
+            con.execute('INSERT INTO mobile_sessions(token_hash,user_id,expires_at) VALUES (?,?,?)',
+                (hashlib.sha256(token.encode()).hexdigest(),2,int(time.time())+3600))
+        denied=client.get('/private-alpha/api/private-alpha/access',base_url='https://alpha.example.invalid',headers={'Authorization':'Bearer '+token})
+        self.assertEqual(denied.json,{'enabled':False})
     def test_kill_switch_reserves_namespace_and_preserves_legacy(self):
         client=SharedTests.client(self,None)
         self.assertEqual(client.get('/private-alpha/api/private-alpha/health').status_code,503)

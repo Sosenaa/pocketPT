@@ -7,6 +7,9 @@ export const API_URL = (
 const TOKEN_KEY = "pocketpt.device-session";
 let token: string | null = null;
 let expired: (() => void) | undefined;
+export function authorizationHeader() {
+  return token ? `Bearer ${token}` : undefined;
+}
 export function onSessionExpired(callback: () => void) {
   expired = callback;
 }

@@ -1,0 +1,16 @@
+import type {CoachingProfile,Exercise} from './types';
+export type CoachingAssessment={body_details:{age:number;weight:number;height:number;gender:string;goal:string;trainingEnvironment:string;activity:string};
+  profile:CoachingProfile;allow_time_flexibility:boolean;session_time_limits:Record<string,number>};
+export type CoachingStatus={today:string;enabled:boolean;synthetic:boolean;generation_enabled:boolean;acceptance_allowed:boolean;
+  state:{revision:number;assessment_id:number|null;screen_id:number|null;active_candidate:number|null};assessment:CoachingAssessment|null;
+  screening:{status:string;answers:Record<string,string>;restrictions:string;observed_on:string}|null;
+  candidates:{id:number;status:string;plan_id:number|null}[]};
+export type CoachingRoadmap={assessment:string;phases:{id:string;purpose:string;horizon_weeks:number;exit_criteria:string[];milestones:string[]}[]};
+export type CoachingWorkout={id:number;day_name:string;date:string;focus:string;duration:string;exercises:Exercise[]};
+export type CoachingPlan={plan_id:number;candidate_id:number;active:boolean;name:string;roadmap:CoachingRoadmap;workouts:CoachingWorkout[]};
+export type CoachingCandidate={id:number;digest:string;status:string;unit_options?:Record<string,string[]>;bundle:{roadmap:CoachingRoadmap;units:Record<string,string>};
+  validation:{status:string;coaching_observations?:{kind:string;message?:string;question?:string}[];mandatory_failures:unknown[];
+    measurements?:{weekly_working_sets:number;muscles:Record<string,{direct_sets:number;supporting_sets:number;equivalent_sets:number}>};block?:{weeks:{workouts:{day_name:string;focus:string;duration_minutes:number;
+    exercises:{name:string;exercise_key:string;typed_prescription:{sets:{set_type:string;repeat:number;reps_min:number;reps_max:number;rir:number;rest_seconds:number}[]}}[]}[]}[]}}};
+export type CoachingJob={id:string;request_key:string;status:string;phase:string;candidate_id:number|null;error:string|null;max_total_nano:number;
+  approval:{status:string;cap_nano:number;expires_at:number}|null;result?:{roadmap?:CoachingRoadmap;independent_validation?:{questions?:string[]}}};

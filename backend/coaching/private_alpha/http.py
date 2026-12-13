@@ -1,4 +1,4 @@
-"""Separate loopback preview; no import of app.py or paid-generation endpoints."""
+"""Owner-authorised hypertrophy coaching API and isolated-preview harness."""
 from functools import wraps
 from contextlib import closing
 from datetime import timedelta
@@ -15,9 +15,19 @@ from training_diary import get_training_diary,set_exercise_sets,SetConflict
 from tracking_dates import TrackingNotFound
 from .authority import POLICY
 
-def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowed=False,owner_ids=None,native=False,require_https=False,generation_options=None,operator_secret=None):
+EXPERIMENTAL_DDL='''
+CREATE TABLE IF NOT EXISTS alpha_state(owner_id INTEGER PRIMARY KEY,revision INTEGER NOT NULL DEFAULT 0,assessment_id INTEGER,screen_id INTEGER,active_candidate INTEGER,paused INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS alpha_assessments(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,body_json TEXT NOT NULL,digest TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS alpha_screens(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,assessment_id INTEGER NOT NULL,body_json TEXT NOT NULL,digest TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS alpha_candidates(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,request_key TEXT NOT NULL,digest TEXT NOT NULL,assessment_id INTEGER NOT NULL,screen_id INTEGER NOT NULL,state_revision INTEGER NOT NULL,roadmap_id INTEGER,plan_id INTEGER,status TEXT NOT NULL,bundle_json TEXT NOT NULL,validation_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(owner_id,request_key));
+CREATE TABLE IF NOT EXISTS alpha_human_reviews(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,candidate_id INTEGER NOT NULL,digest TEXT NOT NULL,body_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS alpha_events(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,kind TEXT NOT NULL,from_candidate INTEGER,to_candidate INTEGER,body_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+'''
+
+def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/private-alpha',secret,root=None,enabled=False,acceptance_allowed=False,owner_ids=None,native=False,require_https=False,generation_options=None,operator_secret=None):
     if not isinstance(secret,str) or len(secret)<32:raise ValueError('Use a dedicated preview session secret of at least32characters.')
-    store=Store(store_path,**({'root':root} if root is not None else {}))
+    if (store_instance is None)==(store_path is None):raise ValueError('Provide exactly one preview or shared PocketPT store.')
+    store=store_instance or Store(store_path,**({'root':root} if root is not None else {}))
     allow=frozenset(owner_ids if owner_ids is not None else (store.owner_id,))
     if allow!=frozenset((store.owner_id,)):raise ValueError('Server owner allowlist must match this isolated store.')
     app=Flask('pocketpt_private_alpha');app.secret_key=secret
@@ -33,7 +43,7 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
     # One-owner preview: bounded process-wide failed-login window. A single
     # Gunicorn worker is required; do not trust client-controlled forwarded IPs.
     login_failures=deque(maxlen=10);login_lock=threading.Lock()
-    login_paths=('/api/private-alpha/login','/api/private-alpha/mobile/login')
+    login_paths=(route_prefix+'/login',route_prefix+'/mobile/login')
     if require_https:
         from werkzeug.middleware.proxy_fix import ProxyFix
         app.wsgi_app=ProxyFix(app.wsgi_app,x_proto=1)
@@ -41,7 +51,7 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
     @app.before_request
     def context():
         g.alpha_scope=store.scope();g.alpha_scope.__enter__()
-        if require_https and not request.is_secure and request.path!='/api/private-alpha/health':
+        if require_https and not request.is_secure and request.path!=route_prefix+'/health':
             return jsonify(error='Use the secure isolated preview endpoint.',code='https_required'),403
         origin=request.headers.get('Origin')
         if origin and origin.rstrip('/')!=request.host_url.rstrip('/'):
@@ -99,11 +109,17 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
     def not_found(e):return jsonify(error=str(e),code='not_found'),404
     @app.errorhandler(SetConflict)
     def conflict(e):return jsonify(error=str(e),code='stale_revision'),409
-    @app.get('/api/private-alpha/health')
-    def health():return {'service':'isolated_private_alpha','public_gate':'CLOSED','generation_enabled':bool(engine and engine.enabled),
+    @app.get(route_prefix+'/health')
+    def health():return {'service':'pocketpt_hypertrophy_coaching','public_gate':'CLOSED','generation_enabled':bool(engine and engine.enabled),
         'native_auth':native,'policy_version':POLICY,'automatic_progression':False}
     if native:
-        @app.post('/api/private-alpha/mobile/login')
+        @app.get(route_prefix+'/access')
+        def native_access():
+            from mobile_auth import mobile_identity
+            member=mobile_identity(request.headers.get('Authorization'))
+            allowed=bool(member and member['id'] in allow and app.config['ALPHA_ENABLED'] and not service.paused())
+            return {'enabled':allowed}
+        @app.post(route_prefix+'/mobile/login')
         def native_login():
             from mobile_auth import login_mobile,logout_mobile
             try:result=login_mobile(payload())
@@ -111,15 +127,15 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
             if result['user']['id'] not in allow:
                 logout_mobile('Bearer '+result['token']);return jsonify(error='Owner-only preview.'),403
             return {'token':result['token'],'expires_at':result['expires_at'],'user':result['user'],'synthetic':store.synthetic}
-        @app.get('/api/private-alpha/mobile/me')
+        @app.get(route_prefix+'/mobile/me')
         @owned()
         def native_me():return {'owner_id':store.owner_id,'synthetic':store.synthetic,'public_gate':'CLOSED'}
-        @app.post('/api/private-alpha/mobile/logout')
+        @app.post(route_prefix+'/mobile/logout')
         @owned()
         def native_logout():
             from mobile_auth import logout_mobile
             logout_mobile(request.headers.get('Authorization'));return {'revoked':True}
-    @app.post('/api/private-alpha/login')
+    @app.post(route_prefix+'/login')
     def login():
         data=payload()
         if set(data)!={'username','password'}:raise ValueError('Provide preview credentials only.')
@@ -129,95 +145,95 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
             return jsonify(error='Invalid preview credentials.',code='unauthorized'),401
         session.clear();session['id']=row['id'];session['alpha_csrf']=token_urlsafe(32);session.permanent=True
         return {'authenticated':True,'csrf':session['alpha_csrf']}
-    @app.post('/api/private-alpha/logout')
+    @app.post(route_prefix+'/logout')
     @owned()
     def logout():
         if not compare_digest(request.headers.get('X-Alpha-CSRF',''),session.get('alpha_csrf','not-a-token')):return jsonify(error='CSRF token required.'),403
         session.clear();return {'authenticated':False}
-    @app.get('/api/private-alpha/status')
+    @app.get(route_prefix+'/status')
     @owned()
     def status():
         from progress_storage import current_day
         return {**service.status(),'csrf':session.get('alpha_csrf',''),'enabled':app.config['ALPHA_ENABLED'] and not service.paused(),
             'acceptance_allowed':app.config['ALPHA_ACCEPTANCE_ALLOWED'],'generation_enabled':bool(engine and engine.enabled),'today':current_day().isoformat()}
-    @app.put('/api/private-alpha/assessment')
+    @app.put(route_prefix+'/assessment')
     @owned(write=True)
     def assessment():
         data=payload();return service.save_assessment(data.get('assessment'),data.get('expected_revision'))
-    @app.put('/api/private-alpha/screening')
+    @app.put(route_prefix+'/screening')
     @owned(write=True)
     def screening():
         data=payload();return service.save_screen(data.get('screening'),data.get('expected_revision'))
-    @app.post('/api/private-alpha/authority')
+    @app.post(route_prefix+'/authority')
     @owned(write=True)
     def authority():
         data=payload();a,token,state=service.authority(data.get('roadmap'),data.get('start_date'))
         return {**a.export(),'assessment_token':token,'state_revision':state['revision'],
             'import_version':'alpha.reviewed-import.v1','human_review_required':True}
-    @app.post('/api/private-alpha/import')
+    @app.post(route_prefix+'/import')
     @owned(write=True)
     def import_reviewed():
         data=payload();return service.import_programme(data.get('request_key'),data.get('raw_bundle')),201
-    @app.get('/api/private-alpha/candidates/<int:identity>')
+    @app.get(route_prefix+'/candidates/<int:identity>')
     @owned()
     def candidate(identity):return service.candidate(identity)
-    @app.post('/api/private-alpha/candidates/<int:identity>/units')
+    @app.post(route_prefix+'/candidates/<int:identity>/units')
     @owned(write=True)
     def candidate_units(identity):return service.select_units(identity,payload()),201
-    @app.post('/api/private-alpha/candidates/<int:identity>/review')
+    @app.post(route_prefix+'/candidates/<int:identity>/review')
     @owned(write=True)
     def review(identity):return service.review(identity,payload())
-    @app.post('/api/private-alpha/candidates/<int:identity>/accept')
+    @app.post(route_prefix+'/candidates/<int:identity>/accept')
     @owned(write=True,activation=True)
     def accept(identity):
         data=payload();return service.accept(identity,data.get('expected_revision'),data.get('confirm_acceptance'))
-    @app.get('/api/private-alpha/plan')
+    @app.get(route_prefix+'/plan')
     @owned()
     def plan():return {'plan':service.plan(request.args.get('candidate_id',type=int))}
-    @app.get('/api/private-alpha/diary')
+    @app.get(route_prefix+'/diary')
     @owned()
     def diary():return get_training_diary(store.owner_id,request.args.get('date'),request.args.get('workout_id',type=int))
-    @app.put('/api/private-alpha/exercises/<int:identity>/sets')
+    @app.put(route_prefix+'/exercises/<int:identity>/sets')
     @owned(write=True)
     def actuals(identity):return set_exercise_sets(store.owner_id,identity,payload())
-    @app.post('/api/private-alpha/observations')
+    @app.post(route_prefix+'/observations')
     @owned(write=True)
     def observations():
         data=payload();return service.save_observation(data.get('report'),data.get('request_key'))
-    @app.get('/api/private-alpha/manual-review')
+    @app.get(route_prefix+'/manual-review')
     @owned()
     def manual_review():return service.manual_review()
-    @app.post('/api/private-alpha/manual-proposals')
+    @app.post(route_prefix+'/manual-proposals')
     @owned(write=True)
     def manual_proposal():return service.propose_adjustment(payload()),201
-    @app.post('/api/private-alpha/rollback')
+    @app.post(route_prefix+'/rollback')
     @owned(write=True,activation=True)
     def rollback():
         data=payload();return service.rollback(data.get('expected_revision'),data.get('candidate_id'))
-    @app.post('/api/private-alpha/pause')
+    @app.post(route_prefix+'/pause')
     @owned(write=True)
     def pause():
         service.pause()
         app.config['ALPHA_ENABLED']=False;app.config['ALPHA_ACCEPTANCE_ALLOWED']=False
         return {'enabled':False,'history_readable':True,'reenable_requires_server_operator':True}
-    @app.post('/api/private-alpha/generate')
+    @app.post(route_prefix+'/generate')
     @owned(write=True)
     def generation_disabled():
         if engine is None:return jsonify(error='Autonomous paid generation is disabled in this alpha.',code='generation_disabled'),403
         data=payload();return engine.prepare(data.get('request_key'),data.get('start_date')),201
-    @app.get('/api/private-alpha/generations')
+    @app.get(route_prefix+'/generations')
     @owned()
     def generations():
         if engine is None:return {'jobs':[]}
         with closing(store.connect()) as con:
             identities=[r[0] for r in con.execute('SELECT id FROM alpha_generation_jobs WHERE owner_id=? ORDER BY created_at DESC,rowid DESC LIMIT 20',(store.owner_id,))]
         return {'jobs':[engine.job(i) for i in identities]}
-    @app.get('/api/private-alpha/generations/<identity>')
+    @app.get(route_prefix+'/generations/<identity>')
     @owned()
     def generation_status(identity):
         if engine is None:raise ValueError('Generation is not configured.')
         return engine.job(identity)
-    @app.post('/api/private-alpha/generations/<identity>/start')
+    @app.post(route_prefix+'/generations/<identity>/start')
     @owned(write=True)
     def generation_start(identity):
         if engine is None:raise ValueError('Generation is not configured.')
@@ -231,14 +247,14 @@ def create_preview(store_path,*,secret,root=None,enabled=False,acceptance_allowe
                 if not compare_digest(request.headers.get('X-Alpha-Operator',''),operator_secret):return jsonify(error='Operator authorisation required.'),401
                 return fn(*args,**kwargs)
             return check
-        @app.get('/api/private-alpha/operator/jobs')
+        @app.get(route_prefix+'/operator/jobs')
         @operator_only
         def operator_jobs():
             if engine is None:return {'jobs':[]}
             with closing(store.connect()) as con:
                 rows=[dict(r) for r in con.execute('SELECT id,input_digest,status,phase,created_at FROM alpha_generation_jobs WHERE owner_id=? ORDER BY rowid DESC LIMIT 20',(store.owner_id,))]
             return {'jobs':rows,'max_requests':3,'reservation_nano':598125000,'public_gate':'CLOSED'}
-        @app.post('/api/private-alpha/operator/approve')
+        @app.post(route_prefix+'/operator/approve')
         @operator_only
         def operator_approve():
             if engine is None:raise ValueError('Generation is not configured.')

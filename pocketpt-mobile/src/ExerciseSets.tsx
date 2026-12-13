@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 import { randomUUID } from "expo-crypto";
 import type { Exercise, ExerciseCompletion, LoggedSet } from "./types";
 import { Button, Card, Icon, Input, Notice, Row, Txt, c, confirm, font, num } from "./ui";
-import {unitName} from './alphaUnits';
+import {unitName} from './coachingUnits';
 import { targetLabel } from "./CoachingProfileForm";
 import { discardPreparedExercise } from './workoutNotifications';
 

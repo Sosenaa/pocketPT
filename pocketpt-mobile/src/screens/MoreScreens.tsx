@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Linking, Pressable, View } from "react-native";
 import Constants from "expo-constants";
 import { api, API_URL } from "../api";
+import { coachingApi } from "../coachingApi";
 import { useAction, useResource } from "../hooks";
 import { usePlanGeneration } from '../planGeneration';
 import { ProfessorProgress } from '../ProfessorProgress';
@@ -222,6 +223,15 @@ export function MoreScreen() {
     session = useSession(),
     prefs = useResource<Preferences>("nutritionPreferences"),
     action = useAction();
+  const [experimentalCoachingAvailable, setExperimentalCoachingAvailable] = useState(false);
+  useEffect(() => {
+    let active = true;
+    setExperimentalCoachingAvailable(false);
+    if (session.member) void coachingApi<{ enabled: boolean }>("access")
+      .then(value => { if (active) setExperimentalCoachingAvailable(value.enabled); })
+      .catch(() => { if (active) setExperimentalCoachingAvailable(false); });
+    return () => { active = false; };
+  }, [session.member?.id]);
   if (generation.active) return <Screen>
     <ProfessorProgress stage={generation.stage} goal={coaching.data?.primary_goal} />
   </Screen>;
@@ -292,6 +302,12 @@ export function MoreScreen() {
         icon="chatbubble-ellipses-outline"
         onPress={() => nav.navigate("Checkin", {})}
       />
+      {experimentalCoachingAvailable && <Button
+        title="Hypertrophy coaching"
+        secondary
+        icon="barbell-outline"
+        onPress={() => nav.navigate("HypertrophyCoach")}
+      />}
       <Card>
         <Heading title="Your training programme" />
         <Txt muted>

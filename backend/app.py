@@ -1647,5 +1647,11 @@ def getWeeklyVolume():
 from coaching.adapters.http import install as install_coaching_preview
 install_coaching_preview(app, login_required)
 
+# A bounded, account-allowlisted hypertrophy pathway can be mounted inside the
+# same PocketPT Flask application. Its schema is installed explicitly by the
+# operator; normal accounts and app startup never create or migrate its tables.
+from coaching.private_alpha.integrated import install as install_integrated_hypertrophy
+install_integrated_hypertrophy(app)
+
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
