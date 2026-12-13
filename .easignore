@@ -7,7 +7,7 @@
 /.vscode/
 /output/
 /tmp/
-/.git/
+/.git
 /.codex/
 /.codex-attachments/
 /.agents/
@@ -50,3 +50,10 @@
 **/*.pem
 **/credentials.json
 .training-evaluation/
+.private-alpha/
+/docs/
+/deploy/
+/experiments/
+**/*.sqlite
+**/*.sqlite3
+**/*.sqlite3-*

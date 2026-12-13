@@ -77,6 +77,9 @@ export type TrainingDiary = {
 
 export type MealOccasion = "breakfast" | "lunch" | "dinner" | "snacks";
 export type LoggedSet = {
+  rir?: number | null;
+  setup_note?: string;
+  set_type?: 'working'|'warmup';
   distance_m?: number | null;
   rpe?: number | null;
   id?: string;

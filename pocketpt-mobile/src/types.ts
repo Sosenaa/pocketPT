@@ -42,9 +42,10 @@ export type Exercise = {
   target_weight_kg?: number | null;
   replacement_revision?: number;
   adjustment?: { reason: string };
-  prescription?: { kind: string; instructions: string; optional?: boolean; targets: TrainingTarget[] };
+  prescription?: { kind: string; instructions: string; optional?: boolean; targets: TrainingTarget[];alpha_policy?:string;measurement_unit?:string;exercise_key?:string };
 };
 export type TrainingTarget = {
+  rir?: number;
   set_type?: 'working' | 'warmup';
   repeat: number; reps_min: number | null; reps_max: number | null; load_kg: number | null;
   seconds: number | null; distance_m: number | null; rest_seconds: number; effort: string;

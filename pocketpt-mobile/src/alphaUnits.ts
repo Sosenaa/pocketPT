@@ -1,0 +1,1 @@
+export const unitName: Record<string,string>={kg_total:'Total external kg',kg_per_hand:'kg per hand',kg_stack:'Machine stack kg',kg_assistance:'Assistance kg (more = easier)',bodyweight:'Bodyweight - no invented kg',kg_added:'Added resistance kg',band_setup:'Band / anchor setup'};

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 import { randomUUID } from "expo-crypto";
 import type { Exercise, ExerciseCompletion, LoggedSet } from "./types";
-import { Button, Card, Icon, Notice, Row, Txt, c, confirm, font, num } from "./ui";
+import { Button, Card, Icon, Input, Notice, Row, Txt, c, confirm, font, num } from "./ui";
+import {unitName} from './alphaUnits';
 import { targetLabel } from "./CoachingProfileForm";
 import { discardPreparedExercise } from './workoutNotifications';
 
@@ -13,6 +14,8 @@ type DraftSet = {
   seconds: string;
   distance_m: string;
   rpe: string;
+  rir?: string;
+  setup_note?: string;
   completed: boolean;
 };
 const text = (value: number | null | undefined) =>
@@ -22,15 +25,20 @@ export function initialSets(
   saved?: ExerciseCompletion,
   previous?: LoggedSet[],
 ): DraftSet[] {
+  const alpha=exercise.prescription?.alpha_policy==='pocketpt.private-alpha.stage84.v1';
   if (saved?.sets)
-    return saved.sets.map((item) => ({
-      ...item,
+    return saved.sets.map((item) => {
+      const {rir,setup_note,...rest}=item;
+      return ({
+      ...rest,
       weight: text(item.weight),
       reps: text(item.reps),
       seconds: text(item.seconds),
       distance_m: text(item.distance_m),
       rpe: text(item.rpe),
-    }));
+      ...(alpha?{rir:text(rir),setup_note:setup_note || ''}:{}),
+    });});
+  if(alpha)return exercise.prescription!.targets.map((_,i)=>({id:`set-${i+1}`,weight:'',reps:'',seconds:'',distance_m:'',rpe:'',rir:'',setup_note:'',completed:false}));
   const count = Math.max(
     Number(exercise.sets) || 1,
     saved?.sets_completed || 0,
@@ -48,14 +56,18 @@ export function initialSets(
 export function serializeSets(
   rows: DraftSet[],
 ): (LoggedSet & { id: string })[] {
-  return rows.map((row) => ({
-    ...row,
+  return rows.map((row) => {
+    const {rir,setup_note,...rest}=row;
+    return ({
+    ...rest,
     weight: row.weight.trim() ? num(row.weight) : null,
     reps: row.reps.trim() ? num(row.reps) : null,
     seconds: row.seconds.trim() ? num(row.seconds) : null,
     distance_m: row.distance_m.trim() ? num(row.distance_m) : null,
     rpe: row.rpe.trim() ? num(row.rpe) : null,
-  }));
+    ...(rir!==undefined?{rir:rir.trim()?num(rir):null}:{}),
+    ...(setup_note!==undefined?{setup_note}:{}),
+  });});
 }
 
 export function ExerciseSets({
@@ -98,6 +110,8 @@ export function ExerciseSets({
     ),
     [dirty, setDirty] = useState(false);
   const revision = saved?.revision || 0;
+  const alpha=exercise.prescription?.alpha_policy==='pocketpt.private-alpha.stage84.v1';
+  const unweighted=alpha && ['bodyweight','band_setup'].includes(exercise.prescription?.measurement_unit || '');
   const [baseRevision, setBaseRevision] = useState(revision);
   const previousKey = JSON.stringify(previous);
   useEffect(() => {
@@ -118,12 +132,14 @@ export function ExerciseSets({
       exercise.reps,
     ),
     done = saved?.sets
-      ? saved.sets.filter((row) => row.completed).length
+      ? saved.sets.filter((row,i) => row.completed && (!alpha || exercise.prescription?.targets[i]?.set_type!=='warmup')).length
       : saved?.sets_completed || 0;
   const planned = Number(saved?.planned_sets || exercise.sets) || 1;
+  const rowCount=alpha?exercise.prescription!.targets.filter(t=>t.set_type!=='warmup').length:rows.length;
+  const fields=alpha ? (unweighted?['reps','rir']:['weight','reps','rir']) : !timed?['weight','reps']:endurance?['seconds','distance_m']:['seconds'];
   function edit(
     index: number,
-    key: "weight" | "reps" | "seconds" | "distance_m" | "rpe",
+    key: "weight" | "reps" | "seconds" | "distance_m" | "rpe" | "rir",
     value: string,
   ) {
     void discardPreparedExercise(exercise.exercise_id).catch(() => {});
@@ -138,7 +154,13 @@ export function ExerciseSets({
     if (savingLock.current || disabled) return;
     for (let i = 0; i < next.length; i++) {
       if (!next[i].completed) continue;
-      const required = timed ? (endurance && next[i].distance_m.trim() ? ['distance_m'] : ['seconds']) : ['weight', 'reps'];
+      const required = unweighted?['reps']:timed ? (endurance && next[i].distance_m.trim() ? ['distance_m'] : ['seconds']) : ['weight', 'reps'];
+      if(alpha && next[i].rir?.trim() && (!Number.isFinite(num(next[i].rir!)) || num(next[i].rir!)<0 || num(next[i].rir!)>10)) {
+        setLocalError(`Set ${i+1}: actual RIR must be 0-10 or blank for unknown.`);return;
+      }
+      if(alpha && exercise.prescription?.measurement_unit==='band_setup' && !next[i].setup_note?.trim()) {
+        setLocalError('Record the actual band and anchor setup before ticking Done.');return;
+      }
       for (const key of required as ('weight' | 'reps' | 'seconds' | 'distance_m')[]) {
         const raw = next[i][key], value = num(raw);
         if (!raw.trim() || !Number.isFinite(value) || value < (key === 'weight' ? 0 : 1) || (key === 'reps' && !Number.isInteger(value))) {
@@ -170,7 +192,7 @@ export function ExerciseSets({
       <Row>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${exercise.name}, ${done} of ${rows.length} sets logged`}
+        accessibilityLabel={`${exercise.name}, ${done} of ${rowCount} sets logged`}
         accessibilityState={{ expanded: open }}
         onPress={onToggle}
         style={{ minHeight: 58, flex: 1 }}
@@ -182,7 +204,7 @@ export function ExerciseSets({
               {exercise.prescription?.optional ? ' · Optional' : ''}
             </Txt>
             <Txt muted size={12}>
-              {done} / {rows.length} {timed ? 'intervals' : 'sets'}
+              {done} / {rowCount} {alpha?'working sets':timed ? 'intervals' : 'sets'}
               {!exercise.prescription ? ` · ${exercise.reps}${timed ? '' : ' reps'}` : ''}
             </Txt>
           </View>
@@ -210,9 +232,11 @@ export function ExerciseSets({
               <Txt muted size={13}>{exercise.prescription.instructions}</Txt>
               {exercise.prescription.targets.map((target, i) => <Txt key={i} muted size={11}>Target {i + 1}: {targetLabel(target)}</Txt>)}
             </>}
-            <Txt muted size={12}>{timed ? 'Enter the time or distance you actually completed, then tick Done to save.' : 'Enter the load and reps you actually completed, then tick Done to save each set. Use 0 kg for bodyweight. Only checked sets add to your totals.'}</Txt>
+            <Txt muted size={12}>{alpha?'Record actual results in the stated convention. Leave bodyweight kilograms blank; RIR may remain unknown. Warmups do not add to working-set totals.':timed ? 'Enter the time or distance you actually completed, then tick Done to save.' : 'Enter the load and reps you actually completed, then tick Done to save each set. Use 0 kg for bodyweight. Only checked sets add to your totals.'}</Txt>
           </View>}
           <Notice error text={localError || error} />
+          {alpha && <Txt muted size={12}>{unitName[exercise.prescription?.measurement_unit || '']} - enter actual results. Blank RIR means unknown; 0 means no further reps. Starting load is not invented.</Txt>}
+          {alpha && exercise.prescription?.measurement_unit==='band_setup' && <Input label={`${exercise.name}, actual band and anchor setup`} value={rows[0]?.setup_note || ''} editable={!disabled && !saving} onChangeText={s=>{setRows(old=>old.map(r=>({...r,setup_note:s})));setDirty(true);}} />}
           {saved && !saved.sets && saved.sets_completed == null && (
             <Notice text="Previously completed without set details. Recording sets will replace that earlier completion." />
           )}
@@ -226,7 +250,7 @@ export function ExerciseSets({
             <Txt muted size={12} style={{ width: 36 }}>
               Set
             </Txt>
-            {!timed && (
+            {!timed && !unweighted && (
               <Txt muted size={12} style={{ flex: 1, textAlign: "center" }}>
                 Weight (kg)
               </Txt>
@@ -235,6 +259,7 @@ export function ExerciseSets({
               {timed ? "Seconds" : "Reps"}
             </Txt>
             {endurance && <Txt muted size={12} style={{ flex: 1, textAlign: 'center' }}>Metres</Txt>}
+            {alpha && <Txt muted size={12} style={{flex:1,textAlign:'center'}}>RIR</Txt>}
             <Txt muted size={12} style={{ width: 48, textAlign: "center" }}>
               Done
             </Txt>
@@ -251,24 +276,24 @@ export function ExerciseSets({
               }}
             >
               <Txt size={15} style={{ width: 36 }}>
-                {index + 1}
+                {alpha?(exercise.prescription?.targets[index]?.set_type==='warmup'?'W':'S'):''}{index + 1}
               </Txt>
-              {(!timed ? ["weight", "reps"] : endurance ? ["seconds", "distance_m"] : ["seconds"]).map((field) => (
+              {fields.map((field) => (
                 <TextInput
                   key={field}
                   ref={element => { inputs.current[`${index}-${field}`] = element; }}
                   accessibilityLabel={`${exercise.name}, set ${index + 1}, ${field === "weight" ? "weight in kilograms" : field === 'distance_m' ? 'distance in metres' : field === 'rpe' ? 'effort out of ten' : field}`}
                   editable={!disabled && !saving}
-                  value={row[field as "weight" | "reps" | "seconds" | "distance_m" | "rpe"]}
+                  value={row[field as "weight" | "reps" | "seconds" | "distance_m" | "rpe" | "rir"] || ''}
                   onChangeText={(value) =>
-                    edit(index, field as "weight" | "reps" | "seconds" | "distance_m" | "rpe", value)
+                    edit(index, field as "weight" | "reps" | "seconds" | "distance_m" | "rpe" | "rir", value)
                   }
                   keyboardType={
                     field === "weight" || field === "distance_m" ? "decimal-pad" : "numeric"
                   }
                   selectTextOnFocus
                   maxLength={field === "weight" || field === 'distance_m' ? 8 : 5}
-                  placeholder={field === "weight" ? (exercise.prescription?.targets[index]?.load_kg != null ? String(exercise.prescription.targets[index].load_kg) : "kg") : field === 'distance_m' ? 'm' : field === 'seconds' ? 's' : exercise.prescription?.targets[index]?.reps_min != null ? `${exercise.prescription.targets[index].reps_min}${exercise.prescription.targets[index].reps_max !== exercise.prescription.targets[index].reps_min ? `–${exercise.prescription.targets[index].reps_max}` : ''}` : 'reps'}
+                  placeholder={field==='rir'?'?':field === "weight" ? (exercise.prescription?.targets[index]?.load_kg != null ? String(exercise.prescription.targets[index].load_kg) : "kg") : field === 'distance_m' ? 'm' : field === 'seconds' ? 's' : exercise.prescription?.targets[index]?.reps_min != null ? `${exercise.prescription.targets[index].reps_min}${exercise.prescription.targets[index].reps_max !== exercise.prescription.targets[index].reps_min ? `–${exercise.prescription.targets[index].reps_max}` : ''}` : 'reps'}
                   placeholderTextColor={c.muted}
                   underlineColorAndroid="transparent"
                   style={{
@@ -314,6 +339,7 @@ export function ExerciseSets({
                 />}
               </Pressable>
             </View>
+            {alpha && <Txt muted size={11}>{exercise.prescription?.targets[index]?.set_type==='warmup'?'Warm-up':'Working'} - {exercise.prescription?.targets[index]?.reps_min}-{exercise.prescription?.targets[index]?.reps_max} reps - planned RIR {exercise.prescription?.targets[index]?.rir ?? 'unknown'} - {exercise.prescription?.targets[index]?.rest_seconds}s rest</Txt>}
             </View>
           ))}
           {onPrepareControls && showGuidance && <Button title="Use lock-screen controls" secondary icon="notifications-outline" disabled={disabled || saving} onPress={() => void (async () => {
@@ -334,7 +360,7 @@ export function ExerciseSets({
               }}
             />
           )}
-          <Row>
+          {!alpha && <Row>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`Add set to ${exercise.name}`}
@@ -380,7 +406,7 @@ export function ExerciseSets({
                 </Txt>
               </Pressable>
             )}
-          </Row>
+          </Row>}
           {dirty && (
             <>
               <Button

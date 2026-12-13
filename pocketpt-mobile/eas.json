@@ -1,6 +1,14 @@
 {
   "cli": { "version": ">= 28.0.0", "appVersionSource": "local" },
   "build": {
+    "private_alpha": {
+      "distribution": "internal",
+      "developmentClient": false,
+      "environment": "preview",
+      "channel": "private-alpha-stage10",
+      "env": {"EXPO_PUBLIC_PRIVATE_ALPHA": "1"},
+      "android": {"buildType": "apk"}
+    },
     "preview": {
       "distribution": "internal",
       "developmentClient": false,

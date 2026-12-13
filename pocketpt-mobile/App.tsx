@@ -12,6 +12,8 @@ import {
 } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { SessionProvider, useSession } from "./src/session";
+import AlphaApp from './src/AlphaApp';
+import {ALPHA_MODE} from './src/alphaApi';
 import type { RootStack, Tabs } from "./src/navigation";
 import { Icon, Loader, Screen, Txt, c, font, type IconName } from "./src/ui";
 import { LoginScreen, RegisterScreen } from "./src/screens/AuthScreens";
@@ -195,7 +197,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" backgroundColor={c.bg} />
-      {loaded || error ? (
+      {loaded || error ? ALPHA_MODE ? <AlphaApp /> : (
         <SessionProvider>
           <Navigator />
         </SessionProvider>
