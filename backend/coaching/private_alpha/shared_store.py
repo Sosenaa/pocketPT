@@ -42,6 +42,9 @@ def install(owner_id: int):
         with con:
             con.executescript(EXPERIMENTAL_DDL)
             con.executescript(GENERATION_DDL)
+            columns={row[1] for row in con.execute('PRAGMA table_info(alpha_state)')}
+            if 'legacy_fallback_plan_id' not in columns:
+                con.execute('ALTER TABLE alpha_state ADD COLUMN legacy_fallback_plan_id INTEGER')
             con.execute("INSERT OR IGNORE INTO alpha_state(owner_id) VALUES (?)", (owner_id,))
     return SharedDatabaseStore(owner_id)
 

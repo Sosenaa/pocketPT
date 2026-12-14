@@ -6,6 +6,8 @@ import { ExerciseSets } from "../ExerciseSets";
 import { TrainingAuditSummary } from '../TrainingAuditSummary';
 import { prepareWorkoutControls, discardPreparedExercise } from '../workoutNotifications';
 import { useSession } from '../session';
+import HypertrophyCoachScreen from '../HypertrophyCoachScreen';
+import { coachingApi } from '../coachingApi';
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { Tabs } from "../navigation";
 import { View } from "react-native";
@@ -43,7 +45,7 @@ export function MealPlanScreen({ route, navigation }: ScreenProps<"MealPlan">) {
     />
   );
 }
-export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
+function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">['route']}) {
   const {member} = useSession();
   const nav = useNav(),
     [date, setDate] = useSelectedDate(),
@@ -287,6 +289,22 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
     </Screen>
   );
 }
+
+export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
+  const {member}=useSession();
+  const [allowed,setAllowed]=useState(false),[checked,setChecked]=useState(false);
+  useEffect(()=>{
+    let active=true;setChecked(false);setAllowed(false);
+    if(!member){setChecked(true);return;}
+    void coachingApi<{allowed:boolean}>('access').then(result=>{
+      if(active)setAllowed(result.allowed===true);
+    }).catch(()=>{if(active)setAllowed(false);}).finally(()=>{if(active)setChecked(true);});
+    return()=>{active=false;};
+  },[member?.id]);
+  if(!checked)return <Screen title="Train"><Loader loading error="" retry={()=>{}} /></Screen>;
+  return allowed?<HypertrophyCoachScreen />:<LegacyTrainScreen route={route} />;
+}
+
 export function ReplaceExerciseScreen({ route, navigation }: ScreenProps<'ReplaceExercise'>) {
   const { date, exerciseId, name, revision } = route.params;
   const [reason, setReason] = useState(''), [requestId] = useState(randomUUID);

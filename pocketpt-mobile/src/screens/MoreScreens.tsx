@@ -308,7 +308,7 @@ export function MoreScreen() {
         icon="barbell-outline"
         onPress={() => nav.navigate("HypertrophyCoach")}
       />}
-      <Card>
+      {!experimentalCoachingAvailable && <Card>
         <Heading title="Your training programme" />
         <Txt muted>
           Create a four-week block from your training goal and starting point. This replaces
@@ -334,7 +334,7 @@ export function MoreScreen() {
             )
           }
         />
-      </Card>
+      </Card>}
       <Button
         title="About this test version"
         secondary

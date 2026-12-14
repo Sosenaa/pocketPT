@@ -8,6 +8,7 @@ export const coachingDefault: CoachingProfile = {
   primary_goal: "maintenance", sport: "resistance", experience: "beginner",
   available_days: ["Monday", "Wednesday", "Friday"], session_minutes: 45, weekly_minutes: 135,
   specific_focus: "", secondary_goal: "", baseline: "", equipment: "", limitations: "", event_type: "", event_date: null,
+  primary_priority_kind: '', primary_priority: '', secondary_priority_kind: '', secondary_priority: '',
 };
 export const goalNames: Record<string, string> = {
   strength: "Strength", hypertrophy: "Build muscle", endurance: "Endurance", maintenance: "Maintain fitness", mixed: "Mixed goals",
@@ -23,7 +24,7 @@ export function targetLabel(t: TrainingTarget) {
 }
 
 export function CoachingProfileForm({ value, onChange }: { value: CoachingProfile; onChange: (v: CoachingProfile) => void }) {
-  const [specific, setSpecific] = useState(!!(value.specific_focus || value.event_type || value.baseline || value.limitations));
+  const [specific, setSpecific] = useState(!!(value.specific_focus || value.primary_priority || value.secondary_priority || value.event_type || value.baseline || value.limitations));
   const set = <K extends keyof CoachingProfile>(key: K, next: CoachingProfile[K]) => {
     const updated = { ...value, [key]: next };
     updated.weekly_minutes = updated.session_minutes * updated.available_days.length;
@@ -48,9 +49,16 @@ export function CoachingProfileForm({ value, onChange }: { value: CoachingProfil
     </Card>
     <Button title={specific ? "Hide specific focus" : "+ Add a specific focus or event"} secondary onPress={() => setSpecific(!specific)} />
     {specific && <View style={{ gap: 12 }}>
-      <Input label="Anything specific? (optional)" placeholder="Bench press, shoulders, a first 5K…" value={value.specific_focus} onChangeText={s => set("specific_focus", s)} />
+      {value.primary_goal === 'hypertrophy' ? <>
+        <Txt bold>Primary priority (optional)</Txt>
+        <Row style={{ flexWrap: 'wrap' }}>{[['exercise_performance','Improve a lift'],['muscle_development','Develop a muscle group']].map(([kind,label])=><Button key={kind} title={label} secondary={value.primary_priority_kind !== kind} onPress={()=>set('primary_priority_kind',kind as 'exercise_performance'|'muscle_development')} />)}</Row>
+        <Input label="What do you want to prioritise?" placeholder="Barbell bench press or shoulders" value={value.primary_priority || ''} onChangeText={s=>set('primary_priority',s)} />
+        <Txt bold>Secondary priority (optional)</Txt>
+        <Row style={{ flexWrap: 'wrap' }}>{[['exercise_performance','Improve a lift'],['muscle_development','Develop a muscle group']].map(([kind,label])=><Button key={kind} title={label} secondary={value.secondary_priority_kind !== kind} onPress={()=>set('secondary_priority_kind',kind as 'exercise_performance'|'muscle_development')} />)}</Row>
+        <Input label="Secondary focus" placeholder="Shoulders or incline press" value={value.secondary_priority || ''} onChangeText={s=>set('secondary_priority',s)} />
+        <Txt muted size={12}>Leave these blank for balanced muscle development. Your coach will treat a lift goal differently from a muscle-building focus.</Txt>
+      </> : <Input label="Anything specific? (optional)" placeholder="Bench press, shoulders, a first 5K…" value={value.specific_focus} onChangeText={s => set("specific_focus", s)} />}
       {value.primary_goal === 'strength' && <Row style={{ flexWrap: "wrap" }}>{['Squat', 'Bench press', 'Deadlift', 'Powerlifting total'].map(s => <Button key={s} title={s} secondary={value.specific_focus !== s} onPress={() => set('specific_focus', s)} />)}</Row>}
-      {value.primary_goal === 'hypertrophy' && <Row style={{ flexWrap: 'wrap' }}>{['Balanced', 'Chest', 'Back', 'Shoulders', 'Legs', 'Arms'].map(s => <Button key={s} title={s} secondary={value.specific_focus !== s} onPress={() => set('specific_focus', s)} />)}</Row>}
       <Input label="Secondary goal (optional)" placeholder="Build muscle first, maintain running second" value={value.secondary_goal} onChangeText={s => set("secondary_goal", s)} />
       <Input label="Event or contest type (optional)" placeholder="Marathon, sprint triathlon, bodybuilding…" value={value.event_type} onChangeText={s => set("event_type", s)} />
       {!!value.event_type && <Input label="Event date (YYYY-MM-DD)" value={value.event_date || ""} onChangeText={s => set("event_date", s || null)} />}

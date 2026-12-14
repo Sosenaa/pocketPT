@@ -112,7 +112,7 @@ class Service:
             state,body,ctx,receipt,token=self._context(con,start)
             authority=Authority(ctx,roadmap,receipt,flexibility=body['allow_time_flexibility'])
             return authority,token,state
-    def import_programme(self,key,raw):
+    def import_programme(self,key,raw,*,generated_by=None):
         if not isinstance(key,str) or not re.fullmatch(r'[A-Za-z0-9_-]{16,100}',key):fail('invalid_input','Use an immutable16–100character import key.')
         packet=unpack(raw)
         required={'version','policy_version','assessment_token','start_date','roadmap','prescription','units','provenance'}
@@ -120,8 +120,18 @@ class Service:
             fail('invalid_input','Use the explicitly versioned Stage8.4 alpha import contract.')
         provenance=packet['provenance']
         if not isinstance(provenance,dict) or set(provenance)!={'kind','reference'}:fail('invalid_input','Supply reviewed programme provenance.')
-        if provenance['kind'] not in (('synthetic_fixture',) if self.store.synthetic else ('individual_programme',)):
+        allowed=(('synthetic_fixture',) if self.store.synthetic else ('individual_programme','stage84_ai_generated'))
+        if provenance['kind'] not in allowed:
             fail('invalid_input','Synthetic benchmark programmes cannot be imported as an owner programme.')
+        if provenance['kind']=='stage84_ai_generated':
+            if not isinstance(generated_by,dict) or generated_by.get('model')!='gpt-6-luna' or generated_by.get('reasoning_effort')!='low' or generated_by.get('validation_status')!='valid_awaiting_qualitative_review' or not isinstance(generated_by.get('request_ids'),list) or len(generated_by['request_ids'])!=3 or any(not isinstance(v,str) or not v for v in generated_by['request_ids']):
+                fail('invalid_input','AI provenance can only be assigned by a completed, independently validated Stage 8.4 generation job.')
+        elif generated_by is not None and not (self.store.synthetic and provenance['kind']=='synthetic_fixture'):
+            fail('invalid_input','Generation provenance is reserved for the integrated generation service.')
+        if generated_by is not None:
+            # Store execution evidence inside the immutable candidate packet;
+            # it cannot be supplied through the public import route.
+            packet['provenance']={**provenance,**deepcopy(generated_by)}
         text(provenance['reference'],'programme source',10,500)
         a,token,state=self.authority(packet['roadmap'],packet['start_date'])
         if token!=packet['assessment_token']:fail('stale_revision','The programme was not prepared for this exact assessment and screening.')
@@ -216,9 +226,20 @@ class Service:
             from coaching.resistance.prescriptions import clone_block
             block=clone_block(valid['block'],packet['roadmap']['phases'][0]['horizon_weeks'])
             block['plan_name']='Private alpha · reviewed hypertrophy'
+            provenance=packet['provenance']
+            if provenance['kind']=='stage84_ai_generated':
+                provider_mode='responses_api';model=provenance['model'];reasoning=provenance['reasoning_effort'];origin='stage84_ai_generated'
+                generation_job_id=provenance['job_id'];request_ids=provenance['request_ids'];generated_at=provenance['generated_at']
+            elif provenance['kind']=='synthetic_fixture':
+                provider_mode='synthetic_fixture';model=provenance.get('model');reasoning=provenance.get('reasoning_effort');origin='synthetic_test';generation_job_id=provenance.get('job_id');request_ids=provenance.get('request_ids',[]);generated_at=provenance.get('generated_at')
+            else:
+                provider_mode='disabled';model=None;reasoning=None;origin='manual_reviewed_import';generation_job_id=None;request_ids=[];generated_at=None
             block['coaching_metadata']={'engine_version':4,'module_id':'hypertrophy-private-alpha','module_version':POLICY,'policy_version':VERSION,
                 'effective_from':start.isoformat(),'block_horizon_weeks':len(block['weeks']),'repeat_stable_template':False,
-                'model_policy':'provider-free-reviewed-import','provider_mode':'disabled','roadmap_id':row['roadmap_id'],
+                'origin':origin,'generation_job_id':generation_job_id,'provider_request_ids':request_ids,
+                'model_identifier':model,'reasoning_effort':reasoning,'provider_mode':provider_mode,
+                'independent_validation':'valid_awaiting_qualitative_review','generated_at':generated_at,
+                'human_review_id':None,'accepted_at':None,'roadmap_id':row['roadmap_id'],
                 'profile':ctx['profile'],'training_environment':ctx['body_details']['trainingEnvironment']}
             for week in block['weeks']:
                 for workout in week['workouts']:
@@ -229,6 +250,17 @@ class Service:
                         e['targets']=[{**t,'rir':typed[i]['rir']} for i,t in enumerate(t for t in e['targets'] for _ in range(t['repeat']))]
                         for t in e['targets']:t['repeat']=1
             plan_id=save_programme(con,self.owner.user_id,block,start.isoformat())
+            if block['coaching_metadata']['origin']=='stage84_ai_generated':
+                # Acceptance is the durable human-review event, distinct from generation.
+                metadata=json.loads(con.execute('SELECT coaching_json FROM training_plans WHERE id=? AND user_id=?',(plan_id,self.owner.user_id)).fetchone()[0])
+                metadata['coaching_metadata']['human_review_id']=review['id']
+                metadata['coaching_metadata']['accepted_at']=current_day().isoformat()
+                con.execute('UPDATE training_plans SET coaching_json=? WHERE id=? AND user_id=?',(json.dumps(metadata),plan_id,self.owner.user_id))
+            legacy_fallback=con.execute('''SELECT id FROM training_plans WHERE user_id=? AND (effective_from IS NULL OR effective_from<=?)
+                AND id NOT IN (SELECT plan_id FROM alpha_candidates WHERE owner_id=? AND plan_id IS NOT NULL) ORDER BY id DESC LIMIT 1''',
+                (self.owner.user_id,start.isoformat(),self.owner.user_id)).fetchone()
+            if legacy_fallback:
+                con.execute('UPDATE alpha_state SET legacy_fallback_plan_id=COALESCE(legacy_fallback_plan_id,?) WHERE owner_id=?',(legacy_fallback['id'],self.owner.user_id))
             con.execute('UPDATE coaching_roadmaps SET status="superseded" WHERE user_id=? AND status="active"',(self.owner.user_id,))
             con.execute('UPDATE coaching_roadmaps SET status="active",plan_id=? WHERE id=? AND user_id=?',(plan_id,row['roadmap_id'],self.owner.user_id))
             con.execute('UPDATE alpha_candidates SET status="accepted",plan_id=? WHERE id=?',(plan_id,identity))
@@ -271,13 +303,19 @@ class Service:
             if not row['plan_id']:fail('invalid_state','This candidate has no accepted workout history.')
             p=con.execute('SELECT * FROM training_plans WHERE user_id=? AND id=?',(self.owner.user_id,row['plan_id'])).fetchone()
             start=validate_date(p['effective_from']);workouts=[]
+            stored_plan=json.loads(p['coaching_json'] or '{}')
+            stored_metadata=stored_plan.get('coaching_metadata',{})
+            provenance={key:stored_metadata.get(key) for key in (
+                'origin','model_identifier','reasoning_effort','provider_mode','generated_at',
+                'accepted_at','independent_validation','block_horizon_weeks') if key in stored_metadata}
             for w in con.execute('SELECT * FROM workouts WHERE plan_id=? ORDER BY id',(p['id'],)):
                 day=start+timedelta(days=(w['week_index']-1)*7+(WEEKDAYS.index(w['day_name'])-start.weekday())%7)
                 exercises=[{'exercise_id':e['id'],'name':e['exercise_name'],'sets':e['sets'],'reps':e['reps'],'prescription':json.loads(e['prescription_json'])}
                     for e in con.execute('SELECT * FROM exercises WHERE workout_id=? ORDER BY id',(w['id'],))]
                 workouts.append({'id':w['id'],'day_name':w['day_name'],'date':day.isoformat(),'focus':w['focus'],'duration':w['exercise_duration'],'exercises':exercises})
         return {'plan_id':p['id'],'candidate_id':identity,'active':identity==state['active_candidate'],'name':p['plan_name'],
-                'roadmap':json.loads(row['bundle_json'])['roadmap'],'workouts':workouts}
+                'roadmap':json.loads(row['bundle_json'])['roadmap'],'workouts':workouts,
+                'provenance':provenance}
     def save_observation(self,raw,key):
         report=validate_report(raw,current_day());return self.repo.save_report(self.owner,key,report)
     def paused(self):

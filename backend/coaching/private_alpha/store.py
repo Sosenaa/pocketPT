@@ -8,7 +8,7 @@ from werkzeug.security import generate_password_hash
 ROOT=Path(__file__).resolve().parents[3]/'.private-alpha'
 DDL='''
 CREATE TABLE alpha_meta(singleton INTEGER PRIMARY KEY CHECK(singleton=1),version TEXT NOT NULL,owner_id INTEGER NOT NULL,synthetic INTEGER NOT NULL);
-CREATE TABLE alpha_state(owner_id INTEGER PRIMARY KEY,revision INTEGER NOT NULL DEFAULT 0,assessment_id INTEGER,screen_id INTEGER,active_candidate INTEGER,paused INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE alpha_state(owner_id INTEGER PRIMARY KEY,revision INTEGER NOT NULL DEFAULT 0,assessment_id INTEGER,screen_id INTEGER,active_candidate INTEGER,paused INTEGER NOT NULL DEFAULT 0,legacy_fallback_plan_id INTEGER);
 CREATE TABLE alpha_assessments(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,body_json TEXT NOT NULL,digest TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE alpha_screens(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,assessment_id INTEGER NOT NULL,body_json TEXT NOT NULL,digest TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE alpha_candidates(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,request_key TEXT NOT NULL,digest TEXT NOT NULL,assessment_id INTEGER NOT NULL,screen_id INTEGER NOT NULL,state_revision INTEGER NOT NULL,roadmap_id INTEGER,plan_id INTEGER,status TEXT NOT NULL,bundle_json TEXT NOT NULL,validation_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(owner_id,request_key));

@@ -16,7 +16,7 @@ from tracking_dates import TrackingNotFound
 from .authority import POLICY
 
 EXPERIMENTAL_DDL='''
-CREATE TABLE IF NOT EXISTS alpha_state(owner_id INTEGER PRIMARY KEY,revision INTEGER NOT NULL DEFAULT 0,assessment_id INTEGER,screen_id INTEGER,active_candidate INTEGER,paused INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS alpha_state(owner_id INTEGER PRIMARY KEY,revision INTEGER NOT NULL DEFAULT 0,assessment_id INTEGER,screen_id INTEGER,active_candidate INTEGER,paused INTEGER NOT NULL DEFAULT 0,legacy_fallback_plan_id INTEGER);
 CREATE TABLE IF NOT EXISTS alpha_assessments(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,body_json TEXT NOT NULL,digest TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS alpha_screens(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,assessment_id INTEGER NOT NULL,body_json TEXT NOT NULL,digest TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS alpha_candidates(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,request_key TEXT NOT NULL,digest TEXT NOT NULL,assessment_id INTEGER NOT NULL,screen_id INTEGER NOT NULL,state_revision INTEGER NOT NULL,roadmap_id INTEGER,plan_id INTEGER,status TEXT NOT NULL,bundle_json TEXT NOT NULL,validation_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(owner_id,request_key));
@@ -117,8 +117,9 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
         def native_access():
             from mobile_auth import mobile_identity
             member=mobile_identity(request.headers.get('Authorization'))
-            allowed=bool(member and member['id'] in allow and app.config['ALPHA_ENABLED'] and not service.paused())
-            return {'enabled':allowed}
+            account_allowed=bool(member and member['id'] in allow)
+            enabled=bool(account_allowed and app.config['ALPHA_ENABLED'] and not service.paused())
+            return {'allowed':account_allowed,'enabled':enabled}
         @app.post(route_prefix+'/mobile/login')
         def native_login():
             from mobile_auth import login_mobile,logout_mobile
@@ -156,6 +157,17 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
         from progress_storage import current_day
         return {**service.status(),'csrf':session.get('alpha_csrf',''),'enabled':app.config['ALPHA_ENABLED'] and not service.paused(),
             'acceptance_allowed':app.config['ALPHA_ACCEPTANCE_ALLOWED'],'generation_enabled':bool(engine and engine.enabled),'today':current_day().isoformat()}
+    @app.get(route_prefix+'/onboarding-defaults')
+    @owned()
+    def onboarding_defaults():
+        # Reuse the existing PocketPT assessment/profile where it already
+        # supplies these facts. The owner can review and correct them in-app.
+        import training_coach as coach
+        with closing(store.connect()) as con:
+            row=con.execute('SELECT age,weight,height,gender,goal,trainingEnvironment,activity FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1',(store.owner_id,)).fetchone()
+        if not row:return {'body_details':None,'profile':None}
+        body=dict(row)
+        return {'body_details':body,'profile':coach.get_profile(store.owner_id,body)}
     @app.put(route_prefix+'/assessment')
     @owned(write=True)
     def assessment():
@@ -239,6 +251,13 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
         if engine is None:raise ValueError('Generation is not configured.')
         if payload().get('confirm_paid_generation') is not True:raise ValueError('Explicit generation confirmation required.')
         return engine.start(identity),202
+    @app.post(route_prefix+'/generations/<identity>/authorize')
+    @owned(write=True)
+    def generation_authorize(identity):
+        if engine is None:raise ValueError('Generation is not configured.')
+        if payload().get('confirm_spending_authorisation') is not True:
+            raise ValueError('Explicit owner spending authorisation required.')
+        return engine.owner_authorize(identity),201
     if operator_secret is not None:
         if not isinstance(operator_secret,str) or len(operator_secret)<48:raise ValueError('Use a separate strong backend-only operator secret.')
         def operator_only(fn):

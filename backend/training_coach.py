@@ -173,6 +173,16 @@ def validate_profile(raw):
     result['weekly_minutes'] = result['session_minutes'] * len(result['available_days'])
     for key in ('specific_focus', 'secondary_goal', 'baseline', 'equipment', 'limitations', 'event_type'):
         result[key] = clean_text(raw.get(key, ''), key)
+    # Optional structured hypertrophy intent. The legacy engine continues to
+    # treat these as athlete context; Stage 8.4 can distinguish lift intent from
+    # regional muscle development without guessing from free text.
+    for key in ('primary_priority_kind', 'secondary_priority_kind'):
+        value = raw.get(key, '')
+        if value not in ('', 'exercise_performance', 'muscle_development'):
+            raise ValueError('Choose whether each priority is a lift or a muscle-development focus.')
+        result[key] = value
+    for key in ('primary_priority', 'secondary_priority'):
+        result[key] = clean_text(raw.get(key, ''), key, maximum=200)
     event_date = raw.get('event_date') or None
     if event_date:
         try:
@@ -188,7 +198,8 @@ def default_profile(body):
     return {'primary_goal': goal, 'sport': 'running' if goal == 'endurance' else 'resistance',
             'experience': 'beginner', 'available_days': ['Monday', 'Wednesday', 'Friday'],
             'session_minutes': 45, 'weekly_minutes': 135, 'specific_focus': '', 'secondary_goal': '',
-            'baseline': '', 'equipment': '', 'limitations': '', 'event_type': '', 'event_date': None}
+            'baseline': '', 'equipment': '', 'limitations': '', 'event_type': '', 'event_date': None,
+            'primary_priority_kind': '', 'primary_priority': '', 'secondary_priority_kind': '', 'secondary_priority': ''}
 
 
 def get_profile(user_id, body=None):

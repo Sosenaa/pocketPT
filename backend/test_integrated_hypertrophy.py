@@ -6,11 +6,11 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
-from flask import Flask
+from flask import Flask,session
 
 import database
 from coaching.private_alpha.shared_store import SharedDatabaseStore, install
-from coaching.private_alpha.integrated import mount, PREFIX
+from coaching.private_alpha.integrated import mount, PREFIX, active_plan_id
 from test_private_alpha import FIX, TODAY
 
 
@@ -72,6 +72,18 @@ class IntegratedHypertrophyTests(unittest.TestCase):
         denied = self.client.get(PREFIX + '/status', headers={'Authorization': 'Bearer other-token'})
         self.assertEqual(denied.status_code, 401)
 
+    def test_allowlisted_hypertrophy_account_cannot_fall_back_to_legacy_generation(self):
+        with closing(database.get_db_connection()) as con, con:
+            con.execute('INSERT INTO coaching_profiles(user_id,profile_json) VALUES(1,?)',
+                        (json.dumps({'primary_goal':'hypertrophy','sport':'resistance'}),))
+        with patch.dict('os.environ', {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID':'1'}):
+            from app import legacy_training_write_blocked
+            with self.app.test_request_context('/api/generateTrainingPlan'):
+                session['id']=1
+                response=legacy_training_write_blocked()
+        self.assertEqual(response[1],409)
+        self.assertEqual(response[0].json['code'],'stage84_pathway_required')
+
     def test_existing_registration_data_and_workout_tables_remain_in_same_database(self):
         with closing(database.get_db_connection()) as con:
             self.assertEqual(con.execute('SELECT COUNT(*) FROM users').fetchone()[0], 2)
@@ -83,7 +95,8 @@ class IntegratedHypertrophyTests(unittest.TestCase):
         raw = FIX[1]['state']['original']['input']
         assessment = {
             'body_details': raw['body_details'],
-            'profile': raw['profile'],
+            'profile': {**raw['profile'],'primary_priority_kind':'exercise_performance','primary_priority':'Barbell bench press',
+                        'secondary_priority_kind':'muscle_development','secondary_priority':'Shoulders'},
             'allow_time_flexibility': True,
             'session_time_limits': {},
         }
@@ -99,10 +112,44 @@ class IntegratedHypertrophyTests(unittest.TestCase):
             status = self.client.get(PREFIX + '/status', headers={'Authorization': 'Bearer owner-token'})
             self.assertEqual(status.status_code, 200)
             self.assertEqual(status.json['assessment']['source'], 'owner_report')
+            self.assertEqual(status.json['assessment']['profile']['primary_priority'], 'Barbell bench press')
+            self.assertEqual(status.json['assessment']['profile']['secondary_priority'], 'Shoulders')
             self.assertEqual(status.json['screening']['status'], 'completed_no_reported_concerns')
             with closing(database.get_db_connection()) as con:
                 self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_assessments WHERE owner_id=1').fetchone()[0], 1)
                 self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_screens WHERE owner_id=1').fetchone()[0], 1)
+
+    def test_application_plan_routing_tracks_acceptance_future_start_and_rollback(self):
+        with closing(database.get_db_connection()) as con, con:
+            legacy=con.execute("INSERT INTO training_plans(user_id,plan_name,effective_from) VALUES(1,'Legacy',?)",((TODAY.replace(day=TODAY.day-1)).isoformat(),)).lastrowid
+            future=con.execute("INSERT INTO training_plans(user_id,plan_name,effective_from) VALUES(1,'Stage84',?)",((TODAY.replace(day=TODAY.day+1)).isoformat(),)).lastrowid
+            con.execute("INSERT INTO alpha_candidates(id,owner_id,request_key,digest,assessment_id,screen_id,state_revision,plan_id,status,bundle_json,validation_json) VALUES(1,1,'route-fixture-00001','route-digest',1,1,0,?,'accepted','{}','{}')",(future,))
+            con.execute('UPDATE alpha_state SET active_candidate=1,legacy_fallback_plan_id=? WHERE owner_id=1',(legacy,))
+        with closing(database.get_db_connection()) as con, patch('coaching.private_alpha.integrated.allowlisted_account_id',return_value=1):
+            self.assertEqual(active_plan_id(1,TODAY.isoformat(),con),legacy)
+            self.assertEqual(active_plan_id(1,(TODAY.replace(day=TODAY.day+1)).isoformat(),con),future)
+            self.assertIsNone(active_plan_id(2,TODAY.isoformat(),con))
+            con.execute('UPDATE alpha_state SET active_candidate=NULL WHERE owner_id=1')
+            self.assertEqual(active_plan_id(1,(TODAY.replace(day=TODAY.day+2)).isoformat(),con),legacy)
+
+    def test_accepted_plan_returns_non_sensitive_generation_provenance(self):
+        from coaching.private_alpha.service import Service
+        provenance={'origin':'stage84_ai_generated','model_identifier':'gpt-6-luna','reasoning_effort':'low',
+                    'provider_mode':'responses_api','generated_at':'2026-12-14T12:00:00+00:00',
+                    'accepted_at':'2026-12-14','independent_validation':'valid_awaiting_qualitative_review',
+                    'block_horizon_weeks':8}
+        with closing(database.get_db_connection()) as con,con:
+            assessment=con.execute("INSERT INTO alpha_assessments(owner_id,body_json,digest) VALUES(1,'{}','a')").lastrowid
+            screen=con.execute("INSERT INTO alpha_screens(owner_id,assessment_id,body_json,digest) VALUES(1,?,'{}','s')",(assessment,)).lastrowid
+            plan=con.execute('INSERT INTO training_plans(user_id,plan_name,effective_from,coaching_json) VALUES(1,?,?,?)',
+                             ('Reviewable',TODAY.isoformat(),json.dumps({'coaching_metadata':provenance}))).lastrowid
+            con.execute("INSERT INTO alpha_candidates(id,owner_id,request_key,digest,assessment_id,screen_id,state_revision,plan_id,status,bundle_json,validation_json) VALUES(1,1,'source-proof-000001','source-proof',?,?,0,?,'accepted',?,'{}')",
+                        (assessment,screen,plan,json.dumps({'roadmap':{'assessment':'Reviewed','phases':[]}})))
+            con.execute('UPDATE alpha_state SET active_candidate=1 WHERE owner_id=1')
+        with patch('coaching.private_alpha.service.current_day',return_value=TODAY):
+            result=Service(SharedDatabaseStore(1)).plan()
+        self.assertEqual(result['provenance'],provenance)
+        self.assertNotIn('profile',result['provenance'])
 
     def test_coached_set_logging_uses_the_regular_workout_history_tables(self):
         with closing(database.get_db_connection()) as con, con:
@@ -129,6 +176,19 @@ class IntegratedHypertrophyTests(unittest.TestCase):
         with closing(database.get_db_connection()) as con:
             self.assertEqual(con.execute('SELECT COUNT(*) FROM exercise_completions WHERE user_id=1').fetchone()[0],1)
             self.assertEqual(con.execute('SELECT COUNT(*) FROM exercise_completions WHERE user_id=2').fetchone()[0],0)
+
+    def test_in_app_generation_authorisation_requires_a_separate_owner_confirmation(self):
+        app=Flask('generation-confirmation-test');app.secret_key='test-secret'
+        mount(app,SharedDatabaseStore(1),1,enabled=True,acceptance=False,generation=True)
+        client=app.test_client();headers={'Authorization':'Bearer owner-token'}
+        engine=app.extensions['pocketpt_experimental_hypertrophy']['alpha_generation']
+        with patch.object(engine,'owner_authorize',return_value={'approval':{'cap_nano':1794375000}}) as authorize:
+            missing=client.post(PREFIX+'/generations/job-id/authorize',headers=headers,json={})
+            self.assertEqual(missing.status_code,422)
+            authorize.assert_not_called()
+            confirmed=client.post(PREFIX+'/generations/job-id/authorize',headers=headers,json={'confirm_spending_authorisation':True})
+            self.assertEqual(confirmed.status_code,201,confirmed.json)
+            authorize.assert_called_once_with('job-id')
 
 
 if __name__ == '__main__':

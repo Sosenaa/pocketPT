@@ -33,6 +33,11 @@ def mount(app, store, owner_id, *, enabled=False, acceptance=False, generation=F
         native=True,
         generation_options={"enabled": enabled is True and generation is True},
     )
+    engine = preview.extensions.get("alpha_generation")
+    if engine is not None:
+        # A process restart is a hard stop, never an implicit provider retry.
+        from .generation import recover_interrupted
+        recover_interrupted(store)
     for rule in preview.url_map.iter_rules():
         if rule.rule in (PREFIX + "/health", PREFIX + "/mobile/login", PREFIX + "/mobile/me", PREFIX + "/mobile/logout", PREFIX + "/login", PREFIX + "/logout") or "/operator/" in rule.rule:
             continue
@@ -55,6 +60,42 @@ def mount(app, store, owner_id, *, enabled=False, acceptance=False, generation=F
     app.config["EXPERIMENTAL_HYPERTROPHY_ENABLED"] = enabled is True
     app.config["EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID"] = owner_id
     return True
+
+
+def allowlisted_account_id():
+    """Return only a validated configured account id; never resolve by username."""
+    raw = os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID", "")
+    try:
+        value = int(raw)
+        return value if value > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def active_plan_id(user_id, selected_date, connection):
+    """Resolve the Stage 8.4 accepted plan for integrated app read routes.
+
+    A rollback changes alpha_state.active_candidate, so every app view follows
+    the same authoritative route without changing historical plan rows.
+    """
+    if user_id != allowlisted_account_id():
+        return None
+    try:
+        row = connection.execute(
+            """SELECT COALESCE(
+                    (SELECT p.id FROM alpha_candidates c JOIN training_plans p ON p.id=c.plan_id AND p.user_id=c.owner_id
+                     WHERE c.id=s.active_candidate AND c.owner_id=s.owner_id AND c.status='accepted' AND p.effective_from<=?),
+                    (SELECT p.id FROM training_plans p WHERE p.id=s.legacy_fallback_plan_id AND p.user_id=s.owner_id
+                     AND (p.effective_from IS NULL OR p.effective_from<=?))) AS id
+               FROM alpha_state s WHERE s.owner_id=? LIMIT 1""",
+            (selected_date, selected_date, user_id),
+        ).fetchone()
+        return row[0] if row and row[0] is not None else None
+    except Exception as error:
+        # Pre-migration databases continue through their original read path.
+        if "no such table" in str(error).lower():
+            return None
+        raise
 
 
 def install(app):

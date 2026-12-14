@@ -84,6 +84,83 @@ def login_required(f):
     return decorated_function
 
 
+def is_stage84_hypertrophy_account(user_id):
+    """Backend guard against legacy writes for the configured test account."""
+    from coaching.private_alpha.integrated import allowlisted_account_id
+    if user_id != allowlisted_account_id():
+        return False
+    con = get_db_connection()
+    try:
+        row = con.execute('SELECT profile_json FROM coaching_profiles WHERE user_id=?', (user_id,)).fetchone()
+        if row and json.loads(row['profile_json']).get('primary_goal') == 'hypertrophy':
+            return True
+        try:
+            active = con.execute("SELECT 1 FROM alpha_state s JOIN alpha_candidates c ON c.id=s.active_candidate AND c.owner_id=s.owner_id WHERE s.owner_id=? AND c.status='accepted'", (user_id,)).fetchone()
+            return bool(active)
+        except Exception as error:
+            if 'no such table' in str(error).lower():
+                return False
+            raise
+    finally:
+        con.close()
+
+
+def legacy_training_write_blocked():
+    if is_stage84_hypertrophy_account(session.get('id')):
+        return jsonify({'error': 'This account uses the reviewed Stage 8.4 hypertrophy pathway. Open Train to prepare or review it; the legacy generator cannot replace it.', 'code': 'stage84_pathway_required'}), 409
+    return None
+
+
+def sync_stage84_assessment(user_id):
+    """Project the existing PocketPT assessment/profile into Stage 8.4 state."""
+    from coaching.private_alpha.integrated import allowlisted_account_id
+    if user_id != allowlisted_account_id():
+        return False
+    import training_coach as coach
+    body = getUserData() if session.get('id') == user_id else None
+    if body is None:
+        con=get_db_connection()
+        try:
+            row=con.execute('SELECT age,weight,height,gender,goal,trainingEnvironment,activity FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1',(user_id,)).fetchone()
+            body=dict(row) if row else None
+        finally:
+            con.close()
+    if not body:
+        return False
+    profile=coach.get_profile(user_id,body)
+    if profile.get('primary_goal')!='hypertrophy' or profile.get('sport')!='resistance':
+        return False
+    # Keep the typed priority fields, while also giving the frozen Stage 8.4
+    # authority the human-readable focus it already understands.
+    focus=[]
+    for kind_key,priority_key,label in (
+        ('primary_priority_kind','primary_priority','Primary'),
+        ('secondary_priority_kind','secondary_priority','Secondary'),
+    ):
+        priority=str(profile.get(priority_key) or '').strip()
+        kind=profile.get(kind_key)
+        if priority:
+            description='exercise performance' if kind=='exercise_performance' else 'muscle development' if kind=='muscle_development' else 'focus'
+            focus.append(f'{label} {description}: {priority}')
+    existing=str(profile.get('specific_focus') or '').strip()
+    details='; '.join(focus)
+    if details and details.casefold() not in existing.casefold():
+        profile['specific_focus']='; '.join(part for part in (existing,details) if part)
+    from coaching.private_alpha.shared_store import SharedDatabaseStore
+    from coaching.private_alpha.service import Service
+    service=Service(SharedDatabaseStore(user_id));current=service.status()
+    previous=current['assessment']
+    flex=previous.get('allow_time_flexibility',False) if previous else False
+    days=set(profile['available_days'])
+    limits={day:value for day,value in (previous or {}).get('session_time_limits',{}).items() if day in days}
+    value={'body_details':{k:body.get(k) for k in ('age','weight','height','gender','goal','trainingEnvironment','activity')},
+        'profile':profile,'allow_time_flexibility':flex,'session_time_limits':limits}
+    if previous and {k:previous.get(k) for k in value}==value:
+        return False
+    service.save_assessment(value,current['state']['revision'])
+    return True
+
+
 @app.after_request
 def mobile_sessions_do_not_issue_browser_cookies(response):
     if getattr(g, "mobile_authenticated", False):
@@ -160,6 +237,9 @@ def training_adjustments():
     try:
         if request.method == "GET":
             return jsonify({"proposals": list_proposals(session["id"], request.args.get("end"))}), 200
+        blocked = legacy_training_write_blocked()
+        if blocked:
+            return blocked
         payload = request.get_json(silent=True)
         if not isinstance(payload, dict) or not isinstance(payload.get("review_end"), str):
             return jsonify({"error": "Choose a saved weekly check-in."}), 400
@@ -210,6 +290,9 @@ weight_kg=null means no new load prescription. Output no extra fields.""",
 @login_required
 def change_training_adjustment(adjustment_id, action):
     try:
+        blocked = legacy_training_write_blocked()
+        if blocked:
+            return blocked
         if action not in ("apply", "stop"):
             return jsonify({"error": "Action not found."}), 404
         return jsonify((apply_proposal if action == "apply" else stop_proposal)(session["id"], adjustment_id)), 200
@@ -333,7 +416,7 @@ def search_food():
 
         return jsonify({"error": "Could not retrieve food data from USDA API."}), 502
 
-    except httpx.HTTPError, ValueError:
+    except (httpx.HTTPError, ValueError):
         return jsonify({"error": "Could not retrieve food data from USDA API."}), 502
         
 
@@ -636,6 +719,14 @@ def training_diary_api(exercise_id=None, workout_id=None):
 @app.route('/api/trainingDiary/exercises/<int:exercise_id>/replace', methods=['POST'])
 @login_required
 def replace_training_exercise(exercise_id):
+    if is_stage84_hypertrophy_account(session.get('id')):
+        con = get_db_connection()
+        try:
+            row = con.execute('SELECT e.prescription_json FROM exercises e JOIN workouts w ON w.id=e.workout_id JOIN training_plans p ON p.id=w.plan_id WHERE e.id=? AND p.user_id=?', (exercise_id,session['id'])).fetchone()
+        finally:
+            con.close()
+        if row and row['prescription_json'] and json.loads(row['prescription_json']).get('alpha_policy'):
+            return jsonify({'error':'Exercise replacement is disabled for this reviewed Stage 8.4 programme until a safe, independently checked replacement pathway is available. Your programme and history are unchanged.','code':'stage84_replacement_unavailable'}),409
     from exercise_replacement import replace_exercise
     try:
         return jsonify(replace_exercise(OpenAI(timeout=40, max_retries=0), session['id'], exercise_id, request.get_json(silent=True))), 200
@@ -866,9 +957,12 @@ def mobile_setup_complete():
             return jsonify(mobile_setup.state(session['id'])), 200
         status = mobile_setup.state(session['id'])
         if not status['training_ready']:
-            response = app.make_response(trainingPlanGen())
-            if response.status_code >= 400:
-                return response
+            if is_stage84_hypertrophy_account(session['id']):
+                sync_stage84_assessment(session['id'])
+            else:
+                response = app.make_response(trainingPlanGen())
+                if response.status_code >= 400:
+                    return response
         if status['needs_meals'] and not status['meals_ready']:
             report_generation('meals')
             prefs = get_preferences(session['id'])
@@ -999,7 +1093,10 @@ def coaching_profile():
     try:
         if request.method == 'GET':
             return jsonify(coach.get_profile(session['id'], getUserData())), 200
-        return jsonify(coach.save_profile(session['id'], request.get_json(silent=True))), 200
+        saved=coach.save_profile(session['id'], request.get_json(silent=True))
+        if is_stage84_hypertrophy_account(session['id']):
+            sync_stage84_assessment(session['id'])
+        return jsonify(saved), 200
     except ValueError as error:
         return jsonify({'error': str(error)}), 422
 
@@ -1008,6 +1105,9 @@ def coaching_profile():
 @login_required
 @track_generation
 def coaching_review():
+    blocked = legacy_training_write_blocked()
+    if blocked:
+        return blocked
     from datetime import timedelta
     import training_coach as coach
     body = getUserData()
@@ -1052,6 +1152,9 @@ def coaching_review():
 @app.route('/api/trainingCoach/reviews/<int:review_id>/apply', methods=['POST'])
 @login_required
 def apply_coaching_review(review_id):
+    blocked = legacy_training_write_blocked()
+    if blocked:
+        return blocked
     import training_coach as coach
     con = get_db_connection()
     try:
@@ -1088,15 +1191,16 @@ def generatePlan():
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
 
-    try:
-        training_response = app.make_response(trainingPlanGen())
-    except OpenAIError:
-        return jsonify({
-            "error": "Could not generate the training plan. Please try again."
-        }), 502
+    if not is_stage84_hypertrophy_account(session.get('id')):
+        try:
+            training_response = app.make_response(trainingPlanGen())
+        except OpenAIError:
+            return jsonify({
+                "error": "Could not generate the training plan. Please try again."
+            }), 502
 
-    if training_response.status_code >= 400:
-        return training_response
+        if training_response.status_code >= 400:
+            return training_response
 
     report_generation('meals')
     return create_daily_diet_plan()
@@ -1113,6 +1217,9 @@ def generateDietPlan():
 @login_required
 @track_generation
 def generateTrainingPlan():
+    blocked = legacy_training_write_blocked()
+    if blocked:
+        return blocked
     return trainingPlanGen()
 
     
@@ -1389,6 +1496,9 @@ def getDietPlan():
 @login_required
 @track_generation
 def regenerateWorkout():
+    blocked = legacy_training_write_blocked()
+    if blocked:
+        return blocked
     return trainingPlanGen()
 
 
@@ -1418,7 +1528,13 @@ def getTrainingPlan():
     cursor = con.cursor()
 
     #Get plan
-    plan = cursor.execute("SELECT * FROM training_plans WHERE user_id = ? AND (effective_from IS NULL OR effective_from<=?) ORDER BY id DESC LIMIT 1", (user_id, selected_date or current_day().isoformat())).fetchone()
+    selected_day = selected_date or current_day().isoformat()
+    plan = cursor.execute("SELECT * FROM training_plans WHERE user_id = ? AND (effective_from IS NULL OR effective_from<=?) ORDER BY id DESC LIMIT 1", (user_id, selected_day)).fetchone()
+    if is_stage84_hypertrophy_account(user_id):
+        from coaching.private_alpha.integrated import active_plan_id
+        active_id = active_plan_id(user_id, selected_day, cursor)
+        if active_id is not None:
+            plan = cursor.execute('SELECT * FROM training_plans WHERE id=? AND user_id=?', (active_id,user_id)).fetchone()
 
     if not plan:
         con.close()
@@ -1442,6 +1558,11 @@ def getTrainingPlan():
             'effective_from': plan['effective_from'], 'review_due': elapsed_week > len(coaching['weeks']),
             'repeating': elapsed_week > 4 and bool(coaching.get('coaching_metadata',{}).get('repeat_stable_template')),
             'roadmap': [{'week': w['week'], 'intent': w['intent']} for w in coaching['weeks']]}
+        provenance=coaching.get('coaching_metadata',{})
+        if provenance.get('origin')=='stage84_ai_generated':
+            result['coaching']['programme_source']={key:provenance.get(key) for key in (
+                'origin','model_identifier','reasoning_effort','generated_at','accepted_at',
+                'independent_validation','provider_mode')}
         import training_audit
         body = cursor.execute('SELECT * FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1', (user_id,)).fetchone()
         result['coaching'].update(profile_status=training_audit.profile_status(coaching, coach.get_profile(user_id, dict(body) if body else {}), body['trainingEnvironment'] if body else None),
