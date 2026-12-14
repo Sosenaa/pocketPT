@@ -1,7 +1,7 @@
 import type {CoachingProfile,Exercise} from './types';
 export type CoachingAssessment={body_details:{age:number;weight:number;height:number;gender:string;goal:string;trainingEnvironment:string;activity:string};
   profile:CoachingProfile;allow_time_flexibility:boolean;session_time_limits:Record<string,number>};
-export type CoachingAccess={allowed:boolean;enabled:boolean;code:string|null;generation_enabled?:boolean;acceptance_allowed?:boolean};
+export type CoachingAccess={allowed:boolean;enabled:boolean;code:string|null;hypertrophy_required?:boolean|null;generation_enabled?:boolean;acceptance_allowed?:boolean};
 export type CoachingStatus={today:string;enabled:boolean;synthetic:boolean;generation_enabled:boolean;acceptance_allowed:boolean;
   state:{revision:number;assessment_id:number|null;screen_id:number|null;active_candidate:number|null};assessment:CoachingAssessment|null;
   screening:{status:string;answers:Record<string,string>;restrictions:string;observed_on:string}|null;

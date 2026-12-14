@@ -2,6 +2,8 @@
 from contextlib import closing
 from types import SimpleNamespace
 from unittest.mock import patch
+import json
+import os
 import unittest
 from openai import OpenAIError
 import test_daily_tracking as baseline
@@ -17,6 +19,7 @@ class MobileSetupTests(unittest.TestCase):
     def setUp(self):
         baseline.DailyTrackingTests.setUp(self)
         self.patches.enter_context(patch('diet_storage.get_db_connection', side_effect=self.connection))
+        self.patches.enter_context(patch.dict(os.environ, {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID':''}))
         with closing(self.connection()) as con, con:
             con.execute('DELETE FROM exercises WHERE workout_id=1')
             con.execute('DELETE FROM workouts WHERE plan_id=1')
@@ -81,3 +84,72 @@ class MobileSetupTests(unittest.TestCase):
             con.execute('UPDATE mobile_setup SET lease_until=0 WHERE user_id=1')
         self.assertEqual(self.client.post('/api/mobile/setup/complete', json={}).status_code, 200)
         self.assertEqual(self.app.test_client().post('/api/mobile/setup/complete', json={}).status_code, 401)
+
+    def test_hypertrophy_onboarding_finishes_without_calling_legacy_generator(self):
+        self.details()
+        with closing(self.connection()) as con, con:
+            con.execute("UPDATE user_details SET goal='gain_muscle' WHERE user_id=1")
+            con.execute("INSERT INTO coaching_profiles(user_id,profile_json) VALUES(1,?)", (json.dumps({'primary_goal':'hypertrophy','sport':'resistance'}),))
+        with patch('app.trainingPlanGen', side_effect=AssertionError('legacy training generator was called')) as legacy:
+            completed = self.client.post('/api/mobile/setup/complete', json={})
+        self.assertEqual(completed.status_code, 200, completed.get_json())
+        self.assertEqual(completed.get_json()['status'], 'complete')
+        legacy.assert_not_called()
+        self.assertEqual(self.counts(), (0, 0))
+        self.assertFalse(self.client_for(1).get('/api/mobile/me').get_json()['setup_pending'])
+        access = self.client.get('/api/coaching/hypertrophy/access')
+        self.assertEqual(access.status_code, 200)
+        self.assertTrue(access.get_json()['hypertrophy_required'])
+        self.assertFalse(access.get_json()['allowed'])
+
+    def test_hypertrophy_legacy_entry_points_fail_closed_without_provider_calls(self):
+        self.details()
+        with closing(self.connection()) as con, con:
+            con.execute("UPDATE user_details SET goal='gain_muscle' WHERE user_id=1")
+            con.execute("INSERT INTO coaching_profiles(user_id,profile_json) VALUES(1,?)", (json.dumps({'primary_goal':'hypertrophy','sport':'resistance'}),))
+        for method, path, payload in (
+            ('post', '/api/generateTrainingPlan', {}),
+            ('post', '/api/regenerateWorkout', {}),
+            ('post', '/api/trainingCoach/review', {'feedback':'please review'}),
+            ('post', '/api/trainingCoach/reviews/1/apply', {}),
+            ('post', '/api/trainingAdjustments', {'review_end':'2026-11-26'}),
+        ):
+            response = getattr(self.client, method)(path, json=payload)
+            self.assertEqual(response.status_code, 409, (path, response.get_json()))
+            self.assertEqual(response.get_json()['code'], 'hypertrophy_coaching_unavailable', path)
+        replacement = self.client.post('/api/trainingDiary/exercises/11/replace', json={'date':'2026-11-26'})
+        self.assertEqual(replacement.status_code, 409)
+        self.assertEqual(replacement.get_json()['code'], 'stage84_replacement_unavailable')
+        with self.app.test_request_context('/api/generateTrainingPlan'):
+            from flask import session
+            session['id'] = 1
+            with patch('app._generate_training_plan', side_effect=AssertionError('legacy generator was called')) as legacy:
+                from app import trainingPlanGen
+                result = trainingPlanGen()
+            self.assertEqual(result[1], 409)
+            legacy.assert_not_called()
+            with patch('app.OpenAI') as provider:
+                from app import _generate_training_plan
+                result = _generate_training_plan({'goal':'gain_muscle'})
+            self.assertEqual(result[1], 409)
+            provider.assert_not_called()
+        with patch('app.trainingPlanGen', side_effect=AssertionError('legacy training generator was called')) as legacy:
+            diet = self.client.post('/api/generateFullPlan', json={'target_mode':'manual','targets':TARGETS,'meals_per_day':3})
+        self.assertEqual(diet.status_code, 201, diet.get_json())
+        legacy.assert_not_called()
+        self.provider.assert_not_called()
+
+    def test_hypertrophy_current_plan_does_not_fall_back_but_past_plan_is_readable(self):
+        self.details()
+        with closing(self.connection()) as con, con:
+            con.execute("UPDATE user_details SET goal='gain_muscle' WHERE user_id=1")
+            con.execute("INSERT INTO coaching_profiles(user_id,profile_json) VALUES(1,?)", (json.dumps({'primary_goal':'hypertrophy','sport':'resistance'}),))
+            plan_id = con.execute("INSERT INTO training_plans(user_id,plan_name) VALUES(1,'Old programme')").lastrowid
+            workout_id = con.execute("INSERT INTO workouts(plan_id,day_name,focus,exercise_duration) VALUES(?,'Thursday','Old session','45 Min')", (plan_id,)).lastrowid
+            con.execute("INSERT INTO exercises(workout_id,exercise_name,sets,reps) VALUES(?,'Historical squat','3','8')", (workout_id,))
+        current = self.client.get('/api/getTrainingPlan?date=2026-12-14')
+        self.assertEqual(current.status_code, 409)
+        self.assertEqual(current.get_json()['code'], 'hypertrophy_programme_unavailable')
+        historical = self.client.get('/api/getTrainingPlan?date=2026-11-26')
+        self.assertEqual(historical.status_code, 200, historical.get_json())
+        self.assertEqual(historical.get_json()['programme_source'], {'origin':'legacy_historical','read_only_history':True})

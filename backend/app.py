@@ -85,7 +85,7 @@ def login_required(f):
 
 
 def is_stage84_hypertrophy_account(user_id):
-    """Backend guard against legacy writes for the configured test account."""
+    """True only for an allowlisted account whose saved goal is hypertrophy."""
     from coaching.private_alpha.integrated import allowlisted_account_id
     if user_id != allowlisted_account_id():
         return False
@@ -106,8 +106,24 @@ def is_stage84_hypertrophy_account(user_id):
 
 
 def legacy_training_write_blocked():
-    if is_stage84_hypertrophy_account(session.get('id')):
-        return jsonify({'error': 'This account uses the reviewed Stage 8.4 hypertrophy pathway. Open Train to prepare or review it; the legacy generator cannot replace it.', 'code': 'stage84_pathway_required'}), 409
+    from coaching.private_alpha.integrated import access_snapshot
+    access = access_snapshot(session.get('id'))
+    if access.get('code') == 'backend_unavailable' or access.get('hypertrophy_required') is None:
+        return jsonify({'error': 'PocketPT could not verify your training goal, so it has safely stopped training generation. Check your connection and try again.', 'code': 'training_access_unavailable'}), 503
+    if access.get('hypertrophy_required'):
+        if access.get('allowed') and access.get('enabled'):
+            message = 'Hypertrophy plans can only be prepared through the Stage 8.4 coach in Train. The legacy generator is disabled for this goal.'
+            code = 'stage84_pathway_required'
+        elif access.get('code') == 'schema_missing':
+            message = 'Hypertrophy coaching is authorised for this account, but its saved coaching setup is incomplete. Contact support; no legacy workout was generated.'
+            code = 'coaching_schema_missing'
+        elif access.get('code') == 'temporarily_disabled' or access.get('code') == 'paused':
+            message = 'Hypertrophy coaching is temporarily unavailable for this account. Your existing training history is unchanged; no legacy workout was generated.'
+            code = 'coaching_temporarily_disabled'
+        else:
+            message = 'Hypertrophy coaching is not enabled for this account yet. Your existing training history is unchanged; no legacy workout was generated.'
+            code = 'hypertrophy_coaching_unavailable'
+        return jsonify({'error': message, 'code': code}), 409
     return None
 
 
@@ -719,14 +735,12 @@ def training_diary_api(exercise_id=None, workout_id=None):
 @app.route('/api/trainingDiary/exercises/<int:exercise_id>/replace', methods=['POST'])
 @login_required
 def replace_training_exercise(exercise_id):
-    if is_stage84_hypertrophy_account(session.get('id')):
-        con = get_db_connection()
-        try:
-            row = con.execute('SELECT e.prescription_json FROM exercises e JOIN workouts w ON w.id=e.workout_id JOIN training_plans p ON p.id=w.plan_id WHERE e.id=? AND p.user_id=?', (exercise_id,session['id'])).fetchone()
-        finally:
-            con.close()
-        if row and row['prescription_json'] and json.loads(row['prescription_json']).get('alpha_policy'):
-            return jsonify({'error':'Exercise replacement is disabled for this reviewed Stage 8.4 programme until a safe, independently checked replacement pathway is available. Your programme and history are unchanged.','code':'stage84_replacement_unavailable'}),409
+    from coaching.private_alpha.integrated import access_snapshot
+    access = access_snapshot(session.get('id'))
+    if access.get('code') == 'backend_unavailable' or access.get('hypertrophy_required') is None:
+        return jsonify({'error':'PocketPT could not verify your training goal. No exercise was changed.','code':'training_access_unavailable'}),503
+    if access.get('hypertrophy_required'):
+        return jsonify({'error':'Exercise replacement is not yet available for Stage 8.4 programmes. Your programme and training history are unchanged.','code':'stage84_replacement_unavailable'}),409
     from exercise_replacement import replace_exercise
     try:
         return jsonify(replace_exercise(OpenAI(timeout=40, max_retries=0), session['id'], exercise_id, request.get_json(silent=True))), 200
@@ -957,8 +971,11 @@ def mobile_setup_complete():
             return jsonify(mobile_setup.state(session['id'])), 200
         status = mobile_setup.state(session['id'])
         if not status['training_ready']:
-            if is_stage84_hypertrophy_account(session['id']):
-                sync_stage84_assessment(session['id'])
+            from coaching.private_alpha.integrated import access_snapshot
+            access = access_snapshot(session['id'])
+            if access.get('hypertrophy_required'):
+                if access.get('allowed') and access.get('code') not in ('schema_missing', 'backend_unavailable'):
+                    sync_stage84_assessment(session['id'])
             else:
                 response = app.make_response(trainingPlanGen())
                 if response.status_code >= 400:
@@ -1191,7 +1208,11 @@ def generatePlan():
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
 
-    if not is_stage84_hypertrophy_account(session.get('id')):
+    from coaching.private_alpha.integrated import access_snapshot
+    access = access_snapshot(session.get('id'))
+    if access.get('hypertrophy_required') is None and access.get('code') == 'backend_unavailable':
+        return jsonify({'error': 'PocketPT could not verify your training goal. Your meal plan was not changed; try again shortly.', 'code': 'training_access_unavailable'}), 503
+    if not access.get('hypertrophy_required'):
         try:
             training_response = app.make_response(trainingPlanGen())
         except OpenAIError:
@@ -1259,6 +1280,9 @@ def getUserData():
     
 
 def trainingPlanGen():
+    blocked = legacy_training_write_blocked()
+    if blocked:
+        return blocked
     user_details = getUserData()
     if user_details is None:
         return jsonify({"error": "Save your personal details before generating a training plan."}), 422
@@ -1272,6 +1296,9 @@ def trainingPlanGen():
 
 
 def _generate_training_plan(user_details):
+    blocked = legacy_training_write_blocked()
+    if blocked:
+        return blocked
     import training_coach as coach
     context = coach.build_context(session['id'], user_details, current_day())
     context['_new_programme_requested'] = True
@@ -1529,15 +1556,29 @@ def getTrainingPlan():
 
     #Get plan
     selected_day = selected_date or current_day().isoformat()
+    from coaching.private_alpha.integrated import access_snapshot
+    access = access_snapshot(user_id)
+    hypertrophy_user = access.get('hypertrophy_required')
+    if access.get('code') == 'backend_unavailable' or hypertrophy_user is None:
+        con.close()
+        return jsonify({'error': 'PocketPT could not verify your training access. No legacy programme was loaded.', 'code': 'training_access_unavailable'}), 503
+    historical_legacy = False
     plan = cursor.execute("SELECT * FROM training_plans WHERE user_id = ? AND (effective_from IS NULL OR effective_from<=?) ORDER BY id DESC LIMIT 1", (user_id, selected_day)).fetchone()
-    if is_stage84_hypertrophy_account(user_id):
+    if hypertrophy_user:
         from coaching.private_alpha.integrated import active_plan_id
-        active_id = active_plan_id(user_id, selected_day, cursor)
+        active_id = active_plan_id(user_id, selected_day, cursor) if access.get('allowed') else None
         if active_id is not None:
             plan = cursor.execute('SELECT * FROM training_plans WHERE id=? AND user_id=?', (active_id,user_id)).fetchone()
+        elif selected_day < current_day().isoformat():
+            # Keep old records readable only on explicitly historical dates.
+            historical_legacy = bool(plan)
+        else:
+            plan = None
 
     if not plan:
         con.close()
+        if hypertrophy_user:
+            return jsonify({'error': 'No accepted hypertrophy programme is active for this date. Open Train to complete coaching access and review.', 'code': 'hypertrophy_programme_unavailable'}), 409
         return jsonify({"message": "There are no plans"}), 404
 
     #get all workouts that belong to this plan
@@ -1550,6 +1591,8 @@ def getTrainingPlan():
         "plan_id": plan["id"],
         "workouts" : []
               }
+    if historical_legacy:
+        result['programme_source'] = {'origin': 'legacy_historical', 'read_only_history': True}
     if plan['coaching_json']:
         coaching = json.loads(plan['coaching_json'])
         elapsed_week = (date.fromisoformat(selected_date or current_day().isoformat())-date.fromisoformat(plan['effective_from'])).days//7+1

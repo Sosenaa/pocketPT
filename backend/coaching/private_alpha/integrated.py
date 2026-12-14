@@ -9,6 +9,7 @@ from functools import wraps
 import logging
 import os
 import sqlite3
+import json
 from secrets import token_urlsafe
 
 from flask import jsonify, request, session
@@ -27,13 +28,17 @@ def access_snapshot(user_id):
     from an allowlisted account whose feature or additive schema is unavailable.
     """
     owner_id = allowlisted_account_id()
-    if owner_id is None or user_id != owner_id:
-        return {"allowed": False, "enabled": False, "code": "not_allowlisted"}
-
     try:
-        with closing(SharedDatabaseStore(owner_id).connect()) as con:
-            if not con.execute("SELECT 1 FROM users WHERE id=?", (owner_id,)).fetchone():
-                return {"allowed": False, "enabled": False, "code": "account_not_found"}
+        with closing(SharedDatabaseStore(user_id).connect()) as con:
+            if not con.execute("SELECT 1 FROM users WHERE id=?", (user_id,)).fetchone():
+                return {"allowed": False, "enabled": False, "code": "account_not_found",
+                        "hypertrophy_required": False}
+            intent = athlete_intent(con, user_id)
+            if owner_id is None:
+                return {"allowed": False, "enabled": False, "code": "account_configuration_missing",
+                        **intent}
+            if user_id != owner_id:
+                return {"allowed": False, "enabled": False, "code": "not_allowlisted", **intent}
             tables = {row[0] for row in con.execute(
                 "SELECT name FROM sqlite_master WHERE type='table'"
             )}
@@ -44,13 +49,14 @@ def access_snapshot(user_id):
                 "coaching_review_reports", "coaching_decision_keys", "coaching_block_revisions",
             }
             if not required.issubset(tables):
-                return {"allowed": True, "enabled": False, "code": "schema_missing"}
+                return {"allowed": True, "enabled": False, "code": "schema_missing", **intent}
             state = con.execute("SELECT paused FROM alpha_state WHERE owner_id=?", (owner_id,)).fetchone()
             if not state:
-                return {"allowed": True, "enabled": False, "code": "schema_missing"}
+                return {"allowed": True, "enabled": False, "code": "schema_missing", **intent}
             paused = bool(state[0])
     except (OSError, ValueError, sqlite3.Error):
-        return {"allowed": True, "enabled": False, "code": "backend_unavailable"}
+        return {"allowed": owner_id is not None and user_id == owner_id,
+                "enabled": False, "code": "backend_unavailable", "hypertrophy_required": None}
 
     enabled = os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED") == "1" and not paused
     if paused:
@@ -63,9 +69,35 @@ def access_snapshot(user_id):
         "allowed": True,
         "enabled": enabled,
         "code": code,
+        **intent,
         "generation_enabled": enabled and os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED") == "1",
         "acceptance_allowed": enabled and os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCEPTANCE_ENABLED") == "1",
     }
+
+
+def athlete_intent(connection, user_id):
+    """Classify only the authenticated athlete's saved training intent.
+
+    This prevents an unavailable experimental route from silently sending a
+    hypertrophy athlete to the older generator. Missing optional profile data
+    falls back to the saved setup goal; it never fabricates training history.
+    """
+    detail = connection.execute(
+        "SELECT goal FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1", (user_id,)
+    ).fetchone()
+    profile = connection.execute(
+        "SELECT profile_json FROM coaching_profiles WHERE user_id=?", (user_id,)
+    ).fetchone()
+    profile_goal = None
+    if profile:
+        try:
+            value = json.loads(profile["profile_json"])
+            profile_goal = value.get("primary_goal") if isinstance(value, dict) else None
+        except (TypeError, ValueError):
+            # An invalid profile cannot erase a known gain-muscle setup goal.
+            profile_goal = None
+    hypertrophy = (bool(detail and detail["goal"] == "gain_muscle") or profile_goal == "hypertrophy")
+    return {"hypertrophy_required": hypertrophy}
 
 
 def register_access_endpoint(app):
@@ -161,13 +193,10 @@ def active_plan_id(user_id, selected_date, connection):
         return None
     try:
         row = connection.execute(
-            """SELECT COALESCE(
-                    (SELECT p.id FROM alpha_candidates c JOIN training_plans p ON p.id=c.plan_id AND p.user_id=c.owner_id
-                     WHERE c.id=s.active_candidate AND c.owner_id=s.owner_id AND c.status='accepted' AND p.effective_from<=?),
-                    (SELECT p.id FROM training_plans p WHERE p.id=s.legacy_fallback_plan_id AND p.user_id=s.owner_id
-                     AND (p.effective_from IS NULL OR p.effective_from<=?))) AS id
+            """SELECT (SELECT p.id FROM alpha_candidates c JOIN training_plans p ON p.id=c.plan_id AND p.user_id=c.owner_id
+                     WHERE c.id=s.active_candidate AND c.owner_id=s.owner_id AND c.status='accepted' AND p.effective_from<=?) AS id
                FROM alpha_state s WHERE s.owner_id=? LIMIT 1""",
-            (selected_date, selected_date, user_id),
+            (selected_date, user_id),
         ).fetchone()
         return row[0] if row and row[0] is not None else None
     except Exception as error:

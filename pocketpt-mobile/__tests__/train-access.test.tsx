@@ -34,9 +34,30 @@ test('a network error shows retry and never loads the legacy plan',async()=>{
 });
 
 test('an allowlisted account with missing coaching schema gets a setup error, not a legacy plan',async()=>{
-  request.mockResolvedValueOnce({allowed:true,enabled:false,code:'schema_missing'} as any);
+  request.mockResolvedValueOnce({allowed:true,enabled:false,code:'schema_missing',hypertrophy_required:true} as any);
   render(<TrainScreen route={route} navigation={navigation} />);
   expect(await screen.findByText(/coaching data setup is incomplete/)).toBeTruthy();
+  expect(legacyRequest).not.toHaveBeenCalled();
+});
+
+test('an unallowlisted hypertrophy account gets a clear unavailable state, never legacy training',async()=>{
+  request.mockResolvedValueOnce({allowed:false,enabled:false,code:'not_allowlisted',hypertrophy_required:true} as any);
+  render(<TrainScreen route={route} navigation={navigation} />);
+  expect(await screen.findByText(/not enabled for this account yet/)).toBeTruthy();
+  expect(legacyRequest).not.toHaveBeenCalled();
+});
+
+test('an invalid account identity is an error rather than an unsupported-discipline fallback',async()=>{
+  request.mockResolvedValueOnce({allowed:false,enabled:false,code:'account_not_found',hypertrophy_required:false} as any);
+  render(<TrainScreen route={route} navigation={navigation} />);
+  expect(await screen.findByText(/could not match this session to an account/)).toBeTruthy();
+  expect(legacyRequest).not.toHaveBeenCalled();
+});
+
+test('a temporarily disabled authorised account does not show the coach screen or legacy plan',async()=>{
+  request.mockResolvedValueOnce({allowed:true,enabled:false,code:'temporarily_disabled',hypertrophy_required:true} as any);
+  render(<TrainScreen route={route} navigation={navigation} />);
+  expect(await screen.findByText(/temporarily disabled for this account/)).toBeTruthy();
   expect(legacyRequest).not.toHaveBeenCalled();
 });
 

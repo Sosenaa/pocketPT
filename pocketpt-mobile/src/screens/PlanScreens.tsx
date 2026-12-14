@@ -302,7 +302,24 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
     void coachingApi<CoachingAccess>('access').then(result=>{
       if(!result || typeof result.allowed!=='boolean')throw new Error('The backend returned an invalid coaching access response. Retry the check; no legacy plan was loaded.');
       if(!active)return;
-      if(!result.allowed){setGate({kind:'legacy'});return;}
+      if(typeof result.hypertrophy_required!=='boolean' && result.code!=='backend_unavailable')throw new Error('The backend could not confirm your training goal. Retry the check; no legacy plan was loaded.');
+      if(result.code==='account_not_found'){
+        setGate({kind:'error',message:'PocketPT could not match this session to an account. Sign in again; no legacy plan was loaded.'});return;
+      }
+      if(result.code==='backend_unavailable'){
+        setGate({kind:'error',message:'The coaching service could not read its account setup. Check your connection and retry; no legacy plan was loaded.'});return;
+      }
+      if(!result.allowed){
+        if(result.hypertrophy_required){
+          const message=result.code==='account_configuration_missing'
+            ?'Hypertrophy coaching is not configured for this PocketPT service yet. Your existing training history is untouched; no legacy workout was loaded.'
+            :result.code==='not_allowlisted'
+              ?'Hypertrophy coaching is not enabled for this account yet. Your existing training history is untouched; no legacy workout was loaded.'
+              :'Hypertrophy coaching is unavailable for this account. Your existing training history is untouched; no legacy workout was loaded.';
+          setGate({kind:'error',message});return;
+        }
+        setGate({kind:'legacy'});return;
+      }
       if(result.code==='schema_missing'){
         setGate({kind:'error',message:'Your account is authorised for Stage 8.4, but its coaching data setup is incomplete. Please retry shortly; your existing training history is untouched.'});return;
       }
@@ -311,6 +328,11 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
       }
       if(result.code==='backend_unavailable'){
         setGate({kind:'error',message:'The coaching service could not read its account setup. Check your connection and retry; no legacy plan was loaded.'});return;
+      }
+      if(!result.enabled){
+        setGate({kind:'error',message:result.code==='paused'
+          ?'Hypertrophy coaching is paused for this account. Your existing training history is untouched.'
+          :'Hypertrophy coaching is temporarily disabled for this account. Your existing training history is untouched.'});return;
       }
       setGate({kind:'coaching'});
     }).catch(error=>{

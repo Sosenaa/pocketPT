@@ -45,7 +45,6 @@ export type RootStack = {
   Checkin: { end?: string } | undefined;
   Adjustments: { end: string };
   Coach: undefined;
-  HypertrophyCoach: undefined;
   ReplaceExercise: { date: string; exerciseId: number; name: string; revision: number };
   About: undefined;
   Notifications: undefined;

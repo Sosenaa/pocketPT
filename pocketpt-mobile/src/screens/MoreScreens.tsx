@@ -9,6 +9,7 @@ import { ProfessorProgress } from '../ProfessorProgress';
 import { useNav, type ScreenProps } from "../navigation";
 import { useSession } from "../session";
 import type { CoachingProfile, Preferences, Shopping } from "../types";
+import type { CoachingAccess } from "../coachingTypes";
 import {
   Button,
   Card,
@@ -223,15 +224,19 @@ export function MoreScreen() {
     session = useSession(),
     prefs = useResource<Preferences>("nutritionPreferences"),
     action = useAction();
-  const [experimentalCoachingAvailable, setExperimentalCoachingAvailable] = useState(false);
+  const [coachingAccess, setCoachingAccess] = useState<{status:'checking'|'ready'|'error'; value?:CoachingAccess; error?:string}>({status:'checking'});
+  const [accessAttempt, setAccessAttempt] = useState(0);
   useEffect(() => {
     let active = true;
-    setExperimentalCoachingAvailable(false);
-    if (session.member) void coachingApi<{ enabled: boolean }>("access")
-      .then(value => { if (active) setExperimentalCoachingAvailable(value.enabled); })
-      .catch(() => { if (active) setExperimentalCoachingAvailable(false); });
+    setCoachingAccess({status:'checking'});
+    if (session.member) void coachingApi<CoachingAccess>("access")
+      .then(value => { if (active) setCoachingAccess({status:'ready',value}); })
+      .catch(error => { if (active) setCoachingAccess({status:'error',error:error instanceof Error ? error.message : 'The coaching access check failed.'}); });
     return () => { active = false; };
-  }, [session.member?.id]);
+  }, [session.member?.id,accessAttempt]);
+  const hypertrophyRequested = coachingAccess.value?.hypertrophy_required === true || coaching.data?.primary_goal === 'hypertrophy';
+  const coachingAvailable = coachingAccess.status === 'ready' && coachingAccess.value?.allowed === true && coachingAccess.value.enabled === true;
+  const mayUseLegacyTraining = coachingAccess.status === 'ready' && coachingAccess.value?.hypertrophy_required === false && Boolean(coaching.data) && coaching.data?.primary_goal !== 'hypertrophy';
   if (generation.active) return <Screen>
     <ProfessorProgress stage={generation.stage} goal={coaching.data?.primary_goal} />
   </Screen>;
@@ -302,13 +307,22 @@ export function MoreScreen() {
         icon="chatbubble-ellipses-outline"
         onPress={() => nav.navigate("Checkin", {})}
       />
-      {experimentalCoachingAvailable && <Button
-        title="Hypertrophy coaching"
-        secondary
-        icon="barbell-outline"
-        onPress={() => nav.navigate("HypertrophyCoach")}
-      />}
-      {!experimentalCoachingAvailable && <Card>
+      {hypertrophyRequested && <Card>
+        <Heading title="Hypertrophy coaching" />
+        <Notice error={!coachingAvailable} text={coachingAvailable
+          ? 'Available in the Train tab. Programme generation, review and acceptance remain separately controlled.'
+          : coachingAccess.status === 'checking'
+          ? 'Checking whether Stage 8.4 coaching is available for this account. No legacy programme will be generated.'
+          : coachingAccess.status === 'error'
+            ? `Could not verify coaching access: ${coachingAccess.error} No legacy programme will be generated.`
+            : coachingAccess.value?.code === 'schema_missing'
+              ? 'Coaching is authorised but its account setup is incomplete. Your existing training history is untouched; no legacy programme will be generated.'
+              : coachingAccess.value?.code === 'temporarily_disabled' || coachingAccess.value?.code === 'paused'
+                ? 'Hypertrophy coaching is temporarily unavailable. Your existing training history is untouched; no legacy programme will be generated.'
+                : 'Hypertrophy coaching is not enabled for this account yet. Your existing training history is untouched; no legacy programme will be generated.'} />
+        {!coachingAvailable && <Button title="Retry access check" secondary onPress={() => setAccessAttempt(value => value + 1)} />}
+      </Card>}
+      {mayUseLegacyTraining && <Card>
         <Heading title="Your training programme" />
         <Txt muted>
           Create a four-week block from your training goal and starting point. This replaces

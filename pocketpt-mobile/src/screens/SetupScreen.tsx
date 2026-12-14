@@ -710,8 +710,8 @@ export default function SetupScreen({
                 {editing
                   ? "Saving your details keeps your existing plans."
                   : draft.mode === "meal_plan"
-                    ? "Finish setup creates your training and meal plans automatically."
-                    : "Finish setup creates your training plan. Your nutrition targets are ready for logging your own food."}
+                    ? "Finish setup saves your details and prepares nutrition. Training access and programme review are handled in Train."
+                    : "Finish setup saves your details. Your nutrition targets are ready for logging your own food; training access and programme review are handled in Train."}
               </Txt>
             </>
           )}

@@ -75,9 +75,13 @@ class IntegratedHypertrophyTests(unittest.TestCase):
         self.assertEqual(status.json['state']['revision'], 0)
 
     def test_account_allowlist_blocks_other_production_users(self):
+        with closing(database.get_db_connection()) as con, con:
+            con.execute("INSERT INTO user_details(age,weight,height,gender,goal,trainingEnvironment,activity,user_id) VALUES(32,80,180,'male','gain_muscle','full_gym','medium_activity',2)")
         response = self.client.get(PREFIX + '/access', headers={'Authorization': 'Bearer other-token'})
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.json['enabled'])
+        self.assertTrue(response.json['hypertrophy_required'])
+        self.assertEqual(response.json['code'], 'not_allowlisted')
         denied = self.client.get(PREFIX + '/status', headers={'Authorization': 'Bearer other-token'})
         self.assertEqual(denied.status_code, 401)
 
@@ -103,10 +107,12 @@ class IntegratedHypertrophyTests(unittest.TestCase):
         self.assertEqual(response.json['code'], 'session_expired')
 
     def test_unallowlisted_registered_account_remains_outside_experimental_pathway(self):
+        with closing(database.get_db_connection()) as con, con:
+            con.execute("INSERT INTO user_details(age,weight,height,gender,goal,trainingEnvironment,activity,user_id) VALUES(32,80,180,'male','gain_muscle','full_gym','medium_activity',1)")
         with patch.dict(os.environ, {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID': ''}):
             response = self.client.get(PREFIX + '/access', headers={'Authorization': 'Bearer owner-token'})
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json, {'allowed': False, 'enabled': False, 'code': 'not_allowlisted'})
+        self.assertEqual(response.json, {'allowed': False, 'enabled': False, 'code': 'account_configuration_missing', 'hypertrophy_required': True})
 
     def test_access_database_error_is_reported_as_unavailable(self):
         with patch('coaching.private_alpha.integrated.SharedDatabaseStore.connect', side_effect=sqlite3.OperationalError('database unavailable')):
@@ -125,6 +131,16 @@ class IntegratedHypertrophyTests(unittest.TestCase):
                 response=legacy_training_write_blocked()
         self.assertEqual(response[1],409)
         self.assertEqual(response[0].json['code'],'stage84_pathway_required')
+
+    def test_unallowlisted_hypertrophy_account_cannot_fall_back_to_legacy_generation(self):
+        with closing(database.get_db_connection()) as con, con:
+            con.execute("INSERT INTO user_details(age,weight,height,gender,goal,trainingEnvironment,activity,user_id) VALUES(32,80,180,'male','gain_muscle','full_gym','medium_activity',2)")
+        from app import legacy_training_write_blocked
+        with self.app.test_request_context('/api/generateTrainingPlan'):
+            session['id']=2
+            response=legacy_training_write_blocked()
+        self.assertEqual(response[1],409)
+        self.assertEqual(response[0].json['code'],'hypertrophy_coaching_unavailable')
 
     def test_existing_registration_data_and_workout_tables_remain_in_same_database(self):
         with closing(database.get_db_connection()) as con:
@@ -168,11 +184,11 @@ class IntegratedHypertrophyTests(unittest.TestCase):
             con.execute("INSERT INTO alpha_candidates(id,owner_id,request_key,digest,assessment_id,screen_id,state_revision,plan_id,status,bundle_json,validation_json) VALUES(1,1,'route-fixture-00001','route-digest',1,1,0,?,'accepted','{}','{}')",(future,))
             con.execute('UPDATE alpha_state SET active_candidate=1,legacy_fallback_plan_id=? WHERE owner_id=1',(legacy,))
         with closing(database.get_db_connection()) as con, patch('coaching.private_alpha.integrated.allowlisted_account_id',return_value=1):
-            self.assertEqual(active_plan_id(1,TODAY.isoformat(),con),legacy)
+            self.assertIsNone(active_plan_id(1,TODAY.isoformat(),con))
             self.assertEqual(active_plan_id(1,(TODAY.replace(day=TODAY.day+1)).isoformat(),con),future)
             self.assertIsNone(active_plan_id(2,TODAY.isoformat(),con))
             con.execute('UPDATE alpha_state SET active_candidate=NULL WHERE owner_id=1')
-            self.assertEqual(active_plan_id(1,(TODAY.replace(day=TODAY.day+2)).isoformat(),con),legacy)
+            self.assertIsNone(active_plan_id(1,(TODAY.replace(day=TODAY.day+2)).isoformat(),con))
 
     def test_accepted_plan_returns_non_sensitive_generation_provenance(self):
         from coaching.private_alpha.service import Service

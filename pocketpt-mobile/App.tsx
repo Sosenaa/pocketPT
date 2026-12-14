@@ -12,7 +12,6 @@ import {
 } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { SessionProvider, useSession } from "./src/session";
-import HypertrophyCoachScreen from './src/HypertrophyCoachScreen';
 import type { RootStack, Tabs } from "./src/navigation";
 import { Icon, Loader, Screen, Txt, c, font, type IconName } from "./src/ui";
 import { LoginScreen, RegisterScreen } from "./src/screens/AuthScreens";
@@ -171,7 +170,6 @@ export function Navigator() {
               <Stack.Screen name="Checkin" component={CheckinScreen} />
               <Stack.Screen name="Adjustments" component={AdjustmentsScreen} />
               <Stack.Screen name="Coach" component={CoachScreen} />
-              <Stack.Screen name="HypertrophyCoach" component={HypertrophyCoachScreen} />
               <Stack.Screen name="ReplaceExercise" component={ReplaceExerciseScreen} />
               <Stack.Screen name="About" component={AboutScreen} />
               <Stack.Screen name="Notifications" component={NotificationSettings} />
