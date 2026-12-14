@@ -11,7 +11,8 @@ import { coachingApi } from '../coachingApi';
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { Tabs } from "../navigation";
 import { View } from "react-native";
-import { api } from "../api";
+import { api, ApiError, API_BASE_URL_CONFIGURED } from "../api";
+import type { CoachingAccess } from "../coachingTypes";
 import { Bar } from "../components";
 import { useAction, useResource, useSelectedDate } from "../hooks";
 import { useNav, type ScreenProps } from "../navigation";
@@ -292,17 +293,40 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
 
 export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
   const {member}=useSession();
-  const [allowed,setAllowed]=useState(false),[checked,setChecked]=useState(false);
+  const [gate,setGate]=useState<{kind:'checking'|'legacy'|'coaching'|'error';message?:string}>({kind:'checking'});
+  const [attempt,setAttempt]=useState(0);
   useEffect(()=>{
-    let active=true;setChecked(false);setAllowed(false);
-    if(!member){setChecked(true);return;}
-    void coachingApi<{allowed:boolean}>('access').then(result=>{
-      if(active)setAllowed(result.allowed===true);
-    }).catch(()=>{if(active)setAllowed(false);}).finally(()=>{if(active)setChecked(true);});
+    let active=true;setGate({kind:'checking'});
+    if(!member){setGate({kind:'error',message:'Your PocketPT session is unavailable. Sign in again to load training.'});return()=>{active=false;};}
+    if(!API_BASE_URL_CONFIGURED){setGate({kind:'error',message:'PocketPT cannot check coaching access because this build has no backend address. Update the app or contact support; no legacy plan was loaded.'});return()=>{active=false;};}
+    void coachingApi<CoachingAccess>('access').then(result=>{
+      if(!result || typeof result.allowed!=='boolean')throw new Error('The backend returned an invalid coaching access response. Retry the check; no legacy plan was loaded.');
+      if(!active)return;
+      if(!result.allowed){setGate({kind:'legacy'});return;}
+      if(result.code==='schema_missing'){
+        setGate({kind:'error',message:'Your account is authorised for Stage 8.4, but its coaching data setup is incomplete. Please retry shortly; your existing training history is untouched.'});return;
+      }
+      if(result.code==='account_not_found'){
+        setGate({kind:'error',message:'The configured coaching account could not be found. Please contact support; no legacy plan was loaded.'});return;
+      }
+      if(result.code==='backend_unavailable'){
+        setGate({kind:'error',message:'The coaching service could not read its account setup. Check your connection and retry; no legacy plan was loaded.'});return;
+      }
+      setGate({kind:'coaching'});
+    }).catch(error=>{
+      if(!active)return;
+      let message='Could not verify your coaching access. Check your connection and retry; no legacy plan was loaded.';
+      if(error instanceof ApiError && error.status===401)message='Your PocketPT session expired. Sign in again to load training.';
+      else if(error instanceof ApiError && error.status===404)message='This backend version cannot verify coaching access. Update the PocketPT service or retry later; no legacy plan was loaded.';
+      else if(error instanceof ApiError && error.status===0)message=`Could not verify your coaching access: ${error.message} Retry the check; no legacy plan was loaded.`;
+      else if(error instanceof Error && error.message)message=`Could not verify your coaching access: ${error.message} Retry the check; no legacy plan was loaded.`;
+      setGate({kind:'error',message});
+    });
     return()=>{active=false;};
-  },[member?.id]);
-  if(!checked)return <Screen title="Train"><Loader loading error="" retry={()=>{}} /></Screen>;
-  return allowed?<HypertrophyCoachScreen />:<LegacyTrainScreen route={route} />;
+  },[member?.id,attempt]);
+  if(gate.kind==='checking')return <Screen title="Train"><Loader loading error="" retry={()=>setAttempt(n=>n+1)} /></Screen>;
+  if(gate.kind==='error')return <Screen title="Train"><Notice error text={gate.message} /><Button title="Retry access check" secondary onPress={()=>setAttempt(n=>n+1)} /></Screen>;
+  return gate.kind==='coaching'?<HypertrophyCoachScreen />:<LegacyTrainScreen route={route} />;
 }
 
 export function ReplaceExerciseScreen({ route, navigation }: ScreenProps<'ReplaceExercise'>) {

@@ -8,7 +8,10 @@ from contextlib import closing
 from functools import wraps
 import logging
 import os
+import sqlite3
 from secrets import token_urlsafe
+
+from flask import jsonify, request, session
 
 from .shared_store import SharedDatabaseStore
 from .http import create_preview
@@ -16,7 +19,83 @@ from .http import create_preview
 PREFIX = "/api/coaching/hypertrophy"
 
 
+def access_snapshot(user_id):
+    """Return an explicit account gate result without exposing other accounts.
+
+    This is also used when the experimental routes cannot be mounted. The
+    mobile app must be able to distinguish an ordinary, non-allowlisted account
+    from an allowlisted account whose feature or additive schema is unavailable.
+    """
+    owner_id = allowlisted_account_id()
+    if owner_id is None or user_id != owner_id:
+        return {"allowed": False, "enabled": False, "code": "not_allowlisted"}
+
+    try:
+        with closing(SharedDatabaseStore(owner_id).connect()) as con:
+            if not con.execute("SELECT 1 FROM users WHERE id=?", (owner_id,)).fetchone():
+                return {"allowed": False, "enabled": False, "code": "account_not_found"}
+            tables = {row[0] for row in con.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            )}
+            required = {
+                "alpha_state", "alpha_assessments", "alpha_screens", "alpha_candidates",
+                "alpha_human_reviews", "alpha_events", "alpha_generation_jobs",
+                "alpha_generation_approvals", "alpha_generation_requests",
+                "coaching_review_reports", "coaching_decision_keys", "coaching_block_revisions",
+            }
+            if not required.issubset(tables):
+                return {"allowed": True, "enabled": False, "code": "schema_missing"}
+            state = con.execute("SELECT paused FROM alpha_state WHERE owner_id=?", (owner_id,)).fetchone()
+            if not state:
+                return {"allowed": True, "enabled": False, "code": "schema_missing"}
+            paused = bool(state[0])
+    except (OSError, ValueError, sqlite3.Error):
+        return {"allowed": True, "enabled": False, "code": "backend_unavailable"}
+
+    enabled = os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED") == "1" and not paused
+    if paused:
+        code = "paused"
+    elif not enabled:
+        code = "temporarily_disabled"
+    else:
+        code = None
+    return {
+        "allowed": True,
+        "enabled": enabled,
+        "code": code,
+        "generation_enabled": enabled and os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED") == "1",
+        "acceptance_allowed": enabled and os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCEPTANCE_ENABLED") == "1",
+    }
+
+
+def register_access_endpoint(app):
+    """Always mount a safe access check, including while coaching is unconfigured."""
+    endpoint = "pocketpt_hypertrophy_access"
+    if endpoint in app.view_functions:
+        return
+
+    def access():
+        from mobile_auth import mobile_identity
+
+        authorization = request.headers.get("Authorization")
+        if authorization:
+            identity = mobile_identity(authorization)
+            if identity is None:
+                return jsonify({"error": "Your mobile session expired. Log in again.", "code": "session_expired"}), 401
+            user_id = identity["id"]
+        else:
+            user_id = session.get("id")
+            if user_id is None:
+                return jsonify({"error": "Unauthorized", "code": "unauthorized"}), 401
+        result = access_snapshot(user_id)
+        status = 503 if result["code"] == "backend_unavailable" else 200
+        return jsonify(result), status
+
+    app.add_url_rule(PREFIX + "/access", endpoint, access, methods=["GET"])
+
+
 def mount(app, store, owner_id, *, enabled=False, acceptance=False, generation=False):
+    register_access_endpoint(app)
     with closing(store.connect()) as con:
         user_exists = con.execute("SELECT 1 FROM users WHERE id=?", (owner_id,)).fetchone()
         schema_exists = con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='alpha_state'").fetchone()
@@ -39,7 +118,7 @@ def mount(app, store, owner_id, *, enabled=False, acceptance=False, generation=F
         from .generation import recover_interrupted
         recover_interrupted(store)
     for rule in preview.url_map.iter_rules():
-        if rule.rule in (PREFIX + "/health", PREFIX + "/mobile/login", PREFIX + "/mobile/me", PREFIX + "/mobile/logout", PREFIX + "/login", PREFIX + "/logout") or "/operator/" in rule.rule:
+        if rule.rule in (PREFIX + "/health", PREFIX + "/access", PREFIX + "/mobile/login", PREFIX + "/mobile/me", PREFIX + "/mobile/logout", PREFIX + "/login", PREFIX + "/logout") or "/operator/" in rule.rule:
             continue
         methods = set(rule.methods or ()) - {"HEAD", "OPTIONS"}
         original = preview.view_functions[rule.endpoint]
@@ -99,6 +178,7 @@ def active_plan_id(user_id, selected_date, connection):
 
 
 def install(app):
+    register_access_endpoint(app)
     raw_id = os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID", "")
     if not raw_id:
         return False
@@ -111,7 +191,7 @@ def install(app):
         generation = enabled and os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED") == "1"
         return mount(app, SharedDatabaseStore(owner_id), owner_id,
                      enabled=enabled, acceptance=acceptance, generation=generation)
-    except (ValueError, TypeError, OSError):
+    except (ValueError, TypeError, OSError, sqlite3.Error):
         logging.getLogger(__name__).warning(
             "Experimental hypertrophy routes remain unavailable because explicit account schema or configuration is missing."
         )

@@ -4,6 +4,7 @@ import * as SecureStore from "expo-secure-store";
 export const API_URL = (
   process.env.EXPO_PUBLIC_API_BASE_URL || "https://pocketpt.onrender.com"
 ).replace(/\/$/, "");
+export const API_BASE_URL_CONFIGURED = Boolean(process.env.EXPO_PUBLIC_API_BASE_URL?.trim());
 const TOKEN_KEY = "pocketpt.device-session";
 let token: string | null = null;
 let expired: (() => void) | undefined;

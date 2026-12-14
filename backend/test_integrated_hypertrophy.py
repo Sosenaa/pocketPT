@@ -2,6 +2,7 @@ import sqlite3
 import tempfile
 import unittest
 import json
+import os
 from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
@@ -16,6 +17,13 @@ from test_private_alpha import FIX, TODAY
 
 class IntegratedHypertrophyTests(unittest.TestCase):
     def setUp(self):
+        self.envpatch = patch.dict(os.environ, {
+            'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID': '1',
+            'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED': '1',
+            'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCEPTANCE_ENABLED': '0',
+            'POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED': '0',
+        })
+        self.envpatch.start()
         self.temp = tempfile.TemporaryDirectory()
         self.path = Path(self.temp.name) / "users.db"
 
@@ -50,6 +58,7 @@ class IntegratedHypertrophyTests(unittest.TestCase):
 
     def tearDown(self):
         self.identity.stop()
+        self.envpatch.stop()
         self.scope.__exit__(None, None, None)
         self.temp.cleanup()
 
@@ -71,6 +80,39 @@ class IntegratedHypertrophyTests(unittest.TestCase):
         self.assertFalse(response.json['enabled'])
         denied = self.client.get(PREFIX + '/status', headers={'Authorization': 'Bearer other-token'})
         self.assertEqual(denied.status_code, 401)
+
+    def test_access_distinguishes_allowlisted_account_missing_its_schema(self):
+        with patch.dict(os.environ, {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID': '2'}):
+            response = self.client.get(PREFIX + '/access', headers={'Authorization': 'Bearer other-token'})
+        self.assertEqual(response.status_code, 200, response.json)
+        self.assertTrue(response.json['allowed'])
+        self.assertFalse(response.json['enabled'])
+        self.assertEqual(response.json['code'], 'schema_missing')
+
+    def test_access_reports_disabled_feature_without_revoking_owner_access(self):
+        with patch.dict(os.environ, {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED': '0'}):
+            response = self.client.get(PREFIX + '/access', headers={'Authorization': 'Bearer owner-token'})
+        self.assertEqual(response.status_code, 200, response.json)
+        self.assertTrue(response.json['allowed'])
+        self.assertFalse(response.json['enabled'])
+        self.assertEqual(response.json['code'], 'temporarily_disabled')
+
+    def test_access_expired_session_is_an_auth_error_not_an_allowlist_denial(self):
+        response = self.client.get(PREFIX + '/access', headers={'Authorization': 'Bearer expired-token'})
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.json['code'], 'session_expired')
+
+    def test_unallowlisted_registered_account_remains_outside_experimental_pathway(self):
+        with patch.dict(os.environ, {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID': ''}):
+            response = self.client.get(PREFIX + '/access', headers={'Authorization': 'Bearer owner-token'})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, {'allowed': False, 'enabled': False, 'code': 'not_allowlisted'})
+
+    def test_access_database_error_is_reported_as_unavailable(self):
+        with patch('coaching.private_alpha.integrated.SharedDatabaseStore.connect', side_effect=sqlite3.OperationalError('database unavailable')):
+            response = self.client.get(PREFIX + '/access', headers={'Authorization': 'Bearer owner-token'})
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json['code'], 'backend_unavailable')
 
     def test_allowlisted_hypertrophy_account_cannot_fall_back_to_legacy_generation(self):
         with closing(database.get_db_connection()) as con, con:
