@@ -7,6 +7,8 @@ migrates a database.
 """
 from contextlib import nullcontext, closing
 import argparse
+from pathlib import Path
+from datetime import datetime, timezone
 
 import database
 
@@ -65,6 +67,29 @@ def install_cohort_schema():
             con.execute('''CREATE TABLE IF NOT EXISTS hypertrophy_test_members (
                 user_id INTEGER PRIMARY KEY, joined_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY(user_id) REFERENCES users(id))''')
+
+
+def ensure_application_schema():
+    """Install the shared additive schema once, with a verified backup if needed."""
+    import sqlite3
+    import tempfile
+    with closing(database.get_db_connection()) as con:
+        present = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        required = {'alpha_state','alpha_assessments','alpha_screens','alpha_candidates','alpha_human_reviews',
+                    'alpha_events','alpha_generation_jobs','alpha_generation_approvals','alpha_generation_requests',
+                    'coaching_review_reports','coaching_decision_keys','coaching_block_revisions'}
+        if required <= present:
+            return
+        filename = con.execute('PRAGMA database_list').fetchone()[2]
+        if filename:
+            source = Path(filename).resolve()
+            stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+            backup = source.with_name(source.stem + '-pre-coaching-' + stamp + '.db')
+            with closing(sqlite3.connect(backup)) as target:
+                con.backup(target)
+                if target.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
+                    raise RuntimeError('Coaching database backup failed verification.')
+    install_cohort_schema()
 
 
 def main():

@@ -40,6 +40,7 @@ class CohortTests(unittest.TestCase):
             'POCKETPT_HYPERTROPHY_TEST_COHORT':'1',
             'POCKETPT_HYPERTROPHY_TEST_CODE':'synthetic-code-01234567890123456789',
             'POCKETPT_HYPERTROPHY_TEST_BUDGET_NANO':str(cohort.MAX_BUDGET_NANO),
+            'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'1',
             'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED':'1',
             'POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED':'1',
             'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCEPTANCE_ENABLED':'1',
@@ -60,6 +61,8 @@ class CohortTests(unittest.TestCase):
         ):
             app.add_url_rule(path,name,getattr(main,name),methods=methods)
         app.extensions['sync_stage84_assessment'] = main.sync_stage84_assessment
+        app.add_url_rule(PREFIX+'/start-training','start_training',main.start_hypertrophy_training,methods=['POST'])
+        app.add_url_rule(PREFIX+'/accept-programme','accept_programme',main.accept_hypertrophy_programme,methods=['POST'])
         install(app)
         self.client = app.test_client()
         self.headers = []
@@ -73,100 +76,59 @@ class CohortTests(unittest.TestCase):
     def call(self, n, method, path, body=None):
         return self.client.open(PREFIX+'/'+path, method=method, json=body, headers=self.headers[n])
 
-    def join(self, n):
-        r = self.call(n,'POST','join',{'code':'synthetic-code-01234567890123456789'})
-        self.assertEqual(r.status_code,200,r.json)
-        self.assertTrue(r.json['enabled'])
 
-    def assess(self, n):
-        raw = deepcopy(FIX[1]['state']['original']['input'])
-        raw['body_details']['weight'] += n
-        value = {'body_details':raw['body_details'],'profile':raw['profile'],
-                 'allow_time_flexibility':True,'session_time_limits':{}}
-        r = self.call(n,'PUT','assessment',{'assessment':value,'expected_revision':0})
-        self.assertEqual(r.status_code,200,r.json)
-        r = self.call(n,'PUT','screening',{'expected_revision':1,'screening':{'answers':{
-            k:'no' for k in ('symptoms','clinician_limits','pain_injury_illness','other_uncertainty')},
-            'restrictions':'','attested':True,'observed_on':TODAY.isoformat()}})
-        self.assertEqual(r.status_code,200,r.json)
-
-    def test_registration_join_isolation_and_legacy_block(self):
-        with closing(database.get_db_connection()) as con:
-            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_state').fetchone()[0],2)
-        self.assertEqual(self.call(0,'GET','access').json['code'],'testing_code_required')
-        self.assertEqual(self.call(0,'POST','join',{'code':'wrong'}).status_code,403)
-        for n in range(2):
-            self.join(n); self.assess(n)
-        a,b=(self.call(n,'GET','status').json for n in range(2))
-        self.assertNotEqual(a['assessment']['body_details']['weight'],b['assessment']['body_details']['weight'])
-        self.assertNotEqual(a['state']['assessment_id'],b['state']['assessment_id'])
-        self.assertEqual(self.call(1,'GET',f'candidates/999999').status_code,404)
-        self.assertTrue(a['enabled'] and b['enabled'])
-
-    def test_mock_generation_review_accept_and_display_for_two_accounts(self):
-        for n in range(2):
-            self.join(n); self.assess(n)
-        original = Generation.__init__
+    def test_normal_onboarding_generation_acceptance_and_isolation(self):
+        from test_daily_tracking import TARGETS
+        raw=deepcopy(FIX[1]['state']['original']['input'])
+        readiness={'answers':{k:'no' for k in ('symptoms','clinician_limits','pain_injury_illness','other_uncertainty')},
+                   'restrictions':'','attested':True}
+        original=Generation.__init__
         def synchronous(instance,*args,**kwargs):
             original(instance,*args,**kwargs); instance.background=False
-        providers = [MockProvider(),MockProvider()]
-        for n in range(2):
-            with patch.object(Generation,'__init__',synchronous), patch(
-                'coaching.private_alpha.generation.LiveProvider.send',side_effect=providers[n].send):
-                r=self.call(n,'POST','generate',{'request_key':f'synthetic-cohort-job-{n:04}','start_date':'2026-12-14'})
-                self.assertEqual(r.status_code,201,r.json); job=r.json['id']
-                r=self.call(n,'POST',f'generations/{job}/authorize',{'confirm_spending_authorisation':True})
-                self.assertEqual(r.status_code,201,r.json)
-                r=self.call(n,'POST',f'generations/{job}/start',{'confirm_paid_generation':True})
-                self.assertEqual(r.json['status'],'awaiting_review',r.json)
-                cid=r.json['candidate_id']
+        providers=[MockProvider(),MockProvider()]
+        for n, environment in enumerate(('full_gym','full_gym')):
+            body={**raw['body_details'],'trainingEnvironment':environment,'weight':raw['body_details']['weight']+n}
+            profile={**raw['profile'],'experience':'intermediate' if n==0 else 'advanced','session_minutes':75,'weekly_minutes':75*len(raw['profile']['available_days'])}
+            with patch.object(Generation,'__init__',synchronous), patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=providers[n].send):
+                for path,method,value in (
+                    ('/api/mobile/setup','POST',{'mode':'macros'}),
+                    ('/api/userDetails','POST',body),
+                    ('/api/trainingCoach/profile','PUT',profile),
+                    ('/api/nutritionPreferences','PUT',{'mode':'macros','target_mode':'manual','targets':TARGETS,'meals_per_day':3}),
+                    ('/api/mobile/setup/complete','POST',{'readiness':readiness}),
+                ):
+                    r=self.client.open(path,method=method,json=value,headers=self.headers[n])
+                    self.assertEqual(r.status_code,200,(path,r.json))
+                status=self.call(n,'GET','status').json
+                self.assertEqual(status['assessment']['profile']['experience'],profile['experience'])
+                self.assertEqual(status['screening']['status'],'completed_no_reported_concerns')
+                jobs=self.call(n,'GET','generations').json['jobs']
+                self.assertEqual(len(jobs),1)
+                self.assertEqual(jobs[0]['status'],'awaiting_review', (n, (jobs[0].get('result') or {}).get('independent_validation',{}).get('mandatory_failures'), (jobs[0].get('result') or {}).get('independent_validation',{}).get('questions')))
+                cid=jobs[0]['candidate_id']
                 candidate=self.call(n,'GET',f'candidates/{cid}').json
-                r=self.call(n,'POST',f'candidates/{cid}/review',{'candidate_digest':candidate['digest'],
-                    'reviewer_name':'Fixture reviewer','reviewer_role':'Synthetic test',
-                    'source_reference':'Synthetic fixture review','notes':'Synthetic integration verification only.',
-                    'whole_programme_reviewed':True,'matches_current_athlete':True})
-                self.assertEqual(r.status_code,200,r.json)
-                r=self.call(n,'POST',f'candidates/{cid}/accept',{'expected_revision':2,'confirm_acceptance':True})
+                r=self.call(n,'POST','accept-programme',{'candidate_id':cid,'digest':candidate['digest'],
+                    'expected_revision':status['state']['revision'],'confirm_acceptance':True})
                 self.assertEqual(r.status_code,200,r.json)
                 plan=self.call(n,'GET','plan').json['plan']
-                self.assertTrue(plan['workouts']); self.assertEqual(plan['provenance']['model_identifier'],'gpt-6-luna')
+                self.assertTrue(plan['workouts'])
+                self.assertEqual(plan['provenance']['model_identifier'],'gpt-6-luna')
                 self.assertEqual(len(providers[n].requests),3)
                 if n==0:
                     self.assertEqual(self.call(1,'GET',f'candidates/{cid}').status_code,404)
+                r=self.call(n,'POST','start-training',{})
+                self.assertEqual(r.status_code,422,r.json)
+                self.assertEqual(len(providers[n].requests),3)
         with closing(database.get_db_connection()) as con:
             self.assertEqual(con.execute('SELECT COUNT(DISTINCT user_id) FROM training_plans').fetchone()[0],2)
 
-    def test_spending_ceiling_and_one_grant_per_member(self):
-        for n in range(2): self.join(n); self.assess(n)
-        with patch.dict(os.environ, {'POCKETPT_HYPERTROPHY_TEST_BUDGET_NANO':str(3*cohort.RESERVE)}):
-            jobs=[]
-            for n in range(2):
-                r=self.call(n,'POST','generate',{'request_key':f'synthetic-budget-job-{n:04}','start_date':'2026-12-14'})
-                self.assertEqual(r.status_code,201,r.json); jobs.append(r.json['id'])
-            self.assertEqual(self.call(0,'POST',f'generations/{jobs[0]}/authorize',{'confirm_spending_authorisation':True}).status_code,201)
-            self.assertEqual(self.call(1,'POST',f'generations/{jobs[1]}/authorize',{'confirm_spending_authorisation':True}).status_code,422)
-            self.assertEqual(self.call(1,'POST',f'generations/{jobs[0]}/start',{'confirm_paid_generation':True}).status_code,422)
-
-    def test_normal_onboarding_then_join_projects_actual_profile(self):
-        from test_daily_tracking import TARGETS
-        raw=deepcopy(FIX[1]['state']['original']['input'])
-        for n, environment in enumerate(('full_gym','home_gym')):
-            body={**raw['body_details'],'trainingEnvironment':environment}
-            for path,method,value in (
-                ('/api/mobile/setup','POST',{'mode':'macros'}),
-                ('/api/userDetails','POST',body),
-                ('/api/trainingCoach/profile','PUT',raw['profile']),
-                ('/api/nutritionPreferences','PUT',{'mode':'macros','target_mode':'manual','targets':TARGETS,'meals_per_day':3}),
-                ('/api/mobile/setup/complete','POST',{}),
-            ):
-                r=self.client.open(path,method=method,json=value,headers=self.headers[n])
-                self.assertEqual(r.status_code,200,(path,r.json))
-            self.join(n)
-            status=self.call(n,'GET','status').json
-            self.assertEqual(status['assessment']['profile']['experience'],raw['profile']['experience'])
-            self.assertEqual(status['assessment']['body_details']['trainingEnvironment'],'full_gym' if n==0 else 'home')
-            self.assertIsNone(status['screening'])
-
+    def test_shared_budget_and_readiness_block_paid_calls(self):
+        from coaching.private_alpha.normal import begin_training
+        with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'0'}):
+            with self.assertRaises(ValueError): begin_training(1)
+        self.assertTrue(self.call(0,'GET','access').json['enabled'])
+        with closing(database.get_db_connection()) as con:
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_requests').fetchone()[0],0)
 
 if __name__ == '__main__':
     unittest.main()

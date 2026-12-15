@@ -5,7 +5,7 @@ export type CoachingAccess={allowed:boolean;enabled:boolean;code:string|null;hyp
 export type CoachingStatus={today:string;enabled:boolean;synthetic:boolean;generation_enabled:boolean;acceptance_allowed:boolean;
   state:{revision:number;assessment_id:number|null;screen_id:number|null;active_candidate:number|null};assessment:CoachingAssessment|null;
   screening:{status:string;answers:Record<string,string>;restrictions:string;observed_on:string}|null;
-  candidates:{id:number;status:string;plan_id:number|null}[]};
+  candidates:{id:number;status:string;plan_id:number|null;state_revision?:number}[]};
 export type CoachingRoadmap={assessment:string;phases:{id:string;purpose:string;horizon_weeks:number;exit_criteria:string[];milestones:string[]}[]};
 export type CoachingWorkout={id:number;day_name:string;date:string;focus:string;duration:string;exercises:Exercise[]};
 export type CoachingPlan={plan_id:number;candidate_id:number;active:boolean;name:string;roadmap:CoachingRoadmap;workouts:CoachingWorkout[];

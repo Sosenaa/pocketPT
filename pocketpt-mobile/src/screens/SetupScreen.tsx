@@ -8,6 +8,7 @@ import { useSession } from "../session";
 import { useAction } from "../hooks";
 import { usePlanGeneration } from '../planGeneration';
 import { ProfessorProgress } from '../ProfessorProgress';
+import {TrainingReadiness, emptyReadiness, readinessComplete} from '../TrainingReadiness';
 import { CoachingProfileForm, coachingDefault, goalNames } from "../CoachingProfileForm";
 import {
   Button,
@@ -107,6 +108,7 @@ export default function SetupScreen({
 }: ScreenProps<"Setup">) {
   const session = useSession();
   const editing = Boolean(route.params?.editing);
+  const [readiness,setReadiness] = useState(emptyReadiness);
   const [draft, setDraft] = useState<Draft>(initial);
   const [step, setStep] = useState(0);
   const [showTraining, setShowTraining] = useState(false);
@@ -285,6 +287,8 @@ export default function SetupScreen({
         estimateError ||
         "Wait for your target estimate, or choose your own targets."
       );
+    if (index === 5 && !editing && p.goal === 'gain_muscle' && !readinessComplete(readiness))
+      return 'Answer the training readiness questions before finishing setup.';
     return "";
   }
   const targets =
@@ -320,7 +324,8 @@ export default function SetupScreen({
           body: { mode: draft.mode },
         });
       await api("userDetails", { method: "POST", body: draft.profile });
-      await api("trainingCoach/profile", { method: "PUT", body: draft.coaching });
+      await api("trainingCoach/profile", { method: "PUT", body: draft.profile.goal === 'gain_muscle'
+        ? {...draft.coaching, primary_goal:'hypertrophy', sport:'resistance'} : draft.coaching });
       await api<Preferences>("nutritionPreferences", {
         method: "PUT",
         body: {
@@ -334,7 +339,7 @@ export default function SetupScreen({
         setPreparing(true);
         try {
           await generation.run("mobile/setup/complete", {
-            body: {},
+            body: draft.profile.goal === 'gain_muscle' ? {readiness} : {},
             timeout: 150000,
           });
         } finally {
@@ -642,6 +647,7 @@ export default function SetupScreen({
           )}
           {step === 5 && (
             <>
+              {!editing && draft.profile.goal === 'gain_muscle' && <TrainingReadiness value={readiness} onChange={setReadiness} />}
               <Card>
                 <Txt muted>Training focus</Txt>
                 <Txt bold>{goalNames[draft.coaching.primary_goal]} · {draft.coaching.sport}</Txt>
@@ -710,8 +716,8 @@ export default function SetupScreen({
                 {editing
                   ? "Saving your details keeps your existing plans."
                   : draft.mode === "meal_plan"
-                    ? "Finish setup saves your details and prepares nutrition. Training access and programme review are handled in Train."
-                    : "Finish setup saves your details. Your nutrition targets are ready for logging your own food; training access and programme review are handled in Train."}
+                    ? "Finish setup saves your details and prepares nutrition and training. Review your programme in Train."
+                    : "Finish setup saves your details and prepares your training. Review your programme in Train."}
               </Txt>
             </>
           )}

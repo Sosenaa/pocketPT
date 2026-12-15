@@ -292,7 +292,7 @@ class Service:
             state=self.state(con)
             assessment=json.loads(self._row(con,'alpha_assessments',state['assessment_id'])['body_json']) if state['assessment_id'] else None
             screen=json.loads(self._row(con,'alpha_screens',state['screen_id'])['body_json']) if state['screen_id'] else None
-            candidates=[dict(r) for r in con.execute('SELECT id,digest,status,plan_id,created_at FROM alpha_candidates WHERE owner_id=? ORDER BY id DESC',(self.owner.user_id,))]
+            candidates=[dict(r) for r in con.execute('SELECT id,digest,status,plan_id,created_at,state_revision FROM alpha_candidates WHERE owner_id=? ORDER BY id DESC',(self.owner.user_id,))]
         return {'policy_version':POLICY,'synthetic':self.store.synthetic,'state':state,'assessment':assessment,'screening':screen,
             'candidates':candidates,'autonomous_generation':False,'automatic_progression':False,'public_gate':'CLOSED'}
     def plan(self,identity=None):

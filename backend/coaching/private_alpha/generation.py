@@ -122,6 +122,9 @@ class Generation:
         return self.approve(identity, 'owner-'+uuid.uuid4().hex, 3*RESERVE,
             int(time.time()+3600), 'PocketPT owner explicitly approved this exact job in app')
     def start(self,identity):
+        if self.cohort_budget:
+            from .cohort import spending_enabled
+            if not spending_enabled():raise ValueError('Shared generation budget is disabled.')
         if not self.enabled:raise ValueError('Paid generation is disabled by the server operator.')
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN IMMEDIATE');self.service.writable(self.service.state(con))
@@ -137,6 +140,9 @@ class Generation:
         else:self.run(identity)
         return self.job(identity)
     def request(self,identity,phase,options):
+        if self.cohort_budget:
+            from .cohort import spending_enabled
+            if not spending_enabled():raise ValueError('Shared generation budget is disabled.')
         if options['model']!=MODEL or options['reasoning']!={'effort':'low'} or options['max_output_tokens']!=OUTPUT:raise ValueError('Unapproved provider configuration.')
         if len(canonical(options).encode())+4096+OUTPUT>CONTEXT:raise ValueError('Conservative request context limit exceeded; no silent truncation.')
         reqid=uuid.uuid4().hex

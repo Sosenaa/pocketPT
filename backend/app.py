@@ -38,6 +38,7 @@ from open_food_facts import search_uk_foods, get_uk_food, sign_selection, FoodSe
 from uk_reference_foods import search_reference_foods, get_reference_food
 from training_diary import get_training_diary, set_exercise_complete, undo_exercise_complete, complete_workout, SetConflict
 from tracking_dates import TrackingNotFound, positive_id, number, validate_date
+from coaching.contracts import CoachingError
 from progress_storage import get_progress, save_weight, record_weight, current_day
 from weekly_review import get_weekly_review, save_weekly_checkin
 from training_adjustments import (
@@ -382,8 +383,7 @@ def register():
         
     #Add new user to database
     user_id = con.execute("INSERT INTO users (username, name, lastname, email, password) VALUES(?, ?, ?, ?, ?)", (username, name, lastName, email, passwordHash)).lastrowid
-    from coaching.private_alpha import cohort
-    if cohort.enabled() and con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='hypertrophy_test_members'").fetchone():
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='alpha_state'").fetchone():
         con.execute('INSERT OR IGNORE INTO alpha_state(owner_id) VALUES(?)', (user_id,))
     con.commit()
     con.close()
@@ -980,6 +980,17 @@ def mobile_setup_complete():
             if access.get('hypertrophy_required'):
                 if access.get('allowed') and access.get('code') not in ('schema_missing', 'backend_unavailable'):
                     sync_stage84_assessment(session['id'])
+                    from coaching.private_alpha.normal import save_readiness, begin_training
+                    details = request.get_json(silent=True) or {}
+                    if details.get('readiness'):
+                        screening = save_readiness(session['id'], details['readiness'])
+                        if screening['screening']['status'] == 'completed_no_reported_concerns':
+                            try:
+                                begin_training(session['id'])
+                            except ValueError as error:
+                                app.logger.info('Training generation deferred: %s', error)
+                else:
+                    raise ValueError('Training setup is temporarily unavailable.')
             else:
                 response = app.make_response(trainingPlanGen())
                 if response.status_code >= 400:
@@ -994,7 +1005,7 @@ def mobile_setup_complete():
         success = True
     except mobile_setup.SetupBusy as error:
         return jsonify({'error': str(error)}), 409
-    except (ValueError, RuntimeError, OpenAIError) as error:
+    except (ValueError, RuntimeError, OpenAIError, CoachingError) as error:
         app.logger.warning('Initial plan preparation failed (%s)', type(error).__name__)
         return jsonify({'error': 'Your details are saved, but your plans could not be finished. Try again; any plan already created will be kept.'}), 502
     finally:
@@ -1815,9 +1826,34 @@ def getWeeklyVolume():
 from coaching.adapters.http import install as install_coaching_preview
 install_coaching_preview(app, login_required)
 
-# A bounded, account-allowlisted hypertrophy pathway can be mounted inside the
-# same PocketPT Flask application. Its schema is installed explicitly by the
-# operator; normal accounts and app startup never create or migrate its tables.
+@app.post('/api/coaching/hypertrophy/start-training')
+@login_required
+@track_generation
+def start_hypertrophy_training():
+    from coaching.private_alpha.normal import begin_training
+    try:
+        return jsonify(begin_training(session['id'])), 202
+    except (ValueError, CoachingError) as error:
+        return jsonify(error=str(error)), 422
+
+
+@app.post('/api/coaching/hypertrophy/accept-programme')
+@login_required
+def accept_hypertrophy_programme():
+    from coaching.private_alpha.normal import accept_training
+    data = request.get_json(silent=True) or {}
+    if os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCEPTANCE_ENABLED') != '1':
+        return jsonify(error='Programme acceptance is temporarily unavailable.'), 503
+    try:
+        return jsonify(accept_training(session['id'], data.get('candidate_id'), data.get('digest'),
+            data.get('expected_revision'), data.get('confirm_acceptance')))
+    except (ValueError, CoachingError) as error:
+        return jsonify(error=str(error)), 422
+
+
+# The shared hypertrophy pathway is mounted inside the original PocketPT API.
+from coaching.private_alpha.shared_store import ensure_application_schema
+ensure_application_schema()
 from coaching.private_alpha.integrated import install as install_integrated_hypertrophy
 app.extensions['sync_stage84_assessment'] = sync_stage84_assessment
 install_integrated_hypertrophy(app)
