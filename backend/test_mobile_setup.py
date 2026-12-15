@@ -140,6 +140,8 @@ class MobileSetupTests(unittest.TestCase):
         self.provider.assert_not_called()
 
     def test_hypertrophy_current_plan_does_not_fall_back_but_past_plan_is_readable(self):
+        from datetime import date
+        self.patches.enter_context(patch('app.current_day', return_value=date(2026, 12, 14)))
         self.details()
         with closing(self.connection()) as con, con:
             con.execute("UPDATE user_details SET goal='gain_muscle' WHERE user_id=1")

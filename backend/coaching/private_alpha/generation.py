@@ -61,8 +61,9 @@ class LiveProvider:
             return client.responses.create(**request).model_dump(mode='json')
 
 class Generation:
-    def __init__(self,service,*,enabled=False,provider=None,background=True):
+    def __init__(self,service,*,enabled=False,provider=None,background=True,cohort_budget=False):
         self.service=service;self.store=service.store;self.enabled=enabled is True
+        self.cohort_budget=cohort_budget is True
         require_tables(self.store)
         if provider is not None and not self.store.synthetic:raise ValueError('Mock generation only in explicitly synthetic stores.')
         self.provider=provider;self.background=background
@@ -108,12 +109,16 @@ class Generation:
             con.execute('BEGIN IMMEDIATE');row=con.execute('SELECT * FROM alpha_generation_jobs WHERE id=? AND owner_id=?',(identity,self.store.owner_id)).fetchone()
             if not row or row['status']!='awaiting_authorisation':raise ValueError('Only a fresh prepared owner request may be approved.')
             if row['context_token']!=self.service.repo._state_token(con,self.store.owner_id):raise ValueError('Assessment or observations changed; prepare a fresh request.')
+            if self.cohort_budget:
+                from .cohort import reserve_approval
+                reserve_approval(con,self.store.owner_id,cap_nano)
             con.execute('INSERT INTO alpha_generation_approvals VALUES(?,?,?,?,?,?,?,CURRENT_TIMESTAMP)',
                 (approval_id,self.store.owner_id,identity,cap_nano,expires,'granted',source))
             self.service.event(con,'generation_approval',{'approval_id':approval_id,'job_id':identity,'cap_nano':cap_nano,'source':source})
         return self.job(identity)
     def owner_authorize(self, identity):
         """Record a separate, explicit in-app owner spending authorisation."""
+        if not self.enabled:raise ValueError('Paid generation is disabled by the server operator.')
         return self.approve(identity, 'owner-'+uuid.uuid4().hex, 3*RESERVE,
             int(time.time()+3600), 'PocketPT owner explicitly approved this exact job in app')
     def start(self,identity):

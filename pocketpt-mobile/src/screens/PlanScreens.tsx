@@ -293,8 +293,9 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
 
 export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
   const {member}=useSession();
-  const [gate,setGate]=useState<{kind:'checking'|'legacy'|'coaching'|'error';message?:string}>({kind:'checking'});
+  const [gate,setGate]=useState<{kind:'checking'|'legacy'|'coaching'|'error'|'join';message?:string}>({kind:'checking'});
   const [attempt,setAttempt]=useState(0);
+  const [accessCode,setAccessCode]=useState(''),[joinError,setJoinError]=useState(''),[joining,setJoining]=useState(false);
   useEffect(()=>{
     let active=true;setGate({kind:'checking'});
     if(!member){setGate({kind:'error',message:'Your PocketPT session is unavailable. Sign in again to load training.'});return()=>{active=false;};}
@@ -311,6 +312,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
       }
       if(!result.allowed){
         if(result.hypertrophy_required){
+          if(result.code==='testing_code_required'){setGate({kind:'join'});return;}
           const message=result.code==='account_configuration_missing'
             ?'Hypertrophy coaching is not configured for this PocketPT service yet. Your existing training history is untouched; no legacy workout was loaded.'
             :result.code==='not_allowlisted'
@@ -347,6 +349,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
     return()=>{active=false;};
   },[member?.id,attempt]);
   if(gate.kind==='checking')return <Screen title="Train"><Loader loading error="" retry={()=>setAttempt(n=>n+1)} /></Screen>;
+  if(gate.kind==='join')return <Screen title="Train"><Card><Heading title="Join coaching testing" /><Txt muted>Enter the shared testing code to enable Stage 8.4 for this account.</Txt><Input label="Testing code" value={accessCode} onChangeText={setAccessCode} autoCapitalize="none" secureTextEntry /><Notice error text={joinError} /><Button title="Join testing" disabled={joining||!accessCode.trim()} onPress={()=>{setJoining(true);setJoinError('');void coachingApi<CoachingAccess>('join','POST',{code:accessCode.trim()}).then(()=>{setAccessCode('');setAttempt(n=>n+1);}).catch(e=>setJoinError(e instanceof Error?e.message:'Could not join testing.')).finally(()=>setJoining(false));}} /></Card></Screen>;
   if(gate.kind==='error')return <Screen title="Train"><Notice error text={gate.message} /><Button title="Retry access check" secondary onPress={()=>setAttempt(n=>n+1)} /></Screen>;
   return gate.kind==='coaching'?<HypertrophyCoachScreen />:<LegacyTrainScreen route={route} />;
 }

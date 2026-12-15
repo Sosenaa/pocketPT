@@ -49,6 +49,24 @@ def install(owner_id: int):
     return SharedDatabaseStore(owner_id)
 
 
+def install_cohort_schema():
+    """Explicit additive installation for the shared testing cohort."""
+    from coaching.adapters.lifecycle_store import migrate_lifecycle
+    from .generation import DDL as GENERATION_DDL
+    from .http import EXPERIMENTAL_DDL
+    with closing(database.get_db_connection()) as con:
+        migrate_lifecycle(con)
+        with con:
+            con.executescript(EXPERIMENTAL_DDL)
+            con.executescript(GENERATION_DDL)
+            columns={row[1] for row in con.execute('PRAGMA table_info(alpha_state)')}
+            if 'legacy_fallback_plan_id' not in columns:
+                con.execute('ALTER TABLE alpha_state ADD COLUMN legacy_fallback_plan_id INTEGER')
+            con.execute('''CREATE TABLE IF NOT EXISTS hypertrophy_test_members (
+                user_id INTEGER PRIMARY KEY, joined_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY(user_id) REFERENCES users(id))''')
+
+
 def main():
     parser = argparse.ArgumentParser(description="Explicitly install experimental coaching tables in PocketPT users.db.")
     parser.add_argument("install", choices=("install",))

@@ -86,8 +86,8 @@ def login_required(f):
 
 def is_stage84_hypertrophy_account(user_id):
     """True only for an allowlisted account whose saved goal is hypertrophy."""
-    from coaching.private_alpha.integrated import allowlisted_account_id
-    if user_id != allowlisted_account_id():
+    from coaching.private_alpha.integrated import account_enabled
+    if not account_enabled(user_id):
         return False
     con = get_db_connection()
     try:
@@ -129,8 +129,8 @@ def legacy_training_write_blocked():
 
 def sync_stage84_assessment(user_id):
     """Project the existing PocketPT assessment/profile into Stage 8.4 state."""
-    from coaching.private_alpha.integrated import allowlisted_account_id
-    if user_id != allowlisted_account_id():
+    from coaching.private_alpha.integrated import account_enabled
+    if not account_enabled(user_id):
         return False
     import training_coach as coach
     body = getUserData() if session.get('id') == user_id else None
@@ -164,12 +164,13 @@ def sync_stage84_assessment(user_id):
         profile['specific_focus']='; '.join(part for part in (existing,details) if part)
     from coaching.private_alpha.shared_store import SharedDatabaseStore
     from coaching.private_alpha.service import Service
+    from coaching.private_alpha.integrated import coaching_body
     service=Service(SharedDatabaseStore(user_id));current=service.status()
     previous=current['assessment']
     flex=previous.get('allow_time_flexibility',False) if previous else False
     days=set(profile['available_days'])
     limits={day:value for day,value in (previous or {}).get('session_time_limits',{}).items() if day in days}
-    value={'body_details':{k:body.get(k) for k in ('age','weight','height','gender','goal','trainingEnvironment','activity')},
+    value={'body_details':coaching_body(body),
         'profile':profile,'allow_time_flexibility':flex,'session_time_limits':limits}
     if previous and {k:previous.get(k) for k in value}==value:
         return False
@@ -380,7 +381,10 @@ def register():
         return jsonify({"message": "This User already exists"}), 400
         
     #Add new user to database
-    con.execute("INSERT INTO users (username, name, lastname, email, password) VALUES(?, ?, ?, ?, ?)", (username, name, lastName, email, passwordHash))
+    user_id = con.execute("INSERT INTO users (username, name, lastname, email, password) VALUES(?, ?, ?, ?, ?)", (username, name, lastName, email, passwordHash)).lastrowid
+    from coaching.private_alpha import cohort
+    if cohort.enabled() and con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='hypertrophy_test_members'").fetchone():
+        con.execute('INSERT OR IGNORE INTO alpha_state(owner_id) VALUES(?)', (user_id,))
     con.commit()
     con.close()
 
@@ -1815,6 +1819,7 @@ install_coaching_preview(app, login_required)
 # same PocketPT Flask application. Its schema is installed explicitly by the
 # operator; normal accounts and app startup never create or migrate its tables.
 from coaching.private_alpha.integrated import install as install_integrated_hypertrophy
+app.extensions['sync_stage84_assessment'] = sync_stage84_assessment
 install_integrated_hypertrophy(app)
 
 if __name__ == "__main__":

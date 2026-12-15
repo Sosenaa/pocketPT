@@ -167,7 +167,8 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
             row=con.execute('SELECT age,weight,height,gender,goal,trainingEnvironment,activity FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1',(store.owner_id,)).fetchone()
         if not row:return {'body_details':None,'profile':None}
         body=dict(row)
-        return {'body_details':body,'profile':coach.get_profile(store.owner_id,body)}
+        from .integrated import coaching_body
+        return {'body_details':coaching_body(body),'profile':coach.get_profile(store.owner_id,body)}
     @app.put(route_prefix+'/assessment')
     @owned(write=True)
     def assessment():

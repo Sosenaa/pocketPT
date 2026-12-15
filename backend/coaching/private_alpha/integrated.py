@@ -12,12 +12,22 @@ import sqlite3
 import json
 from secrets import token_urlsafe
 
-from flask import jsonify, request, session
+from flask import current_app, jsonify, request, session
 
 from .shared_store import SharedDatabaseStore
 from .http import create_preview
 
 PREFIX = "/api/coaching/hypertrophy"
+
+
+def coaching_body(body):
+    """Project normal PocketPT facility choices into the existing Stage 8.4 contract."""
+    result = {k:body.get(k) for k in ('age','weight','height','gender','goal','trainingEnvironment','activity')}
+    result['trainingEnvironment'] = {
+        'basic_gym':'limited_gym', 'home_gym':'home', 'home_bodyweight':'home',
+        'mixed':'limited_gym',
+    }.get(result['trainingEnvironment'], result['trainingEnvironment'])
+    return result
 
 
 def access_snapshot(user_id):
@@ -27,6 +37,7 @@ def access_snapshot(user_id):
     mobile app must be able to distinguish an ordinary, non-allowlisted account
     from an allowlisted account whose feature or additive schema is unavailable.
     """
+    from . import cohort
     owner_id = allowlisted_account_id()
     try:
         with closing(SharedDatabaseStore(user_id).connect()) as con:
@@ -34,6 +45,13 @@ def access_snapshot(user_id):
                 return {"allowed": False, "enabled": False, "code": "account_not_found",
                         "hypertrophy_required": False}
             intent = athlete_intent(con, user_id)
+            if cohort.enabled():
+                exists = con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='hypertrophy_test_members'").fetchone()
+                if not exists:
+                    return {"allowed": False, "enabled": False, "code": "schema_missing", **intent}
+                if not cohort.member(con, user_id):
+                    return {"allowed": False, "enabled": False, "code": "testing_code_required", **intent}
+                owner_id = user_id
             if owner_id is None:
                 return {"allowed": False, "enabled": False, "code": "account_configuration_missing",
                         **intent}
@@ -70,7 +88,7 @@ def access_snapshot(user_id):
         "enabled": enabled,
         "code": code,
         **intent,
-        "generation_enabled": enabled and os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED") == "1",
+        "generation_enabled": enabled and os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED") == "1" and (not cohort.enabled() or cohort.budget() > 0),
         "acceptance_allowed": enabled and os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCEPTANCE_ENABLED") == "1",
     }
 
@@ -124,6 +142,29 @@ def register_access_endpoint(app):
         return jsonify(result), status
 
     app.add_url_rule(PREFIX + "/access", endpoint, access, methods=["GET"])
+
+    @app.post(PREFIX + '/join')
+    def join_cohort():
+        from mobile_auth import mobile_identity
+        from . import cohort
+        authorization = request.headers.get('Authorization')
+        identity = mobile_identity(authorization) if authorization else None
+        user_id = identity['id'] if identity else (session.get('id') if not authorization else None)
+        if type(user_id) is not int:
+            return jsonify(error='Sign in to continue.', code='unauthorized'), 401
+        data = request.get_json(silent=True)
+        try:
+            cohort.join(user_id, data.get('code') if isinstance(data, dict) else None)
+        except (ValueError, sqlite3.Error) as error:
+            return jsonify(error=str(error) if isinstance(error, ValueError) else 'Testing access is unavailable.', code='testing_access_denied'), 403
+        sync = current_app.extensions.get('sync_stage84_assessment')
+        if sync:
+            try:
+                sync(user_id)
+            except (ValueError, sqlite3.Error):
+                # An incomplete profile can be completed in the assessment screen.
+                logging.getLogger(__name__).warning('Coaching assessment needs completion in Train.')
+        return jsonify(access_snapshot(user_id))
 
 
 def mount(app, store, owner_id, *, enabled=False, acceptance=False, generation=False):
@@ -189,7 +230,7 @@ def active_plan_id(user_id, selected_date, connection):
     A rollback changes alpha_state.active_candidate, so every app view follows
     the same authoritative route without changing historical plan rows.
     """
-    if user_id != allowlisted_account_id():
+    if not account_enabled(user_id, connection):
         return None
     try:
         row = connection.execute(
@@ -208,9 +249,77 @@ def active_plan_id(user_id, selected_date, connection):
 
 def install(app):
     register_access_endpoint(app)
+    from . import cohort
+    if cohort.enabled():
+        return mount_cohort(app)
     raw_id = os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID", "")
     if not raw_id:
         return False
+
+
+def account_enabled(user_id, con=None):
+    from . import cohort
+    if not cohort.enabled():
+        return user_id is not None and user_id == allowlisted_account_id()
+    if con is None:
+        with closing(SharedDatabaseStore(user_id).connect()) as connection:
+            return account_enabled(user_id, connection)
+    try:
+        return cohort.member(con, user_id)
+    except sqlite3.Error:
+        return False
+
+
+def mount_cohort(app):
+    """Bind the existing lifecycle to the authenticated account on each request.
+
+    Each generation worker retains its own fixed account store after dispatch.
+    The template supplies the existing route contracts without holding user data.
+    """
+    from . import cohort
+    enabled = os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED') == '1'
+    acceptance = enabled and os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCEPTANCE_ENABLED') == '1'
+    generation = enabled and os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED') == '1' and cohort.budget() > 0
+    def preview_for(user_id):
+        return create_preview(store_instance=SharedDatabaseStore(user_id), route_prefix=PREFIX,
+            secret=token_urlsafe(48), enabled=enabled, acceptance_allowed=acceptance, native=True,
+            generation_options={'enabled': generation, 'cohort_budget': True})
+    try:
+        template = preview_for(1)
+        if generation:
+            from .generation import recover_interrupted
+            recover_interrupted(SharedDatabaseStore(1))
+    except (ValueError, OSError, sqlite3.Error):
+        logging.getLogger(__name__).warning('Hypertrophy cohort schema is unavailable; install it before enabling the cohort.')
+        return False
+    for rule in template.url_map.iter_rules():
+        if not rule.rule.startswith(PREFIX + '/') or rule.rule in (
+            PREFIX + '/health', PREFIX + '/access', PREFIX + '/mobile/login', PREFIX + '/mobile/me',
+            PREFIX + '/mobile/logout', PREFIX + '/login', PREFIX + '/logout') or '/operator/' in rule.rule:
+            continue
+        endpoint = rule.endpoint
+        methods = set(rule.methods or ()) - {'HEAD', 'OPTIONS'}
+        def view(*args, __endpoint=endpoint, **kwargs):
+            from mobile_auth import mobile_identity
+            authorization = request.headers.get('Authorization')
+            identity = mobile_identity(authorization) if authorization else None
+            user_id = identity['id'] if identity else (session.get('id') if not authorization else None)
+            if type(user_id) is not int:
+                return jsonify(error='Sign in to continue.', code='unauthorized'), 401
+            if not account_enabled(user_id):
+                return jsonify(error='Enter your shared testing access code in Train.', code='testing_code_required'), 403
+            preview = preview_for(user_id)
+            try:
+                response = preview.view_functions[__endpoint](*args, **kwargs)
+            except Exception as error:
+                response = preview.handle_user_exception(error)
+            response = preview.make_response(response)
+            response.headers['Cache-Control'] = 'private, no-store'
+            response.headers['X-Content-Type-Options'] = 'nosniff'
+            return response
+        app.add_url_rule(rule.rule, 'cohort_hypertrophy_' + endpoint, view, methods=methods)
+    app.config['EXPERIMENTAL_HYPERTROPHY_ENABLED'] = enabled
+    return True
     try:
         owner_id = int(raw_id)
         if owner_id < 1:

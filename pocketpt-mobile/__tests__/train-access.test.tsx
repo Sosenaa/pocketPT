@@ -47,6 +47,18 @@ test('an unallowlisted hypertrophy account gets a clear unavailable state, never
   expect(legacyRequest).not.toHaveBeenCalled();
 });
 
+test('a new testing account can join with the shared code',async()=>{
+  request.mockResolvedValueOnce({allowed:false,enabled:false,code:'testing_code_required',hypertrophy_required:true} as any);
+  request.mockResolvedValueOnce({allowed:true,enabled:true,code:null,hypertrophy_required:true} as any);
+  request.mockResolvedValue({allowed:false,enabled:false,code:'temporarily_disabled',hypertrophy_required:true} as any);
+  render(<TrainScreen route={route} navigation={navigation} />);
+  const input=await screen.findByLabelText('Testing code');
+  fireEvent.changeText(input,'shared-test-code');
+  await act(async()=>{fireEvent.press(screen.getByRole('button',{name:'Join testing'}));});
+  expect(request).toHaveBeenCalledWith('join','POST',{code:'shared-test-code'});
+  expect(legacyRequest).not.toHaveBeenCalled();
+});
+
 test('an invalid account identity is an error rather than an unsupported-discipline fallback',async()=>{
   request.mockResolvedValueOnce({allowed:false,enabled:false,code:'account_not_found',hypertrophy_required:false} as any);
   render(<TrainScreen route={route} navigation={navigation} />);
