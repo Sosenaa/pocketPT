@@ -2,6 +2,7 @@ import {useCallback,useEffect,useRef,useState} from 'react';
 import {BackHandler,View} from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import {randomUUID} from 'expo-crypto';
+import {API_URL} from './api';
 import {coachingApi} from './coachingApi';
 import type {CoachingAssessment,CoachingCandidate,CoachingJob,CoachingPlan,CoachingRoadmap,CoachingStatus} from './coachingTypes';
 import {ExerciseSets} from './ExerciseSets';
@@ -170,7 +171,7 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
             saved={visibleDiary?.completions.find(x=>x.exercise_id===e.exercise_id)} comparable={visibleDiary?.comparable_sets?.[e.exercise_id]}
             open={opened===e.exercise_id} onToggle={()=>setOpened(opened===e.exercise_id?null:e.exercise_id)}
             disabled={!status.enabled||!plan.active||selectedDate>currentDay||!visibleDiary} error=""
-            draftScope={plan.active?`${workoutScope}:${e.exercise_id}`:undefined}
+            draftScope={plan.active?`${API_URL}:${workoutScope}:${e.exercise_id}`:undefined}
             onConfirmedSet={(index,tap,done)=>{
               if(scope.current!==workoutScope || selectedDate!==currentDay)return;
               if(!done){timer.stop();return;}

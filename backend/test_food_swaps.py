@@ -116,3 +116,22 @@ class FoodSwapTests(unittest.TestCase):
         self.assertTrue(new['eaten'])
         self.assertEqual(response.get_json()['totals'], new['totals'])
         self.assertFalse(response.get_json()['logging_complete'])
+
+    def test_signed_swap_preview_leaves_diary_unchanged_and_replays_once(self):
+        self.plan()
+        before=self.view()
+        old=before['rows'][0]
+        payload={'date':DAY,'reference':old['reference'],'expected_revision':old['revision'],
+                 'request_id':'synthetic-preview-confirm'}
+        preview=self.client.post('/api/foodDiary/ingredients/swap-preview',json=payload)
+        self.assertEqual(preview.status_code,200,preview.get_json())
+        self.assertEqual(self.view(),before)
+        payload['preview']=preview.json['preview']
+        foreign=self.client_for(2).post('/api/foodDiary/ingredients/swap-commit',json=payload)
+        self.assertEqual(foreign.status_code,404)
+        committed=self.client.post('/api/foodDiary/ingredients/swap-commit',json=payload)
+        self.assertEqual(committed.status_code,200,committed.json)
+        self.assertEqual(committed.json['rows'][0]['name'],preview.json['after']['name'])
+        self.assertEqual(committed.json['totals']['energy_kcal'],0)
+        retried=self.client.post('/api/foodDiary/ingredients/swap-commit',json=payload)
+        self.assertEqual(retried.json,committed.json)

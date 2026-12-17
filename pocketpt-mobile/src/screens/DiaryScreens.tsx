@@ -25,6 +25,7 @@ import {
   Card,
   DateSelector,
   Heading,
+  Input,
   Loader,
   Notice,
   Row,
@@ -131,6 +132,7 @@ export function FoodDayScreen({
   }
   const [proposal,setProposal]=useState<{value:MealPlanPreview;confirmation:string}|null>(null);
   const [recipe,setRecipe]=useState('');
+  const [portion,setPortion]=useState<{food:string;grams:string}|null>(null);
   const [locks,setLocks]=useState<string[]>([]);
   function prepare(operation:'week'|'swap',slot_id?:string) {
     void action.run(async()=>{
@@ -141,7 +143,7 @@ export function FoodDayScreen({
           operation,start_date:date<today()?today():date,preference_id:settings.id ?? null,
           ...(operation==='swap'?{plan_id:saved.data?.id,slot_id}:{locks}),
         }});
-        setRecipe('');setProposal({value,confirmation:randomUUID()});
+        setRecipe('');setPortion(null);setProposal({value,confirmation:randomUUID()});
       }catch(error){
         if(error instanceof ApiError && error.status===404)throw new Error('Meal previews are unavailable on this server. You can still log food.');
         throw error;
@@ -154,6 +156,18 @@ export function FoodDayScreen({
       await api('weeklyDietPlan/commit',{method:'POST',body:{preview:proposal.value.preview,
         expected_revision:proposal.value.base_revision,request_key:proposal.confirmation}});
       setProposal(null);refresh();
+    });
+  }
+  function changePortion(day:string,slot:string) {
+    if(!proposal || !portion)return;
+    void action.run(async()=>{
+      const grams=Number(portion.grams.replace(',','.'));
+      if(!Number.isFinite(grams) || grams<=0)throw new Error('Enter a positive amount in grams.');
+      const value=await api<MealPlanPreview>('weeklyDietPlan/preview',{method:'POST',body:{
+        operation:'portion',preview:proposal.value.preview,date:day,slot_id:slot,food_key:portion.food,grams,
+      }});
+      setProposal({value,confirmation:randomUUID()});
+      setPortion(null);
     });
   }
   return (
@@ -272,11 +286,22 @@ export function FoodDayScreen({
           <Txt bold>{dayLabel(day.date)} · {fmt(day.totals.energy_kcal)} kcal</Txt>
           <Txt muted>Calorie difference from target · {fmt(day.differences.energy_kcal.difference)} kcal</Txt>
           {day.meals.map(meal=>{
-            const row=`${day.date}:${meal.slot_id ?? meal.meal_type}`;
-            return <View key={row}><Button title={meal.meal_name} secondary onPress={()=>setRecipe(recipe===row?'':row)} />
+            const slot=meal.slot_id ?? meal.meal_type;
+            const row=`${day.date}:${slot}`;
+            return <View key={row}><Button title={meal.meal_name} secondary disabled={action.busy} onPress={()=>{
+              setRecipe(recipe===row?'':row);setPortion(null);
+            }} />
               {recipe===row && <Card>
                 <Txt muted>One planned serving · {fmt(meal.totals.energy_kcal)} kcal · {fmt(meal.totals.protein_g)} g protein</Txt>
-                {meal.ingredients.map((ingredient,i)=><Txt key={i}>{ingredient.name} · {fmt(ingredient.portion.portion_grams)} g · {ingredient.measurement_state}</Txt>)}
+                {meal.ingredients.map(ingredient=><View key={ingredient.food_key}>
+                  <Txt>{ingredient.name} · {fmt(ingredient.portion.portion_grams)} g · {ingredient.measurement_state}</Txt>
+                  {!proposal.value.plan.locks?.[row] && (portion?.food===ingredient.food_key ? <>
+                    <Input label={`${ingredient.name} portion in grams`} keyboardType="decimal-pad" value={portion.grams}
+                      onChangeText={grams=>setPortion({food:ingredient.food_key,grams})} />
+                    <Button title="Update portion" secondary loading={action.busy} onPress={()=>changePortion(day.date,slot)} />
+                  </>:<Button title={`Change ${ingredient.name} amount`} secondary disabled={action.busy}
+                    onPress={()=>setPortion({food:ingredient.food_key,grams:String(ingredient.portion.portion_grams)})} />)}
+                </View>)}
                 <Txt muted>Preparation time and recipe instructions are unavailable for this meal.</Txt>
               </Card>}
             </View>;
@@ -284,7 +309,7 @@ export function FoodDayScreen({
         </View>)}
         <Txt muted>{proposal.value.plan.shopping_list.length} ingredients on the updated shopping list</Txt>
         <Row style={{flexWrap:'wrap'}}><Button title="Cancel preview" secondary disabled={action.busy} onPress={()=>setProposal(null)} />
-          <Button title="Confirm meal plan" loading={action.busy} onPress={commitProposal} /></Row>
+          <Button title="Confirm meal plan" disabled={portion!==null} loading={action.busy} onPress={commitProposal} /></Row>
       </Card>}
       {planTools && (
         <>

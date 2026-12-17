@@ -7,8 +7,9 @@ import secrets
 import time
 
 import database
-from catalog_loader import (generate_catalogue_week, refresh_catalogue_meal,
-                            compare_day_to_targets, load_catalogue)
+from catalog_loader import (_finalise_day, _recalculate_week, calculate_catalogue_meal,
+                            compare_day_to_targets, generate_catalogue_week, load_catalogue,
+                            refresh_catalogue_meal)
 from diet_storage import weekly_plan_row, StaleWeeklyPlanError
 from nutrition_preferences import preferences_row, activate_meal_preferences
 from progress_storage import current_day
@@ -45,12 +46,63 @@ def _state(con, user_id, start):
     return latest,pref,records,_digest([list(latest) if latest else None,list(pref) if pref else None,records,statuses])
 
 
+def _dated_days(week):
+    start=validate_date(week['effective_from'])
+    dates={day.strftime('%A'):day.isoformat() for day in (start+timedelta(days=i) for i in range(7))}
+    return sorted(({**day,'date':dates[day['day_name']],'differences':compare_day_to_targets(day,week['targets'])}
+                   for day in week['days']),key=lambda day:day['date'])
+
+
+def _edit_portion(user_id, payload):
+    token=payload.get('preview')
+    day=validate_date(payload.get('date'))
+    slot=payload.get('slot_id')
+    food_key=payload.get('food_key')
+    if not isinstance(token,str) or len(token)!=32 or not isinstance(slot,str) or not isinstance(food_key,str):
+        raise ValueError('Choose a current preview ingredient.')
+    with closing(database.get_db_connection()) as con, con:
+        con.execute('BEGIN IMMEDIATE')
+        row=con.execute('SELECT * FROM meal_plan_previews WHERE token=? AND user_id=?',(token,user_id)).fetchone()
+        if not row:
+            raise TrackingNotFound('This preview is no longer available.')
+        proposal=json.loads(row['proposal'])
+        week=proposal['plan']
+        start=validate_date(week['effective_from'])
+        if not start<=day<start+timedelta(days=7):
+            raise ValueError('Choose a date from this preview.')
+        if row['expires']<time.time() or start<current_day() or proposal['catalogue_version']!=_catalogue_version():
+            raise StaleWeeklyPlanError('This preview expired. Create a new preview.')
+        _,_,records,context=_state(con,user_id,start.isoformat())
+        if context!=row['context']:
+            raise StaleWeeklyPlanError('Your plan, nutrition targets or food diary changed. Create a new preview.')
+        if week['locks'].get(f'{day.isoformat()}:{slot}') or any(
+                date==day.isoformat() and json.loads(raw).get('slot_id')==slot for _,date,raw in records):
+            raise StaleWeeklyPlanError('This meal is locked or has diary edits. Change individual ingredients in Food.')
+        planned_day=next(value for value in week['days'] if value['day_name']==day.strftime('%A'))
+        meal=next((value for value in planned_day['meals'] if value.get('slot_id',value['meal_type'])==slot),None)
+        if not meal or not any(value['food_key']==food_key for value in meal['ingredients']):
+            raise ValueError('Choose an ingredient from this meal.')
+        checked=calculate_catalogue_meal(meal['catalogue_id'],{food_key:payload.get('grams')})
+        ingredient=next(value for value in checked['ingredients'] if value['food_key']==food_key)
+        meal['ingredients']=[ingredient if value['food_key']==food_key else value for value in meal['ingredients']]
+        meal['totals']={key:sum(value['portion'][key] for value in meal['ingredients']) for key in meal['totals']}
+        _finalise_day(planned_day,week['targets'])
+        _recalculate_week(week)
+        proposal['dates']=_dated_days(week)
+        updated=secrets.token_urlsafe(24)
+        con.execute('UPDATE meal_plan_previews SET token=?,proposal=? WHERE token=? AND user_id=?',
+                    (updated,json.dumps(proposal,allow_nan=False),token,user_id))
+    return {'preview':updated,'expires':row['expires'],'base_revision':row['base_id'],**proposal}
+
+
 def preview(user_id, payload):
+    action=payload.get('operation','week')
+    if action=='portion':
+        return _edit_portion(user_id,payload)
     start=validate_date(payload.get('start_date'))
     today=current_day()
     if start<today or start>today+timedelta(days=90):
         raise ValueError('Choose today or a date in the next 90 days.')
-    action=payload.get('operation','week')
     if action not in ('week','swap'):
         raise ValueError('Choose a week or a meal swap.')
     locks=payload.get('locks',[])
@@ -88,7 +140,6 @@ def preview(user_id, payload):
     week['target_calculation']=saved['target_calculation'] if action=='week' else base_plan.get('target_calculation',saved['target_calculation'])
     week['locks']=dict(base_plan.get('locks',{})) if base_plan else {}
     if action=='week':
-        from catalog_loader import _finalise_day, _recalculate_week
         wanted=set(locks)|set(week['locks'])
         wanted.update(f"{day}:{json.loads(raw)['slot_id']}" for _,day,raw in records if json.loads(raw).get('slot_id'))
         for offset in range(7):
@@ -107,13 +158,10 @@ def preview(user_id, payload):
             day.update(_finalise_day(day,week['targets']))
         week['locks'].update(dict.fromkeys(locks,True))
         week=_recalculate_week(week)
-    dates={ (start+timedelta(days=i)).strftime('%A'):(start+timedelta(days=i)).isoformat() for i in range(7)}
-    dated=sorted(({**day,'date':dates[day['day_name']],'differences':compare_day_to_targets(day,week['targets'])}
-                  for day in week['days']),key=lambda day:day['date'])
     token=secrets.token_urlsafe(24)
     expires=int(time.time())+900
     source=_catalogue_version()
-    proposal={'plan':week,'dates':dated,'catalogue_version':source,'operation':action,
+    proposal={'plan':week,'dates':_dated_days(week),'catalogue_version':source,'operation':action,
               'before_shopping':base_plan.get('shopping_list',[]) if base_plan else []}
     with closing(database.get_db_connection()) as con, con:
         con.execute('DELETE FROM meal_plan_previews WHERE user_id=? AND expires<?',(user_id,int(time.time())))

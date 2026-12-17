@@ -101,7 +101,26 @@ class IntegratedUpdateJourney(unittest.TestCase):
     def call(self,method,path,body=None,*,owner='alice',token=None):
         return self.client.open(path,method=method,json=body,headers={'Authorization':'Bearer '+(token or self.tokens[owner])})
 
+    def test_slow_request_diagnostics_exclude_query_and_authentication(self):
+        with patch('app.perf_counter',side_effect=(100,102)), self.assertLogs(self.app.logger,level='INFO') as logs:
+            response=self.call('GET','/api/health?synthetic_email=private@example.invalid')
+        self.assertEqual(response.status_code,200)
+        reference=response.headers['X-PocketPT-Request-ID']
+        self.assertRegex(reference,r'^[a-f0-9]{16}$')
+        event,=logs.output
+        self.assertIn(f'route=/api/health method=GET status=200 elapsed_ms=2000 request_id={reference}',event)
+        self.assertNotIn('private@example.invalid',event)
+        self.assertNotIn(self.tokens['alice'],event)
+
+    def test_recovery_backend_failure_does_not_acknowledge_reset(self):
+        with patch('account_lifecycle.reset_password',side_effect=RuntimeError('fixture failure')):
+            response=self.client.post('/api/account/recovery/complete',json={'code':'example','password':'fixture-password'})
+        self.assertEqual(response.status_code,503)
+        self.assertNotIn('fixture failure',response.get_data(as_text=True))
+        self.assertEqual(self.call('GET','/api/account/options').status_code,200)
+
     def test_preview_cancel_foreign_commit_and_lost_response(self):
+        from catalog_loader import load_catalogue
         from test_daily_tracking import TARGETS
         from progress_storage import current_day
         settings=self.call('PUT','/api/nutritionPreferences',{'mode':'meal_plan','target_mode':'manual',
@@ -112,7 +131,33 @@ class IntegratedUpdateJourney(unittest.TestCase):
         self.assertEqual(result.status_code,201,result.json)
         self.assertEqual(len(result.json['dates']),7)
         self.assertEqual(self.call('GET','/api/weeklyDietPlan').status_code,404)
-        payload={'preview':result.json['preview'],'expected_revision':None,'request_key':'synthetic-commit-request-one'}
+        template={meal['catalogue_id']:meal for meal in load_catalogue()[1]}
+        first_day=result.json['dates'][0]
+        meal=first_day['meals'][0]
+        current={food['food_key']:food for food in meal['ingredients']}
+        selection=next(item for item in template[meal['catalogue_id']]['ingredients']
+                       if item['max_grams']>item['min_grams'] and item['min_grams']>0)
+        key=selection['food_key']
+        grams=selection['min_grams']
+        if current[key]['portion']['portion_grams']==grams:
+            grams+=selection['step_grams']
+        edit={'operation':'portion','preview':result.json['preview'],'date':day,
+              'slot_id':meal['slot_id'],'food_key':key,'grams':grams}
+        self.assertEqual(self.call('POST','/api/weeklyDietPlan/preview',edit,owner='bob').status_code,404)
+        self.assertEqual(self.call('POST','/api/weeklyDietPlan/preview',{**edit,'grams':-1}).status_code,422)
+        revised=self.call('POST','/api/weeklyDietPlan/preview',edit)
+        self.assertEqual(revised.status_code,201,revised.json)
+        self.assertNotEqual(revised.json['preview'],result.json['preview'])
+        revised_day=revised.json['dates'][0]
+        self.assertEqual(revised.json['dates'][1:],result.json['dates'][1:])
+        self.assertEqual(revised_day['meals'][1:],first_day['meals'][1:])
+        changed={food['food_key']:food for food in revised_day['meals'][0]['ingredients']}
+        self.assertEqual(changed[key]['portion']['portion_grams'],grams)
+        delta=changed[key]['portion']['energy_kcal']-current[key]['portion']['energy_kcal']
+        self.assertAlmostEqual(revised_day['totals']['energy_kcal'],first_day['totals']['energy_kcal']+delta)
+        self.assertEqual(self.call('GET','/api/weeklyDietPlan').status_code,404)
+        payload={'preview':revised.json['preview'],'expected_revision':None,'request_key':'synthetic-commit-request-one'}
+        self.assertEqual(self.call('POST','/api/weeklyDietPlan/commit',{**payload,'preview':result.json['preview']}).status_code,404)
         self.assertEqual(self.call('POST','/api/weeklyDietPlan/commit',payload,owner='bob').status_code,404)
         first=self.call('POST','/api/weeklyDietPlan/commit',payload)
         second=self.call('POST','/api/weeklyDietPlan/commit',payload)
@@ -159,4 +204,3 @@ class IntegratedUpdateJourney(unittest.TestCase):
         self.assertEqual(deleted.status_code,200,deleted.json)
         self.assertEqual(self.call('GET','/api/mobile/me').status_code,401)
         self.assertEqual(self.call('GET','/api/mobile/me',owner='bob').status_code,200)
-

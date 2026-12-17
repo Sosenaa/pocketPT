@@ -12,6 +12,8 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import httpx
 import math
 import sqlite3
+from time import perf_counter
+from secrets import token_hex
 from nutrition import calculate_portion, extract_nutrition
 from usda import search_usda_foods, get_usda_food
 from diet_storage import get_latest_daily_plan
@@ -75,6 +77,25 @@ def health():
             "capabilities": ["dated_home_training_v1","exercise_history_v1","meal_plan_preview_v1"]}, 200
 
 create_tables()
+
+@app.before_request
+def begin_route_measurement():
+    g.pocketpt_started=perf_counter()
+    g.pocketpt_request_id=token_hex(8)
+
+
+@app.after_request
+def report_route_measurement(response):
+    started=getattr(g,'pocketpt_started',None)
+    if started is not None:
+        elapsed=round((perf_counter()-started)*1000)
+        reference=g.pocketpt_request_id
+        response.headers['X-PocketPT-Request-ID']=reference
+        if response.status_code>=500 or elapsed>=1500:
+            route=request.url_rule.rule if request.url_rule else '(unmatched)'
+            app.logger.info('http route=%s method=%s status=%s elapsed_ms=%s request_id=%s',
+                            route,request.method,response.status_code,elapsed,reference)
+    return response
 
 @app.before_request
 def revoke_old_browser_sessions():
@@ -398,14 +419,17 @@ def account_recovery():
     data=request.get_json(silent=True)
     if not isinstance(data,dict):
         return jsonify(error='Provide the requested account details.'),400
+    completing=request.path.endswith('/complete')
     try:
-        if request.path.endswith('/complete'):
+        if completing:
             reset_password(data.get('code'),data.get('password'),request.remote_addr or '')
             return jsonify(message='Password changed. Log in again.')
         request_recovery(data.get('username'),request.remote_addr or '')
     except ValueError as error:
         return jsonify(error=str(error)),422
     except (OSError,RuntimeError,KeyError):
+        if completing:
+            return jsonify(error='Password recovery is temporarily unavailable. Try again later.'),503
         app.logger.warning('Account recovery delivery unavailable')
     return jsonify(message='If your account has a verified email, a recovery code can be sent there.')
 

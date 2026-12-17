@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Alert } from "react-native";
 import {
   fireEvent,
   render,
@@ -10,13 +11,14 @@ import { CoachingProfileForm, coachingDefault } from "../src/CoachingProfileForm
 import { ReplaceExerciseScreen } from "../src/screens/PlanScreens";
 import { FoodRows } from "../src/FoodRows";
 import { AddFoodScreen, EditFoodScreen } from "../src/screens/FoodEntryScreens";
-import { ShoppingScreen } from "../src/screens/MoreScreens";
-import { api } from "../src/api";
+import { MoreScreen, ShoppingScreen } from "../src/screens/MoreScreens";
+import { api, ApiError } from "../src/api";
 import type { Exercise, ExerciseCompletion, Shopping } from "../src/types";
 import type { FoodEntry } from "../src/types";
 import type { ScreenProps } from "../src/navigation";
 
 jest.mock("../src/api", () => ({
+  ...jest.requireActual("../src/api"),
   api: jest.fn(),
   API_URL: "https://example.invalid",
 }));
@@ -30,12 +32,14 @@ jest.mock(
   () => jest.requireActual("react-native-safe-area-context/jest/mock").default,
 );
 jest.mock("../src/navigation", () => ({ useNav: () => mockNav }));
+jest.mock("../src/session", () => ({ useSession: () => mockSession }));
 jest.mock("../src/hooks", () => ({
   ...jest.requireActual("../src/hooks"),
   useResource: (path: string) => mockUseResource(path),
 }));
 
 const mockNav = { navigate: jest.fn(), goBack: jest.fn() };
+const mockSession = { member: null, logout: jest.fn(), clearLocalSession: jest.fn() };
 const exercise: Exercise = {
   exercise_id: 11,
   name: "Barbell squat",
@@ -57,12 +61,31 @@ const shopping: Shopping = {
   ],
 };
 function mockUseResource(path: string) {
+  if (path === "nutritionPreferences" || path === "trainingCoach/profile")
+    return { data: null, loading: false, error: "", refresh: jest.fn() };
   if (path !== "shoppingList")
     throw new Error(`Unexpected fixture resource: ${path}`);
   const [data, setData] = useState(shopping);
   return { data, setData, loading: false, error: "", refresh: jest.fn() };
 }
 beforeEach(() => jest.clearAllMocks());
+
+test('offline logout asks before clearing device data and states that remote revocation is unconfirmed', async () => {
+  mockSession.logout.mockRejectedValueOnce(new ApiError('Could not connect',0));
+  const alert=jest.spyOn(Alert,'alert').mockImplementation(()=>{});
+  try {
+    render(<MoreScreen />);
+    fireEvent.press(screen.getByRole('button',{name:'Log out'}));
+    alert.mock.calls[0][2]?.[1]?.onPress?.();
+    await waitFor(()=>expect(alert).toHaveBeenCalledTimes(2));
+    expect(alert.mock.calls[1][1]).toMatch(/couldn't confirm that the server ended this session/);
+    expect(mockSession.clearLocalSession).not.toHaveBeenCalled();
+    alert.mock.calls[1][2]?.[1]?.onPress?.();
+    await waitFor(()=>expect(mockSession.clearLocalSession).toHaveBeenCalledTimes(1));
+  } finally {
+    alert.mockRestore();
+  }
+});
 
 test('session time is the only time input and stays consistent when training days change', () => {
   const changed = jest.fn();

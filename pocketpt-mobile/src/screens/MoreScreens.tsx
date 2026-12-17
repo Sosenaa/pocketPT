@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Linking, Pressable, View } from "react-native";
 import Constants from "expo-constants";
-import { api, API_URL } from "../api";
+import { api, ApiError, API_URL } from "../api";
 import { coachingApi } from "../coachingApi";
 import { useAction, useResource } from "../hooks";
 import { usePlanGeneration } from '../planGeneration';
@@ -366,7 +366,18 @@ export function MoreScreen() {
           confirm(
             "Log out?",
             "Your food, training and progress stay saved in your account.",
-            () => void action.run(session.logout),
+            () => void action.run(async () => {
+              try {
+                await session.logout();
+              } catch (error) {
+                if (!(error instanceof ApiError) || error.status !== 0) throw error;
+                confirm(
+                  "Sign out on this device?",
+                  "PocketPT couldn't confirm that the server ended this session. You can sign out here and use Sign out everywhere when you're back online.",
+                  () => void action.run(session.clearLocalSession),
+                );
+              }
+            }),
           )
         }
       />

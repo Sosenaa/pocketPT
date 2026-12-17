@@ -31,6 +31,7 @@ export type DietDay = {
 
 export type WeeklyDiet = {
   effective_from?: string;
+  locks?: Record<string,boolean>;
   meals_per_day?: number;
   plan_name: string;
   status: string;
