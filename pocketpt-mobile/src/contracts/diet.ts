@@ -62,6 +62,15 @@ export type SavedWeeklyDiet = {
   scheduled?: { id: number; effective_from: string };
 };
 
+export type MealPlanPreview = {
+  preview:string;
+  base_revision:number|null;
+  operation:'week'|'swap';
+  plan:WeeklyDiet;
+  dates:(DietDay & {date:string;differences:Record<keyof Nutrition,{target:number;planned:number;difference:number}>})[];
+  before_shopping:WeeklyDiet['shopping_list'];
+};
+
 export type AutomaticNutritionTargets = {
   mode: "automatic";
   method: string;

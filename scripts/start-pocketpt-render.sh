@@ -6,6 +6,7 @@ export PYTHONPATH=backend
 export PYTHONDONTWRITEBYTECODE=1
 
 database=/var/data/production/users.db
+export POCKETPT_DB_PATH="$database"
 if [[ ! -s "$database" ]]; then
   echo 'Preserved PocketPT database on the Render disk is required; refusing startup.' >&2
   exit 1

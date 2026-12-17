@@ -63,6 +63,7 @@ class CohortTests(unittest.TestCase):
         app.extensions['sync_stage84_assessment'] = main.sync_stage84_assessment
         app.add_url_rule(PREFIX+'/start-training','start_training',main.start_hypertrophy_training,methods=['POST'])
         app.add_url_rule(PREFIX+'/accept-programme','accept_programme',main.accept_hypertrophy_programme,methods=['POST'])
+        app.add_url_rule('/api/home/training','home_training',main.home_training,methods=['GET'])
         install(app)
         self.client = app.test_client()
         self.headers = []
@@ -107,12 +108,24 @@ class CohortTests(unittest.TestCase):
                 self.assertEqual(jobs[0]['status'],'awaiting_review', (n, (jobs[0].get('result') or {}).get('independent_validation',{}).get('mandatory_failures'), (jobs[0].get('result') or {}).get('independent_validation',{}).get('questions')))
                 cid=jobs[0]['candidate_id']
                 candidate=self.call(n,'GET',f'candidates/{cid}').json
-                r=self.call(n,'POST','accept-programme',{'candidate_id':cid,'digest':candidate['digest'],
-                    'expected_revision':status['state']['revision'],'confirm_acceptance':True})
+                receipt={'candidate_id':cid,'digest':candidate['digest'],
+                    'expected_revision':status['state']['revision'],'confirm_acceptance':True}
+                r=self.call(n,'POST','accept-programme',receipt)
                 self.assertEqual(r.status_code,200,r.json)
+                replay=self.call(n,'POST','accept-programme',receipt)
+                self.assertEqual(replay.status_code,200,replay.json)
+                self.assertEqual(replay.json['state']['active_candidate'],cid)
                 plan=self.call(n,'GET','plan').json['plan']
                 self.assertTrue(plan['workouts'])
                 self.assertEqual(plan['provenance']['model_identifier'],'gpt-6-luna')
+                workout=next(w for w in plan['workouts'] if w['exercises'])
+                before=self.client.get('/api/home/training?date='+TODAY.isoformat(),headers=self.headers[n])
+                self.assertEqual(before.json['state'],'upcoming',before.json)
+                self.assertEqual(before.json['start'],plan['effective_from'])
+                scheduled=self.client.get('/api/home/training?date='+workout['date'],headers=self.headers[n])
+                self.assertEqual(scheduled.json['sessions'][0]['id'],workout['id'],scheduled.json)
+                invalid=self.call(n,'GET',f"diary?date={TODAY.isoformat()}&workout_id={workout['id']}")
+                self.assertEqual(invalid.status_code,404)
                 self.assertEqual(len(providers[n].requests),3)
                 if n==0:
                     self.assertEqual(self.call(1,'GET',f'candidates/{cid}').status_code,404)

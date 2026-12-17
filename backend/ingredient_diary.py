@@ -208,18 +208,70 @@ def change_ingredient_row(user_id, payload):
         con.close()
 
 
-def refresh_ingredient_row(user_id, payload):
+def _ingredient_swap(con,user_id,day,reference,revision):
+    from food_swaps import choose_swap
+    from nutrition_preferences import preferences_row
+    pref=preferences_row(con,user_id,day)
+    settings=json.loads(pref['preferences_json']) if pref else {}
+    if any(settings.get(key) for key in ('exclusions','allergies','dietary_restrictions')):
+        raise ValueError('Automatic swaps cannot verify your restrictions.')
+    rows=_view(con,user_id,day)['rows']
+    old=next((row for row in rows if row['reference']==reference),None)
+    if not old:
+        raise TrackingNotFound('This food was not found.')
+    if type(revision) is not int or old.get('revision',0)!=revision:
+        raise FoodEditConflict('This food changed. Reload your diary.')
+    candidate=choose_swap(old,[row for row in rows if row['reference']!=reference])
+    import hashlib
+    digest=hashlib.sha256(json.dumps([user_id,day,pref['id'] if pref else None,old,candidate,rows],
+                                    sort_keys=True,allow_nan=False).encode()).hexdigest()
+    return old,candidate,digest
+
+
+def preview_ingredient_swap(user_id,payload,secret):
+    from itsdangerous import URLSafeTimedSerializer
+    day=payload.get('date')
+    validate_date(day)
+    con=database.get_db_connection()
+    try:
+        with con:
+            con.execute('BEGIN')
+            old,candidate,digest=_ingredient_swap(con,user_id,day,payload.get('reference'),payload.get('expected_revision'))
+    finally:
+        con.close()
+    signer=URLSafeTimedSerializer(secret,salt='ingredient-swap-v1')
+    return {'before':old,'after':candidate,'preview':signer.dumps(digest)}
+
+
+def refresh_ingredient_row(user_id, payload, *, preview_secret=None):
     from food_swaps import choose_swap
     day = payload.get('date')
     validate_date(day)
     request_id = payload.get('request_id')
     if not isinstance(request_id, str) or not 1 <= len(request_id) <= 80:
         raise ValueError('Provide a refresh request ID.')
-    fingerprint = json.dumps({k: payload.get(k) for k in ('date', 'reference', 'expected_revision')}, sort_keys=True)
+    fields=('date','reference','expected_revision','preview') if preview_secret is not None else ('date','reference','expected_revision')
+    fingerprint = json.dumps({k: payload.get(k) for k in fields}, sort_keys=True)
     con = database.get_db_connection()
     try:
         with con:
             con.execute('BEGIN IMMEDIATE')
+            trusted = None
+            if preview_secret is not None:
+                from itsdangerous import URLSafeTimedSerializer,BadData
+                from hmac import compare_digest
+                for _,value in _stored(con,user_id,day):
+                    if value.get('last_auto_request')==request_id:
+                        if value.get('last_auto_values')!=fingerprint:
+                            raise FoodEditConflict('This refresh request was already used.')
+                        return _view(con,user_id,day)
+                try:
+                    signature=URLSafeTimedSerializer(preview_secret,salt='ingredient-swap-v1').loads(payload.get('preview',''),max_age=900)
+                except (BadData,TypeError):
+                    raise FoodEditConflict('This swap preview expired. Open a new preview.') from None
+                _,trusted,digest=_ingredient_swap(con,user_id,day,payload.get('reference'),payload.get('expected_revision'))
+                if not isinstance(signature,str) or not compare_digest(signature,digest):
+                    raise FoodEditConflict('Your food diary changed. Open a new preview.')
             row = _resolve(con, user_id, day, payload.get('reference'))
             if row is None:
                 raise TrackingNotFound('This food was not found.')
@@ -234,7 +286,7 @@ def refresh_ingredient_row(user_id, payload):
             if old.get('removed'):
                 raise TrackingNotFound('This food was removed.')
             neighbours = [r for r in _view(con, user_id, day)['rows'] if r['id'] != row['id']]
-            candidate = choose_swap(old, neighbours)
+            candidate = trusted if trusted is not None else choose_swap(old, neighbours)
             from progress_storage import current_day
             eaten = old.get('eaten', True) and validate_date(day) <= current_day()
             snapshot = {**candidate, **{k: old[k] for k in ('slot_id', 'source_plan_id', 'catalogue_id', 'ingredient_index') if k in old},

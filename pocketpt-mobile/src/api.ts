@@ -74,6 +74,8 @@ export async function api<T>(
         : {}),
     });
     const data = await response.json().catch(() => null);
+    if (!options.anonymous && sentToken !== token)
+      throw new ApiError('Your account changed. Reopen this screen.', 0);
     if (response.status === 401 && !options.anonymous && token === sentToken)
       expired?.();
     if (!response.ok)

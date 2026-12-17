@@ -27,6 +27,10 @@ def login_mobile(payload):
         token, now = secrets.token_urlsafe(32), int(time.time())
         token_hash = _hash(f"Bearer {token}")
         with con:
+            con.execute('BEGIN IMMEDIATE')
+            latest=con.execute('SELECT password FROM users WHERE id=?',(user['id'],)).fetchone()
+            if not latest or latest['password']!=user['password']:
+                raise ValueError("Invalid username or password.")
             con.execute("DELETE FROM mobile_sessions WHERE expires_at<=?", (now,))
             con.execute("INSERT INTO mobile_sessions(token_hash,user_id,expires_at) VALUES(?,?,?)", (token_hash, user["id"], now + LIFETIME_SECONDS))
         has_profile = con.execute("SELECT 1 FROM user_details WHERE user_id=? LIMIT 1", (user["id"],)).fetchone() is not None

@@ -473,12 +473,17 @@ export function DateSelector({
     </>
   );
 }
-export const today = (date = new Date()) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+const applicationCalendar = new Intl.DateTimeFormat('en-GB', {
+  timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit',
+});
+export function today(date = new Date()) {
+  const parts=applicationCalendar.formatToParts(date);
+  return ['year','month','day'].map(type=>parts.find(part=>part.type===type)!.value).join('-');
+}
 export function moveDay(day: string, count: number) {
-  const date = new Date(`${day}T12:00:00`);
-  date.setDate(date.getDate() + count);
-  return today(date);
+  const date = new Date(`${day}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + count);
+  return date.toISOString().slice(0,10);
 }
 export const dayLabel = (day: string) =>
   new Date(`${day}T12:00:00`).toLocaleDateString("en-GB", {

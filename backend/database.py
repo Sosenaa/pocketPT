@@ -1,4 +1,6 @@
 import sqlite3
+import os
+from pathlib import Path
 from contextvars import ContextVar
 from contextlib import contextmanager
 
@@ -18,13 +20,26 @@ def get_db_connection():
      factory = _connection_factory.get()
      if factory is not None:
           return factory()
-     con = sqlite3.connect("users.db")
+     configured = os.environ.get('POCKETPT_DB_PATH')
+     if configured:
+          path = Path(configured)
+          if not path.is_absolute() or not path.is_file() or path.stat().st_size == 0:
+               raise RuntimeError('The configured PocketPT database is unavailable.')
+          con = sqlite3.connect(path.resolve().as_uri() + '?mode=rw', uri=True, timeout=5)
+     else:
+          con = sqlite3.connect("users.db", timeout=5)
      con.row_factory = sqlite3.Row
      return con
 
 def create_tables():
      con = get_db_connection()
      cursor = con.cursor()
+     if os.environ.get('POCKETPT_DB_PATH') and _connection_factory.get() is None:
+          tables = {row[0] for row in cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+          if not {'users','training_plans','weekly_diet_plans','mobile_sessions'} <= tables:
+               con.close()
+               raise RuntimeError('The configured database is missing the existing PocketPT schema.')
+     cursor.execute('BEGIN IMMEDIATE')
      cursor.execute('''
      CREATE TABLE IF NOT EXISTS users(
                          id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -318,6 +333,14 @@ def create_tables():
           for column, column_type in columns.items():
                if column not in existing:
                     cursor.execute(f'ALTER TABLE {table} ADD COLUMN {column} {column_type}')
+     from meal_previews import migrate as migrate_meal_previews
+     from account_lifecycle import migrate as migrate_account_lifecycle
+     con.execute('''CREATE TABLE IF NOT EXISTS pocketpt_schema_migrations(
+          version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)''')
+     for version, migrate in ((1,migrate_meal_previews),(2,migrate_account_lifecycle)):
+          if not con.execute('SELECT 1 FROM pocketpt_schema_migrations WHERE version=?',(version,)).fetchone():
+               migrate(con)
+               con.execute('INSERT INTO pocketpt_schema_migrations(version) VALUES(?)',(version,))
      con.commit()
      con.close()
 

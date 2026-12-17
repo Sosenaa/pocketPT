@@ -99,6 +99,7 @@ export type TrainingAudit = {
   }[];
 };
 export type ShoppingItem = {
+  needs_recheck?:boolean;
   id: string;
   source: "plan" | "custom";
   name: string;

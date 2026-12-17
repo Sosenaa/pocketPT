@@ -15,6 +15,7 @@ import { SessionProvider, useSession } from "./src/session";
 import type { RootStack, Tabs } from "./src/navigation";
 import { Icon, Loader, Screen, Txt, c, font, type IconName } from "./src/ui";
 import { LoginScreen, RegisterScreen } from "./src/screens/AuthScreens";
+import {AccountPrivacyScreen} from './src/screens/AccountPrivacyScreen';
 import SetupScreen from "./src/screens/SetupScreen";
 import CoachScreen from "./src/screens/CoachScreen";
 import NotificationSettings from './src/screens/NotificationSettings';
@@ -172,6 +173,7 @@ export function Navigator() {
               <Stack.Screen name="Coach" component={CoachScreen} />
               <Stack.Screen name="ReplaceExercise" component={ReplaceExerciseScreen} />
               <Stack.Screen name="About" component={AboutScreen} />
+              <Stack.Screen name="AccountPrivacy" component={AccountPrivacyScreen} />
               <Stack.Screen name="Notifications" component={NotificationSettings} />
               <Stack.Screen
                 name="LogWeight"

@@ -20,6 +20,8 @@ class MobileSetupTests(unittest.TestCase):
         baseline.DailyTrackingTests.setUp(self)
         self.patches.enter_context(patch('diet_storage.get_db_connection', side_effect=self.connection))
         self.patches.enter_context(patch.dict(os.environ, {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID':''}))
+        from coaching.private_alpha.shared_store import install_cohort_schema
+        install_cohort_schema()
         with closing(self.connection()) as con, con:
             con.execute('DELETE FROM exercises WHERE workout_id=1')
             con.execute('DELETE FROM workouts WHERE plan_id=1')
@@ -89,7 +91,8 @@ class MobileSetupTests(unittest.TestCase):
         self.details()
         with closing(self.connection()) as con, con:
             con.execute("UPDATE user_details SET goal='gain_muscle' WHERE user_id=1")
-            con.execute("INSERT INTO coaching_profiles(user_id,profile_json) VALUES(1,?)", (json.dumps({'primary_goal':'hypertrophy','sport':'resistance'}),))
+            from training_coach import default_profile
+            con.execute("INSERT INTO coaching_profiles(user_id,profile_json) VALUES(1,?)", (json.dumps(default_profile({'goal':'gain_muscle'})),))
         with patch('app.trainingPlanGen', side_effect=AssertionError('legacy training generator was called')) as legacy:
             completed = self.client.post('/api/mobile/setup/complete', json={})
         self.assertEqual(completed.status_code, 200, completed.get_json())
@@ -100,7 +103,7 @@ class MobileSetupTests(unittest.TestCase):
         access = self.client.get('/api/coaching/hypertrophy/access')
         self.assertEqual(access.status_code, 200)
         self.assertTrue(access.get_json()['hypertrophy_required'])
-        self.assertFalse(access.get_json()['allowed'])
+        self.assertTrue(access.get_json()['allowed'])
 
     def test_hypertrophy_legacy_entry_points_fail_closed_without_provider_calls(self):
         self.details()
@@ -116,7 +119,7 @@ class MobileSetupTests(unittest.TestCase):
         ):
             response = getattr(self.client, method)(path, json=payload)
             self.assertEqual(response.status_code, 409, (path, response.get_json()))
-            self.assertEqual(response.get_json()['code'], 'hypertrophy_coaching_unavailable', path)
+            self.assertEqual(response.get_json()['code'], 'coaching_temporarily_disabled', path)
         replacement = self.client.post('/api/trainingDiary/exercises/11/replace', json={'date':'2026-11-26'})
         self.assertEqual(replacement.status_code, 409)
         self.assertEqual(replacement.get_json()['code'], 'stage84_replacement_unavailable')

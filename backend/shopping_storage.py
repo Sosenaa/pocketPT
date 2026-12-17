@@ -24,15 +24,25 @@ def _shopping_list(con, user_id):
     saved = _latest_plan(con, user_id)
     plan = json.loads(saved["plan_json"]) if saved else None
     checks = {}
+    recheck = set()
     if saved:
         checks = {row["food_key"]: bool(row["in_basket"]) for row in con.execute(
             "SELECT food_key, in_basket FROM shopping_plan_checks WHERE user_id = ? AND plan_id = ?",
             (user_id, saved["id"]),
         )}
+        previous=con.execute('SELECT id,plan_json FROM weekly_diet_plans WHERE user_id=? AND id<? ORDER BY id DESC LIMIT 1',
+                             (user_id,saved['id'])).fetchone()
+        if previous:
+            amounts={item['food_key']:item for item in json.loads(previous['plan_json']).get('shopping_list',[])}
+            ticked={row[0] for row in con.execute('SELECT food_key FROM shopping_plan_checks WHERE user_id=? AND plan_id=? AND in_basket=1',
+                                                  (user_id,previous['id']))}
+            recheck={item['food_key'] for item in plan.get('shopping_list',[]) if item['food_key'] in ticked
+                     and item['food_key'] not in checks and amounts.get(item['food_key'])!=item}
     items = [{
         "id": f"plan:{item['food_key']}", "source": "plan", "name": item["name"],
         "grams": item["grams"], "quantity": "", "measurement_state": item["measurement_state"],
         "in_basket": checks.get(item["food_key"], False),
+        "needs_recheck": item['food_key'] in recheck,
     } for item in (plan["shopping_list"] if plan else [])]
     items.extend({
         "id": f"custom:{row['id']}", "source": "custom", "name": row["name"],

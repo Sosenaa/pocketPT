@@ -4,7 +4,7 @@ import { today } from "./ui";
 import { useFocusEffect } from "@react-navigation/native";
 import { api, ApiError } from "./api";
 
-export function useResource<T>(path: string, optional = false) {
+export function useResource<T>(path: string, optional = false, enabled = true) {
   const [state, setState] = useState<{
     path: string;
     data: T | null;
@@ -15,7 +15,7 @@ export function useResource<T>(path: string, optional = false) {
   const currentPath = useRef(path);
   currentPath.current = path;
   const refresh = useCallback(async () => {
-    if (currentPath.current !== path) return;
+    if (!enabled || currentPath.current !== path) return;
     pending.current?.abort();
     const current = new AbortController();
     pending.current = current;
@@ -43,7 +43,7 @@ export function useResource<T>(path: string, optional = false) {
                 : "Could not load this screen.",
         }));
     }
-  }, [path, optional]);
+  }, [path, optional, enabled]);
   useFocusEffect(
     useCallback(() => {
       void refresh();
@@ -59,7 +59,7 @@ export function useResource<T>(path: string, optional = false) {
   return {
     data: state.path === path ? state.data : null,
     error: state.path === path ? state.error : "",
-    loading: state.path !== path || state.loading,
+    loading: enabled && (state.path !== path || state.loading),
     refresh,
     setData: (data: T) => {
       if (currentPath.current !== path) return;

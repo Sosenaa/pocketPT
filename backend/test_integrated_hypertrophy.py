@@ -10,8 +10,8 @@ from unittest.mock import patch
 from flask import Flask,session
 
 import database
-from coaching.private_alpha.shared_store import SharedDatabaseStore, install
-from coaching.private_alpha.integrated import mount, PREFIX, active_plan_id
+from coaching.private_alpha.shared_store import SharedDatabaseStore, install_cohort_schema
+from coaching.private_alpha.integrated import install, mount, PREFIX, active_plan_id
 from test_private_alpha import FIX, TODAY
 
 
@@ -39,14 +39,15 @@ class IntegratedHypertrophyTests(unittest.TestCase):
         with closing(connect()) as con, con:
             con.execute("INSERT INTO users(id,username,name,lastname,email,password) VALUES(1,'owner','Owner','','','hash')")
             con.execute("INSERT INTO users(id,username,name,lastname,email,password) VALUES(2,'other','Other','','','hash')")
-        install(1)
+        install_cohort_schema()
         self.app = Flask(__name__)
         self.app.secret_key = "test-secret"
         self.app.add_url_rule('/api/register', 'register', lambda: {'ok': True})
-        mount(self.app, SharedDatabaseStore(1), 1, enabled=True)
+        install(self.app)
         self.client = self.app.test_client()
         self.identity = patch('mobile_auth.mobile_identity', side_effect=self._identity)
         self.identity.start()
+        self.client.get(PREFIX+'/access',headers={'Authorization':'Bearer owner-token'})
 
     @staticmethod
     def _identity(value):
@@ -74,24 +75,26 @@ class IntegratedHypertrophyTests(unittest.TestCase):
         self.assertEqual(status.status_code, 200, status.json)
         self.assertEqual(status.json['state']['revision'], 0)
 
-    def test_account_allowlist_blocks_other_production_users(self):
+    def test_second_registered_user_has_an_independent_coaching_state(self):
         with closing(database.get_db_connection()) as con, con:
             con.execute("INSERT INTO user_details(age,weight,height,gender,goal,trainingEnvironment,activity,user_id) VALUES(32,80,180,'male','gain_muscle','full_gym','medium_activity',2)")
         response = self.client.get(PREFIX + '/access', headers={'Authorization': 'Bearer other-token'})
         self.assertEqual(response.status_code, 200)
-        self.assertFalse(response.json['enabled'])
+        self.assertTrue(response.json['enabled'])
         self.assertTrue(response.json['hypertrophy_required'])
-        self.assertEqual(response.json['code'], 'not_allowlisted')
-        denied = self.client.get(PREFIX + '/status', headers={'Authorization': 'Bearer other-token'})
-        self.assertEqual(denied.status_code, 401)
+        self.assertIsNone(response.json['code'])
+        second = self.client.get(PREFIX + '/status', headers={'Authorization': 'Bearer other-token'})
+        self.assertEqual(second.status_code,200)
+        self.assertEqual(second.json['state']['owner_id'],2)
+        self.assertIsNone(second.json['assessment'])
 
-    def test_access_distinguishes_allowlisted_account_missing_its_schema(self):
+    def test_access_creates_missing_account_state_from_shared_schema(self):
         with patch.dict(os.environ, {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID': '2'}):
             response = self.client.get(PREFIX + '/access', headers={'Authorization': 'Bearer other-token'})
         self.assertEqual(response.status_code, 200, response.json)
         self.assertTrue(response.json['allowed'])
-        self.assertFalse(response.json['enabled'])
-        self.assertEqual(response.json['code'], 'schema_missing')
+        self.assertTrue(response.json['enabled'])
+        self.assertIsNone(response.json['code'])
 
     def test_access_reports_disabled_feature_without_revoking_owner_access(self):
         with patch.dict(os.environ, {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED': '0'}):
@@ -106,13 +109,15 @@ class IntegratedHypertrophyTests(unittest.TestCase):
         self.assertEqual(response.status_code, 401)
         self.assertEqual(response.json['code'], 'session_expired')
 
-    def test_unallowlisted_registered_account_remains_outside_experimental_pathway(self):
+    def test_registered_account_access_requires_no_account_configuration(self):
         with closing(database.get_db_connection()) as con, con:
             con.execute("INSERT INTO user_details(age,weight,height,gender,goal,trainingEnvironment,activity,user_id) VALUES(32,80,180,'male','gain_muscle','full_gym','medium_activity',1)")
         with patch.dict(os.environ, {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID': ''}):
             response = self.client.get(PREFIX + '/access', headers={'Authorization': 'Bearer owner-token'})
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json, {'allowed': False, 'enabled': False, 'code': 'account_configuration_missing', 'hypertrophy_required': True})
+        self.assertTrue(response.json['allowed'])
+        self.assertTrue(response.json['hypertrophy_required'])
+        self.assertFalse(response.json['generation_enabled'])
 
     def test_access_database_error_is_reported_as_unavailable(self):
         with patch('coaching.private_alpha.integrated.SharedDatabaseStore.connect', side_effect=sqlite3.OperationalError('database unavailable')):
@@ -140,7 +145,7 @@ class IntegratedHypertrophyTests(unittest.TestCase):
             session['id']=2
             response=legacy_training_write_blocked()
         self.assertEqual(response[1],409)
-        self.assertEqual(response[0].json['code'],'hypertrophy_coaching_unavailable')
+        self.assertEqual(response[0].json['code'],'stage84_pathway_required')
 
     def test_existing_registration_data_and_workout_tables_remain_in_same_database(self):
         with closing(database.get_db_connection()) as con:
@@ -236,6 +241,7 @@ class IntegratedHypertrophyTests(unittest.TestCase):
             self.assertEqual(con.execute('SELECT COUNT(*) FROM exercise_completions WHERE user_id=2').fetchone()[0],0)
 
     def test_in_app_generation_authorisation_requires_a_separate_owner_confirmation(self):
+        self.client.get(PREFIX+'/access',headers={'Authorization':'Bearer owner-token'})
         app=Flask('generation-confirmation-test');app.secret_key='test-secret'
         mount(app,SharedDatabaseStore(1),1,enabled=True,acceptance=False,generation=True)
         client=app.test_client();headers={'Authorization':'Bearer owner-token'}

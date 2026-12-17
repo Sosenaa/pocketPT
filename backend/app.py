@@ -1,6 +1,7 @@
 from flask import Flask, jsonify, request, session, g
 from flask_cors import CORS
-from database import get_db_connection, create_tables
+import database
+from database import create_tables
 import os
 from dotenv import load_dotenv
 from functools import wraps
@@ -10,6 +11,7 @@ import json
 from werkzeug.security import generate_password_hash, check_password_hash
 import httpx
 import math
+import sqlite3
 from nutrition import calculate_portion, extract_nutrition
 from usda import search_usda_foods, get_usda_food
 from diet_storage import get_latest_daily_plan
@@ -48,6 +50,9 @@ from training_adjustments import (
  
 load_dotenv()
 
+def get_db_connection():
+    return database.get_db_connection()
+
 app = Flask(__name__)
 app.secret_key=os.getenv("FLASK_SECRET_KEY")
 app.config["SESSION_COOKIE_SAMESITE"] = "None"
@@ -66,9 +71,21 @@ CORS(app ,supports_credentials=True,
 
 @app.route("/api/health")
 def health():
-    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks", "ingredient_food_diary", "automatic_setup", "goal_aware_coaching", "food_replacement", "exercise_replacement", "daily_training_time", "automatic_food_swaps", "direct_food_amounts", "training_workload_audit", "stable_target_reviews", "plan_generation_progress"]}, 200
+    return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks", "ingredient_food_diary", "automatic_setup", "goal_aware_coaching", "food_replacement", "exercise_replacement", "daily_training_time", "automatic_food_swaps", "direct_food_amounts", "training_workload_audit", "stable_target_reviews", "plan_generation_progress"],
+            "capabilities": ["dated_home_training_v1","exercise_history_v1","meal_plan_preview_v1"]}, 200
 
 create_tables()
+
+@app.before_request
+def revoke_old_browser_sessions():
+    if 'Authorization' in request.headers or 'id' not in session or 'username' not in session:
+        return
+    from contextlib import closing
+    with closing(get_db_connection()) as con:
+        row=con.execute('''SELECT COALESCE(s.session_version,0) AS version FROM users u
+                         LEFT JOIN account_security s ON u.id=s.user_id WHERE u.id=?''',(session['id'],)).fetchone()
+    if not row or row['version']!=session.get('account_version',0):
+        session.clear()
 
 def login_required(f):
     @wraps(f)
@@ -200,6 +217,32 @@ def progress_summary():
         return jsonify(get_progress(session["id"], request.args.get("end"), days)), 200
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
+
+
+@app.get('/api/progress/exercises')
+@app.get('/api/progress/exercises/<string:exercise_key>/history')
+@login_required
+def progress_exercise_history(exercise_key=None):
+    from contextlib import closing
+    from datetime import timedelta
+    from exercise_history import history
+    try:
+        end = validate_date(request.args.get('end', current_day().isoformat()))
+        days = int(request.args.get('days', '30'))
+        limit = int(request.args.get('limit', '20'))
+        if days not in (7,30,90) or end > current_day() or not 1 <= limit <= 50:
+            raise ValueError('Choose a past or current date, a 7, 30 or 90 day view, and up to 50 sessions.')
+        cursor = request.args.get('cursor')
+        if cursor:
+            day, exercise_id = cursor.split(':', 1)
+            cursor = (validate_date(day).isoformat(), positive_id(int(exercise_id)))
+        if exercise_key is not None and len(exercise_key)>100:
+            raise ValueError('Choose an exercise from your training history.')
+        with closing(get_db_connection()) as con:
+            return jsonify(history(con, session['id'], (end-timedelta(days=days-1)).isoformat(),
+                end.isoformat(), exercise_key=exercise_key, limit=limit, cursor=cursor))
+    except (ValueError, OverflowError) as error:
+        return jsonify(error=str(error)), 422
 
 
 @app.route("/api/progress/weight", methods=["PUT"])
@@ -348,11 +391,143 @@ def dashboard_profile():
         con.close()
 
 
+@app.post('/api/account/recovery')
+@app.post('/api/account/recovery/complete')
+def account_recovery():
+    from account_lifecycle import request_recovery, reset_password
+    data=request.get_json(silent=True)
+    if not isinstance(data,dict):
+        return jsonify(error='Provide the requested account details.'),400
+    try:
+        if request.path.endswith('/complete'):
+            reset_password(data.get('code'),data.get('password'),request.remote_addr or '')
+            return jsonify(message='Password changed. Log in again.')
+        request_recovery(data.get('username'),request.remote_addr or '')
+    except ValueError as error:
+        return jsonify(error=str(error)),422
+    except (OSError,RuntimeError,KeyError):
+        app.logger.warning('Account recovery delivery unavailable')
+    return jsonify(message='If your account has a verified email, a recovery code can be sent there.')
+
+
+@app.post('/api/account/<string:operation>')
+@login_required
+def account_management(operation):
+    from account_lifecycle import request_email,change_account,export_account,delete_account
+    data=request.get_json(silent=True)
+    if not isinstance(data,dict):
+        return jsonify(error='Provide the requested account details.'),400
+    user_id=session['id']
+    password=data.get('current_password')
+    try:
+        if operation=='export':
+            response=jsonify(export_account(user_id,password))
+            response.headers.update({'Cache-Control':'no-store','Content-Disposition':'attachment; filename="pocketpt-account.json"'})
+            return response
+        if operation=='verify-email':
+            request_email(user_id,password,data.get('email'))
+            return jsonify(message='Check your email for a verification code.')
+        if operation=='confirm-email':
+            if not isinstance(data.get('code'),str):
+                raise ValueError('Enter your verification code.')
+            change_account(user_id,password,code=data['code'])
+        elif operation=='change-password':
+            if not isinstance(data.get('new_password'),str):
+                raise ValueError('Enter your new password.')
+            change_account(user_id,password,new_password=data['new_password'])
+        elif operation=='sign-out-everywhere':
+            change_account(user_id,password)
+        elif operation=='delete':
+            if data.get('confirm')!='DELETE':
+                raise ValueError('Type DELETE to confirm account deletion.')
+            delete_account(user_id,password)
+        else:
+            return jsonify(error='This account action is unavailable.'),404
+        session.clear()
+        return jsonify(message='Account action completed.')
+    except ValueError as error:
+        return jsonify(error=str(error)),422
+    except (OSError,RuntimeError,KeyError):
+        return jsonify(error='This account action is temporarily unavailable.'),503
+
+
+@app.get('/api/account/options')
+@login_required
+def account_options():
+    from account_lifecycle import mail_ready
+    return jsonify(email_available=mail_ready(),
+                   deletion_available=os.environ.get('POCKETPT_ACCOUNT_DELETION_ENABLED')=='1')
+
+
+@app.route('/account/recovery',methods=['GET','POST'])
+@app.route('/account/delete',methods=['GET','POST'])
+def account_web_fallback():
+    from contextlib import closing
+    from secrets import compare_digest,token_urlsafe
+    from flask import make_response,render_template_string
+    from account_lifecycle import delete_account,request_recovery,reset_password,username_value,_attempt
+    deleting=request.path.endswith('/delete')
+    message=''
+    if request.method=='POST':
+        csrf=session.get('account_form_csrf')
+        if not csrf or not compare_digest(csrf,request.form.get('csrf','')):
+            return 'Reload the account page and try again.',403
+        try:
+            address=request.remote_addr or ''
+            if deleting:
+                if request.form.get('confirm')!='DELETE':
+                    raise ValueError('Type DELETE to confirm deletion.')
+                username=username_value(request.form.get('username'))
+                with closing(get_db_connection()) as con,con:
+                    con.execute('BEGIN IMMEDIATE')
+                    permitted=_attempt(con,'web-delete:'+address)
+                    user=con.execute('SELECT id FROM users WHERE username=?',(username,)).fetchone()
+                if not permitted or not user:
+                    raise ValueError('Check your details or try again later.')
+                delete_account(user['id'],request.form.get('password'))
+                message='Account deleted.'
+            elif request.form.get('action')=='reset':
+                reset_password(request.form.get('code'),request.form.get('password'),address)
+                message='Password changed. Log in again.'
+            else:
+                request_recovery(request.form.get('username'),address)
+                message='If your email is verified, look for a recovery code.'
+        except ValueError as error:
+            message=str(error)
+        except (OSError,RuntimeError,KeyError):
+            message='This account action is temporarily unavailable.'
+    csrf=token_urlsafe(32)
+    session['account_form_csrf']=csrf
+    response=make_response(render_template_string('''<!doctype html>
+      <html lang="en-GB"><head><meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>PocketPT account</title></head><body><main><h1>{{ 'Delete your account' if deleting else 'Reset your password' }}</h1>
+      {% if message %}<p role="status">{{ message }}</p>{% endif %}
+      <form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>Username <input name="username" autocomplete="username" required></label>
+        {% if deleting %}
+        <p>Deletion removes your saved account data. Export a copy in PocketPT first if needed.</p>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <label>Type DELETE to confirm <input name="confirm" required></label>
+        <button>Delete account</button>
+        {% else %}<button name="action" value="request">Send recovery code</button>{% endif %}
+      </form>
+      {% if not deleting %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>Recovery code <input name="code" required></label>
+        <label>New password <input name="password" type="password" autocomplete="new-password" required></label>
+        <button name="action" value="reset">Reset password</button>
+      </form>{% endif %}</main></body></html>''',deleting=deleting,csrf=csrf,message=message))
+    response.headers.update({'Cache-Control':'no-store','Referrer-Policy':'no-referrer',
+                             'Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'"})
+    return response
+
+
 @app.route("/api/register", methods=["POST"])
 def register():
-    data = request.get_json()
+    from account_lifecycle import email_value, password_value, username_value
+    from contextlib import closing
+    data = request.get_json(silent=True)
 
-    if not data:
+    if not isinstance(data,dict):
         return jsonify({"message": "Invalid data"}), 400 
     
     username = data.get("username","")
@@ -371,22 +546,23 @@ def register():
     if password != confirmPassword:
         return jsonify({"message": "Password does not match"}), 400
     
-    username = username.lower().strip()
-    passwordHash = generate_password_hash(password)
-    
-    con = get_db_connection()
-    #check if user already exists?
-    userExist = con.execute("SELECT id FROM users WHERE username = ?", (username,)).fetchone()
-    if userExist :
-        con.close()
-        return jsonify({"message": "This User already exists"}), 400
-        
-    #Add new user to database
-    user_id = con.execute("INSERT INTO users (username, name, lastname, email, password) VALUES(?, ?, ?, ?, ?)", (username, name, lastName, email, passwordHash)).lastrowid
-    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='alpha_state'").fetchone():
-        con.execute('INSERT OR IGNORE INTO alpha_state(owner_id) VALUES(?)', (user_id,))
-    con.commit()
-    con.close()
+    try:
+        username=username_value(username)
+        email=email_value(email)
+        password=password_value(password)
+        if any(not isinstance(value,str) or not 1<=len(value.strip())<=120 for value in (name,lastName)):
+            raise ValueError('Enter your first and last name.')
+    except ValueError as error:
+        return jsonify(message=str(error)),400
+    password_hash=generate_password_hash(password)
+    try:
+        with closing(get_db_connection()) as con,con:
+            user_id=con.execute("INSERT INTO users (username, name, lastname, email, password) VALUES(?,?,?,?,?)",
+                                (username,name.strip(),lastName.strip(),email,password_hash)).lastrowid
+            if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='alpha_state'").fetchone():
+                con.execute('INSERT OR IGNORE INTO alpha_state(owner_id) VALUES(?)',(user_id,))
+    except sqlite3.IntegrityError:
+        return jsonify(message='That username is unavailable.'),400
 
     return jsonify({"message": "Successful Registration"}), 201
     
@@ -572,6 +748,24 @@ def refresh_weekly_diet_meal():
     return jsonify({"id": new_id, "plan": refreshed}), 200
 
 
+@app.post('/api/weeklyDietPlan/preview')
+@app.post('/api/weeklyDietPlan/commit')
+@login_required
+def weekly_diet_preview():
+    from meal_previews import preview, commit
+    payload=request.get_json(silent=True)
+    if not isinstance(payload,dict):
+        return jsonify(error='Provide a meal plan request.'),400
+    try:
+        return jsonify((commit if request.path.endswith('/commit') else preview)(session['id'],payload)),201
+    except TrackingNotFound as error:
+        return jsonify(error=str(error),code='preview_missing'),404
+    except (StaleWeeklyPlanError,NoAlternativeMealError) as error:
+        return jsonify(error=str(error),code='meal_preview_conflict'),409
+    except (ValueError,OverflowError) as error:
+        return jsonify(error=str(error)),422
+
+
 @app.route("/api/shoppingList", methods=["GET"])
 @login_required
 def read_shopping_list():
@@ -630,14 +824,19 @@ def barcode_food(code):
 
 
 @app.route('/api/foodDiary/ingredients/refresh', methods=['POST'])
+@app.post('/api/foodDiary/ingredients/swap-preview')
+@app.post('/api/foodDiary/ingredients/swap-commit')
 @login_required
 def refresh_diary_ingredient():
-    from ingredient_diary import refresh_ingredient_row
+    from ingredient_diary import refresh_ingredient_row,preview_ingredient_swap
     try:
         payload = request.get_json(silent=True)
         if not isinstance(payload, dict):
             return jsonify({'error': 'Choose a food to refresh.'}), 400
-        return jsonify(refresh_ingredient_row(session['id'], payload)), 200
+        if request.path.endswith('/swap-preview'):
+            return jsonify(preview_ingredient_swap(session['id'],payload,app.secret_key)),200
+        secret=app.secret_key if request.path.endswith('/swap-commit') else None
+        return jsonify(refresh_ingredient_row(session['id'], payload,preview_secret=secret)), 200
     except TrackingNotFound as error:
         return jsonify({'error': str(error)}), 404
     except FoodEditConflict as error:
@@ -1016,25 +1215,32 @@ def mobile_setup_complete():
 
 @app.route("/api/login", methods=["POST"])
 def login():
-    data = request.get_json()
+    from account_lifecycle import username_value
+    data = request.get_json(silent=True)
 
-    if not data:
+    if not isinstance(data,dict):
         return jsonify({"Messsage": "Data missing"}), 400
     
     username = data.get("username")
     password = data.get("password")
-    username = username.lower().strip()
+    try:
+        username=username_value(username)
+        if not isinstance(password,str) or not 1<=len(password)<=1024:
+            raise ValueError('Enter your password.')
+    except ValueError as error:
+        return jsonify(error=str(error)),400
 
     con = get_db_connection()
     
         
-    user = con.execute("SELECT id, username, password FROM users WHERE username = ?",  (username,)).fetchone()
+    user = con.execute('''SELECT u.id,u.username,u.password,COALESCE(s.session_version,0) AS version
+        FROM users u LEFT JOIN account_security s ON u.id=s.user_id WHERE u.username=?''',(username,)).fetchone()
     has_profile = bool(user and con.execute("SELECT 1 FROM user_details WHERE user_id = ? LIMIT 1", (user["id"],)).fetchone())
     con.close()
 
     #Check if the user exists ?
     if not user:
-        return jsonify({"error": "User not found"}),400
+        return jsonify({"error": "Invalid username or password."}),400
 
     if not check_password_hash(user["password"], password):
         return jsonify({"error": "Invalid username or password."}), 400
@@ -1042,6 +1248,7 @@ def login():
     #Create a flask session
     session["username"] = user["username"]
     session["id"] = user["id"]
+    session["account_version"] = user["version"]
     return jsonify({"message": "Successfully logged in.", "has_profile": has_profile}), 200
 
 @app.route("/api/logout", methods=["POST"])
@@ -1835,6 +2042,59 @@ def start_hypertrophy_training():
         return jsonify(begin_training(session['id'])), 202
     except (ValueError, CoachingError) as error:
         return jsonify(error=str(error)), 422
+
+
+@app.get('/api/home/training')
+@login_required
+def home_training():
+    from contextlib import closing
+    from coaching.private_alpha.integrated import access_snapshot
+    from coaching.private_alpha.service import Service
+    from coaching.private_alpha.shared_store import SharedDatabaseStore
+    from training_diary import get_training_diary
+    user_id=session['id']
+    server_day=current_day().isoformat()
+    selected=request.args.get('date',server_day)
+    try:
+        validate_date(selected)
+    except ValueError as error:
+        return jsonify(error=str(error)),422
+    base={'today':server_day,'date':selected,'sessions':[]}
+    access=access_snapshot(user_id)
+    if access.get('hypertrophy_required') is None:
+        return jsonify(error='Training is temporarily unavailable.'),503
+    if not access['hypertrophy_required']:
+        return jsonify(**base,state='standard')
+    if not access['allowed'] or access['code'] in ('schema_missing','backend_unavailable'):
+        return jsonify(error='Training is temporarily unavailable.'),503
+    service=Service(SharedDatabaseStore(user_id))
+    current=service.status()
+    plan=service.plan()
+    pending=any(c['status'] in ('validated_pending_human_review','reviewed_pending_acceptance')
+                and c['state_revision']==current['state']['revision'] for c in current['candidates'])
+    with closing(service.store.connect()) as con:
+        job=con.execute('SELECT status FROM alpha_generation_jobs WHERE owner_id=? ORDER BY rowid DESC LIMIT 1',(user_id,)).fetchone()
+    if not plan:
+        state='review' if pending else 'generating' if job and job['status'] in ('queued','running') else 'options'
+        return jsonify(**base,state=state)
+    workouts=sorted((w for w in plan['workouts'] if w['exercises']),key=lambda w:w['date'])
+    next_workout=next((w for w in workouts if w['date']>selected),None)
+    sessions=[]
+    for workout in (w for w in workouts if w['date']==selected):
+        diary=get_training_diary(user_id,selected,workout['id'])
+        required=[e for e in workout['exercises'] if not (e['prescription'] or {}).get('optional')]
+        planned=sum(t['set_type']=='working' for e in required for t in (e['prescription'] or {}).get('targets',[]))
+        ids={e['exercise_id'] for e in required}
+        from training_diary import recorded_sets
+        done=sum(len(recorded_sets(e)) for e in diary['completions'] if e['exercise_id'] in ids)
+        sessions.append({'id':workout['id'],'focus':workout['focus'],'duration':workout['duration'],
+                         'planned':planned,'done':done,'complete':workout['id'] in diary['completed_workout_ids']})
+    state=('upcoming' if selected<plan['effective_from'] else 'ended' if selected>plan['effective_until']
+           else 'workout' if sessions else 'rest')
+    return jsonify({**base,'state':state,'sessions':sessions,'start':plan['effective_from'],
+                    'end':plan['effective_until'],'plan_id':plan['plan_id'],'pending_review':pending,
+                    'paused':current['state']['paused']!=0,
+                    'next':{'date':next_workout['date'],'id':next_workout['id']} if next_workout else None})
 
 
 @app.post('/api/coaching/hypertrophy/accept-programme')

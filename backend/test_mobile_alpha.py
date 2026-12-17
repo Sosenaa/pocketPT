@@ -34,7 +34,9 @@ class MockProvider:
         return result
 
 class MobileTests(unittest.TestCase):
-    setUp=base.AlphaTests.setUp
+    def setUp(self):
+        base.AlphaTests.setUp(self)
+        self.stack.enter_context(patch('progress_storage.current_day',return_value=base.TODAY))
     assessment=base.AlphaTests.assessment
     prepare=base.AlphaTests.prepare
     request=base.AlphaTests.request

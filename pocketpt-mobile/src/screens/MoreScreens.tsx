@@ -153,6 +153,7 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
                       ? item.quantity
                       : `${fmt(item.grams)} g · ${item.measurement_state}`}
                   </Txt>
+                  {item.needs_recheck && <Txt muted size={12}>Amount changed. Check your basket.</Txt>}
                 </View>
               </Row>
             </Pressable>
@@ -350,11 +351,12 @@ export function MoreScreen() {
         />
       </Card>}
       <Button
-        title="About this test version"
+        title="About PocketPT"
         secondary
         icon="information-circle-outline"
         onPress={() => nav.navigate("About")}
       />
+      <Button title="Account & privacy" secondary icon="person-outline" onPress={()=>nav.navigate('AccountPrivacy')} />
       <Button
         title="Log out"
         secondary
@@ -373,13 +375,13 @@ export function MoreScreen() {
 }
 export function AboutScreen({ navigation }: ScreenProps<"About">) {
   return (
-    <Screen title="PocketPT preview" onBack={navigation.goBack}>
+    <Screen title="About PocketPT" onBack={navigation.goBack}>
       <Card>
         <Txt bold size={23}>
           Your plan. Your pace.
         </Txt>
         <Txt muted>
-          Version {Constants.expoConfig?.version} · Android testing build
+          Version {Constants.expoConfig?.version} · build {Constants.expoConfig?.android?.versionCode}
         </Txt>
         <Txt>
           Native food logging, training and progress tracking, connected to your

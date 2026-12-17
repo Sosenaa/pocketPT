@@ -4,6 +4,7 @@ No synthetic athlete imports. No retry, fallback, optimiser, automatic acceptanc
 or approval reuse. Unknown dispatch/accounting retains its full reservation.
 """
 from contextlib import closing
+from contextvars import copy_context
 from copy import deepcopy
 from pathlib import Path
 from datetime import datetime,timezone
@@ -136,7 +137,8 @@ class Generation:
             if row['context_token']!=self.service.repo._state_token(con,self.store.owner_id):raise ValueError('Assessment or observations changed after approval.')
             con.execute("UPDATE alpha_generation_jobs SET status='queued' WHERE id=?",(identity,))
             con.execute("UPDATE alpha_generation_approvals SET status='consumed' WHERE id=?",(grant['id'],))
-        if self.background:threading.Thread(target=self.run,args=(identity,),daemon=True,name='alpha-'+identity[:8]).start()
+        if self.background:
+            threading.Thread(target=copy_context().run,args=(self.run,identity),daemon=True,name='alpha-'+identity[:8]).start()
         else:self.run(identity)
         return self.job(identity)
     def request(self,identity,phase,options):

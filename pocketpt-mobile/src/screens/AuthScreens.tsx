@@ -10,6 +10,9 @@ export function LoginScreen({ navigation }: ScreenProps<"Login">) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
+  const [recovering,setRecovering]=useState(false);
+  const [code,setCode]=useState('');
+  const [newPassword,setNewPassword]=useState('');
   const passwordRef = useRef<TextInput>(null);
   const session = useSession();
   const action = useAction();
@@ -17,6 +20,22 @@ export function LoginScreen({ navigation }: ScreenProps<"Login">) {
     Keyboard.dismiss();
     void action.run(() => session.login(username.trim(), password));
   };
+  if(recovering)return <Screen title="Reset password" onBack={()=>{setRecovering(false);action.setError('');}}>
+    <Card>
+      <Input label="Username" value={username} onChangeText={setUsername} autoCapitalize="none" />
+      <Button title="Send recovery code" secondary loading={action.busy} disabled={!username.trim()} onPress={()=>void action.run(async()=>{
+        const result=await api<{message:string}>('account/recovery',{method:'POST',anonymous:true,body:{username}});
+        action.setMessage(result.message);
+      })} />
+      <Input label="Recovery code" value={code} onChangeText={setCode} autoCapitalize="none" />
+      <Input label="New password" value={newPassword} onChangeText={setNewPassword} secureTextEntry />
+      <Button title="Reset password" loading={action.busy} disabled={!code.trim()||newPassword.length<8} onPress={()=>void action.run(async()=>{
+        await api('account/recovery/complete',{method:'POST',anonymous:true,body:{code,password:newPassword}});
+        setCode('');setNewPassword('');setPassword('');setRecovering(false);action.setMessage('Password changed. Log in with your new password.');
+      })} />
+    </Card>
+    <Notice text={action.message} /><Notice error text={action.error} />
+  </Screen>;
   return (
     <Screen
       title="Your plan. Your pace."
@@ -73,6 +92,8 @@ export function LoginScreen({ navigation }: ScreenProps<"Login">) {
         />
       </Card>
       <Notice error text={action.error} />
+      <Notice text={action.message} />
+      <Button title="Forgot password?" secondary onPress={()=>{setRecovering(true);action.setError('');}} />
       <Txt muted size={13}>
         Your food, training and progress stay connected to your PocketPT
         account.
