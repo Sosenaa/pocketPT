@@ -1,6 +1,7 @@
 """Redesign flows exercise real APIs against isolated temporary databases."""
 from contextlib import closing
 from datetime import date
+import json
 from unittest.mock import patch
 import unittest
 import test_daily_tracking as baseline
@@ -144,6 +145,14 @@ class MobileRedesignTests(unittest.TestCase):
         self.sets(day='2026-12-04', rows=latest)
         data = self.progress()
         self.assertAlmostEqual(data['weight']['change_kg'], -1.2)
+        self.assertEqual(data['insights']['strength'], [])
+        with closing(self.connection()) as con,con:
+            for row in con.execute('SELECT entry_date,exercise_id,snapshot_json FROM exercise_completions WHERE user_id=1').fetchall():
+                snapshot=json.loads(row['snapshot_json'])
+                snapshot.update(exercise_key='fixture_squat',measurement_unit='kg_total')
+                con.execute('UPDATE exercise_completions SET snapshot_json=? WHERE user_id=1 AND entry_date=? AND exercise_id=?',
+                            (json.dumps(snapshot),row['entry_date'],row['exercise_id']))
+        data = self.progress()
         self.assertEqual(data['insights']['strength'][0]['reps'], 10)
         self.assertEqual(data['insights']['strength'][0]['change_kg'], 5)
 

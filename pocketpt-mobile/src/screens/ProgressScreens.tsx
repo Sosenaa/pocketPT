@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 import { api } from "../api";
 import { Trend } from "../components";
+import {ExerciseProgress} from "../ExerciseProgress";
 import { useAction, useResource, useSelectedDate, useToday } from "../hooks";
 import { useNav, type ScreenProps } from "../navigation";
 import type {
@@ -163,56 +164,13 @@ export function ProgressScreen() {
               </Pressable>
             </Row>
           </Card>
+          <ExerciseProgress days={days} end={end} comparisons={insights?.exercise_comparisons} />
           <Card>
-            <Heading title="Strength progress" />
-            {insights?.strength.length ? (
-              insights.strength.slice(0, 3).map((item) => (
-                <View
-                  key={item.name}
-                  style={{
-                    gap: 8,
-                    borderTopWidth: 1,
-                    borderColor: c.line,
-                    paddingTop: 10,
-                  }}
-                >
-                  <Row>
-                    <Icon name="barbell-outline" />
-                    <View style={{ flex: 1 }}>
-                      <Txt bold size={17}>
-                        {item.name}
-                      </Txt>
-                    </View>
-                    <Txt
-                      bold
-                      size={21}
-                      style={{ color: item.change_kg > 0 ? c.lime : c.text }}
-                    >
-                      {item.change_kg > 0 ? "+" : ""}
-                      {fmt(item.change_kg, 1)} kg
-                    </Txt>
-                  </Row>
-                  <Txt size={13}>
-                    Before {fmt(item.first.weight_kg, 1)} kg × {item.reps} ·
-                    Latest {fmt(item.latest.weight_kg, 1)} kg × {item.reps}
-                  </Txt>
-                  <Txt muted size={11}>
-                    {dayLabel(item.first.date)} → {dayLabel(item.latest.date)} ·
-                    Compared at the same reps
-                  </Txt>
-                </View>
-              ))
-            ) : (
-              <Txt muted>
-                Log sets for the same exercise and reps on two separate days to
-                see a comparison.
-              </Txt>
-            )}
-            <Txt muted size={12}>
-              {data.training.completed_workouts} workouts ·{" "}
-              {fmt(data.training.volume_kg)} kg logged volume in this period
-            </Txt>
-            {!!data.training.logged_seconds && <Txt muted size={12}>{fmt(data.training.logged_seconds / 60)} minutes of timed work · {fmt((data.training.logged_distance_m || 0) / 1000, 2)} km recorded</Txt>}
+            <Heading title="Training totals" />
+            <Txt>{data.training.completed_workouts} workouts completed</Txt>
+            {!!data.training.volume_kg && <Txt muted>{fmt(data.training.volume_kg)} kg recorded external-load volume</Txt>}
+            <Txt muted>Assistance, per-hand loads, band work and bodyweight work have separate measurements.</Txt>
+            {!!data.training.logged_seconds && <Txt muted>{fmt(data.training.logged_seconds / 60)} minutes of timed work</Txt>}
           </Card>
           <Card>
             <Heading title="Macro consistency" />
@@ -265,14 +223,14 @@ export function ProgressScreen() {
               <Icon name="flame-outline" size={36} />
               <View style={{ flex: 1 }}>
                 <Txt bold size={29}>
-                  {insights?.workout_streak.current || 0} workouts
+                  {insights?.workout_streak.available===false?'Unavailable':`${insights?.workout_streak.current || 0} workouts`}
                 </Txt>
                 <Txt muted size={12}>
-                  Consecutive scheduled sessions completed
+                  {insights?.workout_streak.available===false?'The past schedule could not be confirmed.':'Consecutive scheduled sessions completed'}
                 </Txt>
               </View>
             </Row>
-            {milestones(insights?.workout_streak.current || 0, "workouts")}
+            {insights?.workout_streak.available!==false && milestones(insights?.workout_streak.current || 0, "workouts")}
             <Txt muted size={11}>
               Rest days don’t break your streak. Today’s session remains open
               until the day ends.

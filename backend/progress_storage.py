@@ -61,7 +61,7 @@ def get_progress(user_id, end=None, days=30):
             weights = [dict(row) for row in con.execute("SELECT entry_date AS date, weight_kg FROM weight_checkins WHERE user_id = ? AND entry_date <= ? ORDER BY entry_date", (user_id, end))]
             daily = {(start_date + timedelta(days=i)).isoformat(): {"date": (start_date + timedelta(days=i)).isoformat(),
                      "food_entries": 0, "calories": None, "protein_g": None, "calorie_target": None,
-                     "completed_workouts": 0, "completed_exercises": 0, "volume_kg": 0, "logged_seconds": 0, "logged_distance_m": 0, "unmeasured_exercises": 0} for i in range(days)}
+                     "completed_workouts": 0, "completed_exercises": 0, "completed_sets":0, "volume_kg": 0, "logged_seconds": 0, "logged_distance_m": 0, "unmeasured_exercises": 0} for i in range(days)}
             for row in con.execute("SELECT entry_date, snapshot_json FROM food_diary_entries WHERE user_id = ? AND entry_date BETWEEN ? AND ?", (user_id, start, end)):
                 day = daily[row["entry_date"]]
                 snapshot = json.loads(row["snapshot_json"])
@@ -87,6 +87,7 @@ def get_progress(user_id, end=None, days=30):
                 snapshot = json.loads(row["snapshot_json"])
                 day = daily[row["entry_date"]]
                 from training_diary import recorded_volume, recorded_sets
+                day['completed_sets'] += len(recorded_sets(snapshot))
                 day['volume_kg'] += recorded_volume(snapshot)
                 day['logged_seconds'] += sum(s.get('seconds') or 0 for s in recorded_sets(snapshot))
                 day['logged_distance_m'] += sum(s.get('distance_m') or 0 for s in recorded_sets(snapshot))

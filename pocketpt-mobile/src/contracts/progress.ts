@@ -1,6 +1,12 @@
 import type { Nutrition } from "./diet";
 
 export type WeightEntry = { date: string; weight_kg: number };
+export type ExerciseComparison = {
+  exercise_key:string;label:string;variant:string;unit:string;setup:string;
+  metric:'load'|'assistance'|'reps'|'reps_at_load';reps:number|null;fixed_load:number|null;
+  first:{date:string;value:number};latest:{date:string;value:number};delta:number;
+  direction:string;record:boolean;
+};
 export type ProgressDay = {
   date: string;
   food_entries: number;
@@ -31,8 +37,10 @@ export type ProgressData = {
     macro_on_target_days: number;
     macro_streak: number;
     food_logging_streak: number;
+    exercise_comparisons?:ExerciseComparison[];
     workout_streak: {
       current: number;
+      available?:boolean;
       unit: string;
       tracked_from: string | null;
     };
