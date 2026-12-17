@@ -8,11 +8,12 @@ import type { FoodEntry, MealOccasion } from "./types";
 export type Tabs = {
   Home: undefined;
   Food: { date?: string } | undefined;
-  Train: { date?: string } | undefined;
+  Train: { date?: string; workoutId?: number; intentId?: string } | undefined;
   Progress: undefined;
   More: undefined;
 };
 export type RootStack = {
+  AccountPrivacy: undefined;
   Login: undefined;
   Register: undefined;
   Main: NavigatorScreenParams<Tabs> | undefined;

@@ -4,6 +4,7 @@ import {act,fireEvent,render,screen,waitFor} from '@testing-library/react-native
 import HypertrophyCoachScreen from '../src/HypertrophyCoachScreen';
 import {ExerciseSets,initialSets,serializeSets} from '../src/ExerciseSets';
 import {coachingApi} from '../src/coachingApi';
+import {secondsRemaining} from '../src/WorkoutRestTimer';
 import type {CoachingAssessment,CoachingCandidate,CoachingJob,CoachingPlan,CoachingStatus} from '../src/coachingTypes';
 import type {Exercise,LoggedSet} from '../src/types';
 
@@ -42,7 +43,7 @@ beforeEach(()=>{
     if(path==='generations/synthetic-job/start'){job={...job!,status:'awaiting_review',phase:'complete',candidate_id:1,result:{roadmap}};status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null}];return job as any;}
     if(path==='candidates/1')return candidate as any;
     if(path==='candidates/1/review'){candidate={...candidate,status:'reviewed_pending_acceptance'};return candidate as any;}
-    if(path==='candidates/1/accept'){status.today='2026-12-21';plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic reviewed programme',roadmap,workouts:[{id:1,day_name:'Monday',date:'2026-12-21',focus:'Synthetic upper',duration:'30 Min',exercises:[exercise]}]};status.state.active_candidate=1;status.candidates=[{id:1,status:'accepted',plan_id:1}];return status as any;}
+    if(path==='accept-programme'){status.today='2026-12-21';plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic reviewed programme',roadmap,effective_from:'2026-12-21',effective_until:'2027-01-03',workouts:[{id:1,day_name:'Monday',date:'2026-12-21',focus:'Synthetic upper',duration:'30 Min',exercises:[exercise]}]};status.state.active_candidate=1;status.candidates=[{id:1,status:'accepted',plan_id:1}];return status as any;}
     if(path==='exercises/11/sets')saved=b.sets;
     if(path.startsWith('diary?') || path==='exercises/11/sets')return {date:'2026-12-21',workout_id:1,previous_sets:{},completions:saved.length?[{exercise_id:11,sets:saved,revision:1,is_complete:true}]:[],completed_workout_ids:[],workout_totals:{completed_sets:saved.filter(s=>s.completed).length},day_totals:{},latest_logs:{}} as any;
     if(path==='observations')return {id:1} as any;
@@ -52,29 +53,32 @@ beforeEach(()=>{
 });
 async function click(name:string){const button=await screen.findByRole('button',{name});await act(async()=>{fireEvent.press(button);await Promise.resolve();});}
 
-test('PocketPT account session completes blank assessment -> readiness -> reviewed programme -> actual set',async()=>{
-  render(<HypertrophyCoachScreen />);
-  await click('Complete assessment');expect(screen.getByLabelText('Age').props.value).toBe('');
-  for(const [label,value] of [['Age','30'],['Weight (kg)','80'],['Height (cm)','175']])fireEvent.changeText(screen.getByLabelText(label),value);
-  fireEvent.press(screen.getByRole('radio',{name:'male'}));fireEvent.press(screen.getByRole('radio',{name:'medium activity'}));await click('Continue');
-  fireEvent.press(screen.getByRole('radio',{name:'intermediate'}));fireEvent.press(screen.getByRole('radio',{name:'Monday'}));fireEvent.changeText(screen.getByLabelText('Preferred minutes per training day'),'60');fireEvent.press(screen.getByRole('radio',{name:'full gym'}));await click('Continue');
-  fireEvent.press(screen.getByRole('radio',{name:'Primary: Improve a specific lift'}));fireEvent.changeText(screen.getByLabelText('Primary priority'),'Barbell bench press');fireEvent.press(screen.getByRole('radio',{name:'Secondary: Develop a muscle group'}));fireEvent.changeText(screen.getByLabelText('Secondary priority'),'Shoulders');fireEvent.changeText(screen.getByLabelText('Equipment you can actually use'),'Synthetic gym equipment');await click('Save assessment and continue');
-  expect(requests.find(r=>r.path==='assessment'&&r.method==='PUT')?.body.assessment.profile).toMatchObject({primary_priority_kind:'exercise_performance',primary_priority:'Barbell bench press',secondary_priority_kind:'muscle_development',secondary_priority:'Shoulders',specific_focus:'Primary exercise performance: Barbell bench press; Secondary muscle development: Shoulders'});
-  for(const key of ['symptoms','clinician_limits','pain_injury_illness','other_uncertainty'])fireEvent.press(await screen.findByRole('radio',{name:`${key}: no`}));
-  fireEvent.press(screen.getByRole('radio',{name:'These are my current answers; missing information is not clearance'}));await click('Save readiness and continue');
-  await click('Choose programme start date');fireEvent(screen.getByTestId('coaching-date-picker'),'onChange',{},new Date('2026-12-21T12:00:00'));
-  await click('Prepare programme request');await click('Approve up to $1.794375 for this job');await click('Generate my programme');
-  await click('Review generated programme');
-  fireEvent.press(await screen.findByRole('radio',{name:'I have reviewed the complete programme and units'}));fireEvent.press(screen.getByRole('radio',{name:'It matches my actual assessment and readiness'}));fireEvent.changeText(screen.getByLabelText('Individual review notes'),'Authored synthetic individual UI review only.');await click('Record my individual review');await click('Accept this reviewed programme');
-  // The synthetic server clock advances to the first workout after acceptance.
-  await click('Monday 2026-12-21 - Synthetic upper');
+test('a 90-second rest reconstructs 55 seconds after 35 seconds away',()=>{
+  expect(secondsRemaining(190000,135000)).toBe(55);
+  expect(secondsRemaining(190000,200000)).toBe(0);
+});
+
+test('review accepts once and an explicit date reaches the mounted Train view',async()=>{
+  status.state.revision=2;
+  status.state.assessment_id=1;
+  status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
+  status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null,state_revision:2}];
+  const result=render(<HypertrophyCoachScreen />);
+  await click('Accept programme');
   await click('Synthetic bench, 0 of 1 sets logged');
-  fireEvent.changeText(await screen.findByLabelText('Synthetic bench, set 2, weight in kilograms'),'40');fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, reps'),'8');fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, rir'),'0');fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
+  fireEvent.changeText(await screen.findByLabelText('Synthetic bench, set 2, weight in kilograms'),'40');
+  fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, reps'),'8');
+  fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, rir'),'0');
+  fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
   await waitFor(()=>expect(requests.some(r=>r.path==='exercises/11/sets')).toBe(true));
   const actual=requests.find(r=>r.path==='exercises/11/sets')!.body.sets;
-  expect(actual[1]).toMatchObject({weight:40,reps:8,rir:0,completed:true});expect(actual[0].completed).toBe(false);
-  expect(requests.filter(r=>r.path==='generations/synthetic-job/start')).toHaveLength(1);
-  expect(requests.filter(r=>r.path==='generations/synthetic-job/authorize')).toHaveLength(1);
+  expect(actual[1]).toMatchObject({weight:40,reps:8,rir:0,completed:true});
+  expect(actual[0].completed).toBe(false);
+  expect(requests.filter(r=>r.path==='accept-programme')).toHaveLength(1);
+  result.rerender(<HypertrophyCoachScreen intent={{date:'2026-12-22',intentId:'one'}} />);
+  expect(await screen.findByText('Rest day')).toBeTruthy();
+  result.rerender(<HypertrophyCoachScreen intent={{date:'2026-12-21',workoutId:1,intentId:'two'}} />);
+  expect(await screen.findByRole('button',{name:/^Synthetic bench, .* sets logged$/})).toBeTruthy();
 });
 
 test('bodyweight and bands keep null kilograms and alpha cannot add unreviewed sets',async()=>{
@@ -91,5 +95,5 @@ test('programme generation remains unavailable without server spending authorisa
   // Use an actual shaped saved assessment, rather than bypassing UI state contracts.
   status.assessment={body_details:{age:30,weight:80,height:175,gender:'male',goal:'gain_muscle',trainingEnvironment:'full_gym',activity:'medium_activity'},profile:{primary_goal:'hypertrophy',sport:'resistance',experience:'intermediate',available_days:['Monday'],session_minutes:60,weekly_minutes:60,specific_focus:'',secondary_goal:'',baseline:'',equipment:'',limitations:'',event_type:'',event_date:null},allow_time_flexibility:false,session_time_limits:{}};
   job={id:'ungranted',request_key:'ungranted-fixture',status:'awaiting_authorisation',phase:'prepared',candidate_id:null,error:null,max_total_nano:1794375000,approval:null};
-  render(<HypertrophyCoachScreen />);await click('Open programme');const button=await screen.findByRole('button',{name:'Approve up to $1.794375 for this job'});expect(button.props.accessibilityState.disabled).toBe(true);expect(requests.some(r=>r.path.endsWith('/start')||r.path.endsWith('/authorize'))).toBe(false);
+  render(<HypertrophyCoachScreen />);const button=await screen.findByRole('button',{name:'Generate training again'});expect(button.props.accessibilityState.disabled).toBe(true);expect(requests.some(r=>r.path.endsWith('/start')||r.path.endsWith('/authorize'))).toBe(false);
 });

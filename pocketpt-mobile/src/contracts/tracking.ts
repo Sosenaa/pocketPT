@@ -65,6 +65,7 @@ export type TrainingTotals = {
   unmeasured_exercises: number;
 };
 export type TrainingDiary = {
+  comparable_sets?: Record<number, {date:string;unit:string;sets:LoggedSet[]}>;
   previous_sets: Record<number, LoggedSet[]>;
   date: string;
   workout_id: number | null;

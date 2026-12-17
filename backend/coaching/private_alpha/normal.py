@@ -58,6 +58,11 @@ def accept_training(user_id, candidate_id, digest, revision, confirmed):
     candidate = service.candidate(candidate_id)
     if candidate['digest'] != digest:
         raise ValueError('The programme changed. Review it again.')
+    if candidate['status']=='accepted':
+        status=service.status()
+        if status['state']['active_candidate']==candidate_id:
+            return status
+        raise ValueError('A different programme is active. Open your current programme.')
     if candidate['status'] == 'validated_pending_human_review':
         service.review(candidate_id, {'candidate_digest': digest, 'reviewer_name': 'Account owner',
             'reviewer_role': 'Account owner self-review', 'source_reference': 'In-app programme acceptance',

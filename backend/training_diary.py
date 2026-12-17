@@ -83,6 +83,7 @@ def _read(con, user_id, day, workout_id=None):
         latest_logs = {row["exercise_id"]: {"weight": row["weight"], "reps": row["reps"], "sets_completed": row["sets_completed"],
                         "logged_on": row["logged_on"] or row["created_at"][:10], "created_at": row["created_at"]} for row in rows}
     previous_sets = {}
+    comparable_sets = {}
     if workout_id is not None:
         by_name = {}
         for row in con.execute('SELECT snapshot_json FROM exercise_completions WHERE user_id=? AND entry_date<? ORDER BY entry_date,exercise_id', (user_id, day)):
@@ -91,11 +92,17 @@ def _read(con, user_id, day, workout_id=None):
             if measured:
                 by_name[snapshot['name'].casefold()] = measured
         from training_adjustments import effective_exercise
+        prescriptions = {}
         for original in con.execute('SELECT * FROM exercises WHERE workout_id=?', (workout_id,)):
             exercise = effective_exercise(con, user_id, day, original)
+            if exercise['prescription_json']:
+                prescriptions[exercise['id']] = json.loads(exercise['prescription_json'])
             if exercise['exercise_name'].casefold() in by_name:
                 previous_sets[exercise['id']] = by_name[exercise['exercise_name'].casefold()]
+        from exercise_history import previous_compatible
+        comparable_sets = previous_compatible(con, user_id, day, prescriptions)
     return {"date": day, "workout_id": workout_id, "completions": selected, 'previous_sets': previous_sets,
+            'comparable_sets': comparable_sets,
             "workout_totals": _totals(selected), "day_totals": _totals(entries),
             "completed_workout_ids": completed, "latest_logs": latest_logs}
 

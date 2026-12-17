@@ -178,9 +178,12 @@ class Service:
         if candidate['status']!='validated_pending_human_review' or candidate['digest']!=raw['candidate_digest']:fail('invalid_state','Choose measurement conventions before individual review and acceptance.')
         if raw['units']==candidate['bundle']['units']:return candidate
         packet=deepcopy(candidate['bundle']);packet['units']=raw['units']
+        source=packet['provenance']
+        generated={key:value for key,value in source.items() if key not in ('kind','reference')}
+        packet['provenance']={key:source[key] for key in ('kind','reference')}
         # A new independently validated candidate preserves the original and
         # cannot inherit its human review or accepted history.
-        return self.import_programme(raw['request_key'],json.dumps(packet))
+        return self.import_programme(raw['request_key'],json.dumps(packet),generated_by=generated or None)
     def review(self,identity,raw):
         if not isinstance(raw,dict) or set(raw)!={'candidate_digest','reviewer_name','reviewer_role','source_reference','notes','whole_programme_reviewed','matches_current_athlete'}:
             fail('invalid_input','Provide the complete individual human-review receipt.')
@@ -313,7 +316,10 @@ class Service:
                 exercises=[{'exercise_id':e['id'],'name':e['exercise_name'],'sets':e['sets'],'reps':e['reps'],'prescription':json.loads(e['prescription_json'])}
                     for e in con.execute('SELECT * FROM exercises WHERE workout_id=? ORDER BY id',(w['id'],))]
                 workouts.append({'id':w['id'],'day_name':w['day_name'],'date':day.isoformat(),'focus':w['focus'],'duration':w['exercise_duration'],'exercises':exercises})
+            last_week = con.execute('SELECT MAX(week_index) FROM workouts WHERE plan_id=?',(p['id'],)).fetchone()[0]
+        horizon = stored_metadata.get('block_horizon_weeks') or last_week or 1
         return {'plan_id':p['id'],'candidate_id':identity,'active':identity==state['active_candidate'],'name':p['plan_name'],
+                'effective_from':start.isoformat(),'effective_until':(start + timedelta(days=7*horizon-1)).isoformat(),
                 'roadmap':json.loads(row['bundle_json'])['roadmap'],'workouts':workouts,
                 'provenance':provenance}
     def save_observation(self,raw,key):

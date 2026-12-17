@@ -6,6 +6,7 @@ import { Button, Card, Icon, Input, Notice, Row, Txt, c, confirm, font, num } fr
 import {unitName} from './coachingUnits';
 import { targetLabel } from "./CoachingProfileForm";
 import { discardPreparedExercise } from './workoutNotifications';
+import {readWorkoutDraft,writeWorkoutDraft} from './workoutDrafts';
 
 type DraftSet = {
   id: string;
@@ -74,6 +75,7 @@ export function ExerciseSets({
   exercise,
   saved,
   previous,
+  comparable,
   open,
   onToggle,
   disabled,
@@ -83,10 +85,13 @@ export function ExerciseSets({
   onReplace,
   canReplace = false,
   onPrepareControls,
+  draftScope,
+  onConfirmedSet,
 }: {
   exercise: Exercise;
   saved?: ExerciseCompletion;
   previous?: LoggedSet[];
+  comparable?: {date:string;unit:string;sets:LoggedSet[]};
   open: boolean;
   onToggle: () => void;
   disabled: boolean;
@@ -99,6 +104,8 @@ export function ExerciseSets({
   onReplace?: () => void;
   canReplace?: boolean;
   onPrepareControls?: (rows: (LoggedSet & {id: string})[], revision: number) => Promise<void>;
+  draftScope?:string;
+  onConfirmedSet?:(index:number,tapped:number,completed:boolean)=>void;
 }) {
   const [showGuidance, setShowGuidance] = useState(false);
   const [controlMessage, setControlMessage] = useState('');
@@ -113,6 +120,27 @@ export function ExerciseSets({
   const alpha=exercise.prescription?.alpha_policy==='pocketpt.private-alpha.stage84.v1';
   const unweighted=alpha && ['bodyweight','band_setup'].includes(exercise.prescription?.measurement_unit || '');
   const [baseRevision, setBaseRevision] = useState(revision);
+  const [recovered,setRecovered]=useState(false);
+  const [persisted,setPersisted]=useState(false);
+  const dirtyRef=useRef(dirty);dirtyRef.current=dirty;
+  useEffect(()=>{
+    if(!draftScope || disabled || recovered)return;
+    let active=true;
+    void readWorkoutDraft(draftScope).then(draft=>{
+      if(!active || dirtyRef.current || !draft || !Array.isArray(draft.rows))return;
+      const expected=initialSets(exercise,saved,previous);
+      if(draft.rows.length!==expected.length || !draft.rows.every((row:DraftSet,i:number)=>row.id===expected[i].id))return;
+      setRows(draft.rows);setBaseRevision(draft.revision);setDirty(true);setPersisted(true);
+    }).catch(()=>{}).finally(()=>{if(active)setRecovered(true);});
+    return()=>{active=false;};
+  },[draftScope,disabled,recovered]);
+  useEffect(()=>{
+    if(!draftScope || !dirty)return;
+    setPersisted(false);
+    let active=true;
+    void writeWorkoutDraft(draftScope,{rows,revision:baseRevision}).then(()=>{if(active)setPersisted(true);}).catch(()=>{});
+    return()=>{active=false;};
+  },[draftScope,dirty,rows,baseRevision]);
   const previousKey = JSON.stringify(previous);
   useEffect(() => {
     if (!dirty) {
@@ -150,8 +178,10 @@ export function ExerciseSets({
     setDirty(true);
     setLocalError('');
   }
-  async function save(next: DraftSet[]) {
+  async function save(next: DraftSet[], toggled?:number) {
     if (savingLock.current || disabled) return;
+    const tapped=Date.now();
+    if(alpha && baseRevision!==revision){setLocalError('Saved sets changed. Compare them before reapplying your draft.');return;}
     for (let i = 0; i < next.length; i++) {
       if (!next[i].completed) continue;
       const required = unweighted?['reps']:timed ? (endurance && next[i].distance_m.trim() ? ['distance_m'] : ['seconds']) : ['weight', 'reps'];
@@ -179,8 +209,11 @@ export function ExerciseSets({
         setRows(initialSets(exercise, result, previous));
         setBaseRevision(result.revision || 0);
         setDirty(false);
+        if(draftScope)void writeWorkoutDraft(draftScope,null).catch(()=>{});
+        if(toggled!=null)onConfirmedSet?.(toggled,tapped,result.sets?.[toggled]?.completed===true);
       }
     } catch (failure) {
+      setRows(next.map((row,index)=>index===toggled?{...row,completed:rows[index].completed}:row));setDirty(true);
       setLocalError(failure instanceof Error ? failure.message : 'Could not save this set. Please try again.');
     } finally {
       savingLock.current = false;
@@ -235,6 +268,12 @@ export function ExerciseSets({
             <Txt muted size={12}>{alpha?'Record actual results in the stated convention. Leave bodyweight kilograms blank; RIR may remain unknown. Warmups do not add to working-set totals.':timed ? 'Enter the time or distance you actually completed, then tick Done to save.' : 'Enter the load and reps you actually completed, then tick Done to save each set. Use 0 kg for bodyweight. Only checked sets add to your totals.'}</Txt>
           </View>}
           <Notice error text={localError || error} />
+          {dirty && <Notice text={persisted?'Draft saved on this phone. Confirm it to update your training history.':'Unsaved changes'} />}
+          {dirty && baseRevision!==revision && <>
+            <Txt muted>Saved on the server</Txt>
+            {saved?.sets?.map((set,i)=><Txt key={set.id ?? i} muted size={12}>{i+1}. {set.reps ?? '—'} reps · {set.weight ?? '—'} · {set.completed?'Done':'Open'}</Txt>)}
+            <Button title="Keep my edits against the latest version" secondary onPress={()=>{setBaseRevision(revision);setLocalError('Review your edits, then save to confirm.');}} />
+          </>}
           {alpha && <Txt muted size={12}>{unitName[exercise.prescription?.measurement_unit || '']} - enter actual results. Blank RIR means unknown; 0 means no further reps. Starting load is not invented.</Txt>}
           {alpha && exercise.prescription?.measurement_unit==='band_setup' && <Input label={`${exercise.name}, actual band and anchor setup`} value={rows[0]?.setup_note || ''} editable={!disabled && !saving} onChangeText={s=>{setRows(old=>old.map(r=>({...r,setup_note:s})));setDirty(true);}} />}
           {saved && !saved.sets && saved.sets_completed == null && (
@@ -276,7 +315,9 @@ export function ExerciseSets({
               }}
             >
               <Txt size={15} style={{ width: 36 }}>
-                {alpha?(exercise.prescription?.targets[index]?.set_type==='warmup'?'W':'S'):''}{index + 1}
+                {alpha
+                  ? (exercise.prescription?.targets[index]?.set_type==='warmup'?'W':'')+exercise.prescription!.targets.slice(0,index+1).filter(t=>t.set_type===exercise.prescription!.targets[index].set_type).length
+                  : index+1}
               </Txt>
               {fields.map((field) => (
                 <TextInput
@@ -322,7 +363,7 @@ export function ExerciseSets({
                       i === index
                         ? { ...item, completed: !item.completed }
                         : item,
-                    ),
+                    ), index,
                   )
                 }
                 style={{
@@ -340,6 +381,11 @@ export function ExerciseSets({
               </Pressable>
             </View>
             {alpha && <Txt muted size={11}>{exercise.prescription?.targets[index]?.set_type==='warmup'?'Warm-up':'Working'} - {exercise.prescription?.targets[index]?.reps_min}-{exercise.prescription?.targets[index]?.reps_max} reps - planned RIR {exercise.prescription?.targets[index]?.rir ?? 'unknown'} - {exercise.prescription?.targets[index]?.rest_seconds}s rest</Txt>}
+            {comparable && exercise.prescription?.targets[index]?.set_type==='working' && (() => {
+              const ordinal=exercise.prescription!.targets.slice(0,index+1).filter(t=>t.set_type==='working').length-1;
+              const last=comparable.sets[ordinal];
+              return last?<Txt muted size={12}>Last · {comparable.date} · {last.reps} reps{last.weight==null?'':` · ${last.weight} ${unitName[comparable.unit] ?? comparable.unit}`}</Txt>:null;
+            })()}
             </View>
           ))}
           {onPrepareControls && showGuidance && <Button title="Use lock-screen controls" secondary icon="notifications-outline" disabled={disabled || saving} onPress={() => void (async () => {
@@ -356,6 +402,7 @@ export function ExerciseSets({
                 setRows(initialSets(exercise, saved, previous));
                 setBaseRevision(revision);
                 setDirty(false);
+                if(draftScope)void writeWorkoutDraft(draftScope,null).catch(()=>{});
                 onReload();
               }}
             />

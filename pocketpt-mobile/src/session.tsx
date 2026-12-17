@@ -16,6 +16,8 @@ import type { Member } from "./types";
 import { AppState, Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { handleWorkoutAction } from './workoutNotifications';
+import {clearWorkoutRest} from './WorkoutRestTimer';
+import {clearWorkoutDrafts} from './workoutDrafts';
 import { clearDeviceNotifications, refreshReminders } from './reminders';
 
 type State = {
@@ -26,6 +28,7 @@ type State = {
   restore: () => Promise<void>;
   login: (username: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  clearLocalSession: () => Promise<void>;
   finishSetup: () => void;
 };
 const Context = createContext<State | null>(null);
@@ -35,10 +38,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState("");
   const [needsSetup, setNeedsSetup] = useState(false);
   async function clear() {
-    await storeToken(null);
-    await clearDeviceNotifications().catch(() => {});
     setMember(null);
     setNeedsSetup(false);
+    await storeToken(null);
+    await clearDeviceNotifications().catch(() => {});
+    await clearWorkoutRest();
+    await clearWorkoutDrafts().catch(()=>{});
   }
   async function restore() {
     setLoading(true);
@@ -111,6 +116,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         restore,
         login,
         logout,
+        clearLocalSession:clear,
         finishSetup: () => setNeedsSetup(false),
       }}
     >

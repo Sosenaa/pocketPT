@@ -349,7 +349,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
   },[member?.id,attempt]);
   if(gate.kind==='checking')return <Screen title="Train"><Loader loading error="" retry={()=>setAttempt(n=>n+1)} /></Screen>;
   if(gate.kind==='error')return <Screen title="Train"><Notice error text={gate.message} /><Button title="Retry access check" secondary onPress={()=>setAttempt(n=>n+1)} /></Screen>;
-  return gate.kind==='coaching'?<HypertrophyCoachScreen />:<LegacyTrainScreen route={route} />;
+  return gate.kind==='coaching'?<HypertrophyCoachScreen key={member?.id} intent={route.params} />:<LegacyTrainScreen route={route} />;
 }
 
 export function ReplaceExerciseScreen({ route, navigation }: ScreenProps<'ReplaceExercise'>) {

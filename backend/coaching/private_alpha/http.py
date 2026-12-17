@@ -205,7 +205,23 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
     def plan():return {'plan':service.plan(request.args.get('candidate_id',type=int))}
     @app.get(route_prefix+'/diary')
     @owned()
-    def diary():return get_training_diary(store.owner_id,request.args.get('date'),request.args.get('workout_id',type=int))
+    def diary():
+        day=request.args.get('date')
+        workout_id=request.args.get('workout_id',type=int)
+        if 'workout_id' in request.args and (workout_id is None or workout_id<1):
+            raise ValueError('Choose a valid workout.')
+        if workout_id is not None:
+            from training_diary import _workout
+            from training_coach import WEEKDAYS,week_index
+            from tracking_dates import validate_date
+            selected=validate_date(day)
+            with closing(store.connect()) as con:
+                workout=_workout(con,store.owner_id,workout_id)
+                plan=con.execute('SELECT * FROM training_plans WHERE id=? AND user_id=?',(workout['plan_id'],store.owner_id)).fetchone()
+            if (not plan['effective_from'] or day<plan['effective_from'] or
+                WEEKDAYS[selected.weekday()]!=workout['day_name'] or week_index(plan,day)!=workout['week_index']):
+                raise TrackingNotFound('This workout is not scheduled for that date.')
+        return get_training_diary(store.owner_id,day,workout_id)
     @app.put(route_prefix+'/exercises/<int:identity>/sets')
     @owned(write=True)
     def actuals(identity):return set_exercise_sets(store.owner_id,identity,payload())

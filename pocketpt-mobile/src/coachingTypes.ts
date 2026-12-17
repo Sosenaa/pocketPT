@@ -9,6 +9,7 @@ export type CoachingStatus={today:string;enabled:boolean;synthetic:boolean;gener
 export type CoachingRoadmap={assessment:string;phases:{id:string;purpose:string;horizon_weeks:number;exit_criteria:string[];milestones:string[]}[]};
 export type CoachingWorkout={id:number;day_name:string;date:string;focus:string;duration:string;exercises:Exercise[]};
 export type CoachingPlan={plan_id:number;candidate_id:number;active:boolean;name:string;roadmap:CoachingRoadmap;workouts:CoachingWorkout[];
+  effective_from?:string;effective_until?:string;
   provenance?:{origin?:string;model_identifier?:string|null;reasoning_effort?:string|null;provider_mode?:string|null;generated_at?:string|null;accepted_at?:string|null;independent_validation?:string|null;block_horizon_weeks?:number|null}};
 export type CoachingCandidate={id:number;digest:string;status:string;unit_options?:Record<string,string[]>;bundle:{roadmap:CoachingRoadmap;units:Record<string,string>};
   validation:{status:string;coaching_observations?:{kind:string;message?:string;question?:string}[];mandatory_failures:unknown[];
