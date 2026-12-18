@@ -176,3 +176,32 @@ Run `backend/.venv/Scripts/python.exe -B scripts/start-pocketpt-local-staging.py
 After adding the restore rehearsal, a fresh complete isolated run reported **457 tests in 142.285 seconds: 445 passed, 5 failures and 7 errors**. The 12 unsuccessful case identities are the same as the prior 454-test candidate run. No new product regression was observed by that comparison. The historical roadmap/lifecycle and audit cases exercise legacy planning paths that now return a gated 409 or lack the old workout shape; the exact old-to-current compatibility contract still needs a deliberate decision, so they remain failures. `test_shared_alpha` imports removed preview support. The frozen semantic replay requires a prior schema/evidence shape and must not be rewritten to fit current output. The rowing case asserts an older renderer source string. These are classifications for review, not automatic waivers or passes. Supported end-of-block continuation and old-client compatibility remain genuinely unresolved.
 
 Local milestone commits on this branch are `f642e74` (account export and four-grant check), `a080f56` (synthetic restore), `bed9485` (isolated backend launcher) and `f037266` (registration/login smoke). They are local only. Unrelated modified reports and attachments remain untouched. The private-build gate remains **NO-GO** until compatible isolated Android staging and the remaining supported readiness checks are verified. The public gate remains closed.
+
+## 18 December independent continuation audit and legacy-evidence fix
+
+Commit `2374410` was independently checked with a fresh isolated run: **461 tests in 114.750 seconds, OK** (`.staging/backend-baseline-20261218.txt`). This baseline and the correction below are local only. Mobile TypeScript/Jest/lint/export results recorded in `docs/FOUR_WEEK_CONTINUITY_AND_REGRESSION_2026-12-18.md` were not re-run in this audit and are not presented as independently verified here.
+
+### Confirmed gap and minimal correction
+
+The continuation flow was exercised end-to-end with synthetic data. After a completed Stage 8.4 block with every required exercise logged, `manual_review()` reported `incomplete_performance_evidence: false` and an explicit `POST /api/private-alpha/start-training` queued the next programme (202). Inserting one pre-Stage-8.4 `exercise_completions` row — whose snapshot schema never stored `is_complete` — flipped `manual_review()` to `incomplete_performance_evidence: true` permanently, so continuation returned 422. The active programme's evidence was otherwise complete, and no API path backfilled the legacy key.
+
+`Service.manual_review()` now uses `completion_recorded(snapshot)` for both the history scan and the scheduled-exercise check (`backend/coaching/private_alpha/service.py`):
+
+- A snapshot that stores `is_complete` counts as complete only when the value is `true`; `false` or another value remains incomplete.
+- When `is_complete` is absent, it defaults to complete only for the recognised legacy snapshot shape (no `sets`, no `alpha_policy`, and `name`/`planned_sets`/`planned_reps` present).
+- Set-level or Stage 8.4 snapshots missing `is_complete` remain incomplete. Missing active-plan logs remain incomplete.
+
+No frozen Stage 8.4 methodology, validator, roadmap, spending control or progression rule was changed. Continuation is still an explicit Start request; incomplete evidence still returns 422 with no provider call.
+
+### Regression coverage and verification
+
+- `test_hypertrophy_cohort.test_completed_block_requires_evidence_and_explicit_next_request` no longer mocks `Service.manual_review`. It verifies that an explicit request without evidence returns 422, then logs complete active evidence plus a legacy snapshot and verifies the real review is complete and explicit Start queues the next job (202) with the initial three-provider fixture count unchanged.
+- `test_incomplete_active_evidence_blocks_continuation_despite_legacy_history` verifies missing and partial Stage 8.4 evidence still return 422 with legacy history present, with no extra job and no extra provider request.
+- `test_completion_evidence_is_scoped_to_each_account` verifies each owner's review sees only its own completions and that an unstated set-level snapshot for another account does not flip completed evidence.
+- `test_private_alpha.test_legacy_history_is_recognised_but_unstated_set_completion_is_not` verifies the legacy default, then confirms a set-level snapshot missing `is_complete` is incomplete and only becomes complete when `is_complete: true` is recorded.
+- Focused modules `test_private_alpha` and `test_hypertrophy_cohort`: **39 tests, OK** in 34.123 seconds (`.staging/focused-continuity-fix-20261218.txt`).
+- Complete isolated backend discovery: **464 tests in 122.521 seconds, OK** (`.staging/backend-final-20261218.txt`). This is three tests more than the 461-test baseline.
+
+Only synthetic and mocked data was used; no live-AI quality check was made. No paid provider call, production database access/migration, flag change, deployment, Expo build or push occurred. Unrelated modified reports (`docs/STAGE11_2_ROUTING_FIX.md`, `docs/STAGE6_LIVE_PILOT_2026-12-10.md`) and `.codex-attachments/` remain untouched. Earlier security candidates (login throttling, CORS origin matching, debug binding, secret validation and OneDrive/PII backup location) remain unchanged and outside this fix.
+
+**Private-build gate remains NO-GO.** Isolated Android-accessible staging, the installed-client/device matrix, production-equivalent restore/deletion rehearsal, qualified food review, live AI quality checks and remaining lint/build/store checks are still open. The public gate remains closed.

@@ -20,6 +20,17 @@ def fail(code,message):raise CoachingError(code,message)
 def text(value,label,low=1,high=2000):
     if not isinstance(value,str) or not low<=len(value.strip())<=high:fail('invalid_input','Check '+label+'.')
     return value.strip()
+def completion_recorded(snapshot):
+    """Whether a stored completion records the exercise as finished.
+
+    Pre-Stage-8.4 diary rows never stored is_complete; only that recognised
+    legacy shape may default to complete. Set-level and Stage 8.4 snapshots
+    must state completion explicitly.
+    """
+    if not isinstance(snapshot,dict):return False
+    if 'is_complete' in snapshot:return snapshot['is_complete'] is True
+    return ('sets' not in snapshot and 'alpha_policy' not in snapshot
+            and {'name','planned_sets','planned_reps'} <= snapshot.keys())
 
 class Repository(LifecycleRepository):
     def _state_token(self,con,user_id):
@@ -346,7 +357,7 @@ class Service:
             logs=[{'date':r['entry_date'],'exercise_id':r['exercise_id'],'workout_id':r['workout_id'],**json.loads(r['snapshot_json'])} for r in con.execute('SELECT entry_date,exercise_id,workout_id,snapshot_json FROM exercise_completions WHERE user_id=? ORDER BY entry_date,exercise_id',(self.owner.user_id,))]
             reports=[json.loads(r['body_json']) for r in con.execute('SELECT body_json FROM coaching_review_reports WHERE user_id=? ORDER BY id',(self.owner.user_id,))]
             events=[dict(r) for r in con.execute('SELECT * FROM alpha_events WHERE owner_id=? ORDER BY id',(self.owner.user_id,))]
-        incomplete=not logs or any(not r.get('is_complete') or any(s.get('completed') and (s.get('rir') is None or s.get('reps') is None) for s in r.get('sets',[]) if s.get('set_type')=='working') for r in logs)
+        incomplete=not logs or any(not completion_recorded(r) or any(s.get('completed') and (s.get('rir') is None or s.get('reps') is None) for s in r.get('sets',[]) if s.get('set_type')=='working') for r in logs)
         # A complete single exercise is not a complete evidence window. Keep
         # unlogged scheduled exercises visible rather than inferring adherence.
         active=self.plan();actual={(r['date'],r['exercise_id']):r for r in logs}
@@ -355,7 +366,7 @@ class Service:
             if validate_date(w['date'])>current_day():continue
             for e in w['exercises']:
                 if e['prescription'].get('optional'):continue
-                if not actual.get((w['date'],e['exercise_id']),{}).get('is_complete'):incomplete=True
+                if not completion_recorded(actual.get((w['date'],e['exercise_id']),{})):incomplete=True
         concern=any(r['recovery']=='poor' or r['technique']=='unsure' or r['limitations']['status']=='active' for r in reports[-1:])
         return {'action':'manual_review_required' if concern else 'hold','incomplete_performance_evidence':incomplete,
             'automatic_progression':False,'provider_calls':0,'reason':'Reported concern needs individual review.' if concern else 'Keep the reviewed prescription. Completion or missing logs alone never authorise progression.',

@@ -95,6 +95,61 @@ class CohortTests(unittest.TestCase):
     def finish_setup(self, readiness):
         return self.client.post('/api/mobile/setup/complete',json={'readiness':readiness},headers=self.headers[0])
 
+    @staticmethod
+    def actual_sets(exercise):
+        prescription=exercise['prescription'];unweighted=prescription['measurement_unit'] in ('bodyweight','band_setup')
+        return [{'id':f'set-{i+1}','weight':None if unweighted else 20,'reps':row['reps_min'],
+                 'seconds':None,'rir':0 if row['set_type']=='working' else None,
+                 'completed':row['set_type']=='working','setup_note':'blue band, same anchor'}
+                for i,row in enumerate(prescription['targets'])]
+
+    def log_exercise(self,workout,exercise,incomplete=False,account=0):
+        from datetime import date
+        sets=self.actual_sets(exercise)
+        if incomplete:
+            working=[row for row,prescribed in zip(sets,exercise['prescription']['targets']) if prescribed['set_type']=='working']
+            working[-1]['completed']=False
+        with patch('progress_storage.current_day',return_value=date.fromisoformat(workout['date'])):
+            response=self.call(account,'PUT',f"exercises/{exercise['exercise_id']}/sets",
+                {'date':workout['date'],'sets':sets,'expected_revision':0})
+        self.assertEqual(response.status_code,200,response.json)
+        return response.json
+
+    def log_plan_evidence(self,plan,skip=None,account=0):
+        for workout in plan['workouts']:
+            for exercise in workout['exercises']:
+                if exercise['prescription'].get('optional') or (workout['date'],exercise['exercise_id'])==skip:
+                    continue
+                self.log_exercise(workout,exercise,account=account)
+
+    def accept_generated_plan(self):
+        from coaching.private_alpha.normal import service_for
+        clear=self.setup_details()
+        original=Generation.__init__
+        def synchronous(instance,*args,**kwargs):
+            original(instance,*args,**kwargs);instance.background=False
+        provider=MockProvider()
+        with patch.object(Generation,'__init__',synchronous),patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=provider.send):
+            self.assertEqual(self.finish_setup(clear).status_code,200)
+        job=self.call(0,'GET','generations').json['jobs'][0]
+        candidate=self.call(0,'GET',f"candidates/{job['candidate_id']}").json
+        status=self.call(0,'GET','status').json
+        accepted=self.call(0,'POST','accept-programme',{'candidate_id':candidate['id'],'digest':candidate['digest'],
+            'expected_revision':status['state']['revision'],'confirm_acceptance':True})
+        self.assertEqual(accepted.status_code,200,accepted.json)
+        return service_for(1).plan(),provider,job
+
+    @staticmethod
+    def insert_completion(user_id,day,exercise_id,workout_id,snapshot):
+        with closing(database.get_db_connection()) as con, con:
+            con.execute('INSERT INTO exercise_completions(user_id,entry_date,exercise_id,workout_id,snapshot_json) VALUES(?,?,?,?,?)',
+                (user_id,day,exercise_id,workout_id,json.dumps(snapshot)))
+
+    @staticmethod
+    def sample_exercise(plan):
+        return next((workout,exercise) for workout in plan['workouts']
+            for exercise in workout['exercises'] if not exercise['prescription'].get('optional'))
+
     def test_changed_readiness_after_interrupted_setup_blocks_generation(self):
         clear=self.setup_details('meal_plan')
         with patch('app.generate_catalogue_week',side_effect=RuntimeError('synthetic interruption')), \
@@ -241,31 +296,74 @@ class CohortTests(unittest.TestCase):
     def test_completed_block_requires_evidence_and_explicit_next_request(self):
         from datetime import date,timedelta
         from coaching.private_alpha.normal import service_for
-        from coaching.private_alpha.service import Service
-        clear=self.setup_details()
-        original=Generation.__init__
-        def synchronous(instance,*args,**kwargs):
-            original(instance,*args,**kwargs);instance.background=False
-        provider=MockProvider()
-        with patch.object(Generation,'__init__',synchronous),patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=provider.send):
-            self.assertEqual(self.finish_setup(clear).status_code,200)
-        job=self.call(0,'GET','generations').json['jobs'][0]
-        candidate=self.call(0,'GET',f"candidates/{job['candidate_id']}").json
-        status=self.call(0,'GET','status').json
-        accepted=self.call(0,'POST','accept-programme',{'candidate_id':candidate['id'],'digest':candidate['digest'],
-            'expected_revision':status['state']['revision'],'confirm_acceptance':True})
-        self.assertEqual(accepted.status_code,200,accepted.json)
-        plan=service_for(1).plan()
-        end=date.fromisoformat(plan['effective_until'])
-        with patch('progress_storage.current_day',return_value=end+timedelta(days=1)),patch('coaching.private_alpha.service.current_day',return_value=end+timedelta(days=1)):
+        plan,provider,job=self.accept_generated_plan()
+        end=date.fromisoformat(plan['effective_until']);next_day=end+timedelta(days=1)
+        with patch('progress_storage.current_day',return_value=next_day),patch('coaching.private_alpha.service.current_day',return_value=next_day):
             held=self.call(0,'POST','start-training',{})
             self.assertEqual(held.status_code,422,held.json)
-            self.assertEqual(len(provider.requests),3)
-            with patch.object(Service,'manual_review',return_value={'incomplete_performance_evidence':False,'action':'hold'}),patch.object(Generation,'_launch',autospec=True,side_effect=lambda engine,identity:engine.job(identity)):
+            self.log_plan_evidence(plan)
+            sample_workout,sample_exercise=self.sample_exercise(plan)
+            self.insert_completion(1,'2026-01-05',sample_exercise['exercise_id'],sample_workout['id'],
+                {'name':'Legacy press','planned_sets':3,'planned_reps':'8-10','weight':20,'reps':10,'sets_completed':3})
+            review=service_for(1).manual_review()
+            self.assertFalse(review['incomplete_performance_evidence'],review)
+            self.assertEqual(len(self.call(0,'GET','generations').json['jobs']),1)
+            with patch.object(Generation,'_launch',autospec=True,side_effect=lambda engine,identity:engine.job(identity)):
                 next_job=self.call(0,'POST','start-training',{})
             self.assertEqual(next_job.status_code,202,next_job.json)
             self.assertNotEqual(next_job.json['id'],job['id'])
         self.assertEqual(service_for(1).plan()['plan_id'],plan['plan_id'])
+        self.assertEqual(len(provider.requests),3)
+
+    def test_incomplete_active_evidence_blocks_continuation_despite_legacy_history(self):
+        from datetime import date,timedelta
+        from coaching.private_alpha.normal import service_for
+        plan,provider,job=self.accept_generated_plan()
+        end=date.fromisoformat(plan['effective_until']);next_day=end+timedelta(days=1)
+        target=next((workout,exercise) for workout in reversed(plan['workouts'])
+            for exercise in reversed(workout['exercises']) if not exercise['prescription'].get('optional'))
+        self.insert_completion(1,'2026-01-05',target[1]['exercise_id'],target[0]['id'],
+            {'name':'Legacy press','planned_sets':3,'planned_reps':'8-10','weight':20,'reps':10,'sets_completed':3})
+        with patch('progress_storage.current_day',return_value=next_day),patch('coaching.private_alpha.service.current_day',return_value=next_day):
+            self.log_plan_evidence(plan,skip=(target[0]['date'],target[1]['exercise_id']))
+            review=service_for(1).manual_review()
+            self.assertTrue(review['incomplete_performance_evidence'])
+            self.assertIn('Legacy press',[row.get('name') for row in review['logs']])
+            held_missing=self.call(0,'POST','start-training',{})
+            self.assertEqual(held_missing.status_code,422,held_missing.json)
+            self.log_exercise(target[0],target[1],incomplete=True)
+            review=service_for(1).manual_review()
+            self.assertTrue(review['incomplete_performance_evidence'])
+            saved=next(row for row in review['logs'] if row['exercise_id']==target[1]['exercise_id'] and row['date']==target[0]['date'])
+            self.assertIs(saved['is_complete'],False)
+            held_incomplete=self.call(0,'POST','start-training',{})
+            self.assertEqual(held_incomplete.status_code,422,held_incomplete.json)
+            self.assertEqual(len(self.call(0,'GET','generations').json['jobs']),1)
+        self.assertEqual(len(provider.requests),3)
+        self.assertEqual(service_for(1).plan()['plan_id'],plan['plan_id'])
+
+    def test_completion_evidence_is_scoped_to_each_account(self):
+        from datetime import date,timedelta
+        from coaching.private_alpha.normal import service_for
+        plan,provider,job=self.accept_generated_plan()
+        end=date.fromisoformat(plan['effective_until']);next_day=end+timedelta(days=1)
+        self.log_plan_evidence(plan)
+        sample_workout,sample_exercise=self.sample_exercise(plan)
+        self.insert_completion(1,'2026-01-05',sample_exercise['exercise_id'],sample_workout['id'],
+            {'name':'Legacy press','planned_sets':3,'planned_reps':'8-10','weight':20,'reps':10,'sets_completed':3})
+        self.insert_completion(2,'2026-01-06',sample_exercise['exercise_id'],sample_workout['id'],
+            {'name':'Other account unstated','planned_sets':3,'planned_reps':'8-10',
+             'sets':[{'id':'set-1','weight':20,'reps':8,'seconds':None,'rir':0,'completed':True,'set_type':'working','setup_note':''}],
+             'revision':1})
+        with patch('coaching.private_alpha.service.current_day',return_value=next_day):
+            mine=service_for(1).manual_review()
+            other=service_for(2).manual_review()
+        self.assertFalse(mine['incomplete_performance_evidence'],mine)
+        self.assertIn('Legacy press',[row.get('name') for row in mine['logs']])
+        self.assertNotIn('Other account unstated',[row.get('name') for row in mine['logs']])
+        self.assertTrue(other['incomplete_performance_evidence'])
+        self.assertEqual([row.get('name') for row in other['logs']],['Other account unstated'])
+        self.assertNotIn('Legacy press',[row.get('name') for row in other['logs']])
         self.assertEqual(len(provider.requests),3)
 
 

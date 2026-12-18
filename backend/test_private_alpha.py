@@ -4,7 +4,7 @@ import sys,tempfile,gzip,json,unittest,sqlite3,io,time
 from copy import deepcopy
 from contextlib import closing,ExitStack
 from unittest.mock import patch
-from datetime import date
+from datetime import date,timedelta
 ROOT=Path(__file__).resolve().parents[1]
 from coaching.private_alpha.store import initialise,Store,restore_snapshot
 from coaching.private_alpha.http import create_preview
@@ -172,6 +172,33 @@ class AlphaTests(unittest.TestCase):
         review=self.service.manual_review();self.assertTrue(review['incomplete_performance_evidence']);self.assertFalse(review['automatic_progression']);self.assertEqual(review['provider_calls'],0)
         events=[json.loads(e['body_json']) for e in review['decision_history'] if e['kind']=='actual_sets_saved']
         self.assertEqual(len(events),2);self.assertEqual(events[1]['before']['revision'],1)
+    def test_legacy_history_is_recognised_but_unstated_set_completion_is_not(self):
+        self.prepare();p=self.accepted(self.imported())
+        for w in p['workouts']:
+            for e in w['exercises']:
+                if e['prescription'].get('optional'):continue
+                with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
+                    r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':self.actuals(e),'expected_revision':0})
+                self.assertEqual(r.status_code,200,r.json)
+        sample_workout,sample_exercise=next((w,e) for w in p['workouts'] for e in w['exercises'] if not e['prescription'].get('optional'))
+        with closing(self.store.connect()) as con,con:
+            con.execute('INSERT INTO exercise_completions(user_id,entry_date,exercise_id,workout_id,snapshot_json) VALUES(?,?,?,?,?)',
+                (1,'2026-01-05',sample_exercise['exercise_id'],sample_workout['id'],
+                 json.dumps({'name':'Legacy press','planned_sets':3,'planned_reps':'8-10','weight':20,'reps':10,'sets_completed':3})))
+        next_day=date.fromisoformat(p['effective_until'])+timedelta(days=1)
+        with patch('coaching.private_alpha.service.current_day',return_value=next_day):
+            review=self.service.manual_review()
+            self.assertFalse(review['incomplete_performance_evidence'],review)
+            unstated={'name':'Unstated set completion','planned_sets':3,'planned_reps':'8-10','sets':[
+                {'id':'set-1','weight':20,'reps':8,'seconds':None,'rir':0,'completed':True,'set_type':'working','setup_note':''}],'revision':1}
+            with closing(self.store.connect()) as con,con:
+                con.execute('INSERT INTO exercise_completions(user_id,entry_date,exercise_id,workout_id,snapshot_json) VALUES(?,?,?,?,?)',
+                    (1,'2026-02-01',sample_exercise['exercise_id'],sample_workout['id'],json.dumps(unstated)))
+            self.assertTrue(self.service.manual_review()['incomplete_performance_evidence'])
+            with closing(self.store.connect()) as con,con:
+                con.execute('UPDATE exercise_completions SET snapshot_json=? WHERE user_id=1 AND entry_date=? AND exercise_id=?',
+                    (json.dumps({**unstated,'is_complete':True}),'2026-02-01',sample_exercise['exercise_id']))
+            self.assertFalse(self.service.manual_review()['incomplete_performance_evidence'])
     def test_bodyweight_band_and_assistance_units_are_not_total_kg(self):
         self.prepare();p=self.accepted(self.imported());w=next(w for w in p['workouts'] if w['exercises']);e=next(e for e in w['exercises'] if e['prescription']['exercise_key']=='assisted_pull_up')
         with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
