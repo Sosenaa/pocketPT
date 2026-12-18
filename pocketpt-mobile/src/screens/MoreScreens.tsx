@@ -3,7 +3,7 @@ import { Linking, Pressable, View } from "react-native";
 import Constants from "expo-constants";
 import { api, ApiError, API_URL } from "../api";
 import { coachingApi } from "../coachingApi";
-import { useAction, useResource } from "../hooks";
+import { useAction, useResource, useToday } from "../hooks";
 import { usePlanGeneration } from '../planGeneration';
 import { ProfessorProgress } from '../ProfessorProgress';
 import { useNav, type ScreenProps } from "../navigation";
@@ -27,19 +27,25 @@ import {
   today,
 } from "../ui";
 
-export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
-  const resource = useResource<Shopping>("shoppingList"),
+export function ShoppingScreen({ navigation, route }: ScreenProps<"Shopping">) {
+  const current=useToday();
+  const selected=route?.params?.date;
+  const through=route?.params?.through;
+  const query=`?date=${encodeURIComponent(selected ?? current)}${through ? `&through=${encodeURIComponent(through)}` : ''}`;
+  const resource = useResource<Shopping>(`shoppingList${query}`),
     action = useAction(),
     [basketView, setBasketView] = useState(false),
     [name, setName] = useState(""),
     [quantity, setQuantity] = useState("");
   const data = resource.data;
+  const unavailable=Boolean(selected && data && !data.revision);
+  const items=data?.items.filter(item=>!unavailable || item.source==='custom');
   return (
     <Screen
       title="Shopping list"
       subtitle={
-        data
-          ? `${data.items.filter((item) => item.in_basket).length} of ${data.items.length} in your basket`
+        items
+          ? `${items.filter((item) => item.in_basket).length} of ${items.length} in your basket`
           : undefined
       }
       onBack={navigation.goBack}
@@ -52,25 +58,27 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
         retry={resource.refresh}
       />
       <Notice error text={action.error} />
+      {unavailable && <Notice text="Shopping for the selected dates is unavailable on this server. Your own items are still available." />}
+      {data?.date && data.through && <Txt muted>{data.date} to {data.through}</Txt>}
       <Row>
         <View style={{ flex: 1 }}>
           <Button
-            title={`To buy (${data?.items.filter((item) => !item.in_basket).length || 0})`}
+            title={`To buy (${items?.filter((item) => !item.in_basket).length || 0})`}
             secondary={basketView}
             onPress={() => setBasketView(false)}
           />
         </View>
         <View style={{ flex: 1 }}>
           <Button
-            title={`In basket (${data?.items.filter((item) => item.in_basket).length || 0})`}
+            title={`In basket (${items?.filter((item) => item.in_basket).length || 0})`}
             secondary={!basketView}
             onPress={() => setBasketView(true)}
           />
         </View>
       </Row>
-      {data &&
-        data.items.length > 0 &&
-        !data.items.some((item) => item.in_basket === basketView) && (
+      {items &&
+        items.length > 0 &&
+        !items.some((item) => item.in_basket === basketView) && (
           <Card>
             <Txt bold>
               {basketView
@@ -84,11 +92,10 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
             </Txt>
           </Card>
         )}
-      {data?.items.length === 0 && (
+      {items?.length === 0 && !unavailable && (
         <Notice text="Your list is empty. Add your own items below, or create a meal plan for an ingredient list." />
       )}
-      {data?.items
-        .filter((item) => item.in_basket === basketView)
+      {data && items ? items.filter((item) => item.in_basket === basketView)
         .map((item) => (
           <Card key={item.id}>
             <Pressable
@@ -114,18 +121,20 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
                   try {
                     resource.setData(
                       await api<Shopping>(
-                        `shoppingList/items/${encodeURIComponent(item.id)}`,
+                        `shoppingList/items/${encodeURIComponent(item.id)}${query}`,
                         {
                           method: "PATCH",
                           body: {
                             in_basket: !item.in_basket,
                             plan_id: data.plan_id,
+                            revision: data.revision,
                           },
                         },
                       ),
                     );
                   } catch (error) {
                     resource.setData(previous);
+                    if(error instanceof ApiError && error.status===409)await resource.refresh();
                     throw error;
                   }
                 })
@@ -151,7 +160,7 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
                   <Txt muted size={12}>
                     {item.source === "custom"
                       ? item.quantity
-                      : `${fmt(item.grams)} g · ${item.measurement_state}`}
+                      : [item.quantity || `${fmt(item.grams)} g`,item.measurement_state].filter(Boolean).join(' · ')}
                   </Txt>
                   {item.needs_recheck && <Txt muted size={12}>Amount changed. Check your basket.</Txt>}
                 </View>
@@ -170,7 +179,7 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
                       void action.run(async () => {
                         resource.setData(
                           await api<Shopping>(
-                            `shoppingList/items/${encodeURIComponent(item.id)}`,
+                            `shoppingList/items/${encodeURIComponent(item.id)}${query}`,
                             { method: "DELETE" },
                           ),
                         );
@@ -180,7 +189,7 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
               />
             )}
           </Card>
-        ))}
+        )) : null}
       <Card>
         <Heading title="Add your own item" />
         <Input
@@ -203,7 +212,7 @@ export function ShoppingScreen({ navigation }: ScreenProps<"Shopping">) {
           onPress={() =>
             void action.run(async () => {
               resource.setData(
-                await api<Shopping>("shoppingList/items", {
+                await api<Shopping>(`shoppingList/items${query}`, {
                   method: "POST",
                   body: { name, quantity },
                 }),

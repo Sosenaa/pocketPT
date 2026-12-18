@@ -101,6 +101,71 @@ class IntegratedUpdateJourney(unittest.TestCase):
     def call(self,method,path,body=None,*,owner='alice',token=None):
         return self.client.open(path,method=method,json=body,headers={'Authorization':'Bearer '+(token or self.tokens[owner])})
 
+    def test_interrupted_additive_migration_rolls_back_and_reopens_previous_data(self):
+        with closing(self.connection()) as con,con:
+            con.execute("INSERT INTO mobile_setup(user_id,status,needs_meals) VALUES(1,'pending',1)")
+            con.execute('ALTER TABLE mobile_setup DROP COLUMN attempt')
+            con.execute('DROP TABLE shopping_range_checks')
+            con.execute('DELETE FROM pocketpt_schema_migrations WHERE version>=3')
+        with patch('shopping_storage.migrate',side_effect=RuntimeError('fixture interruption')):
+            with self.assertRaisesRegex(RuntimeError,'fixture interruption'):
+                database.create_tables()
+        with closing(self.connection()) as con:
+            self.assertNotIn('attempt',{r['name'] for r in con.execute('PRAGMA table_info(mobile_setup)')})
+            self.assertEqual([r[0] for r in con.execute('SELECT version FROM pocketpt_schema_migrations ORDER BY version')],[1,2])
+        database.create_tables()
+        database.create_tables()
+        restored=self.path.with_name('restored.sqlite')
+        with closing(self.connection()) as source,closing(sqlite3.connect(restored)) as target:
+            source.backup(target)
+            self.assertEqual(target.execute('PRAGMA quick_check').fetchone()[0],'ok')
+            self.assertEqual(target.execute('PRAGMA foreign_key_check').fetchall(),[])
+            self.assertEqual(target.execute('SELECT user_id,status,needs_meals,attempt FROM mobile_setup').fetchall(),[(1,'pending',1,0)])
+            self.assertEqual(target.execute('SELECT version FROM pocketpt_schema_migrations ORDER BY version').fetchall(),[(1,),(2,),(3,),(4,)])
+            self.assertEqual(target.execute('SELECT id,username FROM users ORDER BY id').fetchall(),[(1,'alice'),(2,'bob')])
+            self.assertEqual(target.execute('SELECT COUNT(*) FROM mobile_sessions').fetchone()[0],2)
+
+    def test_shopping_uses_the_effective_plan_and_reconciles_portions(self):
+        from diet_storage import save_weekly_plan
+        from ingredient_diary import WEEKDAYS
+        from test_daily_tracking import TARGETS
+        def week(start,grams):
+            totals={'energy_kcal':grams*1.2,'protein_g':grams*.1,'fat_g':0,'carbohydrates_g':0}
+            ingredient={'food_key':'fixture-grain','name':'Grain','measurement_state':'dry',
+                        'portion':{'portion_grams':grams,**totals}}
+            meal={'catalogue_id':'fixture-menu','meal_type':'breakfast','totals':totals,'ingredients':[ingredient]}
+            return {'effective_from':start,'plan_name':'Fixture','targets':TARGETS,'meals_per_day':3,
+                    'days':[{'day_name':day,'meals':[meal]} for day in WEEKDAYS],
+                    'shopping_list':[{'food_key':'fixture-grain','name':'Grain','measurement_state':'dry','grams':7*grams}]}
+        with patch('progress_storage.current_day',return_value=date(2026,12,17)), \
+             patch('app.current_day',return_value=date(2026,12,17)):
+            active=save_weekly_plan(1,week('2026-12-14',100))
+            save_weekly_plan(1,week('2026-12-21',200))
+            self.assertEqual(self.call('GET','/api/shoppingList').json['plan_id'],active)
+            query='?date=2026-12-20&through=2026-12-21'
+            result=self.call('GET','/api/shoppingList'+query)
+            self.assertEqual(result.status_code,200,result.json)
+            item,=result.json['items']
+            self.assertEqual(item['grams'],300)
+            write={'in_basket':True,'revision':result.json['revision']}
+            endpoint='/api/shoppingList/items/'+item['id']+query
+            self.assertEqual(self.call('PATCH',endpoint,write).status_code,200)
+            self.assertEqual(self.call('PATCH',endpoint,{**write,'in_basket':False}).status_code,409)
+            self.assertEqual(self.call('PATCH',endpoint,write,owner='bob').status_code,409)
+            self.assertTrue(self.call('GET','/api/shoppingList'+query).json['items'][0]['in_basket'])
+            entries=self.call('GET','/api/foodDiary/ingredients?date=2026-12-20').json['rows']
+            row,=entries
+            update=self.call('PUT','/api/foodDiary/ingredients',{'date':'2026-12-20','reference':row['reference'],
+                             'expected_revision':row['revision'],'amount':150,'unit':'g'})
+            self.assertEqual(update.status_code,200,update.json)
+            changed=self.call('GET','/api/shoppingList'+query).json['items'][0]
+            self.assertEqual(changed['grams'],350)
+            self.assertTrue(changed['needs_recheck'])
+            self.assertFalse(changed['in_basket'])
+            self.assertEqual(self.call('PATCH',endpoint,write).status_code,409)
+            self.assertEqual(self.call('GET','/api/foodDiary?date=2026-12-20').json['totals']['energy_kcal'],0)
+            self.assertEqual(self.call('GET','/api/shoppingList?date=2026-12-14&through=2026-12-14').json['items'][0]['grams'],100)
+
     def test_slow_request_diagnostics_exclude_query_and_authentication(self):
         with patch('app.perf_counter',side_effect=(100,102)), self.assertLogs(self.app.logger,level='INFO') as logs:
             response=self.call('GET','/api/health?synthetic_email=private@example.invalid')

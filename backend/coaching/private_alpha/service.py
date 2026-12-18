@@ -14,6 +14,7 @@ from .authority import Authority,POLICY,units_for
 from .wire import fingerprint,unpack
 from .frozen import assess,VERSION
 from coaching.disciplines.hypertrophy_readiness import normalise,ABSENT
+from mobile_setup import require_claim
 
 def fail(code,message):raise CoachingError(code,message)
 def text(value,label,low=1,high=2000):
@@ -38,7 +39,7 @@ class Service:
     def event(self,con,kind,body,before=None,after=None):
         con.execute('INSERT INTO alpha_events(owner_id,kind,from_candidate,to_candidate,body_json) VALUES (?,?,?,?,?)',
             (self.owner.user_id,kind,before,after,json.dumps(body)))
-    def save_assessment(self,raw,expected):
+    def save_assessment(self,raw,expected,*,setup_attempt=None):
         if not isinstance(raw,dict) or set(raw)!={'body_details','profile','allow_time_flexibility','session_time_limits'}:fail('invalid_input','Complete the declared alpha assessment.')
         body=raw['body_details'];profile=validate_profile(raw['profile'])
         if profile['primary_goal']!='hypertrophy' or profile['sport']!='resistance':fail('invalid_input','This alpha supports resistance hypertrophy only.')
@@ -53,13 +54,14 @@ class Service:
         value={**deepcopy(raw),'profile':profile,'source':'synthetic_test' if self.store.synthetic else 'owner_report'}
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN IMMEDIATE');state=self.state(con)
+            require_claim(con,self.owner.user_id,setup_attempt)
             self.writable(state)
             if type(expected) is not int or expected!=state['revision']:fail('stale_revision','Assessment changed. Reload before saving.')
             cur=con.execute('INSERT INTO alpha_assessments(owner_id,body_json,digest) VALUES (?,?,?)',(self.owner.user_id,json.dumps(value),fingerprint(value)))
             con.execute('UPDATE alpha_state SET assessment_id=?,screen_id=NULL,revision=revision+1 WHERE owner_id=?',(cur.lastrowid,self.owner.user_id))
             self.event(con,'assessment_saved',{'assessment_id':cur.lastrowid,'previous':state['assessment_id']})
         return self.status()
-    def save_screen(self,raw,expected):
+    def save_screen(self,raw,expected,*,setup_attempt=None,replay=False,replay_only=False):
         fields={'answers','restrictions','attested','observed_on'}
         if not isinstance(raw,dict) or set(raw)!=fields or raw['attested'] is not True:fail('invalid_input','Complete and attest the readiness questions.')
         answers=raw['answers'];keys={'symptoms','clinician_limits','pain_injury_illness','other_uncertainty'}
@@ -71,9 +73,17 @@ class Service:
         concern=any(v!='no' for v in answers.values()) or normalise(restrictions) not in ABSENT
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN IMMEDIATE');state=self.state(con)
+            require_claim(con,self.owner.user_id,setup_attempt)
             self.writable(state)
             if not state['assessment_id']:fail('invalid_input','Save the actual athlete assessment first.')
             if type(expected) is not int or expected!=state['revision']:fail('stale_revision','Assessment or screening changed. Reload first.')
+            prior=self._row(con,'alpha_screens',state['screen_id']) if replay and state['screen_id'] else None
+            if prior and prior['assessment_id']==state['assessment_id']:
+                previous=json.loads(prior['body_json'])
+                if all(previous[key]==raw[key] for key in fields):
+                    return self.status()
+            if replay_only:
+                fail('stale_revision','Setup is already complete. Open Train to update your readiness answers.')
             a=json.loads(self._row(con,'alpha_assessments',state['assessment_id'])['body_json'])
             concern=concern or normalise(a['profile']['limitations']) not in ABSENT
             value={**deepcopy(raw),'source':'synthetic_test' if self.store.synthetic else 'owner_self_report',

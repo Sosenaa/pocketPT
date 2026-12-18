@@ -1,22 +1,18 @@
 """Shopping-list API checks using temporary databases and saved-plan fixtures."""
-from contextlib import ExitStack, closing
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
 import tempfile
 import unittest
-from unittest.mock import patch
 
 
 class ShoppingListTests(unittest.TestCase):
     def setUp(self):
-        self.directory = tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent, prefix=".shopping-tests-")
-        self.patches = ExitStack()
+        self.directory = self.enterContext(tempfile.TemporaryDirectory(prefix="pocketpt-shopping-"))
         import database
-        self.patches.enter_context(patch.object(database, "get_db_connection", side_effect=self.connection))
+        self.enterContext(database.connection_scope(self.connection))
         import app
-        import shopping_storage
-        self.patches.enter_context(patch.object(shopping_storage, "get_db_connection", side_effect=self.connection))
         database.create_tables()
         self.app = app.app
         self.app.config.update(TESTING=True, SECRET_KEY="shopping-offline-tests")
@@ -26,12 +22,8 @@ class ShoppingListTests(unittest.TestCase):
                             (user_id, f"user-{user_id}", f"user-{user_id}@example.invalid"))
         self.client = self.client_for(1)
 
-    def tearDown(self):
-        self.patches.close()
-        self.directory.cleanup()
-
     def connection(self):
-        con = sqlite3.connect(Path(self.directory.name) / "shopping.db")
+        con = sqlite3.connect(Path(self.directory) / "shopping.db")
         con.row_factory = sqlite3.Row
         return con
 

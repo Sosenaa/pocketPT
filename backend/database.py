@@ -2,7 +2,7 @@ import sqlite3
 import os
 from pathlib import Path
 from contextvars import ContextVar
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 
 # Explicit request/test-scoped injection. Default production behaviour is unchanged.
 # The isolated preview never changes a module-global connection or DATABASE_URL.
@@ -32,12 +32,14 @@ def get_db_connection():
      return con
 
 def create_tables():
-     con = get_db_connection()
+     with closing(get_db_connection()) as con, con:
+          _create_tables(con)
+
+def _create_tables(con):
      cursor = con.cursor()
      if os.environ.get('POCKETPT_DB_PATH') and _connection_factory.get() is None:
           tables = {row[0] for row in cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")}
           if not {'users','training_plans','weekly_diet_plans','mobile_sessions'} <= tables:
-               con.close()
                raise RuntimeError('The configured database is missing the existing PocketPT schema.')
      cursor.execute('BEGIN IMMEDIATE')
      cursor.execute('''
@@ -335,14 +337,15 @@ def create_tables():
                     cursor.execute(f'ALTER TABLE {table} ADD COLUMN {column} {column_type}')
      from meal_previews import migrate as migrate_meal_previews
      from account_lifecycle import migrate as migrate_account_lifecycle
+     from mobile_setup import migrate as migrate_mobile_setup
+     from shopping_storage import migrate as migrate_shopping_ranges
      con.execute('''CREATE TABLE IF NOT EXISTS pocketpt_schema_migrations(
           version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)''')
-     for version, migrate in ((1,migrate_meal_previews),(2,migrate_account_lifecycle)):
+     for version, migrate in ((1,migrate_meal_previews),(2,migrate_account_lifecycle),
+                              (3,migrate_mobile_setup),(4,migrate_shopping_ranges)):
           if not con.execute('SELECT 1 FROM pocketpt_schema_migrations WHERE version=?',(version,)).fetchone():
                migrate(con)
                con.execute('INSERT INTO pocketpt_schema_migrations(version) VALUES(?)',(version,))
-     con.commit()
-     con.close()
 
 if __name__ == "__main__":
      create_tables()

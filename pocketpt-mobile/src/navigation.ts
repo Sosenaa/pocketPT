@@ -33,7 +33,7 @@ export type RootStack = {
   };
   ManualFood: { date: string; occasion?: MealOccasion; replacement?: FoodReplacement };
   MealPlan: { date: string };
-  Shopping: undefined;
+  Shopping: { date?: string; through?: string } | undefined;
   LogExercise: {
     date: string;
     workoutId: number;

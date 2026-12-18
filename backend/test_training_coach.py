@@ -207,8 +207,9 @@ class CoachingTests(unittest.TestCase):
         def changed(client, context):
             self.profile(specific_focus='Changed while AI was running')
             return programme()
-        with patch('training_coach.generate_validated', side_effect=changed):
+        with patch('app.OpenAI',return_value=object()), patch('training_coach.generate_validated', side_effect=changed) as generated:
             response = self.client.post('/api/generateTrainingPlan', json={})
+        generated.assert_called_once()
         self.assertEqual(response.status_code, 409)
 
     def test_completed_endurance_adds_progress_and_rejects_invented_whole_session_completion(self):

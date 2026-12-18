@@ -27,11 +27,15 @@ def save_weekly_plan_if_latest(user_id, expected_id, plan):
         con.close()
 
 
-def save_weekly_plan(user_id, plan, activate=False):
+def save_weekly_plan(user_id, plan, activate=False, *, setup_attempt=None):
     plan_json = json.dumps(plan, allow_nan=False)
     con = get_db_connection()
     try:
         with con:
+            if setup_attempt is not None:
+                from mobile_setup import require_claim
+                con.execute('BEGIN IMMEDIATE')
+                require_claim(con,user_id,setup_attempt)
             cursor = con.execute(
                 "INSERT INTO weekly_diet_plans (user_id, plan_json) VALUES (?, ?)",
                 (user_id, plan_json),
@@ -50,7 +54,7 @@ def weekly_plan_row(con, user_id, day=None):
         "SELECT id, plan_json, created_at FROM weekly_diet_plans WHERE user_id = ? ORDER BY id DESC",
         (user_id,),
     ):
-        if day is None or json.loads(row["plan_json"]).get("effective_from", "") <= day:
+        if day is None or (json.loads(row["plan_json"]).get("effective_from") or "") <= day:
             return row
     return None
 

@@ -77,6 +77,125 @@ class CohortTests(unittest.TestCase):
     def call(self, n, method, path, body=None):
         return self.client.open(PREFIX+'/'+path, method=method, json=body, headers=self.headers[n])
 
+    def setup_details(self, mode='macros'):
+        from test_daily_tracking import TARGETS
+        raw=deepcopy(FIX[1]['state']['original']['input'])
+        profile={**raw['profile'],'session_minutes':75,'weekly_minutes':75*len(raw['profile']['available_days'])}
+        for path,method,value in (
+            ('/api/mobile/setup','POST',{'mode':mode}),
+            ('/api/userDetails','POST',raw['body_details']),
+            ('/api/trainingCoach/profile','PUT',profile),
+            ('/api/nutritionPreferences','PUT',{'mode':mode,'target_mode':'manual','targets':TARGETS,'meals_per_day':3}),
+        ):
+            response=self.client.open(path,method=method,json=value,headers=self.headers[0])
+            self.assertEqual(response.status_code,200,(path,response.json))
+        return {'answers':dict.fromkeys(('symptoms','clinician_limits','pain_injury_illness','other_uncertainty'),'no'),
+                'restrictions':'','attested':True}
+
+    def finish_setup(self, readiness):
+        return self.client.post('/api/mobile/setup/complete',json={'readiness':readiness},headers=self.headers[0])
+
+    def test_changed_readiness_after_interrupted_setup_blocks_generation(self):
+        clear=self.setup_details('meal_plan')
+        with patch('app.generate_catalogue_week',side_effect=RuntimeError('synthetic interruption')), \
+             patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'0'}):
+            self.assertEqual(self.finish_setup(clear).status_code,502)
+        self.assertEqual(self.call(0,'GET','status').json['screening']['status'],'completed_no_reported_concerns')
+        changed={**clear,'answers':{**clear['answers'],'pain_injury_illness':'yes'}}
+        with patch('coaching.private_alpha.normal.begin_training',side_effect=AssertionError('stale screening used')) as start:
+            self.assertEqual(self.finish_setup(changed).status_code,200)
+        start.assert_not_called()
+        self.assertEqual(self.call(0,'GET','status').json['screening']['status'],'requires_review')
+        with closing(database.get_db_connection()) as con:
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_screens WHERE owner_id=1').fetchone()[0],2)
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_approvals').fetchone()[0],0)
+
+    def test_exhausted_budget_can_retry_exact_start_when_permitted(self):
+        clear=self.setup_details()
+        with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'0'}):
+            self.assertEqual(self.finish_setup(clear).status_code,200)
+        with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_TEST_BUDGET_NANO':'1'}):
+            denied=self.call(0,'POST','start-training',{})
+            self.assertEqual(denied.status_code,422,denied.json)
+        self.assertEqual(self.call(0,'GET','generations').json['jobs'],[])
+        original=Generation.__init__
+        def synchronous(instance,*args,**kwargs):
+            original(instance,*args,**kwargs); instance.background=False
+        provider=MockProvider()
+        with patch.object(Generation,'__init__',synchronous), \
+             patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=provider.send):
+            one=self.call(0,'POST','start-training',{})
+            two=self.call(0,'POST','start-training',{})
+        self.assertEqual(one.status_code,202,one.json)
+        self.assertEqual(two.status_code,202,two.json)
+        self.assertEqual(one.json['id'],two.json['id'])
+        self.assertEqual(len(provider.requests),3)
+        with closing(database.get_db_connection()) as con:
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_approvals').fetchone()[0],1)
+
+    def test_readiness_replay_and_changed_answers_invalidate_pending_review(self):
+        clear=self.setup_details('meal_plan')
+        from coaching.private_alpha.normal import save_readiness
+        original=Generation.__init__
+        def synchronous(instance,*args,**kwargs):
+            original(instance,*args,**kwargs); instance.background=False
+        provider=MockProvider()
+        with patch.object(Generation,'__init__',synchronous), \
+             patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=provider.send), \
+             patch('app.generate_catalogue_week',side_effect=RuntimeError('synthetic interruption')):
+            self.assertEqual(self.finish_setup(clear).status_code,502)
+        before=self.call(0,'GET','status').json
+        self.assertEqual(save_readiness(1,clear)['state'],before['state'])
+        job,=self.call(0,'GET','generations').json['jobs']
+        candidate=self.call(0,'GET',f"candidates/{job['candidate_id']}").json
+        incomplete=dict(clear)
+        del incomplete['attested']
+        self.assertEqual(self.finish_setup(incomplete).status_code,422)
+        self.assertEqual(self.call(0,'GET','status').json['state'],before['state'])
+        changed={**clear,'answers':{**clear['answers'],'other_uncertainty':'unknown'},'restrictions':'New reported difficulty'}
+        with patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=AssertionError('Unexpected provider request')):
+            self.assertEqual(self.finish_setup(changed).status_code,200)
+            latest=self.call(0,'GET','status').json
+            self.assertEqual(latest['screening']['status'],'requires_review')
+            self.assertEqual(latest['screening']['restrictions'],changed['restrictions'])
+            self.assertEqual(self.finish_setup(changed).status_code,200)
+            self.assertEqual(self.finish_setup(clear).status_code,409)
+            self.assertEqual(self.call(0,'POST','start-training',{}).status_code,422)
+            rejected=self.call(0,'POST','accept-programme',{'candidate_id':candidate['id'],'digest':candidate['digest'],
+                'expected_revision':latest['state']['revision'],'confirm_acceptance':True})
+            self.assertEqual(rejected.status_code,422)
+        with closing(database.get_db_connection()) as con:
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_screens WHERE owner_id=1').fetchone()[0],2)
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_approvals').fetchone()[0],1)
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM training_plans').fetchone()[0],0)
+
+    def test_shared_start_recovers_undispatched_prepared_job_and_preserves_grant(self):
+        from datetime import timedelta
+        from coaching.private_alpha.normal import service_for
+        from coaching.private_alpha.accounting import RESERVE
+        import time
+        clear=self.setup_details()
+        with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'0'}):
+            self.assertEqual(self.finish_setup(clear).status_code,200)
+        engine=Generation(service_for(1),enabled=True,cohort_budget=True)
+        legacy=engine.prepare('fixture-interrupted-before-queue',(TODAY+timedelta(days=1)).isoformat())
+        grant='shared-historical-fixture'
+        engine.approve(legacy['id'],grant,3*RESERVE,int(time.time()+900),'Owner-approved application-wide testing budget')
+        self.assertEqual(self.call(0,'GET','generations').json['jobs'][0]['status'],'awaiting_authorisation')
+        def launch(_instance,identity):
+            duplicate=self.call(0,'POST','start-training',{})
+            self.assertEqual(duplicate.status_code,202,duplicate.json)
+            self.assertEqual(duplicate.json['id'],identity)
+            return engine.job(identity)
+        with patch.object(Generation,'_launch',autospec=True,side_effect=launch) as launched:
+            result=self.call(0,'POST','start-training',{})
+        launched.assert_called_once()
+        self.assertEqual(result.status_code,202,result.json)
+        self.assertEqual(result.json['id'],legacy['id'])
+        self.assertEqual(result.json['approval']['id'],grant)
+        self.assertEqual(result.json['approval']['status'],'consumed')
+        self.assertEqual(result.json['provider_requests'],[])
+
 
     def test_normal_onboarding_generation_acceptance_and_isolation(self):
         from test_daily_tracking import TARGETS

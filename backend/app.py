@@ -31,7 +31,7 @@ from mobile_auth import login_mobile, mobile_identity, logout_mobile
 from nutrition_preferences import get_preferences, save_preferences
 from shopping_storage import (
     get_shopping_list, add_custom_item, set_in_basket, delete_custom_item,
-    ShoppingItemNotFound, ShoppingPlanChanged,
+    ShoppingItemNotFound, ShoppingPlanChanged, shopping_range,
 )
 from food_diary import get_food_diary, log_planned_meal, log_manual_food, log_searched_food, delete_food_entry, update_food_entry, set_food_day_complete, FoodEditConflict
 from tracking_preferences import get_tracking_preferences, save_tracking_preferences
@@ -166,7 +166,7 @@ def legacy_training_write_blocked():
     return None
 
 
-def sync_stage84_assessment(user_id):
+def sync_stage84_assessment(user_id, *, setup_attempt=None):
     """Project the existing PocketPT assessment/profile into Stage 8.4 state."""
     from coaching.private_alpha.integrated import account_enabled
     if not account_enabled(user_id):
@@ -213,7 +213,7 @@ def sync_stage84_assessment(user_id):
         'profile':profile,'allow_time_flexibility':flex,'session_time_limits':limits}
     if previous and {k:previous.get(k) for k in value}==value:
         return False
-    service.save_assessment(value,current['state']['revision'])
+    service.save_assessment(value,current['state']['revision'],setup_attempt=setup_attempt)
     return True
 
 
@@ -793,7 +793,10 @@ def weekly_diet_preview():
 @app.route("/api/shoppingList", methods=["GET"])
 @login_required
 def read_shopping_list():
-    return jsonify(get_shopping_list(session["id"])), 200
+    try:
+        return jsonify(get_shopping_list(session['id'],shopping_range(request.args.get('date'),request.args.get('through')))),200
+    except ValueError as error:
+        return jsonify(error=str(error)),422
 
 
 @app.route("/api/foodSearch", methods=["GET"])
@@ -970,7 +973,7 @@ def replace_training_exercise(exercise_id):
         return jsonify({'error':'Exercise replacement is not yet available for Stage 8.4 programmes. Your programme and training history are unchanged.','code':'stage84_replacement_unavailable'}),409
     from exercise_replacement import replace_exercise
     try:
-        return jsonify(replace_exercise(OpenAI(timeout=40, max_retries=0), session['id'], exercise_id, request.get_json(silent=True))), 200
+        return jsonify(replace_exercise(lambda: OpenAI(timeout=40,max_retries=0),session['id'],exercise_id,request.get_json(silent=True))),200
     except TrackingNotFound as error:
         return jsonify({'error': str(error)}), 404
     except SetConflict as error:
@@ -988,7 +991,8 @@ def add_shopping_item():
     if not isinstance(payload, dict):
         return jsonify({"error": "Provide an ingredient name and optional amount."}), 400
     try:
-        result = add_custom_item(session["id"], payload.get("name"), payload.get("quantity", ""))
+        window=shopping_range(request.args.get('date'),request.args.get('through'))
+        result = add_custom_item(session['id'],payload.get('name'),payload.get('quantity',''),window)
     except ValueError as error:
         return jsonify({"error": str(error)}), 422
     return jsonify(result), 201
@@ -998,13 +1002,15 @@ def add_shopping_item():
 @login_required
 def update_shopping_item(item_id):
     try:
+        window=shopping_range(request.args.get('date'),request.args.get('through'))
         if request.method == "DELETE":
-            result = delete_custom_item(session["id"], item_id)
+            result = delete_custom_item(session['id'],item_id,window)
         else:
             payload = request.get_json(silent=True)
             if not isinstance(payload, dict):
                 return jsonify({"error": "Provide the basket status for this ingredient."}), 400
-            result = set_in_basket(session["id"], item_id, payload.get("in_basket"), payload.get("plan_id"))
+            result = set_in_basket(session['id'],item_id,payload.get('in_basket'),payload.get('plan_id'),
+                                   window=window,revision=payload.get('revision'))
     except ShoppingItemNotFound as error:
         return jsonify({"error": str(error)}), 404
     except ShoppingPlanChanged as error:
@@ -1190,51 +1196,74 @@ def mobile_setup_begin():
 @login_required
 @track_generation
 def mobile_setup_complete():
-    claimed = False
+    user_id=session['id']
+    attempt=None
     success = False
+    finished=False
+    failure=None
+    details=request.get_json(silent=True)
+    if details is not None and not isinstance(details,dict):
+        return jsonify(error='Provide your setup details.'),422
+    details=details or {}
     try:
-        claimed = mobile_setup.claim(session['id'])
-        if not claimed:
-            return jsonify(mobile_setup.state(session['id'])), 200
-        status = mobile_setup.state(session['id'])
-        if not status['training_ready']:
+        attempt=mobile_setup.claim(user_id)
+        if attempt is None:
+            if 'readiness' in details:
+                from coaching.private_alpha.normal import save_readiness
+                save_readiness(user_id,details['readiness'],replay_only=True)
+            return jsonify(mobile_setup.state(user_id)),200
+        status=mobile_setup.state(user_id)
+        if not status['training_ready'] or 'readiness' in details:
             from coaching.private_alpha.integrated import access_snapshot
-            access = access_snapshot(session['id'])
+            access=access_snapshot(user_id)
             if access.get('hypertrophy_required'):
                 if access.get('allowed') and access.get('code') not in ('schema_missing', 'backend_unavailable'):
-                    sync_stage84_assessment(session['id'])
+                    sync_stage84_assessment(user_id,setup_attempt=attempt)
                     from coaching.private_alpha.normal import save_readiness, begin_training
-                    details = request.get_json(silent=True) or {}
-                    if details.get('readiness'):
-                        screening = save_readiness(session['id'], details['readiness'])
-                        if screening['screening']['status'] == 'completed_no_reported_concerns':
+                    if 'readiness' in details:
+                        screening=save_readiness(user_id,details['readiness'],setup_attempt=attempt)
+                        if not status['training_ready'] and screening['screening']['status']=='completed_no_reported_concerns':
                             try:
-                                begin_training(session['id'])
+                                begin_training(user_id,setup_attempt=attempt)
+                            except mobile_setup.SetupBusy:
+                                raise
                             except ValueError as error:
                                 app.logger.info('Training generation deferred: %s', error)
                 else:
                     raise ValueError('Training setup is temporarily unavailable.')
-            else:
-                response = app.make_response(trainingPlanGen())
+            elif not status['training_ready']:
+                response=app.make_response(trainingPlanGen(setup_attempt=attempt))
                 if response.status_code >= 400:
-                    return response
-        if status['needs_meals'] and not status['meals_ready']:
+                    failure=response
+        if failure is None and status['needs_meals'] and not status['meals_ready']:
             report_generation('meals')
-            prefs = get_preferences(session['id'])
+            prefs=get_preferences(user_id)
             week = generate_catalogue_week(prefs['targets'], meals_per_day=prefs['meals_per_day'])
             week['target_calculation'] = prefs['target_calculation']
             week['effective_from'] = current_day().isoformat()
-            save_weekly_plan(session['id'], week, activate=True)
-        success = True
+            save_weekly_plan(user_id,week,activate=True,setup_attempt=attempt)
+        success=failure is None
     except mobile_setup.SetupBusy as error:
+        status=mobile_setup.state(user_id)
+        if status['status']=='complete':
+            return jsonify(status),200
         return jsonify({'error': str(error)}), 409
-    except (ValueError, RuntimeError, OpenAIError, CoachingError) as error:
-        app.logger.warning('Initial plan preparation failed (%s)', type(error).__name__)
-        return jsonify({'error': 'Your details are saved, but your plans could not be finished. Try again; any plan already created will be kept.'}), 502
+    except CoachingError as error:
+        failure=(jsonify(error=str(error)),409 if error.code=='stale_revision' else 422)
+    except (ValueError, RuntimeError, OpenAIError) as error:
+        failure=(jsonify({'error': 'Your details are saved, but your plans could not be finished. Try again; any plan already created will be kept.'}),502)
+        app.logger.warning('Initial plan preparation failed (%s)',type(error).__name__)
     finally:
-        if claimed:
-            mobile_setup.finish(session['id'], success)
-    return jsonify(mobile_setup.state(session['id'])), 200
+        if attempt is not None:
+            finished=mobile_setup.finish(user_id,attempt,success)
+    status=mobile_setup.state(user_id)
+    if attempt is not None and not finished:
+        if status['status']=='complete':
+            return jsonify(status),200
+        return jsonify(error='Setup was resumed in another request. Open your saved setup status.'),409
+    if failure is not None:
+        return failure
+    return jsonify(status),200
 
 
 @app.route("/api/login", methods=["POST"])
@@ -1525,7 +1554,7 @@ def getUserData():
         
     
 
-def trainingPlanGen():
+def trainingPlanGen(*,setup_attempt=None):
     blocked = legacy_training_write_blocked()
     if blocked:
         return blocked
@@ -1533,7 +1562,11 @@ def trainingPlanGen():
     if user_details is None:
         return jsonify({"error": "Save your personal details before generating a training plan."}), 422
     try:
-        return _generate_training_plan(user_details)
+        if setup_attempt is None:
+            return _generate_training_plan(user_details)
+        return _generate_training_plan(user_details,setup_attempt=setup_attempt)
+    except mobile_setup.SetupBusy:
+        raise
     except OpenAIError:
         return jsonify({"error": "Could not generate the training plan. Please try again."}), 502
     except (ValueError, TypeError) as error:
@@ -1541,7 +1574,7 @@ def trainingPlanGen():
         return jsonify({"error": "The generated workout did not pass validation. Your existing plan is unchanged. Please try again."}), 502
 
 
-def _generate_training_plan(user_details):
+def _generate_training_plan(user_details,*,setup_attempt=None):
     blocked = legacy_training_write_blocked()
     if blocked:
         return blocked
@@ -1549,10 +1582,12 @@ def _generate_training_plan(user_details):
     context = coach.build_context(session['id'], user_details, current_day())
     context['_new_programme_requested'] = True
     fingerprint = context['_state_token']
+    if setup_attempt is not None:
+        mobile_setup.renew(session['id'],setup_attempt)
     raw = coach.generate_validated(OpenAI(timeout=90.0, max_retries=0), context)
     # Legacy fixtures/imported plans remain supported; the provider contract is strict v2.
     if 'decision' not in raw:
-        return updateTrainingPlan(raw)
+        return updateTrainingPlan(raw,setup_attempt=setup_attempt)
     programme = coach.validate_programme(raw, context)
     if programme['decision'] == 'needs_information':
         return jsonify({'error': programme['assessment'] + ' ' + ' '.join(programme['questions']),
@@ -1562,6 +1597,7 @@ def _generate_training_plan(user_details):
     try:
         with con:
             con.execute('BEGIN IMMEDIATE')
+            mobile_setup.require_claim(con,session['id'],setup_attempt)
             if coach.state_token(con, session['id']) != fingerprint:
                 return jsonify({'error': 'Your training information changed. Generate again using the latest results.'}), 409
             plan_id = coach.save_programme(con, session['id'], programme, context['effective_from'])
@@ -1688,12 +1724,15 @@ def updateDietPlan(diet):
         
         
         
-def updateTrainingPlan(plan):
+def updateTrainingPlan(plan,*,setup_attempt=None):
     plan = validate_training_plan(plan)
     user_id = session["id"]
     con = get_db_connection()
     try:
         with con:
+            if setup_attempt is not None:
+                con.execute('BEGIN IMMEDIATE')
+                mobile_setup.require_claim(con,user_id,setup_attempt)
             cursor = con.cursor()
             cursor.execute("INSERT INTO training_plans (user_id, plan_name, effective_from) VALUES (?,?,?)", (user_id, plan["plan_name"], current_day().isoformat()))
 

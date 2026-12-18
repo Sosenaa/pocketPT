@@ -36,7 +36,11 @@ beforeEach(()=>{
     if(path==='generations')return {jobs:job?[job]:[]} as any;
     if(path==='manual-review')return {reason:'Incomplete observations hold progression.',action:'hold',incomplete_performance_evidence:true,logs:[],reports:[]} as any;
     if(path==='assessment'){status.assessment=b.assessment as CoachingAssessment;status.state.assessment_id=1;status.state.revision++;return status as any;}
-    if(path==='screening'){status.screening={...b.screening,status:'completed_no_reported_concerns'};status.state.screen_id=1;status.state.revision++;return status as any;}
+    if(path==='screening'){
+      const concern=Object.values(b.screening.answers).some(answer=>answer!=='no');
+      status.screening={...b.screening,status:concern?'requires_review':'completed_no_reported_concerns'};
+      status.state.screen_id=1;status.state.revision++;return status as any;
+    }
     if(path==='generate'){job={id:'synthetic-job',request_key:b.request_key,status:'awaiting_authorisation',phase:'prepared',candidate_id:null,error:null,max_total_nano:1794375000,approval:null};return job as any;}
     if(path==='generations/synthetic-job/authorize'){job={...job!,approval:{status:'granted',cap_nano:1794375000,expires_at:9999999999}};return job as any;}
     if(path==='generations'){return {jobs:job?[job]:[]} as any;}
@@ -88,6 +92,27 @@ test('bodyweight and bands keep null kilograms and alpha cannot add unreviewed s
   render(<ExerciseSets exercise={body} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
   expect(screen.queryByLabelText('Synthetic bench, set 2, weight in kilograms')).toBeNull();expect(screen.queryByLabelText('Add set to Synthetic bench')).toBeNull();
   expect(screen.getAllByText(/planned RIR 2/).length).toBeGreaterThan(0);
+});
+
+test('a changed readiness answer removes the previous pending acceptance from Train',async()=>{
+  status.assessment={} as CoachingAssessment;
+  status.state.assessment_id=1;
+  status.state.revision=2;
+  status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
+  status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null,state_revision:2}];
+  render(<HypertrophyCoachScreen />);
+  await screen.findByRole('button',{name:'Accept programme'});
+  await click('Update readiness');
+  expect(screen.queryByRole('button',{name:'Accept programme'})).toBeNull();
+  for(const button of screen.getAllByRole('button',{name:'No'}))fireEvent.press(button);
+  fireEvent.press(screen.getAllByRole('button',{name:'Yes'})[2]);
+  fireEvent.press(screen.getByText('These are my current answers'));
+  await click('Save readiness');
+  expect(await screen.findByText(/latest readiness answers need review/)).toBeTruthy();
+  expect(requests.find(r=>r.path==='screening')).toMatchObject({method:'PUT',body:{
+    expected_revision:2,screening:{attested:true,answers:{pain_injury_illness:'yes'}}}});
+  expect(screen.queryByRole('button',{name:'Accept programme'})).toBeNull();
+  expect(requests.some(r=>r.path==='start-training'||r.path==='accept-programme')).toBe(false);
 });
 
 test('programme generation remains unavailable without server spending authorisation',async()=>{

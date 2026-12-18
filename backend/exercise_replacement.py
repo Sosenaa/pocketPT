@@ -44,7 +44,7 @@ def _context(con, user_id, exercise_id, day):
     return exercise, neighbours, json.loads(history[0]) if history else [row['exercise_name']]
 
 
-def replace_exercise(client, user_id, exercise_id, payload):
+def replace_exercise(make_client, user_id, exercise_id, payload):
     from progress_storage import current_day
     from training_coach import clean_text, get_profile, object_schema, STRING
     positive_id(exercise_id)
@@ -78,7 +78,7 @@ def replace_exercise(client, user_id, exercise_id, payload):
             if not alternatives:
                 raise ValueError('No suitable catalogue alternative fits your equipment. Review your training preferences or keep this exercise.')
             fields['exercise_key'] = {'type': 'string', 'enum': [e['key'] for e in alternatives] + ['']}
-        response = client.responses.create(
+        response = make_client().responses.create(
             model=training_model('plan'), max_output_tokens=1200,
             text={'format': {'type': 'json_schema', 'name': 'exercise_replacement', 'strict': True,
                              'schema': object_schema(fields)}},

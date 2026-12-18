@@ -16,6 +16,7 @@ from .authority import POLICY,units_for
 from .wire import canonical,fingerprint,unpack,parse
 from .frozen import tool,schema,check_programme_draft,assess
 from .accounting import MODEL,OUTPUT,CONTEXT,RESERVE,cost
+from mobile_setup import require_claim
 
 DDL='''
 CREATE TABLE IF NOT EXISTS alpha_generation_jobs(id TEXT PRIMARY KEY,owner_id INTEGER NOT NULL,request_key TEXT NOT NULL,input_digest TEXT NOT NULL,input_json TEXT NOT NULL,context_token TEXT NOT NULL,status TEXT NOT NULL,phase TEXT NOT NULL,candidate_id INTEGER,result_json TEXT,error TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(owner_id,request_key));
@@ -68,16 +69,27 @@ class Generation:
         require_tables(self.store)
         if provider is not None and not self.store.synthetic:raise ValueError('Mock generation only in explicitly synthetic stores.')
         self.provider=provider;self.background=background
+    def _input(self,con,start):
+        state,_,context,receipt,token=self.service._context(con,start)
+        self.service.writable(state)
+        if receipt['status']!='completed_passed':raise ValueError('Complete readiness screening and resolve reported restrictions before generation.')
+        return {'context':context,'screen':receipt,'assessment_token':token,'start_date':start}
+
+    def _prepare(self,con,key,data,digest,token):
+        identity=uuid.uuid4().hex
+        con.execute('INSERT INTO alpha_generation_jobs(id,owner_id,request_key,input_digest,input_json,context_token,status,phase) VALUES(?,?,?,?,?,?,?,?)',
+                    (identity,self.store.owner_id,key,digest,json.dumps(data),token,'awaiting_authorisation','prepared'))
+        self.service.event(con,'generation_prepared',{'job_id':identity,'input_digest':digest,'provider_calls':0})
+        return identity
+
     def prepare(self,key,start):
         if not isinstance(key,str) or not 16<=len(key)<=100:raise ValueError('Use a stable generation request key.')
         start=validate_date(start)
         from progress_storage import current_day
         if start<=current_day():raise ValueError('Choose a future programme start date.')
         with closing(self.store.connect()) as con,con:
-            con.execute('BEGIN IMMEDIATE');state,body,ctx,receipt,token=self.service._context(con,start.isoformat())
-            self.service.writable(state)
-            if receipt['status']!='completed_passed':raise ValueError('Complete readiness screening and resolve reported restrictions before generation.')
-            data={'context':ctx,'screen':receipt,'assessment_token':token,'start_date':start.isoformat()}
+            con.execute('BEGIN IMMEDIATE')
+            data=self._input(con,start.isoformat())
             digest=fingerprint(data);prior=con.execute('SELECT * FROM alpha_generation_jobs WHERE owner_id=? AND request_key=?',(self.store.owner_id,key)).fetchone()
             if prior:
                 if prior['input_digest']!=digest:raise ValueError('This generation key belongs to different assessment data.')
@@ -86,10 +98,7 @@ class Generation:
             if same:return self.job(same['id'])
             active=con.execute("SELECT id FROM alpha_generation_jobs WHERE owner_id=? AND status IN ('queued','running')",(self.store.owner_id,)).fetchone()
             if active:raise ValueError('A programme is already being generated; reopen its status rather than starting another.')
-            identity=uuid.uuid4().hex
-            con.execute('INSERT INTO alpha_generation_jobs(id,owner_id,request_key,input_digest,input_json,context_token,status,phase) VALUES(?,?,?,?,?,?,?,?)',
-                (identity,self.store.owner_id,key,digest,json.dumps(data),self.service.repo._state_token(con,self.store.owner_id),'awaiting_authorisation','prepared'))
-            self.service.event(con,'generation_prepared',{'job_id':identity,'input_digest':digest,'provider_calls':0})
+            identity=self._prepare(con,key,data,digest,self.service.repo._state_token(con,self.store.owner_id))
         return self.job(identity)
     def job(self,identity):
         with closing(self.store.connect()) as con:
@@ -110,13 +119,78 @@ class Generation:
             con.execute('BEGIN IMMEDIATE');row=con.execute('SELECT * FROM alpha_generation_jobs WHERE id=? AND owner_id=?',(identity,self.store.owner_id)).fetchone()
             if not row or row['status']!='awaiting_authorisation':raise ValueError('Only a fresh prepared owner request may be approved.')
             if row['context_token']!=self.service.repo._state_token(con,self.store.owner_id):raise ValueError('Assessment or observations changed; prepare a fresh request.')
-            if self.cohort_budget:
-                from .cohort import reserve_approval
-                reserve_approval(con,self.store.owner_id,cap_nano)
-            con.execute('INSERT INTO alpha_generation_approvals VALUES(?,?,?,?,?,?,?,CURRENT_TIMESTAMP)',
-                (approval_id,self.store.owner_id,identity,cap_nano,expires,'granted',source))
-            self.service.event(con,'generation_approval',{'approval_id':approval_id,'job_id':identity,'cap_nano':cap_nano,'source':source})
+            self._grant(con,identity,approval_id,cap_nano,expires,source)
         return self.job(identity)
+    def _grant(self,con,identity,approval_id,cap_nano,expires,source):
+        if self.cohort_budget:
+            from .cohort import reserve_approval
+            reserve_approval(con,self.store.owner_id,cap_nano)
+        con.execute('INSERT INTO alpha_generation_approvals VALUES(?,?,?,?,?,?,?,CURRENT_TIMESTAMP)',
+            (approval_id,self.store.owner_id,identity,cap_nano,expires,'granted',source))
+        self.service.event(con,'generation_approval',{'approval_id':approval_id,'job_id':identity,'cap_nano':cap_nano,'source':source})
+
+    def _queue(self,con,identity,grant_id):
+        con.execute("UPDATE alpha_generation_jobs SET status='queued' WHERE id=?",(identity,))
+        con.execute("UPDATE alpha_generation_approvals SET status='consumed' WHERE id=?",(grant_id,))
+
+    def _launch(self,identity):
+        if self.background:
+            threading.Thread(target=copy_context().run,args=(self.run,identity),daemon=True,name='alpha-'+identity[:8]).start()
+        else:self.run(identity)
+        return self.job(identity)
+
+    def start_shared(self,start,*,setup_attempt=None):
+        """Commit preparation, shared reservation and queue ownership together."""
+        from .cohort import spending_enabled
+        from progress_storage import current_day
+        if not self.enabled or not self.cohort_budget or not spending_enabled():
+            raise ValueError('Shared generation budget is disabled.')
+        if validate_date(start)<=current_day():
+            raise ValueError('Choose a future programme start date.')
+        owner=self.store.owner_id
+        source='Owner-approved application-wide testing budget'
+        launch=False
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE')
+            require_claim(con,owner,setup_attempt)
+            state=self.service.state(con)
+            if state['active_candidate'] and con.execute('SELECT 1 FROM alpha_candidates WHERE id=? AND owner_id=? AND assessment_id=?',
+                    (state['active_candidate'],owner,state['assessment_id'])).fetchone():
+                raise ValueError('Your current programme is already active.')
+            data=self._input(con,start)
+            token=self.service.repo._state_token(con,owner)
+            digest=fingerprint(data)
+            active=con.execute("SELECT id,context_token FROM alpha_generation_jobs WHERE owner_id=? AND status IN ('queued','running')",(owner,)).fetchone()
+            prior=con.execute("""SELECT j.*,a.id AS grant_id,a.status AS grant_status,a.expires_at,a.source
+                FROM alpha_generation_jobs j LEFT JOIN alpha_generation_approvals a ON a.job_id=j.id AND a.owner_id=j.owner_id
+                WHERE j.owner_id=? AND j.context_token=? AND j.status IN ('awaiting_authorisation','awaiting_review','stopped')
+                ORDER BY j.rowid DESC LIMIT 1""",(owner,token)).fetchone()
+            if active:
+                if active['context_token']!=token:
+                    raise ValueError('An earlier programme request is still settling. Check its status before trying again.')
+                identity=active['id']
+            elif prior and prior['status']=='awaiting_review':
+                identity=prior['id']
+            else:
+                grant_id=None
+                if prior and prior['grant_id']:
+                    if (prior['status']!='awaiting_authorisation' or prior['grant_status']!='granted'
+                        or prior['source']!=source or prior['expires_at']<=time.time() or prior['input_digest']!=digest
+                        or con.execute('SELECT 1 FROM alpha_generation_requests WHERE job_id=?',(prior['id'],)).fetchone()):
+                        raise ValueError('An earlier generation was interrupted after reservation. Contact support to reconcile it before starting again.')
+                    grant_id=prior['grant_id']
+                if prior and prior['status']=='awaiting_authorisation' and prior['input_digest']==digest:
+                    identity=prior['id']
+                else:
+                    if prior and prior['status']=='awaiting_authorisation':
+                        con.execute("UPDATE alpha_generation_jobs SET status='stopped',error='Superseded before reservation.' WHERE id=?",(prior['id'],))
+                    identity=self._prepare(con,uuid.uuid4().hex,data,digest,token)
+                if grant_id is None:
+                    grant_id='shared-'+uuid.uuid4().hex
+                    self._grant(con,identity,grant_id,3*RESERVE,int(time.time()+3600),source)
+                self._queue(con,identity,grant_id)
+                launch=True
+        return self._launch(identity) if launch else self.job(identity)
     def owner_authorize(self, identity):
         """Record a separate, explicit in-app owner spending authorisation."""
         if not self.enabled:raise ValueError('Paid generation is disabled by the server operator.')
@@ -135,12 +209,8 @@ class Generation:
             grant=con.execute('SELECT * FROM alpha_generation_approvals WHERE job_id=? AND owner_id=?',(identity,self.store.owner_id)).fetchone()
             if not grant or grant['status']!='granted' or grant['expires_at']<=time.time():raise ValueError('A new, unexpired owner spending authorisation is required.')
             if row['context_token']!=self.service.repo._state_token(con,self.store.owner_id):raise ValueError('Assessment or observations changed after approval.')
-            con.execute("UPDATE alpha_generation_jobs SET status='queued' WHERE id=?",(identity,))
-            con.execute("UPDATE alpha_generation_approvals SET status='consumed' WHERE id=?",(grant['id'],))
-        if self.background:
-            threading.Thread(target=copy_context().run,args=(self.run,identity),daemon=True,name='alpha-'+identity[:8]).start()
-        else:self.run(identity)
-        return self.job(identity)
+            self._queue(con,identity,grant['id'])
+        return self._launch(identity)
     def request(self,identity,phase,options):
         if self.cohort_budget:
             from .cohort import spending_enabled

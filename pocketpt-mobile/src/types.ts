@@ -109,6 +109,9 @@ export type ShoppingItem = {
   measurement_state: string;
 };
 export type Shopping = {
+  date?: string;
+  through?: string;
+  revision?: string;
   plan_id: number | null;
   plan_name: string | null;
   items: ShoppingItem[];

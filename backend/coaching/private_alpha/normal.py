@@ -1,15 +1,12 @@
 """Normal PocketPT onboarding and programme actions over the frozen engine."""
-from contextlib import closing
 from datetime import timedelta
 import os
-import time
-import uuid
+from coaching.contracts import CoachingError
 
 from . import cohort
 from .generation import Generation
 from .service import Service
 from .shared_store import SharedDatabaseStore
-from .accounting import RESERVE
 
 
 def service_for(user_id):
@@ -17,16 +14,18 @@ def service_for(user_id):
     return Service(SharedDatabaseStore(user_id))
 
 
-def save_readiness(user_id, answers):
+def save_readiness(user_id, answers, *, setup_attempt=None, replay_only=False):
     from progress_storage import current_day
     service = service_for(user_id)
-    state = service.status()['state']
-    if state['screen_id']:
-        return service.status()
-    return service.save_screen({**answers, 'observed_on': current_day().isoformat()}, state['revision'])
+    if not isinstance(answers,dict) or set(answers)!={'answers','restrictions','attested'}:
+        raise CoachingError('invalid_input','Complete and attest the readiness questions.')
+    current=service.status()
+    observed=(current['screening'] or {}).get('observed_on') if replay_only else None
+    return service.save_screen({**answers,'observed_on':observed or current_day().isoformat()},
+        current['state']['revision'],setup_attempt=setup_attempt,replay=True,replay_only=replay_only)
 
 
-def begin_training(user_id):
+def begin_training(user_id, *, setup_attempt=None):
     """Start once under the operator-approved shared budget. Never retry a dispatch."""
     if (os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED') != '1' or
         os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED') != '1' or
@@ -35,20 +34,7 @@ def begin_training(user_id):
     from progress_storage import current_day
     service = service_for(user_id)
     engine = Generation(service, enabled=True, cohort_budget=True)
-    with closing(service.store.connect()) as con:
-        active = con.execute('''SELECT 1 FROM alpha_state s JOIN alpha_candidates c
-            ON c.id=s.active_candidate AND c.owner_id=s.owner_id
-            WHERE s.owner_id=? AND c.assessment_id=s.assessment_id''', (user_id,)).fetchone()
-        if active:
-            raise ValueError('Your current programme is already active.')
-        token = service.repo._state_token(con, user_id)
-        existing = con.execute("SELECT id FROM alpha_generation_jobs WHERE owner_id=? AND context_token=? AND status IN ('awaiting_authorisation','queued','running','awaiting_review') ORDER BY rowid DESC LIMIT 1", (user_id,token)).fetchone()
-    if existing:
-        return engine.job(existing['id'])
-    job = engine.prepare(uuid.uuid4().hex, (current_day() + timedelta(days=1)).isoformat())
-    engine.approve(job['id'], 'shared-' + uuid.uuid4().hex, 3 * RESERVE,
-        int(time.time() + 3600), 'Owner-approved application-wide testing budget')
-    return engine.start(job['id'])
+    return engine.start_shared((current_day()+timedelta(days=1)).isoformat(),setup_attempt=setup_attempt)
 
 
 def accept_training(user_id, candidate_id, digest, revision, confirmed):

@@ -87,6 +87,60 @@ class MobileSetupTests(unittest.TestCase):
         self.assertEqual(self.client.post('/api/mobile/setup/complete', json={}).status_code, 200)
         self.assertEqual(self.app.test_client().post('/api/mobile/setup/complete', json={}).status_code, 401)
 
+    def test_expired_worker_cannot_publish_a_second_meal_plan(self):
+        self.details('meal_plan')
+        from app import generate_catalogue_week
+        clock=[1000]
+        started=False
+        def prepare(*args,**kwargs):
+            nonlocal started
+            if not started:
+                started=True
+                clock[0]=1180
+                replacement=self.client_for(1).post('/api/mobile/setup/complete',json={})
+                self.assertEqual(replacement.status_code,200,replacement.get_json())
+            return generate_catalogue_week(*args,**kwargs)
+        with patch('mobile_setup.time',SimpleNamespace(time=lambda:clock[0])), \
+             patch('app.generate_catalogue_week',side_effect=prepare):
+            response=self.client.post('/api/mobile/setup/complete',json={})
+        self.assertEqual(response.status_code,200,response.get_json())
+        self.assertEqual(self.counts(),(1,1))
+        self.assertEqual(self.client.get('/api/mobile/setup').get_json()['status'],'complete')
+
+    def test_expired_worker_cannot_finish_replacement_claim_in_either_order(self):
+        import mobile_setup
+        self.details()
+        clock=SimpleNamespace(time=lambda:1000)
+        with patch('mobile_setup.time',clock):
+            initial=mobile_setup.claim(1)
+            with self.assertRaises(mobile_setup.SetupBusy):
+                mobile_setup.claim(1)
+            clock.time=lambda:1180
+            replacement=mobile_setup.claim(1)
+            self.assertGreater(replacement,initial)
+            self.assertFalse(mobile_setup.finish(1,initial,True))
+            self.assertEqual(mobile_setup.state(1)['status'],'running')
+            self.assertTrue(mobile_setup.finish(1,replacement,True))
+            self.assertFalse(mobile_setup.finish(1,initial,False))
+            self.assertEqual(mobile_setup.state(1)['status'],'complete')
+
+    def test_late_setup_failure_returns_the_new_workers_completed_status(self):
+        self.details('meal_plan')
+        from app import generate_catalogue_week
+        clock=SimpleNamespace(time=lambda:1000)
+        def prepare(*args,**kwargs):
+            if clock.time()==1000:
+                clock.time=lambda:1180
+                replacement=self.client_for(1).post('/api/mobile/setup/complete',json={})
+                self.assertEqual(replacement.status_code,200,replacement.get_json())
+                raise RuntimeError('fixture late failure')
+            return generate_catalogue_week(*args,**kwargs)
+        with patch('mobile_setup.time',clock),patch('app.generate_catalogue_week',side_effect=prepare):
+            response=self.client.post('/api/mobile/setup/complete',json={})
+        self.assertEqual(response.status_code,200,response.get_json())
+        self.assertEqual(response.get_json()['status'],'complete')
+        self.assertEqual(self.counts(),(1,1))
+
     def test_hypertrophy_onboarding_finishes_without_calling_legacy_generator(self):
         self.details()
         with closing(self.connection()) as con, con:

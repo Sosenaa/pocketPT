@@ -341,7 +341,7 @@ export function FoodDayScreen({
             title="Shopping list"
             secondary
             icon="basket-outline"
-            onPress={() => nav.navigate("Shopping")}
+            onPress={() => nav.navigate("Shopping",{date})}
           />
         </>
       )}

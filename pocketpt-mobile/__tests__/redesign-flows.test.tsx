@@ -60,12 +60,14 @@ const shopping: Shopping = {
     },
   ],
 };
+const datedShopping={...shopping,date:'2026-12-20',through:'2026-12-26',revision:'synthetic-range',
+  items:[{...shopping.items[0],id:'dated:eggs',source:'plan' as const,grams:150,quantity:'150 g'}]};
 function mockUseResource(path: string) {
   if (path === "nutritionPreferences" || path === "trainingCoach/profile")
     return { data: null, loading: false, error: "", refresh: jest.fn() };
-  if (path !== "shoppingList")
+  if (!path.startsWith("shoppingList?date="))
     throw new Error(`Unexpected fixture resource: ${path}`);
-  const [data, setData] = useState(shopping);
+  const [data, setData] = useState(path==='shoppingList?date=2026-12-20'?datedShopping:shopping);
   return { data, setData, loading: false, error: "", refresh: jest.fn() };
 }
 beforeEach(() => jest.clearAllMocks());
@@ -401,4 +403,12 @@ test("a failed basket save restores the item and shows a retryable error", async
   fireEvent.press(screen.getByRole("checkbox", { name: "Eggs, 1 box" }));
   expect(await screen.findByText("Fixture connection failed")).toBeTruthy();
   expect(screen.getByRole("checkbox", { name: "Eggs, 1 box" })).toBeTruthy();
+});
+
+test('shopping from a selected food date sends the matching range and revision on basket edits', async () => {
+  jest.mocked(api).mockResolvedValueOnce(datedShopping);
+  render(<ShoppingScreen {...({navigation:mockNav,route:{params:{date:'2026-12-20'}}} as unknown as ScreenProps<'Shopping'>)} />);
+  fireEvent.press(screen.getByRole('checkbox',{name:'Eggs, 150 g'}));
+  await waitFor(()=>expect(api).toHaveBeenCalledWith('shoppingList/items/dated%3Aeggs?date=2026-12-20',
+    expect.objectContaining({method:'PATCH',body:expect.objectContaining({revision:'synthetic-range',in_basket:true})})));
 });

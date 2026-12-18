@@ -120,12 +120,16 @@ class FoodSwapTests(unittest.TestCase):
     def test_signed_swap_preview_leaves_diary_unchanged_and_replays_once(self):
         self.plan()
         before=self.view()
+        shopping_url=f'/api/shoppingList?date={DAY}&through={DAY}'
+        shopping=self.client.get(shopping_url).json
+        self.assertTrue(shopping['items'])
         old=before['rows'][0]
         payload={'date':DAY,'reference':old['reference'],'expected_revision':old['revision'],
                  'request_id':'synthetic-preview-confirm'}
         preview=self.client.post('/api/foodDiary/ingredients/swap-preview',json=payload)
         self.assertEqual(preview.status_code,200,preview.get_json())
         self.assertEqual(self.view(),before)
+        self.assertEqual(self.client.get(shopping_url).json,shopping)
         payload['preview']=preview.json['preview']
         foreign=self.client_for(2).post('/api/foodDiary/ingredients/swap-commit',json=payload)
         self.assertEqual(foreign.status_code,404)
@@ -133,5 +137,10 @@ class FoodSwapTests(unittest.TestCase):
         self.assertEqual(committed.status_code,200,committed.json)
         self.assertEqual(committed.json['rows'][0]['name'],preview.json['after']['name'])
         self.assertEqual(committed.json['totals']['energy_kcal'],0)
+        revised=self.client_for(1).get(shopping_url).json
+        self.assertNotEqual(revised['revision'],shopping['revision'])
+        self.assertEqual({(item['name'],item['amount']) for item in revised['items']},
+                         {(item['name'],item['amount']) for item in committed.json['rows']})
         retried=self.client.post('/api/foodDiary/ingredients/swap-commit',json=payload)
         self.assertEqual(retried.json,committed.json)
+        self.assertEqual(self.client.get(shopping_url).json,revised)
