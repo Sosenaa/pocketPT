@@ -35,6 +35,17 @@ if '--smoke' in sys.argv:
         assert health.status_code==200 and health.json['status']=='ok'
         assert {'dated_home_training_v1','exercise_history_v1','meal_plan_preview_v1'} <= set(health.json['capabilities'])
         assert client.get('/api/coaching/hypertrophy/access').status_code==401
+        username='staging'+secrets.token_hex(5)
+        password=secrets.token_urlsafe(18)
+        registered=client.post('/api/register',json={'username':username,'name':'Synthetic','lastName':'Test',
+            'email':username+'@example.invalid','password':password,'confirmPassword':password})
+        assert registered.status_code==201,registered.status_code
+        login=client.post('/api/mobile/login',json={'username':username,'password':password})
+        assert login.status_code==200,login.status_code
+        headers={'Authorization':'Bearer '+login.json['token']}
+        assert client.get('/api/mobile/me',headers=headers).status_code==200
+        access=client.get('/api/coaching/hypertrophy/access',headers=headers)
+        assert access.status_code==200 and access.json['generation_enabled'] is False
     print('Local staging route smoke passed; no paid provider or production database used.')
     raise SystemExit(0)
 print('PocketPT local staging: http://127.0.0.1:5011/api/health (separate synthetic store; generation disabled)')
