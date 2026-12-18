@@ -162,3 +162,7 @@ Prior synthetic backup evidence proves committed WAL rows restore, incomplete wr
 - Baseline exported runs already retained in this report: `808fd9b` 436 tests, 401 passes, 28 failures, 7 errors; `60d8d58` 445 tests, 429 passes, 9 failures, 7 errors. These are independently captured prior results, not newly rerun during this increment.
 
 **Decision: NO-GO for a private build.** A compatible isolated staging endpoint and installed-client matrix, full recovery rehearsal, active lint, signed artifact and Android checks are still outstanding. No permission for a build or a higher generation cap was assumed.
+
+### Focused recovery rehearsal after the full run
+
+A new synthetic two-account snapshot test was added after the 456-test complete discovery. It deletes one account, verifies its tombstone remains after backup and restore, and verifies a second account's `dispatch_started` request and consumed grant remain unresolved. The copied SQLite file passes `quick_check`, `foreign_key_check` and a SHA-256 stability check; only the non-deleted user remains. The focused `test_weekend_regressions` suite passed **12/12**. This is still an isolated rehearsal, not a production backup or proof of independent off-host retention. The next complete discovery will contain 457 tests; do not relabel the previous 456-test result as that run.

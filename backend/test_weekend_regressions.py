@@ -125,6 +125,32 @@ class IntegratedUpdateJourney(unittest.TestCase):
             self.assertEqual(target.execute('SELECT id,username FROM users ORDER BY id').fetchall(),[(1,'alice'),(2,'bob')])
             self.assertEqual(target.execute('SELECT COUNT(*) FROM mobile_sessions').fetchone()[0],2)
 
+    def test_restored_snapshot_retains_deletion_and_unresolved_reservation(self):
+        from coaching.private_alpha.shared_store import install_cohort_schema
+        from hashlib import sha256
+        install_cohort_schema()
+        with closing(self.connection()) as con,con:
+            con.execute("INSERT INTO alpha_generation_jobs(id,owner_id,request_key,input_digest,input_json,context_token,status,phase) VALUES('pending-bob',2,'pending-bob-key','synthetic','{}','synthetic','stopped','provider')")
+            con.execute("INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES('grant-bob',2,'pending-bob',100,9999999999,'consumed','synthetic fixture')")
+            con.execute("INSERT INTO alpha_generation_requests(id,job_id,phase,request_hash,request_json,reservation_nano,status) VALUES('request-bob','pending-bob','draft','synthetic','{}',100,'dispatch_started')")
+        with patch.dict(os.environ,{'POCKETPT_ACCOUNT_DELETION_ENABLED':'1'}):
+            self.assertEqual(self.call('POST','/api/account/delete',{'current_password':'fixture-password','confirm':'DELETE'}).status_code,200)
+        snapshot=self.path.with_name('recovery-snapshot.db')
+        with closing(self.connection()) as source,closing(sqlite3.connect(snapshot)) as target:
+            source.backup(target)
+            self.assertEqual(target.execute('PRAGMA quick_check').fetchone()[0],'ok')
+        checksum=sha256(snapshot.read_bytes()).hexdigest()
+        restored=self.path.with_name('recovery-restored.db')
+        with closing(sqlite3.connect(snapshot)) as source,closing(sqlite3.connect(restored)) as target:
+            source.backup(target)
+            self.assertEqual(target.execute('PRAGMA quick_check').fetchone()[0],'ok')
+            self.assertEqual(target.execute('PRAGMA foreign_key_check').fetchall(),[])
+            self.assertEqual(target.execute('SELECT COUNT(*) FROM users').fetchone()[0],1)
+            self.assertEqual(target.execute('SELECT user_id FROM deleted_account_tombstones').fetchall(),[(1,)])
+            self.assertEqual(target.execute("SELECT status FROM alpha_generation_requests WHERE id='request-bob'").fetchone()[0],'dispatch_started')
+            self.assertEqual(target.execute("SELECT status FROM alpha_generation_approvals WHERE id='grant-bob'").fetchone()[0],'consumed')
+        self.assertEqual(checksum,sha256(snapshot.read_bytes()).hexdigest())
+
     def test_shopping_uses_the_effective_plan_and_reconciles_portions(self):
         from diet_storage import save_weekly_plan
         from ingredient_diary import WEEKDAYS
