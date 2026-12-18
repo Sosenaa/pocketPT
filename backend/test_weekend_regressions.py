@@ -262,6 +262,36 @@ class IntegratedUpdateJourney(unittest.TestCase):
         self.assertNotIn('password',response.json['account'])
         self.assertEqual(self.call('GET','/api/mobile/me',owner='bob').status_code,200)
 
+    def test_export_includes_owned_legacy_training_and_food_tree(self):
+        with closing(self.connection()) as con,con:
+            for owner in (1,2):
+                con.execute('INSERT INTO training_plans(user_id,plan_name) VALUES(?,?)',(owner,f'Owner {owner} plan'))
+                plan=con.execute('SELECT last_insert_rowid()').fetchone()[0]
+                con.execute('INSERT INTO workouts(plan_id,day_name,focus,exercise_duration) VALUES(?,?,?,?)',(plan,'Monday','Training','60 min'))
+                workout=con.execute('SELECT last_insert_rowid()').fetchone()[0]
+                con.execute('INSERT INTO exercises(workout_id,exercise_name,sets,reps) VALUES(?,?,?,?)',(workout,f'Owner {owner} lift','2','8'))
+                exercise=con.execute('SELECT last_insert_rowid()').fetchone()[0]
+                con.execute('INSERT INTO exercise_logs(exercise_id,user_id,weight,reps) VALUES(?,?,?,?)',(exercise,owner,40+owner,8))
+                con.execute('INSERT INTO diets(user_id,diet_name) VALUES(?,?)',(owner,f'Owner {owner} diet'))
+                diet=con.execute('SELECT last_insert_rowid()').fetchone()[0]
+                con.execute('INSERT INTO diet_days(diet_id,day_name,total_meals) VALUES(?,?,?)',(diet,'Monday','1'))
+                day=con.execute('SELECT last_insert_rowid()').fetchone()[0]
+                con.execute('INSERT INTO meal(diet_day_id,meal_name) VALUES(?,?)',(day,f'Owner {owner} meal'))
+                meal=con.execute('SELECT last_insert_rowid()').fetchone()[0]
+                con.execute('INSERT INTO ingredients(meal_id,name,amount) VALUES(?,?,?)',(meal,f'Owner {owner} food','100 g'))
+        for owner,name in (('alice','Owner 1'),('bob','Owner 2')):
+            response=self.call('POST','/api/account/export',{'current_password':'fixture-password'},owner=owner)
+            self.assertEqual(response.status_code,200,response.json)
+            self.assertEqual(response.headers['Cache-Control'],'no-store')
+            self.assertEqual(response.json['schema_version'],2)
+            for table,field in (('training_plans','plan_name'),('exercises','exercise_name'),('meal','meal_name'),('ingredients','name')):
+                self.assertEqual(len(response.json[table]),1)
+                self.assertIn(name,response.json[table][0][field])
+            self.assertEqual(len(response.json['exercise_logs']),1)
+            self.assertNotIn('password',str(response.json))
+            self.assertNotIn('Owner 2' if owner=='alice' else 'Owner 1',str(response.json))
+        self.assertEqual(self.call('POST','/api/account/export',{'current_password':'wrong'}).status_code,422)
+
     def test_deletion_reauthentication_and_other_owner(self):
         with patch.dict(os.environ,{'POCKETPT_ACCOUNT_DELETION_ENABLED':'1'}):
             self.assertEqual(self.call('POST','/api/account/delete',{'current_password':'incorrect','confirm':'DELETE'}).status_code,422)

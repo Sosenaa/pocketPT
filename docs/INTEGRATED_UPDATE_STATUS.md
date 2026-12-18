@@ -130,3 +130,35 @@ The independently reviewed remote HEAD was `63787541c80159ebf33ec2a4302c52d94198
 | Mobile recovery | The old candidate hid the generation action. The programme page now shows an expired-start explanation, disables its acceptance and offers explicit Generate training again. Foreground return refreshes status, including after overnight return. | Coaching UI suite 6/6, TypeScript check passed. | Signed-device reopen, timezone and network interruption still untested. |
 
 **Private-build gate remains NO-GO.** The broader pre-release brief's staging backend, full compatibility matrix, account export/deletion inventory, current full regression and lint gate, migration/restore rehearsal, end-of-block disposition, qualified food review and signed-device checks remain open. No staging service, paid generation, production operation or Expo build is implied by this increment. Keep installed 0.5.6 as the known-good release.
+
+## Pre-release continuation: staging, recovery and export
+
+The current development branch began at `b47fb9a`. This section records locally tested changes only. A private build is still blocked.
+
+### Replacement generation and the four-grant cap
+
+`MAX_MEMBERS=4` currently means **at most four durable grants globally**, each reserving the same three-request Stage 8.4 bound. The ledger does not refund a consumed or stopped grant. If an athlete lets an unaccepted candidate expire, explicitly requesting a replacement reserves **another of the four grants** before the old candidate is superseded. With four distinct accounts each generating once, there is no fifth grant for replacement. A user can also consume more than one grant, reducing the number of accounts that can generate. This is a material testing limitation, not permission to increase the cap. The new boundary regression fixes the ceiling at one already-used grant and verifies that replacement is denied without a provider request or candidate supersession; the normal four-grant fixture permits a second grant. The owner must decide how to allocate the existing four slots or separately authorise a changed cap before multi-account overnight testing. No change to limits was made.
+
+The controlled clock test now treats the original tomorrow start as expired as soon as the London calendar advances one day; status reads on day three still leave the original job unchanged. Explicit Start alone can reserve and queue a replacement. This is deterministic date-boundary evidence, not a physical-device timezone test.
+
+### Staging compatibility
+
+The original mobile application identity is unchanged. `pocketpt-mobile/eas.json` preview resolves `EXPO_PUBLIC_API_BASE_URL=https://pocketpt.onrender.com`. `src/api.ts` defaults to the same live URL when the variable is absent. Therefore the current build profile is **not an isolated staging configuration**, and a 0.5.7 APK built with it would exercise the live backend. The candidate backend advertises `dated_home_training_v1`, `exercise_history_v1` and `meal_plan_preview_v1` at `/api/health`; a previously deployed backend cannot be assumed to provide those routes. Keep the old 0.5.6 client and production database on their existing service.
+
+An isolated candidate deployment needs a separate API URL, separate existing SQLite database path, independent secret/flags, synthetic accounts, and verified no-charge hosting or explicit owner approval for cost. The server's required `POCKETPT_DB_PATH` fails closed when absent/empty or missing the established schema. Set an explicit staging API URL before any candidate build; never rely on the current preview profile or its production fallback. No staging service was created, and no complete installed-client compatibility matrix can honestly pass until one is available. Existing synthetic route suites cover registration/setup, Train, Home, Food previews, shopping and account export against the candidate backend; old-client and installed-build crossings remain unverified.
+
+### Data recovery and export
+
+`export_account` now identifies schema version 2 and exports owner-scoped legacy plans, linked workouts/exercises/set logs, diet days/meals/ingredients, dated logs, preferences, shopping checks, coaching assessments/candidates/reviews/decisions and adjustments. Linked rows are joined through an owned parent plan or diet. Credential/session/token and raw generation request tables are excluded. The two-owner regression checks reauthentication, `no-store`, linked records and absence of the other owner's data. Any export schema change should preserve version 1 consumers or explicitly migrate them; this version change needs a mobile export contract check before release.
+
+Prior synthetic backup evidence proves committed WAL rows restore, incomplete writes do not, an interrupted migration rolls back, and versions 1–4 can restart. The remaining full production-equivalent rehearsal must include deletion tombstones, held/uncertain generation reservations, digest and restored counts, and code rollback without discarding subsequent writes. This has not been performed on production data. No owner backup, migration or restore was executed.
+
+### Current local verification results
+
+- Isolated backend complete discovery: **456 tests, 444 passed, 5 failures and 7 errors** after the corrected budget assertion. The 12 remaining unsuccessful case identities match the prior 0.5.7 discovery. This is not a green backend gate. The first run of this increment had one additional failure because its test assumed the expired candidate was still unreviewed after an attempted acceptance; that test assertion was fixed. The 18-test focused recovery/export subset then passed.
+- Mobile TypeScript passed. All **57/57 tests across 9 suites** passed, with no skips. The current Android JavaScript export passed; there is no signed installer or phone observation.
+- Root barcode tests passed **3/3**; the web build passed. Offline Expo dependency check reported dependencies up to date using the local map and warned that offline validation is less reliable.
+- Active mobile `src` lint: **96 errors, 18 warnings across 44 inspected files**. This is a failing gate; archived and experimental lint is broader. No lint standard or rule was weakened.
+- Baseline exported runs already retained in this report: `808fd9b` 436 tests, 401 passes, 28 failures, 7 errors; `60d8d58` 445 tests, 429 passes, 9 failures, 7 errors. These are independently captured prior results, not newly rerun during this increment.
+
+**Decision: NO-GO for a private build.** A compatible isolated staging endpoint and installed-client matrix, full recovery rehearsal, active lint, signed artifact and Android checks are still outstanding. No permission for a build or a higher generation cap was assumed.

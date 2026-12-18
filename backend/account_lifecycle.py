@@ -181,21 +181,50 @@ def change_account(user_id,password,*,new_password=None,code=None):
 EXPORT_TABLES=('user_details','nutrition_preferences','food_diary_entries','food_day_status',
                'daily_nutrition_targets','exercise_completions','completed_workouts','weight_checkins',
                'weekly_checkins','tracking_preferences','personal_barcode_foods','shopping_custom_items',
-               'coaching_review_reports')
+               'coaching_review_reports','daily_diet_plans','diets','training_adjustments',
+               'exercise_logs','exercise_replacements','coaching_profiles','coaching_reviews',
+               'coaching_requests','coaching_roadmaps','coaching_decisions',
+               'coaching_roadmap_revisions','coaching_block_revisions','alpha_assessments',
+               'alpha_screens','alpha_candidates','alpha_human_reviews','alpha_events',
+               'shopping_plan_checks','shopping_range_checks','meal_plan_commits')
+
+EXPORT_OWNER_COLUMN={name:('owner_id' if name.startswith('alpha_') else 'user_id') for name in EXPORT_TABLES}
+EXPORT_OWNER_COLUMN['coaching_requests']='user_id'
+EXPORT_OWNER_COLUMN['coaching_roadmaps']='user_id'
+EXPORT_OWNER_COLUMN['coaching_decisions']='user_id'
+EXPORT_OWNER_COLUMN['coaching_roadmap_revisions']='user_id'
+EXPORT_OWNER_COLUMN['coaching_block_revisions']='user_id'
 
 
 def export_account(user_id,password):
     with closing(database.get_db_connection()) as con,con:
         con.execute('BEGIN')
         user=_verified(con,user_id,password)
-        export={'schema_version':1,'account':{key:user[key] for key in ('username','name','lastname','email')}}
+        export={'schema_version':2,'account':{key:user[key] for key in ('username','name','lastname','email')}}
         tables={row[0] for row in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         for table in EXPORT_TABLES:
             if table in tables:
-                export[table]=[dict(row) for row in con.execute(f'SELECT * FROM {table} WHERE user_id=?',(user_id,))]
-        export['training_plans']=[dict(row) for row in con.execute('SELECT id,plan_name,effective_from,created_at FROM training_plans WHERE user_id=?',(user_id,))]
-        export['weekly_diet_plans']=[dict(row) for row in con.execute('SELECT id,plan_json,created_at FROM weekly_diet_plans WHERE user_id=?',(user_id,))]
-        export['readiness']=[json.loads(row[0]) for row in con.execute('SELECT body_json FROM alpha_screens WHERE owner_id=?',(user_id,))] if 'alpha_screens' in tables else []
+                owner=EXPORT_OWNER_COLUMN[table]
+                columns={row[1] for row in con.execute(f'PRAGMA table_info({table})')}
+                if owner not in columns:raise RuntimeError('Account export ownership contract changed.')
+                rows=[dict(row) for row in con.execute(f'SELECT * FROM {table} WHERE {owner}=?',(user_id,))]
+                if table=='coaching_requests':
+                    rows=[{k:v for k,v in row.items() if k not in ('context_json','result_json')} for row in rows]
+                if table=='alpha_candidates':
+                    rows=[{k:v for k,v in row.items() if k not in ('validation_json',)} for row in rows]
+                export[table]=rows
+        export['training_plans']=[dict(row) for row in con.execute('SELECT id,user_id,plan_name,effective_from,created_at,coaching_json FROM training_plans WHERE user_id=?',(user_id,))]
+        export['weekly_diet_plans']=[dict(row) for row in con.execute('SELECT id,user_id,plan_json,created_at FROM weekly_diet_plans WHERE user_id=?',(user_id,))]
+        linked={
+            'workouts':('SELECT w.* FROM workouts w JOIN training_plans p ON p.id=w.plan_id WHERE p.user_id=?',),
+            'exercises':('SELECT e.* FROM exercises e JOIN workouts w ON w.id=e.workout_id JOIN training_plans p ON p.id=w.plan_id WHERE p.user_id=?',),
+            'diet_days':('SELECT d.* FROM diet_days d JOIN diets p ON p.id=d.diet_id WHERE p.user_id=?',),
+            'meal':('SELECT m.* FROM meal m JOIN diet_days d ON d.id=m.diet_day_id JOIN diets p ON p.id=d.diet_id WHERE p.user_id=?',),
+            'ingredients':('SELECT i.* FROM ingredients i JOIN meal m ON m.id=i.meal_id JOIN diet_days d ON d.id=m.diet_day_id JOIN diets p ON p.id=d.diet_id WHERE p.user_id=?',),
+        }
+        for table,(query,) in linked.items():
+            export[table]=[dict(row) for row in con.execute(query,(user_id,))] if table in tables else []
+        export['readiness']=[json.loads(row['body_json']) for row in export.get('alpha_screens',[])]
         return export
 
 

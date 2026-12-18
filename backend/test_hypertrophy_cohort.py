@@ -171,6 +171,7 @@ class CohortTests(unittest.TestCase):
 
     def test_expired_unaccepted_candidate_requires_explicit_new_request(self):
         from datetime import timedelta
+        from coaching.private_alpha.accounting import RESERVE
         clear=self.setup_details()
         with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'0'}):
             self.assertEqual(self.finish_setup(clear).status_code,200)
@@ -183,12 +184,19 @@ class CohortTests(unittest.TestCase):
         self.assertEqual(first.status_code,202,first.json)
         self.assertEqual(first.json['status'],'awaiting_review')
         old_candidate=self.call(0,'GET',f"candidates/{first.json['candidate_id']}").json
-        later=TODAY+timedelta(days=2)
+        later=TODAY+timedelta(days=1)
         with patch('progress_storage.current_day',return_value=later),patch('coaching.private_alpha.service.current_day',return_value=later),patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=AssertionError('No automatic provider request')):
             self.assertEqual(self.call(0,'GET','status').status_code,200)
             self.assertEqual(self.call(0,'GET','generations').json['jobs'][0]['id'],first.json['id'])
             rejected=self.call(0,'POST','accept-programme',{'candidate_id':old_candidate['id'],'digest':old_candidate['digest'],'expected_revision':old_candidate['state_revision'],'confirm_acceptance':True})
             self.assertNotEqual(rejected.status_code,200)
+            old_status=self.call(0,'GET',f"candidates/{old_candidate['id']}").json['status']
+            with patch('progress_storage.current_day',return_value=TODAY+timedelta(days=3)):
+                self.assertEqual(self.call(0,'GET','generations').json['jobs'][0]['id'],first.json['id'])
+            with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_TEST_BUDGET_NANO':str(3*RESERVE)}):
+                denied=self.call(0,'POST','start-training',{})
+                self.assertEqual(denied.status_code,422,denied.json)
+                self.assertEqual(self.call(0,'GET',f"candidates/{old_candidate['id']}").json['status'],old_status)
             with patch.object(Generation,'_launch',autospec=True,side_effect=lambda engine,identity:engine.job(identity)) as launched:
                 second=self.call(0,'POST','start-training',{})
                 duplicate=self.call(0,'POST','start-training',{})
