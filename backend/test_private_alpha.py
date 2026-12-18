@@ -64,6 +64,13 @@ class AlphaTests(unittest.TestCase):
         with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
             r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':self.actuals(e),'expected_revision':0})
         self.assertEqual(r.status_code,200,r.json);return w,e,r.json
+    def log_required(self,plan,skip=None):
+        for w in plan['workouts']:
+            for e in w['exercises']:
+                if e['prescription'].get('optional') or (w['date'],e['exercise_id'])==skip:continue
+                with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
+                    r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':self.actuals(e),'expected_revision':0})
+                self.assertEqual(r.status_code,200,r.json)
     def test_frozen_policy_exact_parity_for_four_retained_outputs(self):
         policy_root=ROOT/'backend/coaching/private_alpha'
         manifest=json.loads((policy_root/'frozen_provenance.json').read_text())
@@ -173,32 +180,94 @@ class AlphaTests(unittest.TestCase):
         events=[json.loads(e['body_json']) for e in review['decision_history'] if e['kind']=='actual_sets_saved']
         self.assertEqual(len(events),2);self.assertEqual(events[1]['before']['revision'],1)
     def test_legacy_history_is_recognised_but_unstated_set_completion_is_not(self):
+        from coaching.private_alpha.service import completion_recorded
         self.prepare();p=self.accepted(self.imported())
-        for w in p['workouts']:
-            for e in w['exercises']:
-                if e['prescription'].get('optional'):continue
-                with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
-                    r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':self.actuals(e),'expected_revision':0})
-                self.assertEqual(r.status_code,200,r.json)
+        self.log_required(p)
         sample_workout,sample_exercise=next((w,e) for w in p['workouts'] for e in w['exercises'] if not e['prescription'].get('optional'))
+        legacy={'name':'Legacy press','planned_sets':3,'planned_reps':'8-10','weight':20,'reps':10,'sets_completed':3}
+        self.assertTrue(completion_recorded(legacy))
         with closing(self.store.connect()) as con,con:
             con.execute('INSERT INTO exercise_completions(user_id,entry_date,exercise_id,workout_id,snapshot_json) VALUES(?,?,?,?,?)',
-                (1,'2026-01-05',sample_exercise['exercise_id'],sample_workout['id'],
-                 json.dumps({'name':'Legacy press','planned_sets':3,'planned_reps':'8-10','weight':20,'reps':10,'sets_completed':3})))
+                (1,'2026-01-05',sample_exercise['exercise_id'],sample_workout['id'],json.dumps(legacy)))
         next_day=date.fromisoformat(p['effective_until'])+timedelta(days=1)
         with patch('coaching.private_alpha.service.current_day',return_value=next_day):
             review=self.service.manual_review()
             self.assertFalse(review['incomplete_performance_evidence'],review)
-            unstated={'name':'Unstated set completion','planned_sets':3,'planned_reps':'8-10','sets':[
-                {'id':'set-1','weight':20,'reps':8,'seconds':None,'rir':0,'completed':True,'set_type':'working','setup_note':''}],'revision':1}
             with closing(self.store.connect()) as con,con:
-                con.execute('INSERT INTO exercise_completions(user_id,entry_date,exercise_id,workout_id,snapshot_json) VALUES(?,?,?,?,?)',
-                    (1,'2026-02-01',sample_exercise['exercise_id'],sample_workout['id'],json.dumps(unstated)))
+                row=con.execute('SELECT snapshot_json FROM exercise_completions WHERE user_id=1 AND entry_date=? AND exercise_id=?',
+                    (sample_workout['date'],sample_exercise['exercise_id'])).fetchone()
+                snapshot=json.loads(row['snapshot_json'])
+                unstated={key:value for key,value in snapshot.items() if key!='is_complete'}
+                self.assertFalse(completion_recorded(unstated))
+                con.execute('UPDATE exercise_completions SET snapshot_json=? WHERE user_id=1 AND entry_date=? AND exercise_id=?',
+                    (json.dumps(unstated),sample_workout['date'],sample_exercise['exercise_id']))
             self.assertTrue(self.service.manual_review()['incomplete_performance_evidence'])
             with closing(self.store.connect()) as con,con:
                 con.execute('UPDATE exercise_completions SET snapshot_json=? WHERE user_id=1 AND entry_date=? AND exercise_id=?',
-                    (json.dumps({**unstated,'is_complete':True}),'2026-02-01',sample_exercise['exercise_id']))
+                    (json.dumps({**unstated,'is_complete':True}),sample_workout['date'],sample_exercise['exercise_id']))
             self.assertFalse(self.service.manual_review()['incomplete_performance_evidence'])
+    def test_historical_partial_does_not_block_completed_required_evidence(self):
+        self.prepare();p=self.accepted(self.imported())
+        self.log_required(p)
+        sample_workout,sample_exercise=next((w,e) for w in p['workouts'] for e in w['exercises'] if not e['prescription'].get('optional'))
+        historical={'name':'Earlier programme partial','planned_sets':3,'planned_reps':'8-10','revision':1,'is_complete':False,
+            'sets':[{'id':'set-1','weight':20,'reps':8,'seconds':None,'rir':0,'completed':True,'set_type':'working','setup_note':''},
+                    {'id':'set-2','weight':20,'reps':8,'seconds':None,'rir':0,'completed':False,'set_type':'working','setup_note':''}]}
+        with closing(self.store.connect()) as con,con:
+            con.execute('INSERT INTO exercise_completions(user_id,entry_date,exercise_id,workout_id,snapshot_json) VALUES(?,?,?,?,?)',
+                (1,'2026-11-01',sample_exercise['exercise_id'],sample_workout['id'],json.dumps(historical)))
+        next_day=date.fromisoformat(p['effective_until'])+timedelta(days=1)
+        with patch('coaching.private_alpha.service.current_day',return_value=next_day):
+            review=self.service.manual_review()
+            self.assertFalse(review['incomplete_performance_evidence'],review)
+            historical=next(row for row in review['logs'] if row['date']=='2026-11-01')
+            self.assertEqual(historical['name'],'Earlier programme partial')
+            self.assertIs(historical['is_complete'],False)
+            recovery={'schema_version':1,'observed_on':next_day.isoformat(),'recovery':'poor',
+                'limitations':{'status':'none','avoid_exercises':[]},'notes':'Synthetic recovery report.'}
+            saved=self.request('POST','observations',{'request_key':'synthetic-scope-recovery-0001','report':recovery})
+            self.assertEqual(saved.status_code,200,saved.json)
+            concern=self.service.manual_review()
+            self.assertFalse(concern['incomplete_performance_evidence'],concern)
+            self.assertEqual(concern['action'],'manual_review_required')
+            limitation={'schema_version':1,'observed_on':next_day.isoformat(),'recovery':'good',
+                'limitations':{'status':'active','avoid_exercises':[]},'notes':'Synthetic limitation report.'}
+            saved=self.request('POST','observations',{'request_key':'synthetic-scope-limitation-0001','report':limitation})
+            self.assertEqual(saved.status_code,200,saved.json)
+            concern=self.service.manual_review()
+            self.assertFalse(concern['incomplete_performance_evidence'],concern)
+            self.assertEqual(concern['action'],'manual_review_required')
+    def test_partial_optional_exercise_does_not_block_required_evidence(self):
+        self.prepare();p=self.accepted(self.imported())
+        optional_workout,optional_exercise=next((w,e) for w in p['workouts'] for e in w['exercises'] if not e['prescription'].get('optional'))
+        with closing(self.store.connect()) as con,con:
+            row=con.execute('SELECT prescription_json FROM exercises WHERE id=?',(optional_exercise['exercise_id'],)).fetchone()
+            prescription=json.loads(row['prescription_json']);prescription['optional']=True
+            con.execute('UPDATE exercises SET prescription_json=? WHERE id=?',(json.dumps(prescription),optional_exercise['exercise_id']))
+        p=self.service.plan()
+        optional_workout,optional_exercise=next((w,e) for w in p['workouts'] for e in w['exercises']
+            if e['exercise_id']==optional_exercise['exercise_id'])
+        self.log_required(p)
+        optional_sets=self.actuals(optional_exercise)
+        working=[row for row,prescribed in zip(optional_sets,optional_exercise['prescription']['targets']) if prescribed['set_type']=='working']
+        working[-1]['completed']=False
+        for row in optional_sets:row['rir']=None
+        with patch('progress_storage.current_day',return_value=date.fromisoformat(optional_workout['date'])):
+            saved=self.request('PUT',f'exercises/{optional_exercise["exercise_id"]}/sets',{'date':optional_workout['date'],'sets':optional_sets,'expected_revision':0})
+        self.assertEqual(saved.status_code,200,saved.json)
+        next_day=date.fromisoformat(p['effective_until'])+timedelta(days=1)
+        with patch('coaching.private_alpha.service.current_day',return_value=next_day):
+            review=self.service.manual_review()
+            self.assertFalse(review['incomplete_performance_evidence'],review)
+            optional_log=next(row for row in review['logs'] if row['date']==optional_workout['date'] and row['exercise_id']==optional_exercise['exercise_id'])
+            self.assertIs(optional_log['is_complete'],False)
+            required_workout,required_exercise=next((w,e) for w in p['workouts'] for e in w['exercises'] if not e['prescription'].get('optional'))
+            sets=self.actuals(required_exercise)
+            for row in sets:row['rir']=None
+            with patch('progress_storage.current_day',return_value=date.fromisoformat(required_workout['date'])):
+                changed=self.request('PUT',f'exercises/{required_exercise["exercise_id"]}/sets',{'date':required_workout['date'],'sets':sets,'expected_revision':1})
+            self.assertEqual(changed.status_code,200,changed.json)
+            self.assertTrue(self.service.manual_review()['incomplete_performance_evidence'])
     def test_bodyweight_band_and_assistance_units_are_not_total_kg(self):
         self.prepare();p=self.accepted(self.imported());w=next(w for w in p['workouts'] if w['exercises']);e=next(e for e in w['exercises'] if e['prescription']['exercise_key']=='assisted_pull_up')
         with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):

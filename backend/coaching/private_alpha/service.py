@@ -357,16 +357,21 @@ class Service:
             logs=[{'date':r['entry_date'],'exercise_id':r['exercise_id'],'workout_id':r['workout_id'],**json.loads(r['snapshot_json'])} for r in con.execute('SELECT entry_date,exercise_id,workout_id,snapshot_json FROM exercise_completions WHERE user_id=? ORDER BY entry_date,exercise_id',(self.owner.user_id,))]
             reports=[json.loads(r['body_json']) for r in con.execute('SELECT body_json FROM coaching_review_reports WHERE user_id=? ORDER BY id',(self.owner.user_id,))]
             events=[dict(r) for r in con.execute('SELECT * FROM alpha_events WHERE owner_id=? ORDER BY id',(self.owner.user_id,))]
-        incomplete=not logs or any(not completion_recorded(r) or any(s.get('completed') and (s.get('rir') is None or s.get('reps') is None) for s in r.get('sets',[]) if s.get('set_type')=='working') for r in logs)
-        # A complete single exercise is not a complete evidence window. Keep
-        # unlogged scheduled exercises visible rather than inferring adherence.
+        # Only required exercises due in the active programme define its
+        # performance-evidence gate. Earlier programmes and optional work stay
+        # in the returned history but cannot hold or satisfy this programme.
         active=self.plan();actual={(r['date'],r['exercise_id']):r for r in logs}
-        if not active or not any(w['exercises'] and validate_date(w['date'])<=current_day() for w in active['workouts']):incomplete=True
+        incomplete=(not logs or not active or
+            not any(w['exercises'] and validate_date(w['date'])<=current_day() for w in active['workouts']))
         for w in active['workouts'] if active else []:
             if validate_date(w['date'])>current_day():continue
             for e in w['exercises']:
                 if e['prescription'].get('optional'):continue
-                if not completion_recorded(actual.get((w['date'],e['exercise_id']),{})):incomplete=True
+                record=actual.get((w['date'],e['exercise_id']),{})
+                if (not completion_recorded(record) or
+                    any(s.get('completed') and (s.get('rir') is None or s.get('reps') is None)
+                        for s in record.get('sets',[]) if s.get('set_type')=='working')):
+                    incomplete=True
         concern=any(r['recovery']=='poor' or r['technique']=='unsure' or r['limitations']['status']=='active' for r in reports[-1:])
         return {'action':'manual_review_required' if concern else 'hold','incomplete_performance_evidence':incomplete,
             'automatic_progression':False,'provider_calls':0,'reason':'Reported concern needs individual review.' if concern else 'Keep the reviewed prescription. Completion or missing logs alone never authorise progression.',

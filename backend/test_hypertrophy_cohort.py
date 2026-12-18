@@ -366,6 +366,40 @@ class CohortTests(unittest.TestCase):
         self.assertNotIn('Legacy press',[row.get('name') for row in other['logs']])
         self.assertEqual(len(provider.requests),3)
 
+    def test_partial_history_and_optional_work_do_not_block_required_continuation(self):
+        from datetime import date,timedelta
+        from coaching.private_alpha.normal import service_for
+        plan,provider,job=self.accept_generated_plan()
+        optional_workout,optional_exercise=self.sample_exercise(plan)
+        with closing(database.get_db_connection()) as con, con:
+            row=con.execute('SELECT prescription_json FROM exercises WHERE id=?',(optional_exercise['exercise_id'],)).fetchone()
+            prescription=json.loads(row['prescription_json']);prescription['optional']=True
+            con.execute('UPDATE exercises SET prescription_json=? WHERE id=?',(json.dumps(prescription),optional_exercise['exercise_id']))
+        plan=service_for(1).plan()
+        optional_workout,optional_exercise=next((w,e) for w in plan['workouts'] for e in w['exercises']
+            if e['exercise_id']==optional_exercise['exercise_id'])
+        self.log_plan_evidence(plan)
+        self.log_exercise(optional_workout,optional_exercise,incomplete=True)
+        self.insert_completion(1,'2026-11-01',optional_exercise['exercise_id'],optional_workout['id'],
+            {'name':'Earlier programme partial','planned_sets':3,'planned_reps':'8-10','revision':1,'is_complete':False,
+             'sets':[{'id':'set-1','weight':20,'reps':8,'seconds':None,'rir':0,'completed':True,'set_type':'working','setup_note':''},
+                     {'id':'set-2','weight':20,'reps':8,'seconds':None,'rir':0,'completed':False,'set_type':'working','setup_note':''}]})
+        end=date.fromisoformat(plan['effective_until']);next_day=end+timedelta(days=1)
+        with patch('progress_storage.current_day',return_value=next_day),patch('coaching.private_alpha.service.current_day',return_value=next_day):
+            review=service_for(1).manual_review()
+            self.assertFalse(review['incomplete_performance_evidence'],review)
+            names=[row.get('name') for row in review['logs']]
+            self.assertIn('Earlier programme partial',names)
+            optional_log=next(row for row in review['logs'] if row['exercise_id']==optional_exercise['exercise_id'] and row['date']==optional_workout['date'])
+            self.assertIs(optional_log['is_complete'],False)
+            self.assertEqual(len(self.call(0,'GET','generations').json['jobs']),1)
+            with patch.object(Generation,'_launch',autospec=True,side_effect=lambda engine,identity:engine.job(identity)):
+                next_job=self.call(0,'POST','start-training',{})
+            self.assertEqual(next_job.status_code,202,next_job.json)
+            self.assertNotEqual(next_job.json['id'],job['id'])
+        self.assertEqual(service_for(1).plan()['plan_id'],plan['plan_id'])
+        self.assertEqual(len(provider.requests),3)
+
 
     def test_normal_onboarding_generation_acceptance_and_isolation(self):
         from test_daily_tracking import TARGETS

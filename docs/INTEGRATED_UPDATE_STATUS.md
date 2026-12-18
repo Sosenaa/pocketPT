@@ -205,3 +205,29 @@ No frozen Stage 8.4 methodology, validator, roadmap, spending control or progres
 Only synthetic and mocked data was used; no live-AI quality check was made. No paid provider call, production database access/migration, flag change, deployment, Expo build or push occurred. Unrelated modified reports (`docs/STAGE11_2_ROUTING_FIX.md`, `docs/STAGE6_LIVE_PILOT_2026-12-10.md`) and `.codex-attachments/` remain untouched. Earlier security candidates (login throttling, CORS origin matching, debug binding, secret validation and OneDrive/PII backup location) remain unchanged and outside this fix.
 
 **Private-build gate remains NO-GO.** Isolated Android-accessible staging, the installed-client/device matrix, production-equivalent restore/deletion rehearsal, qualified food review, live AI quality checks and remaining lint/build/store checks are still open. The public gate remains closed.
+
+## 18 December continuation evidence-scope correction
+
+The remaining issue at commit `3717f61` was independently reproduced. Three focused regression cases were added before changing the code; all three failed with `incomplete_performance_evidence: true` despite every required exercise in the current accepted programme being complete (`.staging/continuation-scope-repro-20261218.txt`). A partial completion row from an earlier programme date and a partial logged optional exercise each held the active programme's evidence gate; the continuation route uses that field to reject an explicit Start request.
+
+`Service.manual_review()` now scopes the performance-evidence gate to required exercises scheduled on or before `current_day()` in the active programme (`backend/coaching/private_alpha/service.py`):
+
+- Each due required exercise must still have a recorded completion (`completion_recorded()` is unchanged), and every completed working set must still have RIR and reps.
+- Missing required logs, incomplete required snapshots, or missing effort on a completed required working set still set `incomplete_performance_evidence: true`.
+- Earlier-programme records and optional work remain stored and returned in `logs`; they neither hold nor satisfy the active programme's required-evidence gate.
+- No historical records were deleted or rewritten, and no completion was fabricated.
+- The separate concern gate is unchanged: poor recovery, unsure technique or active limitations still produce `action: manual_review_required` even when required performance evidence is complete. Rollback concern checks, explicit continuation, shared reservations/spending controls, frozen Stage 8.4 methodology/validators and `automatic_progression: false` are unchanged.
+
+Regression coverage and verification:
+
+- `test_private_alpha.test_historical_partial_does_not_block_completed_required_evidence` logs all required active evidence, inserts an earlier partial completion, confirms it remains visible in `logs` with `is_complete: false`, and confirms `incomplete_performance_evidence: false`. It then posts a poor-recovery-only report and separately an active-limitation-only report (with recovery good); each independently keeps `incomplete_performance_evidence: false` while setting `action: manual_review_required`.
+- `test_private_alpha.test_partial_optional_exercise_does_not_block_required_evidence` marks an active exercise optional, logs complete required evidence plus a partial optional log with missing effort, and confirms `incomplete_performance_evidence: false` while the optional entry stays visible with `is_complete: false`. Removing RIR from a completed required working set then makes evidence incomplete again.
+- `test_private_alpha.test_legacy_history_is_recognised_but_unstated_set_completion_is_not` now removes `is_complete` from an active required snapshot to verify it is incomplete, and verifies adding `is_complete: true` restores completion while the legacy history default remains covered.
+- `test_hypertrophy_cohort.test_partial_history_and_optional_work_do_not_block_required_continuation` combines complete required evidence with a historical partial row and partial optional work; `manual_review()` is complete, explicit `start-training` queues a new job (202), the current plan remains active, and provider requests stay at the existing three.
+- Focused new regression cases after the correction: **3 tests, OK** in 5.199 seconds (`.staging/continuation-scope-focused-20261218.txt`).
+- Focused modules `test_private_alpha` and `test_hypertrophy_cohort`: **42 tests, OK** in 38.725 seconds (`.staging/focused-continuity-scope-20261218.txt`).
+- Complete isolated backend discovery: **467 tests in 127.626 seconds, OK** (`.staging/backend-final-scope-20261218.txt`). This is three tests more than the 464-test run at `3717f61`.
+
+Only synthetic and mocked data was used; no live-AI quality check was made. No paid provider call, production database access/migration, flag change, deployment, Expo build or push occurred. Unrelated modified reports (`docs/STAGE11_2_ROUTING_FIX.md`, `docs/STAGE6_LIVE_PILOT_2026-12-10.md`) and `.codex-attachments/` remain untouched. Earlier security candidates remain unchanged and outside this fix.
+
+**Private-build gate remains NO-GO.** Isolated Android-accessible staging, the installed-client/device matrix, production-equivalent restore/deletion rehearsal, qualified food review, live AI quality checks and remaining lint/build/store checks are still open. The public gate remains closed.
