@@ -169,14 +169,8 @@ class RowingExtensionTests(unittest.TestCase):
 
     def test_rowing_not_registered_by_default_and_existing_render_contract_already_handles_it(self):
         with self.assertRaises(CoachingError):default_registry().resolve('test-rowing')
-        root=Path(__file__).resolve().parents[1]
-        web=(root/'src/components/CoachedExerciseRow.tsx').read_text(encoding='utf-8')
-        mobile=(root/'pocketpt-mobile/src/ExerciseSets.tsx').read_text(encoding='utf-8')
-        self.assertIn("p.kind !== 'resistance'",web)
-        self.assertIn("['seconds', 'distance_m', 'rpe']",web)
-        self.assertIn("exercise.prescription.kind !== 'resistance' && exercise.prescription.kind !== 'timed'",mobile)
-        self.assertIn('endurance ? ["seconds", "distance_m"]',mobile)
-        # A source contract guard supplements, not replaces, the executed API/log test.
+        # The old renderer-string assertions were invalidated by the revised
+        # set form. Runtime mobile rendering is covered by coaching-flows.test.
 
 
 if __name__=='__main__':unittest.main()

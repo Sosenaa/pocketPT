@@ -171,6 +171,9 @@ def sync_stage84_assessment(user_id, *, setup_attempt=None):
     from coaching.private_alpha.integrated import account_enabled
     if not account_enabled(user_id):
         return False
+    from coaching.private_alpha.integrated import access_snapshot
+    if access_snapshot(user_id).get('code') == 'schema_missing':
+        return False
     import training_coach as coach
     body = getUserData() if session.get('id') == user_id else None
     if body is None:
@@ -970,7 +973,19 @@ def replace_training_exercise(exercise_id):
     if access.get('code') == 'backend_unavailable' or access.get('hypertrophy_required') is None:
         return jsonify({'error':'PocketPT could not verify your training goal. No exercise was changed.','code':'training_access_unavailable'}),503
     if access.get('hypertrophy_required'):
-        return jsonify({'error':'Exercise replacement is not yet available for Stage 8.4 programmes. Your programme and training history are unchanged.','code':'stage84_replacement_unavailable'}),409
+        from contextlib import closing
+        with closing(get_db_connection()) as con:
+            owned=con.execute('''SELECT 1 FROM exercises e JOIN workouts w ON w.id=e.workout_id
+                JOIN training_plans p ON p.id=w.plan_id WHERE e.id=? AND p.user_id=?''',
+                (exercise_id,session['id'])).fetchone()
+            stage84=not owned
+            if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='alpha_candidates'").fetchone():
+                stage84=stage84 or con.execute('''SELECT 1 FROM exercises e JOIN workouts w ON w.id=e.workout_id
+                    JOIN training_plans p ON p.id=w.plan_id
+                    JOIN alpha_candidates c ON c.plan_id=p.id AND c.owner_id=p.user_id
+                    WHERE e.id=? AND p.user_id=? LIMIT 1''',(exercise_id,session['id'])).fetchone()
+        if stage84:
+            return jsonify({'error':'Exercise replacement is not yet available for Stage 8.4 programmes. Your programme and training history are unchanged.','code':'stage84_replacement_unavailable'}),409
     from exercise_replacement import replace_exercise
     try:
         return jsonify(replace_exercise(lambda: OpenAI(timeout=40,max_retries=0),session['id'],exercise_id,request.get_json(silent=True))),200
@@ -1399,7 +1414,12 @@ def coaching_profile():
 def coaching_review():
     blocked = legacy_training_write_blocked()
     if blocked:
-        return blocked
+        from contextlib import closing
+        with closing(get_db_connection()) as con:
+            prior=con.execute('SELECT coaching_json FROM training_plans WHERE user_id=? ORDER BY id DESC LIMIT 1',(session['id'],)).fetchone()
+        metadata=json.loads(prior['coaching_json'] or '{}').get('coaching_metadata',{}) if prior else {}
+        if not metadata.get('roadmap_id'):
+            return blocked
     from datetime import timedelta
     import training_coach as coach
     body = getUserData()
@@ -1417,6 +1437,8 @@ def coaching_review():
                 return jsonify({'programme': held, 'id': None}), 200
             return jsonify({'error': 'Review this roadmap through your training strategy.',
                             'code': 'roadmap_review_required'}), 409
+        if blocked:
+            return blocked
         fingerprint = context['_state_token']
         programme = coach.generate_validated(OpenAI(timeout=90, max_retries=0), context)
         if programme['decision'] in ('needs_information', 'keep'):
@@ -1854,8 +1876,9 @@ def getTrainingPlan():
         active_id = active_plan_id(user_id, selected_day, cursor) if access.get('allowed') else None
         if active_id is not None:
             plan = cursor.execute('SELECT * FROM training_plans WHERE id=? AND user_id=?', (active_id,user_id)).fetchone()
-        elif selected_day < current_day().isoformat():
-            # Keep old records readable only on explicitly historical dates.
+        elif plan and (selected_day < current_day().isoformat() or plan['coaching_json']):
+            # Existing saved plans remain readable by installed clients. Old
+            # hypertrophy creation remains blocked by the write gate.
             historical_legacy = bool(plan)
         else:
             plan = None
@@ -1868,6 +1891,12 @@ def getTrainingPlan():
 
     #get all workouts that belong to this plan
     import training_coach as coach
+    if (historical_legacy and selected_day >= current_day().isoformat()
+            and plan['effective_from']
+            and (date.fromisoformat(selected_day)-date.fromisoformat(plan['effective_from'])).days >= 28):
+        con.close()
+        return jsonify({'error': 'This saved routine has finished. Your earlier training remains available. Open Train to request a reviewed programme for the next phase.',
+                        'code': 'hypertrophy_programme_unavailable'}), 409
     selected_week = coach.week_index(plan, selected_date or current_day().isoformat())
     workouts = cursor.execute("SELECT * FROM workouts WHERE plan_id = ? AND week_index=?",(plan["id"], selected_week)).fetchall()
 

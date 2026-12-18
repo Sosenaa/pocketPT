@@ -75,7 +75,7 @@ export function FoodRows({
                 </Txt>
               </View>
               <Txt bold size={12} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ flex: 1, textAlign: 'right' }}>
-                {`${fmt(totals.energy_kcal)} kcal P ${fmt(totals.protein_g, 1)} C ${fmt(totals.carbohydrates_g, 1)} F ${fmt(totals.fat_g, 1)}`}
+                {`${fmt(totals.energy_kcal)} kcal  P ${fmt(totals.protein_g, 1)}  C ${fmt(totals.carbohydrates_g, 1)}  F ${fmt(totals.fat_g, 1)}`}
               </Txt>
             </Row>
               {occasion && canLog && (

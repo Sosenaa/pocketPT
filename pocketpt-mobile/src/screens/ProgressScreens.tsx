@@ -3,7 +3,7 @@ import { Pressable, View } from "react-native";
 import { api } from "../api";
 import { Trend } from "../components";
 import {ExerciseProgress} from "../ExerciseProgress";
-import { useAction, useResource, useSelectedDate, useToday } from "../hooks";
+import { useAction, useResource, useToday } from "../hooks";
 import { useNav, type ScreenProps } from "../navigation";
 import type {
   Adjustment,
@@ -28,7 +28,6 @@ import {
   Txt,
   confirm,
   fmt,
-  num,
   today,
 } from "../ui";
 
@@ -343,9 +342,11 @@ export function CheckinScreen({ route, navigation }: ScreenProps<"Checkin">) {
     [editing, setEditing] = useState(false),
     action = useAction();
   useEffect(() => {
-    if (resource.data?.feedback) setAnswers(resource.data.feedback);
-    else
-      setAnswers({
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      if (resource.data?.feedback) setAnswers(resource.data.feedback);
+      else setAnswers({
         hunger: "",
         energy: "",
         recovery: "",
@@ -355,8 +356,10 @@ export function CheckinScreen({ route, navigation }: ScreenProps<"Checkin">) {
         technique: "",
         notes: "",
       });
-    setStep(0);
-    setEditing(false);
+      setStep(0);
+      setEditing(false);
+    });
+    return () => { active = false; };
   }, [resource.data]);
   const reviewing = Boolean(resource.data?.feedback && !editing),
     visible = questions.slice(step * 2, step * 2 + 2);

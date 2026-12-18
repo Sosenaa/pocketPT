@@ -89,7 +89,14 @@ class FoundationTests(unittest.TestCase):
     def test_all_retained_cases_preserve_semantics_despite_explained_source_hash(self):
         old = json.loads((ROOT/'docs/baselines/coaching-2026-12-08.json').read_text(encoding='utf-8'))
         current = report()
-        self.assertEqual(current['results'], old['results'])
+        # Four later optional intent fields are empty in the historical
+        # fixtures. Compare the original schema exactly, then verify their
+        # defaults independently without rewriting the frozen baseline.
+        original_schema=deepcopy(current['results'])
+        for case in original_schema:
+            for field in ('primary_priority_kind','primary_priority','secondary_priority_kind','secondary_priority'):
+                self.assertEqual(case['profile'].pop(field), '')
+        self.assertEqual(original_schema, old['results'])
         self.assertEqual(current['original_reproduction'], old['original_reproduction'])
         self.assertNotEqual(current['source_sha256']['training_coach.py'], old['source_sha256']['training_coach.py'])
         # The actual registered entry point and original algorithm must agree,

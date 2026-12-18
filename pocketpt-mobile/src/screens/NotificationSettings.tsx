@@ -9,8 +9,10 @@ import type { ScreenProps } from '../navigation';
 
 export default function NotificationSettings({navigation}: ScreenProps<'Notifications'>) {
   const {member} = useSession(), action = useAction();
+  const memberId = member?.id;
+  const setActionError = action.setError;
   const [prefs, setPrefs] = useState(defaultReminders), [time, setTime] = useState('18:00'), [ready, setReady] = useState(false);
-  useEffect(() => { if (member) void getReminders(member.id).then(p => {setPrefs(p); setTime(`${String(p.hour).padStart(2,'0')}:${String(p.minute).padStart(2,'0')}`); setReady(true);}).catch(() => action.setError('Could not load reminder settings.')); }, [member?.id]);
+  useEffect(() => { if (memberId) void getReminders(memberId).then(p => {setPrefs(p); setTime(`${String(p.hour).padStart(2,'0')}:${String(p.minute).padStart(2,'0')}`); setReady(true);}).catch(() => setActionError('Could not load reminder settings.')); }, [memberId, setActionError]);
   return <Screen title="Notifications" onBack={navigation.goBack}>
     {Platform.OS === 'web' && <Notice text="Reminders and lock-screen controls are available in the installed Android app." />}
     <Card>

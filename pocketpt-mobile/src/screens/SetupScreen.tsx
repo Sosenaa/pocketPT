@@ -24,7 +24,6 @@ import {
   confirm,
   fmt,
   num,
-  today,
   type IconName,
 } from "../ui";
 import type { ScreenProps } from "../navigation";
@@ -124,7 +123,7 @@ export default function SetupScreen({
   const generation = usePlanGeneration();
   const needsEstimate = step >= 4;
   const draftKey = `pocketpt.setup.${session.member?.id}`;
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true);
     setLoadError("");
     try {
@@ -189,10 +188,10 @@ export default function SetupScreen({
     } finally {
       setLoading(false);
     }
-  }
+  }, [editing, draftKey]);
   useEffect(() => {
     void load();
-  }, []);
+  }, [load]);
   useEffect(() => {
     if (loading || loadError || editing) return;
     const timer = setTimeout(() => {

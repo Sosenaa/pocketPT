@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
@@ -37,15 +38,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [needsSetup, setNeedsSetup] = useState(false);
-  async function clear() {
+  const clear = useCallback(async () => {
     setMember(null);
     setNeedsSetup(false);
     await storeToken(null);
     await clearDeviceNotifications().catch(() => {});
     await clearWorkoutRest();
     await clearWorkoutDrafts().catch(()=>{});
-  }
-  async function restore() {
+  }, []);
+  const restore = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -69,13 +70,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }
+  }, [clear]);
   useEffect(() => {
     onSessionExpired(() => {
       void clear();
     });
     void restore();
-  }, []);
+  }, [clear, restore]);
   useEffect(() => {
     if (!member || needsSetup) return;
     const refresh = () => { void refreshReminders(member.id).catch(() => {}); };
@@ -84,7 +85,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const actions = Platform.OS === 'web' ? undefined : Notifications.addNotificationResponseReceivedListener(response => { void handleWorkoutAction(response); });
     if (Platform.OS !== 'web') void Notifications.getLastNotificationResponseAsync().then(response => { if (response) void handleWorkoutAction(response); }).catch(() => {});
     return () => { app.remove(); actions?.remove(); };
-  }, [member?.id, needsSetup]);
+  }, [member, needsSetup]);
   async function login(username: string, password: string) {
     const result = await api<{
       token: string;

@@ -234,16 +234,17 @@ export function MoreScreen() {
     session = useSession(),
     prefs = useResource<Preferences>("nutritionPreferences"),
     action = useAction();
+  const memberId=session.member?.id;
   const [coachingAccess, setCoachingAccess] = useState<{status:'checking'|'ready'|'error'; value?:CoachingAccess; error?:string}>({status:'checking'});
   const [accessAttempt, setAccessAttempt] = useState(0);
   useEffect(() => {
     let active = true;
-    setCoachingAccess({status:'checking'});
-    if (session.member) void coachingApi<CoachingAccess>("access")
+    void Promise.resolve().then(() => { if (active) setCoachingAccess({status:'checking'}); });
+    if (memberId) void coachingApi<CoachingAccess>("access")
       .then(value => { if (active) setCoachingAccess({status:'ready',value}); })
       .catch(error => { if (active) setCoachingAccess({status:'error',error:error instanceof Error ? error.message : 'The coaching access check failed.'}); });
     return () => { active = false; };
-  }, [session.member?.id,accessAttempt]);
+  }, [memberId,accessAttempt]);
   const hypertrophyRequested = coachingAccess.value?.hypertrophy_required === true || coaching.data?.primary_goal === 'hypertrophy';
   const coachingAvailable = coachingAccess.status === 'ready' && coachingAccess.value?.allowed === true && coachingAccess.value.enabled === true;
   const mayUseLegacyTraining = coachingAccess.status === 'ready' && coachingAccess.value?.hypertrophy_required === false && Boolean(coaching.data) && coaching.data?.primary_goal !== 'hypertrophy';

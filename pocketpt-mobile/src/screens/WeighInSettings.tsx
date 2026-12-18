@@ -26,11 +26,15 @@ export function WeighInSettings({
     [weekday, setWeekday] = useState(0),
     [monthDay, setMonthDay] = useState("1");
   useEffect(() => {
-    if (resource.data) {
-      setFrequency(resource.data.weigh_in.frequency);
-      setWeekday(resource.data.weigh_in.weekday);
-      setMonthDay(String(resource.data.weigh_in.month_day));
-    }
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active && resource.data) {
+        setFrequency(resource.data.weigh_in.frequency);
+        setWeekday(resource.data.weigh_in.weekday);
+        setMonthDay(String(resource.data.weigh_in.month_day));
+      }
+    });
+    return () => { active = false; };
   }, [resource.data]);
   return (
     <Screen

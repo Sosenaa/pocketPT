@@ -175,7 +175,7 @@ class MobileSetupTests(unittest.TestCase):
             self.assertEqual(response.status_code, 409, (path, response.get_json()))
             self.assertEqual(response.get_json()['code'], 'coaching_temporarily_disabled', path)
         replacement = self.client.post('/api/trainingDiary/exercises/11/replace', json={'date':'2026-11-26'})
-        self.assertEqual(replacement.status_code, 409)
+        self.assertEqual(replacement.status_code, 409, replacement.get_json())
         self.assertEqual(replacement.get_json()['code'], 'stage84_replacement_unavailable')
         with self.app.test_request_context('/api/generateTrainingPlan'):
             from flask import session

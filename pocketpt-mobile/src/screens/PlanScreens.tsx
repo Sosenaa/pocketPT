@@ -52,12 +52,13 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
     [date, setDate] = useSelectedDate(),
     plan = useResource<TrainingPlan>(`getTrainingPlan?date=${date}`, true),
     action = useAction();
+  const setActionError = action.setError;
   const [expanded, setExpanded] = useState<Set<number>>(new Set()),
     [errorFor, setErrorFor] = useState<number | null>(null);
   const [showProgramme, setShowProgramme] = useState(false), [showWeek, setShowWeek] = useState(false);
   useEffect(() => {
     if (route.params?.date) setDate(route.params.date);
-  }, [route.params?.date]);
+  }, [route.params?.date, setDate]);
   const workout = plan.data?.workouts.find(
     (w) => w.day_name === weekDay(date) && w.exercises.length > 0,
   );
@@ -65,16 +66,15 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
     `trainingDiary?date=${date}${workout ? `&workout_id=${workout.id}` : ""}`,
   );
   useEffect(() => {
-    setExpanded(
-      new Set(
-        workout?.exercises
-          .slice(0, 2)
-          .map((exercise) => exercise.exercise_id) || [],
-      ),
-    );
-    setErrorFor(null);
-    action.setError("");
-  }, [date, workout?.id]);
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      setExpanded(new Set(workout?.exercises.slice(0, 2).map(exercise => exercise.exercise_id) || []));
+      setErrorFor(null);
+      setActionError("");
+    });
+    return () => { active = false; };
+  }, [date, workout?.id, workout?.exercises, setActionError]);
   const totalSets =
     workout?.exercises.reduce(
       (sum, exercise) =>
@@ -293,12 +293,14 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
 
 export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
   const {member}=useSession();
+  const memberId=member?.id;
   const [gate,setGate]=useState<{kind:'checking'|'legacy'|'coaching'|'error';message?:string}>({kind:'checking'});
   const [attempt,setAttempt]=useState(0);
   useEffect(()=>{
-    let active=true;setGate({kind:'checking'});
-    if(!member){setGate({kind:'error',message:'Your PocketPT session is unavailable. Sign in again to load training.'});return()=>{active=false;};}
-    if(!API_BASE_URL_CONFIGURED){setGate({kind:'error',message:'PocketPT cannot check coaching access because this build has no backend address. Update the app or contact support; no legacy plan was loaded.'});return()=>{active=false;};}
+    let active=true;
+    void Promise.resolve().then(()=>{if(active)setGate({kind:'checking'});});
+    if(!memberId){void Promise.resolve().then(()=>{if(active)setGate({kind:'error',message:'Your PocketPT session is unavailable. Sign in again to load training.'});});return()=>{active=false;};}
+    if(!API_BASE_URL_CONFIGURED){void Promise.resolve().then(()=>{if(active)setGate({kind:'error',message:'PocketPT cannot check coaching access because this build has no backend address. Update the app or contact support; no legacy plan was loaded.'});});return()=>{active=false;};}
     void coachingApi<CoachingAccess>('access').then(result=>{
       if(!result || typeof result.allowed!=='boolean')throw new Error('The backend returned an invalid coaching access response. Retry the check; no legacy plan was loaded.');
       if(!active)return;
@@ -346,7 +348,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
       setGate({kind:'error',message});
     });
     return()=>{active=false;};
-  },[member?.id,attempt]);
+  },[memberId,attempt]);
   if(gate.kind==='checking')return <Screen title="Train"><Loader loading error="" retry={()=>setAttempt(n=>n+1)} /></Screen>;
   if(gate.kind==='error')return <Screen title="Train"><Notice error text={gate.message} /><Button title="Retry access check" secondary onPress={()=>setAttempt(n=>n+1)} /></Screen>;
   return gate.kind==='coaching'?<HypertrophyCoachScreen key={member?.id} intent={route.params} />:<LegacyTrainScreen route={route} />;

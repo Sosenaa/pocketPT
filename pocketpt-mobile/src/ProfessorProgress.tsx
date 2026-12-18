@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Animated, AppState, Easing, Image, StyleSheet, View } from 'react-native';
 import { generationMessage, type GenerationStage } from './planGeneration';
 import { c, Txt } from './ui';
+import professorPortrait from '../assets/visuals/professor-pocketpt-v1.png';
 
 export function ProfessorProgress({ stage, goal, review = false }: {
   stage: GenerationStage; goal?: string; review?: boolean;
 }) {
-  const motion = useRef(new Animated.Value(0)).current;
+  const [motion] = useState(() => new Animated.Value(0));
   const [reduceMotion, setReduceMotion] = useState(true);
   const [foreground, setForeground] = useState(AppState.currentState === 'active');
   useEffect(() => {
@@ -31,7 +32,7 @@ export function ProfessorProgress({ stage, goal, review = false }: {
       <Animated.View style={[s.halo, { opacity: motion.interpolate({inputRange: [0, 1], outputRange: [0.12, 0.22]}) }]} />
       <Animated.View style={{transform: [{translateY: motion.interpolate({inputRange: [0, 1], outputRange: [2, -4]})},
         {rotate: motion.interpolate({inputRange: [0, 1], outputRange: ['-1deg', '1deg']})}]}}>
-        <Image source={require('../assets/visuals/professor-pocketpt-v1.png')} style={s.image} resizeMode="contain" />
+        <Image source={professorPortrait} style={s.image} resizeMode="contain" />
       </Animated.View>
     </View>
     <Txt size={13} bold style={s.name}>PROFESSOR POCKETPT</Txt>

@@ -165,7 +165,10 @@ export function RegisterScreen({ navigation }: ScreenProps<"Register">) {
       title={step === 0 ? "Let’s get started" : "Secure your account"}
       subtitle={`Create your account · ${step + 1} of 2`}
       onBack={() => {
-        if (!action.busy) step ? setStep(0) : navigation.goBack();
+        if (!action.busy) {
+          if (step) setStep(0);
+          else navigation.goBack();
+        }
       }}
       footer={
         <Button

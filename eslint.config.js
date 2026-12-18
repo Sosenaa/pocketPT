@@ -13,11 +13,16 @@ export default defineConfig([
       js.configs.recommended,
       tseslint.configs.recommended,
       reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
     ],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+  },
+  {
+    // The Vite Fast Refresh contract applies to the browser app. Expo uses
+    // Metro, so mixed native component/helper modules are checked by its build.
+    files: ['src/**/*.{ts,tsx}'],
+    extends: [reactRefresh.configs.vite],
   },
 ])

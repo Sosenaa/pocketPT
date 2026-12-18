@@ -154,9 +154,16 @@ class Generation:
             con.execute('BEGIN IMMEDIATE')
             require_claim(con,owner,setup_attempt)
             state=self.service.state(con)
-            if state['active_candidate'] and con.execute('SELECT 1 FROM alpha_candidates WHERE id=? AND owner_id=? AND assessment_id=?',
-                    (state['active_candidate'],owner,state['assessment_id'])).fetchone():
-                raise ValueError('Your current programme is already active.')
+            if state['active_candidate']:
+                accepted=con.execute('SELECT 1 FROM alpha_candidates WHERE id=? AND owner_id=? AND assessment_id=? AND status=?',
+                    (state['active_candidate'],owner,state['assessment_id'],'accepted')).fetchone()
+                if accepted:
+                    current=self.service.plan(state['active_candidate'])
+                    if validate_date(current['effective_until'])>=current_day():
+                        raise ValueError('Your current programme is already active.')
+                    review=self.service.manual_review()
+                    if review['incomplete_performance_evidence'] or review['action']=='manual_review_required':
+                        raise ValueError('Review incomplete training and recovery evidence before requesting another programme. Your history is saved.')
             data=self._input(con,start)
             token=self.service.repo._state_token(con,owner)
             digest=fingerprint(data)

@@ -138,11 +138,14 @@ class StoredClientTests(unittest.TestCase):
                     self.assertEqual(sum(t['repeat'] for t in before['targets']),sum(t['repeat'] for t in after['targets']))
         coach.validate_programme(adapted,effective); audit.audit_programme(adapted,effective)
 
-    def test_new_stable_resistance_routine_remains_loggable_after_four_weeks(self):
+    def test_saved_routine_history_remains_readable_but_current_training_stops_after_four_weeks(self):
         context=deepcopy(dict(upgrade_scenarios())['beginner_hypertrophy'])
         programme=self.seed_client(100,context)
-        with patch('progress_storage.current_day',return_value=date(2027,1,11)):
+        with patch('progress_storage.current_day',return_value=date(2027,1,11)), patch('app.current_day',return_value=date(2027,1,11)):
             client=self.client_for(100)
+            current=client.get('/api/getTrainingPlan?date=2027-01-11')
+            self.assertEqual(current.status_code,409,current.get_json())
+            self.assertEqual(current.get_json()['code'],'hypertrophy_programme_unavailable')
             response=client.get('/api/getTrainingPlan?date=2027-01-04')
             self.assertEqual(response.status_code,200,response.get_json())
             data=response.get_json(); self.assertTrue(data['coaching']['review_due']); self.assertTrue(data['coaching']['repeating'])

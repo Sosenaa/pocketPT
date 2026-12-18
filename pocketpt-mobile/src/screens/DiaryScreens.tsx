@@ -3,14 +3,13 @@ import { randomUUID } from "expo-crypto";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { Tabs } from "../navigation";
 import type {MealPlanPreview} from "../contracts/diet";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { api, ApiError } from "../api";
 import { useAction, useResource, useSelectedDate, useToday } from "../hooks";
 import { useNav } from "../navigation";
 import type {
   FoodDiary,
   ProgressData,
-  TrainingDiary,
   TrainingPlan,
   SavedWeeklyDiet,
   Preferences,
@@ -20,8 +19,6 @@ import { RoundAction, WorkoutHero, WeekStrip } from "../visuals";
 import { FoodRows } from "../FoodRows";
 import {
   Button,
-  Icon,
-  c,
   Card,
   DateSelector,
   Heading,
@@ -120,7 +117,7 @@ export function FoodDayScreen({
   const [ingredientSwap,setIngredientSwap]=useState<{preview:string;before:{name:string;quantity:string;eaten?:boolean};after:{name:string;quantity:string;totals:{energy_kcal:number}};request:{date:string;reference:string;expected_revision:number;request_id:string}}|null>(null);
   useEffect(() => {
     if (initialDate) setDate(initialDate);
-  }, [initialDate]);
+  }, [initialDate, setDate]);
   const day = saved.data?.plan.days.find(
     (day) => day.day_name === weekDay(date),
   );

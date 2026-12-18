@@ -48,17 +48,18 @@ export function useRestTimer(owner:number|undefined, scope:string) {
     return()=>{active=false;};
   },[owner,scope]);
   const remaining=timer?.scope===scope?secondsRemaining(timer.end,now):null;
+  const running=remaining!=null && remaining>0;
   useEffect(()=>{
-    if(remaining==null || remaining===0)return;
-    const running=setInterval(()=>setNow(Date.now()),250);
+    if(!running)return;
+    const interval=setInterval(()=>setNow(Date.now()),250);
     const app=AppState.addEventListener('change',state=>{if(state==='active')setNow(Date.now());});
-    return()=>{clearInterval(running);app.remove();};
-  },[timer?.end,scope,remaining===0]);
+    return()=>{clearInterval(interval);app.remove();};
+  },[running]);
   useEffect(()=>{
     if(remaining===0 && timer && vibrate && buzzed.current!==timer.end && AppState.currentState==='active'){
       buzzed.current=timer.end;Vibration.vibrate(250);
     }
-  },[remaining,timer?.end,vibrate]);
+  },[remaining,timer,vibrate]);
   function setEnd(end:number,notify=alert){
     if(!owner || !scope)return;
     ++bumped.current;setNow(Date.now());setTimer({scope,end});

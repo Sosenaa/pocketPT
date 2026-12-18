@@ -238,6 +238,36 @@ class CohortTests(unittest.TestCase):
         self.assertEqual(result.json['approval']['status'],'consumed')
         self.assertEqual(result.json['provider_requests'],[])
 
+    def test_completed_block_requires_evidence_and_explicit_next_request(self):
+        from datetime import date,timedelta
+        from coaching.private_alpha.normal import service_for
+        from coaching.private_alpha.service import Service
+        clear=self.setup_details()
+        original=Generation.__init__
+        def synchronous(instance,*args,**kwargs):
+            original(instance,*args,**kwargs);instance.background=False
+        provider=MockProvider()
+        with patch.object(Generation,'__init__',synchronous),patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=provider.send):
+            self.assertEqual(self.finish_setup(clear).status_code,200)
+        job=self.call(0,'GET','generations').json['jobs'][0]
+        candidate=self.call(0,'GET',f"candidates/{job['candidate_id']}").json
+        status=self.call(0,'GET','status').json
+        accepted=self.call(0,'POST','accept-programme',{'candidate_id':candidate['id'],'digest':candidate['digest'],
+            'expected_revision':status['state']['revision'],'confirm_acceptance':True})
+        self.assertEqual(accepted.status_code,200,accepted.json)
+        plan=service_for(1).plan()
+        end=date.fromisoformat(plan['effective_until'])
+        with patch('progress_storage.current_day',return_value=end+timedelta(days=1)),patch('coaching.private_alpha.service.current_day',return_value=end+timedelta(days=1)):
+            held=self.call(0,'POST','start-training',{})
+            self.assertEqual(held.status_code,422,held.json)
+            self.assertEqual(len(provider.requests),3)
+            with patch.object(Service,'manual_review',return_value={'incomplete_performance_evidence':False,'action':'hold'}),patch.object(Generation,'_launch',autospec=True,side_effect=lambda engine,identity:engine.job(identity)):
+                next_job=self.call(0,'POST','start-training',{})
+            self.assertEqual(next_job.status_code,202,next_job.json)
+            self.assertNotEqual(next_job.json['id'],job['id'])
+        self.assertEqual(service_for(1).plan()['plan_id'],plan['plan_id'])
+        self.assertEqual(len(provider.requests),3)
+
 
     def test_normal_onboarding_generation_acceptance_and_isolation(self):
         from test_daily_tracking import TARGETS

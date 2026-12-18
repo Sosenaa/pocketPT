@@ -1,10 +1,9 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {AppState,BackHandler,View} from 'react-native';
-import DateTimePicker from '@react-native-community/datetimepicker';
 import {randomUUID} from 'expo-crypto';
 import {API_URL} from './api';
 import {coachingApi} from './coachingApi';
-import type {CoachingAssessment,CoachingCandidate,CoachingJob,CoachingPlan,CoachingRoadmap,CoachingStatus} from './coachingTypes';
+import type {CoachingCandidate,CoachingJob,CoachingPlan,CoachingRoadmap,CoachingStatus} from './coachingTypes';
 import {ExerciseSets} from './ExerciseSets';
 import {unitName} from './coachingUnits';
 import {ProfessorProgress} from './ProfessorProgress';
@@ -16,9 +15,6 @@ import {TrainingReadiness, emptyReadiness, readinessComplete} from './TrainingRe
 import {resolveWorkoutDate,type WorkoutIntent} from './workoutDate';
 import {useRestTimer,RestTimerCard} from './WorkoutRestTimer';
 
-const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const screenQuestions: Record<string,string>={symptoms:'Current/recent chest pain, fainting or unexplained severe breathlessness?',clinician_limits:'Condition, medication or clinician advice requiring exercise guidance?',pain_injury_illness:'Current pain, injury or illness needing exercise modification?',other_uncertainty:'Other unresolved restriction or uncertainty about exercising?'};
-function tomorrow(day: string) {const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+1);return localDate(d);}
 function localDate(d: Date) {return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function shift(day:string,n:number) {const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return localDate(d);}
 function monday(day:string) {const d=new Date(day+'T12:00:00');return shift(day,-((d.getDay()+6)%7));}
@@ -33,16 +29,12 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
   const [editingReadiness,setEditingReadiness]=useState(false);
   const [foreground,setForeground]=useState(AppState.currentState!=='background');
   const [status,setStatus]=useState<CoachingStatus|null>(null),[plan,setPlan]=useState<CoachingPlan|null>(null),[jobs,setJobs]=useState<CoachingJob[]>([]),[candidate,setCandidate]=useState<CoachingCandidate|null>(null);
-  const [onboardingDefaults,setOnboardingDefaults]=useState<CoachingAssessment|null>(null);
   const [selectedDate,setSelectedDate]=useState(today()),[diary,setDiary]=useState<TrainingDiary|null>(null),[opened,setOpened]=useState<number|null>(null),[review,setReview]=useState<{reason:string;action:string;incomplete_performance_evidence:boolean;logs:unknown[];reports:unknown[];decision_history?:{id:number;kind:string;body_json:string}[]}|null>(null);
-  const [start,setStart]=useState(''),[pickDate,setPickDate]=useState(false),[wholeReviewed,setWholeReviewed]=useState(false),[athleteReviewed,setAthleteReviewed]=useState(false),[reviewNotes,setReviewNotes]=useState('');
-  const [showWorkload,setShowWorkload]=useState(false);
   const [assessmentStep,setAssessmentStep]=useState(0);
-  const generationKey=useRef(randomUUID()),actionLock=useRef(false);
+  const actionLock=useRef(false);
   const refresh=useCallback(async()=>{
-    const [s,p,j,r,d]=await Promise.all([coachingApi<CoachingStatus>('status'),coachingApi<{plan:CoachingPlan|null}>('plan'),coachingApi<{jobs:CoachingJob[]}>('generations'),coachingApi<typeof review>('manual-review'),coachingApi<{body_details:CoachingAssessment['body_details']|null;profile:CoachingAssessment['profile']|null}>('onboarding-defaults')]);
+    const [s,p,j,r]=await Promise.all([coachingApi<CoachingStatus>('status'),coachingApi<{plan:CoachingPlan|null}>('plan'),coachingApi<{jobs:CoachingJob[]}>('generations'),coachingApi<typeof review>('manual-review')]);
     setStatus(s);setPlan(p.plan);setJobs(j.jobs);setReview(r);
-    setOnboardingDefaults(d.body_details&&d.profile?{body_details:d.body_details,profile:d.profile,allow_time_flexibility:false,session_time_limits:{}}:null);
   },[]);
   useEffect(()=>{let active=true;void refresh().catch(e=>{if(active)setError(e instanceof Error?e.message:'Could not connect to coaching.');}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[refresh,member?.id]);
   useEffect(()=>{const back=BackHandler.addEventListener('hardwareBackPress',()=>{if(pane==='assessment' && assessmentStep>0){setAssessmentStep(assessmentStep-1);return true;}if(pane!=='home'){setPane('home');return true;}return false;});return()=>back.remove();},[pane,assessmentStep]);
@@ -59,9 +51,9 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
       initialPlan.current=true;
       setSelectedDate(status?.today ?? today());setPane('train');
     }
-  },[intent,plan?.plan_id,status?.today]);
+  },[intent,plan,status?.today]);
   const latestCandidate=status?.candidates.find(c=>c.state_revision===status.state.revision && (c.status==='validated_pending_human_review'||c.status==='reviewed_pending_acceptance'));
-  useEffect(()=>{let cancelled=false;if(latestCandidate && pane==='programme') void coachingApi<CoachingCandidate>('candidates/'+latestCandidate.id).then(c=>{if(!cancelled)setCandidate(c);}).catch(e=>{if(!cancelled)setError(e.message);});return()=>{cancelled=true;};},[latestCandidate?.id,pane]);
+  useEffect(()=>{let cancelled=false;if(latestCandidate && pane==='programme') void coachingApi<CoachingCandidate>('candidates/'+latestCandidate.id).then(c=>{if(!cancelled)setCandidate(c);}).catch(e=>{if(!cancelled)setError(e.message);});return()=>{cancelled=true;};},[latestCandidate,pane]);
   const currentCandidate=latestCandidate && candidate?.id===latestCandidate.id?candidate:null;
   const activeJob=jobs.find(j=>j.status==='queued'||j.status==='running');
   const expiredCandidate=Boolean(currentCandidate && currentCandidate.bundle.start_date<=(status?.today || today()));
@@ -79,7 +71,7 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
       void refresh().catch(e=>{if(!cancelled)setError(e.message);}).finally(()=>{pending=false;});
     },2000);
     return()=>{cancelled=true;clearInterval(timer);};
-  },[activeJob?.id,authenticated,foreground,refresh]);
+  },[activeJob,authenticated,foreground,refresh]);
   const resolved=plan?resolveWorkoutDate(plan,status?.today ?? today(),{date:selectedDate,workoutId:requestedWorkout}):null;
   const workout=resolved?.workout;
   const visibleDiary=diary?.date===selectedDate && diary.workout_id===workout?.id?diary:null;
@@ -138,10 +130,10 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
         <Button title="Save readiness" disabled={busy||!status.enabled||!status.assessment||!readinessComplete(readiness)} onPress={()=>void action(async()=>{await coachingApi('screening','PUT',{screening:{...readiness,observed_on:currentDay},expected_revision:status.state.revision});await refresh();setReadiness(emptyReadiness());setEditingReadiness(false);})} />
       </> : null}
       {activeJob && <ProfessorProgress stage={activeJob.phase==='roadmap'?'reviewing':activeJob.phase==='draft'?'building':'checking'} goal="hypertrophy" />}
-      {!activeJob && !editingReadiness && (!latestCandidate || expiredCandidate) && !plan && status.screening?.status==='completed_no_reported_concerns' && <>
-        <Card><Txt bold size={22}>Your training programme</Txt><Txt muted>Your saved assessment is ready for training preparation.</Txt>
+      {!activeJob && !editingReadiness && (!latestCandidate || expiredCandidate) && (!plan || (plan.active && !!plan.effective_until && plan.effective_until<currentDay)) && status.screening?.status==='completed_no_reported_concerns' && <>
+        <Card><Txt bold size={22}>Your training programme</Txt><Txt muted>{plan?'Your completed programme and actual results remain in history. Review them before requesting another programme.':'Your saved assessment is ready for training preparation.'}</Txt>
         {expiredCandidate && <Notice text="This unaccepted programme's start date has passed. Request a new candidate for a future date, then review and accept it. This may use the existing generation budget." />}
-        <Button title={jobs.length?'Generate training again':'Generate training'} disabled={busy||!status.enabled||!status.generation_enabled} onPress={()=>void action(async()=>{await coachingApi('start-training','POST',{});await refresh();})} />
+        <Button title={plan?'Request next reviewed programme':jobs.length?'Generate training again':'Generate training'} disabled={busy||!status.enabled||!status.generation_enabled} onPress={()=>void action(async()=>{await coachingApi('start-training','POST',{});await refresh();})} />
         {!status.generation_enabled && <Notice text="Training generation is temporarily unavailable. Your details are saved." />}</Card>
       </>}
       {jobs.filter(j=>j.status==='stopped'||j.status==='rejected'||j.status==='needs_information').slice(0,1).map(j=><Notice key={j.id} error text="The last programme could not be completed. Your assessment is saved. Review your details or try again when generation is available." />)}

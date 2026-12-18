@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Linking, Pressable, View } from "react-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { useIsFocused } from "@react-navigation/native";
@@ -18,7 +18,6 @@ import { nutrients, Macros } from "../components";
 import {
   Button,
   Card,
-  Choice,
   Input,
   Loader,
   Notice,
@@ -42,9 +41,6 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
     [retry, setRetry] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
-    setResult(null);
-    setError("");
-    setBusy(query.trim().length >= 3);
     const timer = setTimeout(() => {
       if (query.trim().length < 3) return;
       void api<FoodSearchResults>(
@@ -66,6 +62,11 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
       controller.abort();
     };
   }, [query, source, page, retry]);
+  function prepareSearch() {
+    setResult(null);
+    setError("");
+    setBusy(query.trim().length >= 3);
+  }
   return (
     <Screen
       title="Find your food"
@@ -83,6 +84,9 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
         onChangeText={(text) => {
           setQuery(text);
           setPage(1);
+          setResult(null);
+          setError("");
+          setBusy(text.trim().length >= 3);
         }}
       />
       <Row>
@@ -99,6 +103,7 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
               onPress={() => {
                 setSource(key);
                 setPage(1);
+                prepareSearch();
               }}
             />
           </View>
@@ -112,7 +117,7 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
       <Loader
         loading={busy}
         error={error}
-        retry={() => setRetry((v) => v + 1)}
+        retry={() => { prepareSearch(); setRetry((v) => v + 1); }}
       />
       {query.trim().length < 3 && (
         <Notice text="Type at least 3 characters. Results appear as you type." />
@@ -152,7 +157,7 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
               title="Previous"
               secondary
               disabled={page === 1}
-              onPress={() => setPage((p) => p - 1)}
+              onPress={() => { prepareSearch(); setPage((p) => p - 1); }}
             />
           </View>
           <Txt muted>
@@ -163,7 +168,7 @@ export function SearchScreen({ route, navigation }: ScreenProps<"Search">) {
               title="Next"
               secondary
               disabled={page >= result.total_pages}
-              onPress={() => setPage((p) => p + 1)}
+              onPress={() => { prepareSearch(); setPage((p) => p + 1); }}
             />
           </View>
         </Row>
@@ -201,18 +206,18 @@ export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
   const [torch, setTorch] = useState(false);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
+  const [lockedState, setLockedState] = useState(false);
   const requested = useRef(false),
     locked = useRef(false),
     mounted = useRef(true);
   const available = useRef(focused && active);
-  available.current = focused && active;
-  const live = useRef(false);
-  live.current =
+  const cameraLive =
     mode === "camera" &&
     !!permission?.granted &&
     focused &&
     active &&
-    !locked.current;
+    !lockedState;
+  useEffect(() => { available.current = focused && active; }, [focused, active]);
 
   useEffect(() => {
     mounted.current = true;
@@ -221,11 +226,10 @@ export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
     );
     return () => {
       mounted.current = false;
-      live.current = false;
       sub.remove();
     };
   }, []);
-  async function startCamera() {
+  const startCamera = useCallback(async () => {
     setReady(false);
     setTorch(false);
     setError("");
@@ -249,30 +253,31 @@ export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
         setError("The camera could not open. Enter the barcode instead.");
       }
     }
-  }
+  }, [permission, requestPermission]);
   useEffect(() => {
     if (!permission || !focused || !active || requested.current) return;
-    requested.current = true;
-    void startCamera();
-  }, [permission, focused, active]);
+    let current = true;
+    void Promise.resolve().then(() => { if (current) { requested.current = true; void startCamera(); } });
+    return () => { current = false; };
+  }, [permission, focused, active, startCamera]);
   useEffect(() => {
     if (!focused || !active) {
-      setReady(false);
-      setTorch(false);
+      let current = true;
+      void Promise.resolve().then(() => { if (current) { setReady(false); setTorch(false); } });
+      return () => { current = false; };
     }
   }, [focused, active]);
   useEffect(() => {
-    if (!ready || !live.current) return;
+    if (!ready || !cameraLive) return;
     const timer = setTimeout(() => {
-      live.current = false;
       setReady(false);
       setTorch(false);
       setMode("fallback");
     }, 10000);
     return () => clearTimeout(timer);
-  }, [ready, mode, focused, active, attempt]);
+  }, [ready, cameraLive, attempt]);
   function select(raw: string, camera = false) {
-    if (!available.current || (camera && !live.current) || locked.current)
+    if (!available.current || (camera && !cameraLive) || locked.current)
       return;
     const value = raw.trim();
     if (!validBarcode(value)) {
@@ -280,7 +285,7 @@ export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
       return;
     }
     locked.current = true;
-    live.current = false;
+    setLockedState(true);
     setReady(false);
     setMode("fallback");
     navigation.replace("FoodDetail", {
@@ -297,7 +302,7 @@ export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
     >
       {mode === "camera" ? (
         <>
-          {live.current ? (
+          {cameraLive ? (
             <View
               style={{
                 height: 420,
@@ -317,13 +322,12 @@ export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
                   barcodeTypes: ["ean13", "ean8", "upc_a", "upc_e", "itf14"],
                 }}
                 onCameraReady={() => {
-                  if (live.current) setReady(true);
+                  if (cameraLive) setReady(true);
                 }}
                 onBarcodeScanned={({ data }) => {
                   if (validBarcode(data)) select(data, true);
                 }}
                 onMountError={() => {
-                  live.current = false;
                   setReady(false);
                   setMode("manual");
                   setError("Camera unavailable. Enter the barcode instead.");
@@ -334,7 +338,7 @@ export function ScanScreen({ route, navigation }: ScreenProps<"Scan">) {
             <Loader loading error="" retry={() => {}} />
           )}
           <Txt muted>Hold the barcode inside the camera view.</Txt>
-          {live.current && (
+          {cameraLive && (
             <Button
               title={torch ? "Torch off" : "Torch on"}
               secondary

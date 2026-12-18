@@ -1,4 +1,10 @@
 import type { ReactNode } from "react";
+import trainingPhoto from '../assets/visuals/training-hero.png';
+import equipmentPhoto from '../assets/visuals/gym-equipment.png';
+import oatsPhoto from '../assets/visuals/food-oats.png';
+import chickenPhoto from '../assets/visuals/food-chicken.png';
+import salmonPhoto from '../assets/visuals/food-salmon.png';
+import yogurtPhoto from '../assets/visuals/food-yogurt.png';
 import {
   Image,
   Pressable,
@@ -19,12 +25,12 @@ import {
 } from "./ui";
 
 export const photos = {
-  training: require("../assets/visuals/training-hero.png"),
-  equipment: require("../assets/visuals/gym-equipment.png"),
-  oats: require("../assets/visuals/food-oats.png"),
-  chicken: require("../assets/visuals/food-chicken.png"),
-  salmon: require("../assets/visuals/food-salmon.png"),
-  yogurt: require("../assets/visuals/food-yogurt.png"),
+  training: trainingPhoto,
+  equipment: equipmentPhoto,
+  oats: oatsPhoto,
+  chicken: chickenPhoto,
+  salmon: salmonPhoto,
+  yogurt: yogurtPhoto,
 };
 export function foodPhoto(name: string): ImageSourcePropType | undefined {
   if (/\b(oats?|porridge)\b/i.test(name)) return photos.oats;

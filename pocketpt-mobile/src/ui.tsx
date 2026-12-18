@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode, Ref } from "react";
+import pocketptIcon from '../assets/pocketpt-icon.png';
 import {
   ActivityIndicator,
   Alert,
@@ -129,7 +130,7 @@ export function Screen({
             style={{ flexDirection: "row", alignItems: "center", gap: 5 }}
           >
             <Image
-              source={require("../assets/pocketpt-icon.png")}
+              source={pocketptIcon}
               style={s.logo}
               accessible={false}
             />

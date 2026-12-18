@@ -95,6 +95,14 @@ test('bodyweight and bands keep null kilograms and alpha cannot add unreviewed s
   expect(screen.getAllByText(/planned RIR 2/).length).toBeGreaterThan(0);
 });
 
+test('endurance set form offers elapsed seconds and metres',()=>{
+  const running={...exercise,name:'Synthetic run',prescription:{...exercise.prescription!,kind:'endurance' as const,alpha_policy:undefined}};
+  render(<ExerciseSets exercise={running} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
+  expect(screen.getByText('Metres')).toBeTruthy();
+  expect(screen.getByLabelText('Synthetic run, set 1, seconds')).toBeTruthy();
+  expect(screen.getByLabelText('Synthetic run, set 1, distance in metres')).toBeTruthy();
+});
+
 test('a changed readiness answer removes the previous pending acceptance from Train',async()=>{
   status.assessment={} as CoachingAssessment;
   status.state.assessment_id=1;
@@ -126,6 +134,19 @@ test('expired unaccepted programme offers explicit recovery after reopening',asy
   await click('Generate training');
   expect(requests.filter(r=>r.path==='start-training')).toHaveLength(1);
   expect(requests.filter(r=>r.path==='accept-programme')).toHaveLength(0);
+});
+
+test('completed programme keeps saved history and offers explicit next review',async()=>{
+  status.today='2026-12-22';status.assessment={} as CoachingAssessment;status.state.assessment_id=1;
+  status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
+  plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic completed programme',roadmap,
+    effective_from:'2026-12-01',effective_until:'2026-12-21',workouts:[]};
+  render(<HypertrophyCoachScreen />);
+  await click('Programme');
+  expect(await screen.findByRole('button',{name:'Request next reviewed programme'})).toBeTruthy();
+  expect(screen.getByText(/completed programme and actual results remain in history/)).toBeTruthy();
+  await click('Request next reviewed programme');
+  expect(requests.filter(r=>r.path==='start-training')).toHaveLength(1);
 });
 
 test('programme generation remains unavailable without server spending authorisation',async()=>{

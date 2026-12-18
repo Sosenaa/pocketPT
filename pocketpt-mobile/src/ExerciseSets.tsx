@@ -133,7 +133,7 @@ export function ExerciseSets({
       setRows(draft.rows);setBaseRevision(draft.revision);setDirty(true);setPersisted(true);
     }).catch(()=>{}).finally(()=>{if(active)setRecovered(true);});
     return()=>{active=false;};
-  },[draftScope,disabled,recovered]);
+  },[draftScope,disabled,recovered,exercise,saved,previous]);
   useEffect(()=>{
     if(!draftScope || !dirty)return;
     setPersisted(false);
@@ -141,20 +141,15 @@ export function ExerciseSets({
     void writeWorkoutDraft(draftScope,{rows,revision:baseRevision}).then(()=>{if(active)setPersisted(true);}).catch(()=>{});
     return()=>{active=false;};
   },[draftScope,dirty,rows,baseRevision]);
-  const previousKey = JSON.stringify(previous);
+  const resetVersion = JSON.stringify([exercise, saved, previous]);
+  const lastResetVersion = useRef(resetVersion);
   useEffect(() => {
-    if (!dirty) {
+    if (!dirty && lastResetVersion.current !== resetVersion) {
+      lastResetVersion.current = resetVersion;
       setRows(initialSets(exercise, saved, previous));
       setBaseRevision(revision);
     }
-  }, [
-    revision,
-    saved?.exercise_id,
-    saved?.sets_completed,
-    saved?.weight,
-    saved?.reps,
-    previousKey,
-  ]);
+  }, [dirty, exercise, saved, previous, revision, resetVersion]);
   const endurance = !!exercise.prescription && exercise.prescription.kind !== 'resistance' && exercise.prescription.kind !== 'timed';
   const timed = (!!exercise.prescription && exercise.prescription.kind !== 'resistance') || /\b(sec(?:ond)?s?|min(?:ute)?s?)\b|\d\s*s\b/i.test(
       exercise.reps,
