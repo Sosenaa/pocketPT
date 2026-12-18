@@ -37,3 +37,4 @@ backend/__pycache__
 
 .training-evaluation/
 .private-alpha/
+.staging/
