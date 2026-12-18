@@ -25,7 +25,7 @@ let status:CoachingStatus,job:CoachingJob|null,candidate:CoachingCandidate,plan:
 beforeEach(()=>{
   jest.clearAllMocks();saved=[];requests=[];job=null;plan=null;
   status={today:'2026-12-14',enabled:true,synthetic:true,generation_enabled:true,acceptance_allowed:true,state:{revision:0,assessment_id:null,screen_id:null,active_candidate:null},assessment:null,screening:null,candidates:[]};
-  candidate={id:1,digest:'synthetic-digest',status:'validated_pending_human_review',bundle:{roadmap,units:{barbell_bench:'kg_total'}},validation:{status:'valid_awaiting_qualitative_review',mandatory_failures:[],block:{weeks:[{workouts:[{day_name:'Monday',focus:'Synthetic upper',duration_minutes:30,exercises:[{name:'Synthetic bench',exercise_key:'barbell_bench',typed_prescription:{sets:[{set_type:'working',repeat:1,reps_min:8,reps_max:10,rir:2,rest_seconds:90}]}}]}]}]}}};
+  candidate={id:1,digest:'synthetic-digest',status:'validated_pending_human_review',bundle:{start_date:'2026-12-21',roadmap,units:{barbell_bench:'kg_total'}},validation:{status:'valid_awaiting_qualitative_review',mandatory_failures:[],block:{weeks:[{workouts:[{day_name:'Monday',focus:'Synthetic upper',duration_minutes:30,exercises:[{name:'Synthetic bench',exercise_key:'barbell_bench',typed_prescription:{sets:[{set_type:'working',repeat:1,reps_min:8,reps_max:10,rir:2,rest_seconds:90}]}}]}]}]}}};
   jest.spyOn(Alert,'alert').mockImplementation((_,__,buttons)=>{buttons?.find(b=>b.text==='Confirm')?.onPress?.();});
   jest.mocked(coachingApi).mockImplementation(async(path,method='GET',body?:unknown)=>{
     requests.push({path,method,body});const b=body as any;
@@ -45,6 +45,7 @@ beforeEach(()=>{
     if(path==='generations/synthetic-job/authorize'){job={...job!,approval:{status:'granted',cap_nano:1794375000,expires_at:9999999999}};return job as any;}
     if(path==='generations'){return {jobs:job?[job]:[]} as any;}
     if(path==='generations/synthetic-job/start'){job={...job!,status:'awaiting_review',phase:'complete',candidate_id:1,result:{roadmap}};status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null}];return job as any;}
+    if(path==='start-training'){job={id:'new-explicit-job',request_key:'new-explicit-job',status:'queued',phase:'prepared',candidate_id:null,error:null,max_total_nano:1794375000,approval:null};return job as any;}
     if(path==='candidates/1')return candidate as any;
     if(path==='candidates/1/review'){candidate={...candidate,status:'reviewed_pending_acceptance'};return candidate as any;}
     if(path==='accept-programme'){status.today='2026-12-21';plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic reviewed programme',roadmap,effective_from:'2026-12-21',effective_until:'2027-01-03',workouts:[{id:1,day_name:'Monday',date:'2026-12-21',focus:'Synthetic upper',duration:'30 Min',exercises:[exercise]}]};status.state.active_candidate=1;status.candidates=[{id:1,status:'accepted',plan_id:1}];return status as any;}
@@ -113,6 +114,18 @@ test('a changed readiness answer removes the previous pending acceptance from Tr
     expected_revision:2,screening:{attested:true,answers:{pain_injury_illness:'yes'}}}});
   expect(screen.queryByRole('button',{name:'Accept programme'})).toBeNull();
   expect(requests.some(r=>r.path==='start-training'||r.path==='accept-programme')).toBe(false);
+});
+
+test('expired unaccepted programme offers explicit recovery after reopening',async()=>{
+  status.today='2026-12-22';status.assessment={} as CoachingAssessment;status.state.assessment_id=1;
+  status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
+  status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null,state_revision:0}];
+  render(<HypertrophyCoachScreen />);
+  expect(await screen.findByText(/start date has passed/)).toBeTruthy();
+  expect(screen.getByRole('button',{name:'Accept programme'}).props.accessibilityState.disabled).toBe(true);
+  await click('Generate training');
+  expect(requests.filter(r=>r.path==='start-training')).toHaveLength(1);
+  expect(requests.filter(r=>r.path==='accept-programme')).toHaveLength(0);
 });
 
 test('programme generation remains unavailable without server spending authorisation',async()=>{

@@ -11,7 +11,7 @@ export type CoachingWorkout={id:number;day_name:string;date:string;focus:string;
 export type CoachingPlan={plan_id:number;candidate_id:number;active:boolean;name:string;roadmap:CoachingRoadmap;workouts:CoachingWorkout[];
   effective_from?:string;effective_until?:string;
   provenance?:{origin?:string;model_identifier?:string|null;reasoning_effort?:string|null;provider_mode?:string|null;generated_at?:string|null;accepted_at?:string|null;independent_validation?:string|null;block_horizon_weeks?:number|null}};
-export type CoachingCandidate={id:number;digest:string;status:string;unit_options?:Record<string,string[]>;bundle:{roadmap:CoachingRoadmap;units:Record<string,string>};
+export type CoachingCandidate={id:number;digest:string;status:string;unit_options?:Record<string,string[]>;bundle:{start_date:string;roadmap:CoachingRoadmap;units:Record<string,string>};
   validation:{status:string;coaching_observations?:{kind:string;message?:string;question?:string}[];mandatory_failures:unknown[];
     measurements?:{weekly_working_sets:number;muscles:Record<string,{direct_sets:number;supporting_sets:number;equivalent_sets:number}>};block?:{weeks:{workouts:{day_name:string;focus:string;duration_minutes:number;
     exercises:{name:string;exercise_key:string;typed_prescription:{sets:{set_type:string;repeat:number;reps_min:number;reps_max:number;rir:number;rest_seconds:number}[]}}[]}[]}[]}}};

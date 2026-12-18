@@ -169,6 +169,40 @@ class CohortTests(unittest.TestCase):
             self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_approvals').fetchone()[0],1)
             self.assertEqual(con.execute('SELECT COUNT(*) FROM training_plans').fetchone()[0],0)
 
+    def test_expired_unaccepted_candidate_requires_explicit_new_request(self):
+        from datetime import timedelta
+        clear=self.setup_details()
+        with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'0'}):
+            self.assertEqual(self.finish_setup(clear).status_code,200)
+        original=Generation.__init__
+        def synchronous(instance,*args,**kwargs):
+            original(instance,*args,**kwargs);instance.background=False
+        provider=MockProvider()
+        with patch.object(Generation,'__init__',synchronous), patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=provider.send):
+            first=self.call(0,'POST','start-training',{})
+        self.assertEqual(first.status_code,202,first.json)
+        self.assertEqual(first.json['status'],'awaiting_review')
+        old_candidate=self.call(0,'GET',f"candidates/{first.json['candidate_id']}").json
+        later=TODAY+timedelta(days=2)
+        with patch('progress_storage.current_day',return_value=later),patch('coaching.private_alpha.service.current_day',return_value=later),patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=AssertionError('No automatic provider request')):
+            self.assertEqual(self.call(0,'GET','status').status_code,200)
+            self.assertEqual(self.call(0,'GET','generations').json['jobs'][0]['id'],first.json['id'])
+            rejected=self.call(0,'POST','accept-programme',{'candidate_id':old_candidate['id'],'digest':old_candidate['digest'],'expected_revision':old_candidate['state_revision'],'confirm_acceptance':True})
+            self.assertNotEqual(rejected.status_code,200)
+            with patch.object(Generation,'_launch',autospec=True,side_effect=lambda engine,identity:engine.job(identity)) as launched:
+                second=self.call(0,'POST','start-training',{})
+                duplicate=self.call(0,'POST','start-training',{})
+            self.assertEqual(second.status_code,202,second.json)
+            launched.assert_called_once()
+            self.assertEqual(second.json['id'],duplicate.json['id'])
+            self.assertNotEqual(second.json['id'],first.json['id'])
+            self.assertEqual(self.call(0,'GET',f"candidates/{old_candidate['id']}").json['status'],'superseded')
+            self.assertNotEqual(self.call(0,'POST','accept-programme',{'candidate_id':old_candidate['id'],'digest':old_candidate['digest'],'expected_revision':old_candidate['state_revision'],'confirm_acceptance':True}).status_code,200)
+        self.assertEqual(len(provider.requests),3)
+        with closing(database.get_db_connection()) as con:
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_approvals').fetchone()[0],2)
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_candidates WHERE owner_id=1').fetchone()[0],1)
+
     def test_shared_start_recovers_undispatched_prepared_job_and_preserves_grant(self):
         from datetime import timedelta
         from coaching.private_alpha.normal import service_for

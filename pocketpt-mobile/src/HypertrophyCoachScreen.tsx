@@ -64,7 +64,11 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
   useEffect(()=>{let cancelled=false;if(latestCandidate && pane==='programme') void coachingApi<CoachingCandidate>('candidates/'+latestCandidate.id).then(c=>{if(!cancelled)setCandidate(c);}).catch(e=>{if(!cancelled)setError(e.message);});return()=>{cancelled=true;};},[latestCandidate?.id,pane]);
   const currentCandidate=latestCandidate && candidate?.id===latestCandidate.id?candidate:null;
   const activeJob=jobs.find(j=>j.status==='queued'||j.status==='running');
-  useEffect(()=>{const subscription=AppState.addEventListener('change',state=>setForeground(state==='active'));return()=>subscription.remove();},[]);
+  const expiredCandidate=Boolean(currentCandidate && currentCandidate.bundle.start_date<=(status?.today || today()));
+  useEffect(()=>{const subscription=AppState.addEventListener('change',state=>{
+    setForeground(state==='active');
+    if(state==='active' && authenticated)void refresh().catch(e=>setError(e instanceof Error?e.message:'Could not refresh coaching.'));
+  });return()=>subscription.remove();},[authenticated,refresh]);
   useEffect(()=>{
     if(!activeJob||!foreground||!authenticated)return;
     let cancelled=false;
@@ -134,15 +138,16 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
         <Button title="Save readiness" disabled={busy||!status.enabled||!status.assessment||!readinessComplete(readiness)} onPress={()=>void action(async()=>{await coachingApi('screening','PUT',{screening:{...readiness,observed_on:currentDay},expected_revision:status.state.revision});await refresh();setReadiness(emptyReadiness());setEditingReadiness(false);})} />
       </> : null}
       {activeJob && <ProfessorProgress stage={activeJob.phase==='roadmap'?'reviewing':activeJob.phase==='draft'?'building':'checking'} goal="hypertrophy" />}
-      {!activeJob && !editingReadiness && !latestCandidate && !plan && status.screening?.status==='completed_no_reported_concerns' && <>
+      {!activeJob && !editingReadiness && (!latestCandidate || expiredCandidate) && !plan && status.screening?.status==='completed_no_reported_concerns' && <>
         <Card><Txt bold size={22}>Your training programme</Txt><Txt muted>Your saved assessment is ready for training preparation.</Txt>
+        {expiredCandidate && <Notice text="This unaccepted programme's start date has passed. Request a new candidate for a future date, then review and accept it. This may use the existing generation budget." />}
         <Button title={jobs.length?'Generate training again':'Generate training'} disabled={busy||!status.enabled||!status.generation_enabled} onPress={()=>void action(async()=>{await coachingApi('start-training','POST',{});await refresh();})} />
         {!status.generation_enabled && <Notice text="Training generation is temporarily unavailable. Your details are saved." />}</Card>
       </>}
       {jobs.filter(j=>j.status==='stopped'||j.status==='rejected'||j.status==='needs_information').slice(0,1).map(j=><Notice key={j.id} error text="The last programme could not be completed. Your assessment is saved. Review your details or try again when generation is available." />)}
       {plan?.provenance?.model_identifier && <Txt muted>Programme model: {plan.provenance.model_identifier}</Txt>}
       {plan && <Button title="Open workouts" onPress={()=>setPane('train')} />}
-      {!editingReadiness && currentCandidate && candidate && (candidate.status==='validated_pending_human_review'||candidate.status==='reviewed_pending_acceptance') && <>
+      {!editingReadiness && !activeJob && currentCandidate && candidate && (candidate.status==='validated_pending_human_review'||candidate.status==='reviewed_pending_acceptance') && <>
         <Roadmap value={candidate.bundle.roadmap} />
         {candidate.validation.coaching_observations?.filter(x=>x.kind==='material_coaching_concern').map((x,i)=><Notice key={i} error text={x.message || x.question || 'Review this concern before accepting.'} />)}
         {candidate.validation.block?.weeks.map((week,wi)=><View key={wi} style={{gap:8}}>
@@ -157,7 +162,7 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
         {candidate.status==='validated_pending_human_review' && <MeasurementChoices key={candidate.digest} candidate={candidate} disabled={busy||!status.enabled}
           onSave={units=>void action(async()=>{setCandidate(await coachingApi<CoachingCandidate>(`candidates/${candidate.id}/units`,'POST',
             {candidate_digest:candidate.digest,request_key:randomUUID(),units}));await refresh();})} />}
-        <Button title="Accept programme" disabled={busy||!status.enabled||!status.acceptance_allowed||candidate.validation.mandatory_failures.length>0} onPress={()=>confirm('Accept programme?','This makes the reviewed programme your active training. Existing history is preserved.',()=>void action(async()=>{await coachingApi('accept-programme','POST',{candidate_id:candidate.id,digest:candidate.digest,expected_revision:status.state.revision,confirm_acceptance:true});setCandidate(null);await refresh();setPane('train');}))} />
+        <Button title="Accept programme" disabled={busy||expiredCandidate||!status.enabled||!status.acceptance_allowed||candidate.validation.mandatory_failures.length>0} onPress={()=>confirm('Accept programme?','This makes the reviewed programme your active training. Existing history is preserved.',()=>void action(async()=>{await coachingApi('accept-programme','POST',{candidate_id:candidate.id,digest:candidate.digest,expected_revision:status.state.revision,confirm_acceptance:true});setCandidate(null);await refresh();setPane('train');}))} />
       </>}
       <Row><Button title="Training history" secondary onPress={()=>{setPane('history');void action(refresh);}} /><Button title="Feedback" secondary onPress={()=>setPane('feedback')} /></Row>
     </>}

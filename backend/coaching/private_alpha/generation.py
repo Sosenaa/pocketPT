@@ -169,11 +169,11 @@ class Generation:
                 if active['context_token']!=token:
                     raise ValueError('An earlier programme request is still settling. Check its status before trying again.')
                 identity=active['id']
-            elif prior and prior['status']=='awaiting_review':
+            elif prior and prior['status']=='awaiting_review' and prior['input_digest']==digest:
                 identity=prior['id']
             else:
                 grant_id=None
-                if prior and prior['grant_id']:
+                if prior and prior['grant_id'] and prior['status']!='awaiting_review':
                     if (prior['status']!='awaiting_authorisation' or prior['grant_status']!='granted'
                         or prior['source']!=source or prior['expires_at']<=time.time() or prior['input_digest']!=digest
                         or con.execute('SELECT 1 FROM alpha_generation_requests WHERE job_id=?',(prior['id'],)).fetchone()):
@@ -188,6 +188,10 @@ class Generation:
                 if grant_id is None:
                     grant_id='shared-'+uuid.uuid4().hex
                     self._grant(con,identity,grant_id,3*RESERVE,int(time.time()+3600),source)
+                if prior and prior['status']=='awaiting_review' and prior['candidate_id']:
+                    con.execute("UPDATE alpha_candidates SET status='superseded' WHERE id=? AND owner_id=? AND status IN ('validated_pending_human_review','reviewed_pending_acceptance')",
+                                (prior['candidate_id'],owner))
+                    self.service.event(con,'expired_candidate_replaced',{'old_candidate_id':prior['candidate_id'],'new_job_id':identity})
                 self._queue(con,identity,grant_id)
                 launch=True
         return self._launch(identity) if launch else self.job(identity)
