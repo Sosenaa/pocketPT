@@ -520,6 +520,41 @@ class CohortTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'shared testing spending ceiling'):
                 cohort.reserve_approval(con,1,3*RESERVE)
 
+    def test_repeated_failed_reconciliations_cannot_exceed_original_budget(self):
+        from coaching.private_alpha import cohort
+        from coaching.private_alpha.accounting import RESERVE
+        from coaching.private_alpha.generation import reconcile_stopped
+        from coaching.private_alpha.shared_store import SharedDatabaseStore
+        store=SharedDatabaseStore(1)
+        for n in range(5):
+            job=f'fixture-repeated-job-{n}'
+            grant=f'fixture-repeated-grant-{n}'
+            with closing(database.get_db_connection()) as con, con:
+                con.execute('BEGIN IMMEDIATE')
+                cohort.reserve_approval(con,1,3*RESERVE)
+                con.execute('INSERT INTO alpha_generation_jobs(id,owner_id,request_key,input_digest,input_json,context_token,status,phase,error) VALUES(?,?,?,?,?,?,?,?,?)',
+                    (job,1,f'fixture-repeated-key-{n}','digest','{}','token','stopped','draft','CoachingError: Generation stopped.'))
+                con.execute('INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)',
+                    (grant,1,job,3*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
+                for phase in ('roadmap','draft'):
+                    con.execute('INSERT INTO alpha_generation_requests(id,job_id,phase,request_hash,request_json,reservation_nano,status,response_id,response_json,usage_json,cost_nano,latency) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+                        (f'{grant}-{phase}',job,phase,'hash','{}',RESERVE,'accounted',f'resp-{n}-{phase}','{}','{}',RESERVE,1.0))
+            result=reconcile_stopped(store,job,operator_reference=f'Owner-approved repeated fixture reconciliation {n}')
+            self.assertEqual(result['job_status'],'reconciled')
+            self.assertEqual(result['accounted_cost_nano'],2*RESERVE)
+            self.assertFalse(result['already_reconciled'])
+        with closing(database.get_db_connection()) as con, con:
+            self.assertEqual(tuple(con.execute("SELECT COUNT(*),COALESCE(SUM(cost_nano),0) FROM alpha_generation_requests WHERE status='accounted'").fetchone()), (10,10*RESERVE))
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM alpha_generation_approvals WHERE status='released'").fetchone()[0],5)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM alpha_events WHERE owner_id=1 AND kind='operator_reconciliation'").fetchone()[0],5)
+            for n in range(5):
+                self.assertEqual(con.execute('SELECT status FROM alpha_generation_jobs WHERE id=?',(f'fixture-repeated-job-{n}',)).fetchone()[0],'reconciled')
+            with self.assertRaisesRegex(ValueError,'shared testing spending ceiling'):
+                cohort.reserve_approval(con,1,3*RESERVE)
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_approvals').fetchone()[0],5)
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_jobs').fetchone()[0],5)
+        self.assertLessEqual(10*RESERVE,cohort.MAX_BUDGET_NANO)
+
     def test_shared_budget_and_readiness_block_paid_calls(self):
         from coaching.private_alpha.normal import begin_training
         with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'0'}):
