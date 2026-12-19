@@ -1,6 +1,6 @@
 # PocketPT integrated update status
 
-Base `808fd9be574072f9e85e3c5181ae4f22e03d8d25` on `codex/stage9-private-alpha-foundation`. The last verified installable release is 0.5.6 (15). The local candidate is 0.5.7 (16). No live update, paid request, production migration, branch push or new build occurred.
+Base `808fd9be574072f9e85e3c5181ae4f22e03d8d25` on `codex/stage9-private-alpha-foundation`. The last verified installable release is 0.5.6 (15). The local candidate is 0.5.7 (16); one locally signed APK was built and verified on 19 December 2026 (see the final section). No live update, paid request, production migration, branch push or Expo cloud build occurred.
 
 Two baseline probes reproduced incorrect +10 kg assistance and +20 kg across load conventions as strength gains and an ignored required database path. The focused regressions now cover both. A fresh read-only Render check confirmed that `users.db` resolves to `/var/data/production/users.db` on the persistent mount. SQLite `quick_check` returned `ok`, and the expected account, session, coaching job and grant tables were present.
 
@@ -74,6 +74,8 @@ The audit found 51 breakfast, 50 lunch, 50 dinner and 6 snack catalogue entries.
 ## Android delivery
 
 Effective Expo configuration resolves to owner `sosena`, project `pocketpt-mobile` (`6290bf18-9b5f-466f-a098-40531616b7fe`), package `com.sosenaa.pocketpt`, scheme `pocketpt`, 0.5.7 (16) and the existing HTTPS Render API. OTA updates are disabled. Expo usage showed 15 Android builds in the current period, which uses the previously verified Free allowance. No new signed artifact, download hash, signing digest or phone result is available. [Expo pricing](https://expo.dev/pricing) · [APK delivery](https://docs.expo.dev/build-reference/apk/)
+
+Superseded 19 December 2026: a locally signed APK is available with the recorded hash and matching signing digest in the final section. No Expo cloud build or plan upgrade was used. Production backend deployment and physical-device update checks remain pending.
 
 Once the release gates and included build allowance are confirmed, run `npm run build:android` in `pocketpt-mobile`. Verify the completed installer against the previous signing certificate before sharing it. On Android, require an **Update** prompt and keep the existing app installed. Verify the same account, dated training and partial set recovery, history, Food preview and shopping, Home links, notifications, and recovery. Verify a clean install separately.
 
@@ -231,3 +233,44 @@ Regression coverage and verification:
 Only synthetic and mocked data was used; no live-AI quality check was made. No paid provider call, production database access/migration, flag change, deployment, Expo build or push occurred. Unrelated modified reports (`docs/STAGE11_2_ROUTING_FIX.md`, `docs/STAGE6_LIVE_PILOT_2026-12-10.md`) and `.codex-attachments/` remain untouched. Earlier security candidates remain unchanged and outside this fix.
 
 **Private-build gate remains NO-GO.** Isolated Android-accessible staging, the installed-client/device matrix, production-equivalent restore/deletion rehearsal, qualified food review, live AI quality checks and remaining lint/build/store checks are still open. The public gate remains closed.
+
+## 19 December 2026 pre-build checks and local signed build
+
+Expo Free Android build allowance remained **15/15** used for the billing period ending `2027-01-01T00:00:00.000Z`; Starter was not purchased, no new Expo application was created and no Expo cloud build was requested.
+
+Before building, the reviewed commit `d2942401889918a8bb2d8c81161ebf5050ea3a41` was verified on this machine:
+
+- Isolated backend discovery passed **467 tests** in 165.701 seconds with no paid provider calls.
+- Mobile TypeScript passed; active `pocketpt-mobile/src` lint passed with **0 errors and 0 warnings**; Jest passed **59/59 tests across 9 suites**; Android JavaScript export passed; `expo install --check` reported dependencies up to date; `expo-doctor` reported **18/18** checks passed.
+- Effective Expo configuration was 0.5.7 (16), package `com.sosenaa.pocketpt`, project `6290bf18-9b5f-466f-a098-40531616b7fe`, original owner/project name and updates disabled. Archive inspection after excluding `.staging/` found 70 clean mobile files with no database, environment, key, test or private file.
+- Production snapshot rehearsal used a read-only snapshot copied to a disposable file (SHA-256 `c1a7f515fa8321cfefaff0d2b60a87a25ce9def2608e0aa8d0940f13059bde87`, 2,818,048 bytes, 7 users). Candidate startup on that disposable copy passed integrity/quick checks with **0 foreign-key violations**, retained original account/record counts and credential digest, added migrations 1–4 and was idempotent on a repeat startup. No production database was modified.
+
+### Local build and toolchain
+
+Local build feasibility was confirmed without WSL, Docker or a Windows-incompatible `eas build --local` path. The build ran on Windows in a disposable copy outside the repository using a portable toolchain outside the repository: Microsoft OpenJDK 17.0.21.1, Android SDK platform 36, build-tools 36.0.0, platform-tools 37.0.3, NDK 27.1.12297006, CMake 3.22.1, Gradle 8.14.3 and Ninja 1.13.2. The original EAS-managed Android keystore was retrieved through the owner's Expo account and kept outside the repository; the generated disposable `android/app/build.gradle` read keystore settings from environment variables. No keystore or password was written into the project, archive or documentation.
+
+The first compile pass stopped in `arm64-v8a` native codegen because the SDK's bundled Ninja 1.10.2 rejects object paths over 260 characters on Windows. Swapping only that local `ninja.exe` for the compatible official Ninja 1.13.2 binary allowed the same release task to complete (`BUILD SUCCESSFUL`, `assembleRelease`). No application source, frozen Stage 8.4 coaching rule or repository Gradle configuration was changed; the only repository changes are `.easignore` (excludes `.staging/`) and this status record.
+
+### Artifact verification
+
+The single local artifact is `.staging/pocketpt-0.5.7-16.apk` (git-ignored and excluded from the EAS archive by `.easignore`). Verification output is recorded in `.staging/local-build-verification-20261219.txt`; build logs are `.staging/local-build-20261219-attempt1.log` and `.staging/local-build-20261219.log`.
+
+| Check | Result |
+| --- | --- |
+| Size / SHA-256 | **116,276,597 bytes**; `43274197c50e29875b2f7b46de32fb29f6dccb698c44ca5e2b24e4462bc965be` |
+| Zip integrity | 1,348 entries; `testzip` **ok**; no environment, keystore, SQLite database or private deployment files found |
+| Package metadata (`aapt2`) | `com.sosenaa.pocketpt`; `versionName 0.5.7`; `versionCode 16`; label `PocketPT`; minSdk 24; target/compileSdk 36; launchable `MainActivity` |
+| Native ABIs | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` (same four as 0.5.6 (15)); 80 native libraries |
+| Signature (`apksigner`) | **Verifies**; APK Signature Scheme v2 true, v1/v3 false; one signer |
+| Signer certificate SHA-256 | `e7a08ee0ad4a288fe0831a92b16a60504d4692921418bc34b4e1e63cc4cbe212` — identical to the downloaded **0.5.6 (15)** APK and the existing EAS keystore record |
+| Embedded app config | `version 0.5.7`; `android.versionCode 16`; `updates.enabled false` |
+| Embedded JS bundle | `assets/index.android.bundle`, 1,936,200 bytes, SHA-256 `ab2338ad8866a559d98b3c9fad20a97f8099371450095ddd97f500a199119ecf`; references `https://pocketpt.onrender.com`; no `localhost`, `127.0.0.1` or `10.0.2.2` endpoint |
+| Source parity | Disposable build copy `src/` hashes matched commit `d294240`; only prebuild's `package.json` script updates and generated `android/` differed |
+
+The matching package, higher versionCode and identical signer support an in-place **Update** over 0.5.6 (15) with account and records retained; the physical-device Update prompt and data-preservation check have not yet been performed.
+
+### Remaining gate and next actions
+
+The APK is a locally built, correctly signed update candidate, but it is **not yet ready to install as the 0.5.7 update**. Production Render `pocketpt` still runs `808fd9be574072f9e85e3c5181ae4f22e03d8d25`; its `/api/health` lacks the candidate's new capabilities and `/api/home/training` is absent. Full 0.5.7 compatibility requires an approved production deployment of `d294240`; no Render control API key or deploy hook is available locally, so an owner-triggered dashboard deploy (or privately supplied deployment hook/key) is required after explicit approval.
+
+No production change, deployment, push, paid call, subscription, new app or Expo build occurred. Once deployment is approved and verified live (health/capabilities and key routes), install this APK over 0.5.6 (15), confirm the **Update** prompt, then verify the same account, dated training and partial set recovery, history, Food preview/shopping, Home links, notifications and data preservation before recording the update as complete.

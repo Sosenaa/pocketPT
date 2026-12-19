@@ -51,6 +51,7 @@
 **/credentials.json
 .training-evaluation/
 .private-alpha/
+.staging/
 /docs/
 /deploy/
 /experiments/
