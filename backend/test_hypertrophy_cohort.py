@@ -458,6 +458,68 @@ class CohortTests(unittest.TestCase):
         with closing(database.get_db_connection()) as con:
             self.assertEqual(con.execute('SELECT COUNT(DISTINCT user_id) FROM training_plans').fetchone()[0],2)
 
+    def test_operator_reconciliation_releases_only_fully_accounted_stopped_grant(self):
+        from coaching.private_alpha.accounting import RESERVE
+        from coaching.private_alpha.generation import reconcile_stopped
+        from coaching.private_alpha.shared_store import SharedDatabaseStore
+        with closing(database.get_db_connection()) as con, con:
+            con.execute("INSERT INTO alpha_generation_jobs(id,owner_id,request_key,input_digest,input_json,context_token,status,phase,error) VALUES(?,?,?,?,?,?,?,?,?)",
+                ('fixture-stopped-reconcile',1,'fixture-reconcile-key','digest','{}','token','stopped','roadmap','CoachingError: Generation stopped.'))
+            con.execute('INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)',
+                ('fixture-reconcile-grant',1,'fixture-stopped-reconcile',3*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
+            con.execute('INSERT INTO alpha_generation_requests(id,job_id,phase,request_hash,request_json,reservation_nano,status,response_id,response_json,usage_json,cost_nano,latency) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+                ('fixture-reconcile-request','fixture-stopped-reconcile','roadmap','hash','{}',RESERVE,'accounted','fixture-response','{}','{}',703010,1.0))
+        store=SharedDatabaseStore(1)
+        result=reconcile_stopped(store,'fixture-stopped-reconcile',operator_reference='Owner-approved fixture reconciliation 2026-12-19')
+        self.assertEqual(result['job_status'],'reconciled');self.assertEqual(result['approval_status'],'released');self.assertFalse(result['already_reconciled'])
+        self.assertEqual(result['provider_requests'],1);self.assertEqual(result['accounted_cost_nano'],703010)
+        again=reconcile_stopped(store,'fixture-stopped-reconcile',operator_reference='Owner-approved fixture reconciliation 2026-12-19')
+        self.assertTrue(again['already_reconciled'])
+        with closing(database.get_db_connection()) as con:
+            self.assertEqual(con.execute("SELECT status FROM alpha_generation_jobs WHERE id='fixture-stopped-reconcile'").fetchone()[0],'reconciled')
+            grant=con.execute("SELECT status,cap_nano FROM alpha_generation_approvals WHERE id='fixture-reconcile-grant'").fetchone()
+            self.assertEqual(tuple(grant),('released',3*RESERVE))
+            request=con.execute("SELECT status,cost_nano FROM alpha_generation_requests WHERE id='fixture-reconcile-request'").fetchone()
+            self.assertEqual(tuple(request),('accounted',703010))
+            events=con.execute("SELECT body_json FROM alpha_events WHERE owner_id=1 AND kind='operator_reconciliation'").fetchall()
+            self.assertEqual(len(events),1)
+            body=json.loads(events[0][0]);self.assertEqual(body['job_id'],'fixture-stopped-reconcile')
+            self.assertFalse(body['automatic_retry']);self.assertEqual(body['operator_reference'],'Owner-approved fixture reconciliation 2026-12-19')
+
+    def test_operator_reconciliation_refuses_unaccounted_dispatch(self):
+        from coaching.private_alpha.accounting import RESERVE
+        from coaching.private_alpha.generation import reconcile_stopped
+        from coaching.private_alpha.shared_store import SharedDatabaseStore
+        with closing(database.get_db_connection()) as con, con:
+            con.execute("INSERT INTO alpha_generation_jobs(id,owner_id,request_key,input_digest,input_json,context_token,status,phase,error) VALUES(?,?,?,?,?,?,?,?,?)",
+                ('fixture-stopped-unresolved',1,'fixture-unresolved-key','digest','{}','token','stopped','roadmap','CoachingError: Generation stopped.'))
+            con.execute('INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)',
+                ('fixture-unresolved-grant',1,'fixture-stopped-unresolved',3*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
+            con.execute('INSERT INTO alpha_generation_requests(id,job_id,phase,request_hash,request_json,reservation_nano,status) VALUES(?,?,?,?,?,?,?)',
+                ('fixture-unresolved-request','fixture-stopped-unresolved','roadmap','hash','{}',RESERVE,'dispatch_started'))
+        with self.assertRaisesRegex(ValueError,'unaccounted provider dispatch'):
+            reconcile_stopped(SharedDatabaseStore(1),'fixture-stopped-unresolved',operator_reference='Owner-approved fixture reconciliation 2026-12-19')
+        with closing(database.get_db_connection()) as con:
+            self.assertEqual(con.execute("SELECT status FROM alpha_generation_jobs WHERE id='fixture-stopped-unresolved'").fetchone()[0],'stopped')
+            self.assertEqual(con.execute("SELECT status FROM alpha_generation_approvals WHERE id='fixture-unresolved-grant'").fetchone()[0],'stopped')
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM alpha_events WHERE owner_id=1 AND kind='operator_reconciliation'").fetchone()[0],0)
+
+    def test_released_grants_do_not_consume_shared_slots(self):
+        from coaching.private_alpha import cohort
+        from coaching.private_alpha.accounting import RESERVE
+        with closing(database.get_db_connection()) as con, con:
+            for n in range(3):
+                con.execute('INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)',
+                    (f'fixture-active-{n}',1,f'fixture-active-job-{n}',3*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
+            con.execute('INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)',
+                ('fixture-released',1,'fixture-released-job',3*RESERVE,9999999999,'released','Owner-approved application-wide testing budget'))
+        with closing(database.get_db_connection()) as con, con:
+            cohort.reserve_approval(con,1,3*RESERVE)
+            con.execute('INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)',
+                ('fixture-active-3',1,'fixture-active-job-3',3*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
+            with self.assertRaisesRegex(ValueError,'shared testing spending ceiling'):
+                cohort.reserve_approval(con,1,3*RESERVE)
+
     def test_shared_budget_and_readiness_block_paid_calls(self):
         from coaching.private_alpha.normal import begin_training
         with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'0'}):

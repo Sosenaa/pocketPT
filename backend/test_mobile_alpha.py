@@ -193,6 +193,19 @@ class MobileTests(unittest.TestCase):
         store=initialise(self.root/'non-synthetic-mode-fixture'/'alpha.sqlite3','fixture-only',base.PASSWORD,root=self.root,synthetic=False)
         upgrade(store)
         with self.assertRaises(ValueError):Generation(Service(store),enabled=True,provider=MockProvider())
+    def test_roadmap_request_states_feasibility_question_contract(self):
+        self.prepare();self.mobile();job=self.generated()
+        self.assertEqual(job['status'],'awaiting_review',job)
+        first=self.provider.requests[0]
+        self.assertIn('feasibility "supported" requires questions=[] (empty)',first['instructions'])
+        self.assertIn('feasibility "uncertain" or "infeasible" requires 1-3 essential questions (never [])',first['instructions'])
+        schema=first['text']['format']['schema']
+        self.assertIn('questions=[]',schema['properties']['feasibility']['description'])
+        self.assertIn('Must be [] when feasibility is "supported"',schema['properties']['questions']['description'])
+        self.assertIn('must contain 1-3 essential questions when feasibility is "uncertain" or "infeasible"',schema['properties']['questions']['description'])
+        from coaching.roadmaps import ROADMAP
+        self.assertNotIn('description',ROADMAP['properties']['questions'])
+        self.assertIsNot(ROADMAP,schema)
     def test_actual_assessment_bootstrap_preserves_password_hash_and_never_overwrites(self):
         from coaching.private_alpha.bootstrap import export_environment,install
         from coaching.private_alpha.store import initialise

@@ -29,10 +29,11 @@ def budget():
 
 
 def reserve_approval(con, user_id, cap):
-    """Called inside the existing immediate approval transaction. Never refund grants."""
+    """Record a grant inside the caller's transaction. Provider spend is never refunded
+    automatically; only explicit operator reconciliation may release a fully accounted stop."""
     ceiling = budget()
     if not spending_enabled():
         raise ValueError('Testing generation spending is disabled.')
-    count, total = con.execute('SELECT COUNT(*),COALESCE(SUM(cap_nano),0) FROM alpha_generation_approvals').fetchone()
+    count, total = con.execute("SELECT COUNT(*),COALESCE(SUM(cap_nano),0) FROM alpha_generation_approvals WHERE status!='released'").fetchone()
     if count >= MAX_MEMBERS or total + cap > ceiling:
         raise ValueError('The shared testing spending ceiling has been reached.')
