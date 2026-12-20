@@ -13,6 +13,7 @@ from training_coach import validate_profile,save_programme,WEEKDAYS,week_index
 from .authority import Authority,POLICY,units_for
 from .wire import fingerprint,unpack
 from .frozen import assess,VERSION
+from .continuation import diary_targets
 from coaching.disciplines.hypertrophy_readiness import normalise,ABSENT
 from mobile_setup import require_claim
 
@@ -133,7 +134,25 @@ class Service:
             state,body,ctx,receipt,token=self._context(con,start)
             authority=Authority(ctx,roadmap,receipt,flexibility=body['allow_time_flexibility'])
             return authority,token,state
-    def import_programme(self,key,raw,*,generated_by=None):
+    def _repeat_source(self,con,identity,start,*,candidate_id=None):
+        from .continuation import assess as assess_continuation
+        state=self.state(con)
+        self.writable(state)
+        job=con.execute('SELECT * FROM alpha_generation_jobs WHERE id=? AND owner_id=?',
+                        (identity,self.owner.user_id)).fetchone()
+        if (not job or job['status']!=('running' if candidate_id is None else 'awaiting_review')
+                or job['candidate_id']!=candidate_id
+                or job['context_token']!=self.repo._state_token(con,self.owner.user_id)):
+            fail('stale_revision','Training evidence changed or the repeat request is unavailable. Request a fresh review.')
+        data=json.loads(job['input_json'])
+        today=current_day()
+        if (not data.get('continuation') or data['start_date']!=start or validate_date(start)<=today
+                or data['continuation']!=assess_continuation(self,con,state,today)):
+            fail('stale_revision','The repeat no longer matches the current training evidence. Request a fresh review.')
+        source=self._row(con,'alpha_candidates',state['active_candidate'])
+        return self._plan(con),json.loads(source['bundle_json'])
+
+    def import_programme(self,key,raw,*,generated_by=None,continuation_job=None):
         if not isinstance(key,str) or not re.fullmatch(r'[A-Za-z0-9_-]{16,100}',key):fail('invalid_input','Use an immutable16–100character import key.')
         packet=unpack(raw)
         required={'version','policy_version','assessment_token','start_date','roadmap','prescription','units','provenance'}
@@ -142,6 +161,8 @@ class Service:
         provenance=packet['provenance']
         if not isinstance(provenance,dict) or set(provenance)!={'kind','reference'}:fail('invalid_input','Supply reviewed programme provenance.')
         allowed=(('synthetic_fixture',) if self.store.synthetic else ('individual_programme','stage84_ai_generated'))
+        if continuation_job is not None and generated_by is None:
+            allowed=('reviewed_repeat',)
         if provenance['kind'] not in allowed:
             fail('invalid_input','Synthetic benchmark programmes cannot be imported as an owner programme.')
         if provenance['kind']=='stage84_ai_generated':
@@ -153,6 +174,8 @@ class Service:
             # Store execution evidence inside the immutable candidate packet;
             # it cannot be supplied through the public import route.
             packet['provenance']={**provenance,**deepcopy(generated_by)}
+        if continuation_job is not None:
+            packet['provenance']={**provenance,'job_id':continuation_job}
         text(provenance['reference'],'programme source',10,500)
         a,token,state=self.authority(packet['roadmap'],packet['start_date'])
         if token!=packet['assessment_token']:fail('stale_revision','The programme was not prepared for this exact assessment and screening.')
@@ -168,7 +191,15 @@ class Service:
         roadmap_id=None
         if result['status']=='valid_awaiting_qualitative_review':
             context={**a.base.context,'_state_token':None}
-            with closing(self.store.connect()) as con:context['_state_token']=self.repo._state_token(con,self.owner.user_id)
+            with closing(self.store.connect()) as con,con:
+                con.execute('BEGIN')
+                context['_state_token']=self.repo._state_token(con,self.owner.user_id)
+                if continuation_job is not None:
+                    from .continuation import verify_repeat
+                    source_plan,source=self._repeat_source(con,continuation_job,packet['start_date'])
+                    if packet['roadmap']!=source['roadmap'] or units!=source['units']:
+                        fail('validation_failed','A repeat must retain the reviewed roadmap and measurement units.')
+                    verify_repeat(source_plan,result['block'],units)
             claim=self.repo.claim(self.owner,key,digest,'hypertrophy-private-alpha',context)
             if claim['existing']:fail('invalid_state','An earlier import was interrupted; retain it and review before using a new key.')
             try:
@@ -181,6 +212,8 @@ class Service:
             con.execute('BEGIN IMMEDIATE');now=self.state(con)
             self.writable(now)
             if now!=state:fail('stale_revision','Assessment, screening or active routing changed during import; nothing was activated.')
+            if continuation_job is not None:
+                self._repeat_source(con,continuation_job,packet['start_date'])
             cur=con.execute('INSERT INTO alpha_candidates(owner_id,request_key,digest,assessment_id,screen_id,state_revision,roadmap_id,status,bundle_json,validation_json) VALUES (?,?,?,?,?,?,?,?,?,?)',
                 (self.owner.user_id,key,digest,state['assessment_id'],state['screen_id'],state['revision'],roadmap_id,
                  'validated_pending_human_review' if roadmap_id else 'validation_rejected',json.dumps(packet),json.dumps(result)))
@@ -191,13 +224,16 @@ class Service:
             row=self._row(con,'alpha_candidates',identity)
             reviews=[{**dict(r),'body':json.loads(r['body_json'])} for r in con.execute('SELECT * FROM alpha_human_reviews WHERE owner_id=? AND candidate_id=? ORDER BY id',(self.owner.user_id,identity))]
         packet=json.loads(row['bundle_json'])
+        repeat=packet['provenance']['kind']=='reviewed_repeat'
         return {**row,'bundle':packet,'validation':json.loads(row['validation_json']),'human_reviews':reviews,
-            'unit_options':{k:list(units_for(k)) for k in packet['units']}}
+            'unit_options':{k:[unit] if repeat else list(units_for(k)) for k,unit in packet['units'].items()}}
     def select_units(self,identity,raw):
         if not isinstance(raw,dict) or set(raw)!={'candidate_digest','request_key','units'}:fail('invalid_input','Declare the exact candidate and measurement choices.')
         candidate=self.candidate(identity)
         if candidate['status']!='validated_pending_human_review' or candidate['digest']!=raw['candidate_digest']:fail('invalid_state','Choose measurement conventions before individual review and acceptance.')
         if raw['units']==candidate['bundle']['units']:return candidate
+        if candidate['bundle']['provenance']['kind']=='reviewed_repeat':
+            fail('invalid_input','A reviewed repeat retains the existing measurement units.')
         packet=deepcopy(candidate['bundle']);packet['units']=raw['units']
         source=packet['provenance']
         generated={key:value for key,value in source.items() if key not in ('kind','reference')}
@@ -251,7 +287,13 @@ class Service:
             block=clone_block(valid['block'],packet['roadmap']['phases'][0]['horizon_weeks'])
             block['plan_name']='Private alpha · reviewed hypertrophy'
             provenance=packet['provenance']
-            if provenance['kind']=='stage84_ai_generated':
+            if provenance['kind']=='reviewed_repeat':
+                from .continuation import verify_repeat
+                source_plan,_=self._repeat_source(con,provenance['job_id'],start.isoformat(),candidate_id=identity)
+                verify_repeat(source_plan,valid['block'],packet['units'])
+                provider_mode='provider_free_repeat';model=None;reasoning=None;origin='reviewed_repeat'
+                generation_job_id=provenance['job_id'];request_ids=[];generated_at=None
+            elif provenance['kind']=='stage84_ai_generated':
                 provider_mode='responses_api';model=provenance['model'];reasoning=provenance['reasoning_effort'];origin='stage84_ai_generated'
                 generation_job_id=provenance['job_id'];request_ids=provenance['request_ids'];generated_at=provenance['generated_at']
             elif provenance['kind']=='synthetic_fixture':
@@ -269,10 +311,7 @@ class Service:
                 for workout in week['workouts']:
                     for e in workout['exercises']:
                         e.update(alpha_policy=POLICY,measurement_unit=packet['units'][e['exercise_key']])
-                        typed=[t for t in e['typed_prescription']['sets'] for _ in range(t['repeat'])]
-                        # Preserve planned RIR in the legacy expanded target projection.
-                        e['targets']=[{**t,'rir':typed[i]['rir']} for i,t in enumerate(t for t in e['targets'] for _ in range(t['repeat']))]
-                        for t in e['targets']:t['repeat']=1
+                        e['targets']=diary_targets(e)
             plan_id=save_programme(con,self.owner.user_id,block,start.isoformat())
             if block['coaching_metadata']['origin']=='stage84_ai_generated':
                 # Acceptance is the durable human-review event, distinct from generation.
@@ -312,37 +351,57 @@ class Service:
             self.event(con,'rollback',{'preserved_all_history':True},state['active_candidate'],target)
         return self.status()
     def status(self):
-        with closing(self.store.connect()) as con:
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN')
             state=self.state(con)
             assessment=json.loads(self._row(con,'alpha_assessments',state['assessment_id'])['body_json']) if state['assessment_id'] else None
             screen=json.loads(self._row(con,'alpha_screens',state['screen_id'])['body_json']) if state['screen_id'] else None
-            candidates=[dict(r) for r in con.execute('SELECT id,digest,status,plan_id,created_at,state_revision FROM alpha_candidates WHERE owner_id=? ORDER BY id DESC',(self.owner.user_id,))]
+            candidates=[]
+            token=None
+            for row in con.execute('''SELECT id,digest,status,plan_id,created_at,state_revision,
+                    CASE WHEN status IN ('validated_pending_human_review','reviewed_pending_acceptance')
+                        THEN bundle_json END AS pending_bundle
+                    FROM alpha_candidates WHERE owner_id=? ORDER BY id DESC''',(self.owner.user_id,)):
+                candidate=dict(row)
+                pending=candidate.pop('pending_bundle')
+                if pending and candidate['state_revision']==state['revision']:
+                    provenance=json.loads(pending)['provenance']
+                    if provenance['kind']=='reviewed_repeat':
+                        token=token or self.repo._state_token(con,self.owner.user_id)
+                        job=con.execute('''SELECT status,context_token FROM alpha_generation_jobs
+                            WHERE id=? AND owner_id=? AND candidate_id=?''',
+                            (provenance['job_id'],self.owner.user_id,candidate['id'])).fetchone()
+                        if not job or job['status']!='awaiting_review' or job['context_token']!=token:
+                            candidate['status']='stale'
+                candidates.append(candidate)
         return {'policy_version':POLICY,'synthetic':self.store.synthetic,'state':state,'assessment':assessment,'screening':screen,
             'candidates':candidates,'autonomous_generation':False,'automatic_progression':False,'public_gate':'CLOSED'}
     def plan(self,identity=None):
         with closing(self.store.connect()) as con:
-            state=self.state(con);identity=identity if identity is not None else state['active_candidate']
-            if identity is None:return None
-            row=self._row(con,'alpha_candidates',identity)
-            if not row['plan_id']:fail('invalid_state','This candidate has no accepted workout history.')
-            p=con.execute('SELECT * FROM training_plans WHERE user_id=? AND id=?',(self.owner.user_id,row['plan_id'])).fetchone()
-            start=validate_date(p['effective_from']);workouts=[]
-            stored_plan=json.loads(p['coaching_json'] or '{}')
-            stored_metadata=stored_plan.get('coaching_metadata',{})
-            provenance={key:stored_metadata.get(key) for key in (
-                'origin','model_identifier','reasoning_effort','provider_mode','generated_at',
-                'accepted_at','independent_validation','block_horizon_weeks') if key in stored_metadata}
-            for w in con.execute('SELECT * FROM workouts WHERE plan_id=? ORDER BY id',(p['id'],)):
-                day=start+timedelta(days=(w['week_index']-1)*7+(WEEKDAYS.index(w['day_name'])-start.weekday())%7)
-                exercises=[{'exercise_id':e['id'],'name':e['exercise_name'],'sets':e['sets'],'reps':e['reps'],'prescription':json.loads(e['prescription_json'])}
-                    for e in con.execute('SELECT * FROM exercises WHERE workout_id=? ORDER BY id',(w['id'],))]
-                workouts.append({'id':w['id'],'day_name':w['day_name'],'date':day.isoformat(),'focus':w['focus'],'duration':w['exercise_duration'],'exercises':exercises})
-            last_week = con.execute('SELECT MAX(week_index) FROM workouts WHERE plan_id=?',(p['id'],)).fetchone()[0]
+            return self._plan(con,identity)
+    def _plan(self,con,identity=None):
+        state=self.state(con);identity=identity if identity is not None else state['active_candidate']
+        if identity is None:return None
+        row=self._row(con,'alpha_candidates',identity)
+        if not row['plan_id']:fail('invalid_state','This candidate has no accepted workout history.')
+        p=con.execute('SELECT * FROM training_plans WHERE user_id=? AND id=?',(self.owner.user_id,row['plan_id'])).fetchone()
+        start=validate_date(p['effective_from']);workouts=[]
+        stored_plan=json.loads(p['coaching_json'] or '{}')
+        stored_metadata=stored_plan.get('coaching_metadata',{})
+        provenance={key:stored_metadata.get(key) for key in (
+            'origin','model_identifier','reasoning_effort','provider_mode','generated_at',
+            'accepted_at','independent_validation','block_horizon_weeks') if key in stored_metadata}
+        for w in con.execute('SELECT * FROM workouts WHERE plan_id=? ORDER BY id',(p['id'],)):
+            day=start+timedelta(days=(w['week_index']-1)*7+(WEEKDAYS.index(w['day_name'])-start.weekday())%7)
+            exercises=[{'exercise_id':e['id'],'name':e['exercise_name'],'sets':e['sets'],'reps':e['reps'],'prescription':json.loads(e['prescription_json'])}
+                for e in con.execute('SELECT * FROM exercises WHERE workout_id=? ORDER BY id',(w['id'],))]
+            workouts.append({'id':w['id'],'day_name':w['day_name'],'date':day.isoformat(),'focus':w['focus'],'duration':w['exercise_duration'],'exercises':exercises})
+        last_week = con.execute('SELECT MAX(week_index) FROM workouts WHERE plan_id=?',(p['id'],)).fetchone()[0]
         horizon = stored_metadata.get('block_horizon_weeks') or last_week or 1
         return {'plan_id':p['id'],'candidate_id':identity,'active':identity==state['active_candidate'],'name':p['plan_name'],
-                'effective_from':start.isoformat(),'effective_until':(start + timedelta(days=7*horizon-1)).isoformat(),
-                'roadmap':json.loads(row['bundle_json'])['roadmap'],'workouts':workouts,
-                'provenance':provenance}
+            'effective_from':start.isoformat(),'effective_until':(start + timedelta(days=7*horizon-1)).isoformat(),
+            'roadmap':json.loads(row['bundle_json'])['roadmap'],'workouts':workouts,
+            'provenance':provenance}
     def save_observation(self,raw,key):
         report=validate_report(raw,current_day());return self.repo.save_report(self.owner,key,report)
     def paused(self):
@@ -353,29 +412,26 @@ class Service:
             con.execute('UPDATE alpha_state SET paused=1,revision=revision+1 WHERE owner_id=?',(self.owner.user_id,))
             self.event(con,'kill_switch',{'history_preserved':True,'operator_required_to_resume':True})
     def manual_review(self):
-        with closing(self.store.connect()) as con:
-            logs=[{'date':r['entry_date'],'exercise_id':r['exercise_id'],'workout_id':r['workout_id'],**json.loads(r['snapshot_json'])} for r in con.execute('SELECT entry_date,exercise_id,workout_id,snapshot_json FROM exercise_completions WHERE user_id=? ORDER BY entry_date,exercise_id',(self.owner.user_id,))]
+        from .continuation import workout_evidence
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN')
+            logs=self._logs(con)
             reports=[json.loads(r['body_json']) for r in con.execute('SELECT body_json FROM coaching_review_reports WHERE user_id=? ORDER BY id',(self.owner.user_id,))]
             events=[dict(r) for r in con.execute('SELECT * FROM alpha_events WHERE owner_id=? ORDER BY id',(self.owner.user_id,))]
+            active=self._plan(con)
         # Only required exercises due in the active programme define its
         # performance-evidence gate. Earlier programmes and optional work stay
         # in the returned history but cannot hold or satisfy this programme.
-        active=self.plan();actual={(r['date'],r['exercise_id']):r for r in logs}
-        incomplete=(not logs or not active or
-            not any(w['exercises'] and validate_date(w['date'])<=current_day() for w in active['workouts']))
-        for w in active['workouts'] if active else []:
-            if validate_date(w['date'])>current_day():continue
-            for e in w['exercises']:
-                if e['prescription'].get('optional'):continue
-                record=actual.get((w['date'],e['exercise_id']),{})
-                if (not completion_recorded(record) or
-                    any(s.get('completed') and (s.get('rir') is None or s.get('reps') is None)
-                        for s in record.get('sets',[]) if s.get('set_type')=='working')):
-                    incomplete=True
+        outcomes=workout_evidence(active, logs, current_day())
+        incomplete=not outcomes or any(w['status']!='recorded_complete' for w in outcomes)
         concern=any(r['recovery']=='poor' or r['technique']=='unsure' or r['limitations']['status']=='active' for r in reports[-1:])
         return {'action':'manual_review_required' if concern else 'hold','incomplete_performance_evidence':incomplete,
             'automatic_progression':False,'provider_calls':0,'reason':'Reported concern needs individual review.' if concern else 'Keep the reviewed prescription. Completion or missing logs alone never authorise progression.',
-            'logs':logs,'reports':reports,'decision_history':events}
+            'logs':logs,'reports':reports,'decision_history':events,'workout_evidence':outcomes}
+
+    def _logs(self,con):
+        return [{**json.loads(r['snapshot_json']),'date':r['entry_date'],'exercise_id':r['exercise_id'],'workout_id':r['workout_id']}
+            for r in con.execute('SELECT entry_date,exercise_id,workout_id,snapshot_json FROM exercise_completions WHERE user_id=? ORDER BY entry_date,exercise_id',(self.owner.user_id,))]
 
     def propose_adjustment(self,raw):
         """A human-authored, evidence-bound note; never changes a prescription."""

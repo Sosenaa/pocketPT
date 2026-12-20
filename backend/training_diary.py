@@ -242,6 +242,8 @@ def set_exercise_sets(user_id, exercise_id, payload):
             assert_revision(exercise, payload)
             prescription = json.loads(exercise['prescription_json']) if exercise['prescription_json'] else None
             alpha = bool(prescription and prescription.get('alpha_policy') == 'pocketpt.private-alpha.stage84.v1')
+            if 'skipped' in payload and (not alpha or type(payload['skipped']) is not bool):
+                raise ValueError('An explicit skip is only supported for reviewed exercise sets.')
             if alpha and con.execute('SELECT paused FROM alpha_state WHERE owner_id=?',(user_id,)).fetchone()['paused']:
                 raise ValueError('Private alpha is paused; saved history remains readable.')
             if prescription:
@@ -318,7 +320,12 @@ def set_exercise_sets(user_id, exercise_id, payload):
                 else:
                     values['seconds'] = None
                 sets.append({'id': key, **values, 'completed': completed})
-            if previous.get('sets') == sets:
+            same_sets = previous.get('sets') == sets
+            skipped = payload.get('skipped', same_sets and previous.get('skipped') is True)
+            if skipped and any(s.get('completed') or any(s.get(k) is not None for k in ('weight','reps','rir'))
+                               for s in sets + previous.get('sets', [])):
+                raise ValueError('A skipped exercise cannot replace recorded training or contain actuals.')
+            if same_sets and skipped == (previous.get('skipped') is True):
                 return _read(con, user_id, day, exercise['workout_id'])
             expected = payload.get('expected_revision')
             if isinstance(expected, bool) or not isinstance(expected, int) or expected != previous.get('revision', 0):
@@ -337,6 +344,8 @@ def set_exercise_sets(user_id, exercise_id, payload):
                 snapshot.update(alpha_policy=prescription['alpha_policy'], exercise_key=prescription['exercise_key'],
                     measurement_unit=prescription['measurement_unit'],is_complete=all(s['completed'] for s in working),
                     weight=None,reps=None,sets_completed=None)
+                if skipped:
+                    snapshot['skipped'] = True
             if prescription:
                 snapshot['prescription'] = previous.get('prescription', prescription)
             if alpha:

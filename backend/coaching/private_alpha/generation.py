@@ -12,7 +12,8 @@ import json,time,uuid,threading,os
 from coaching.contracts import CoachingError
 from coaching.roadmaps import ROADMAP,validate_roadmap
 from tracking_dates import validate_date
-from .authority import POLICY,units_for
+from .authority import Authority,POLICY,units_for
+from . import continuation
 from .wire import canonical,fingerprint,unpack,parse
 from .frozen import tool,schema,check_programme_draft,assess
 from .accounting import MODEL,OUTPUT,CONTEXT,RESERVE,cost
@@ -150,9 +151,11 @@ class Generation:
             usage=[dict(r) for r in con.execute('SELECT phase,status,reservation_nano,cost_nano,latency,usage_json FROM alpha_generation_requests WHERE job_id=? ORDER BY rowid',(identity,))]
         result=json.loads(row['result_json']) if row['result_json'] else None
         public_result={k:v for k,v in result.items() if k not in ('draft_response','final_response')} if result else None
+        repeat='continuation' in json.loads(row['input_json'])
         return {k:row[k] for k in ('id','request_key','input_digest','status','phase','candidate_id','error','created_at')}|{
             'result':public_result,'approval':dict(allowance) if allowance else None,
-            'provider_requests':usage,'max_requests':3,'max_total_nano':3*RESERVE,'model':MODEL,'reasoning':'low','automatic_acceptance':False}
+            'provider_requests':usage,'max_requests':0 if repeat else 3,'max_total_nano':0 if repeat else 3*RESERVE,
+            'model':None if repeat else MODEL,'reasoning':None if repeat else 'low','automatic_acceptance':False}
     def approve(self,identity,approval_id,cap_nano,expires,source):
         if not isinstance(approval_id,str) or not 12<=len(approval_id)<=100 or not source.strip():raise ValueError('New explicit approval identity and owner authorisation reference required.')
         if type(cap_nano) is not int or cap_nano!=3*RESERVE:raise ValueError('Use the frozen complete three-request reservation for this job.')
@@ -195,18 +198,10 @@ class Generation:
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN IMMEDIATE')
             require_claim(con,owner,setup_attempt)
-            state=self.service.state(con)
-            if state['active_candidate']:
-                accepted=con.execute('SELECT 1 FROM alpha_candidates WHERE id=? AND owner_id=? AND assessment_id=? AND status=?',
-                    (state['active_candidate'],owner,state['assessment_id'],'accepted')).fetchone()
-                if accepted:
-                    current=self.service.plan(state['active_candidate'])
-                    if validate_date(current['effective_until'])>=current_day():
-                        raise ValueError('Your current programme is already active.')
-                    review=self.service.manual_review()
-                    if review['incomplete_performance_evidence'] or review['action']=='manual_review_required':
-                        raise ValueError('Review incomplete training and recovery evidence before requesting another programme. Your history is saved.')
             data=self._input(con,start)
+            repeat=continuation.assess(self.service,con,self.service.state(con),current_day())
+            if repeat:
+                data={'start_date':start,'continuation':repeat}
             token=self.service.repo._state_token(con,owner)
             digest=fingerprint(data)
             active=con.execute("SELECT id,context_token FROM alpha_generation_jobs WHERE owner_id=? AND status IN ('queued','running')",(owner,)).fetchone()
@@ -234,14 +229,19 @@ class Generation:
                     if prior and prior['status']=='awaiting_authorisation':
                         con.execute("UPDATE alpha_generation_jobs SET status='stopped',error='Superseded before reservation.' WHERE id=?",(prior['id'],))
                     identity=self._prepare(con,uuid.uuid4().hex,data,digest,token)
-                if grant_id is None:
+                if repeat:
+                    if grant_id is not None:
+                        raise ValueError('An earlier programme request already has a spending reservation.')
+                    con.execute("UPDATE alpha_generation_jobs SET status='queued' WHERE id=?",(identity,))
+                elif grant_id is None:
                     grant_id='shared-'+uuid.uuid4().hex
                     self._grant(con,identity,grant_id,3*RESERVE,int(time.time()+3600),source)
                 if prior and prior['status']=='awaiting_review' and prior['candidate_id']:
                     con.execute("UPDATE alpha_candidates SET status='superseded' WHERE id=? AND owner_id=? AND status IN ('validated_pending_human_review','reviewed_pending_acceptance')",
                                 (prior['candidate_id'],owner))
                     self.service.event(con,'expired_candidate_replaced',{'old_candidate_id':prior['candidate_id'],'new_job_id':identity})
-                self._queue(con,identity,grant_id)
+                if not repeat:
+                    self._queue(con,identity,grant_id)
                 launch=True
         return self._launch(identity) if launch else self.job(identity)
     def owner_authorize(self, identity):
@@ -274,6 +274,8 @@ class Generation:
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN IMMEDIATE');self.service.writable(self.service.state(con))
             job=con.execute('SELECT * FROM alpha_generation_jobs WHERE id=? AND owner_id=?',(identity,self.store.owner_id)).fetchone()
+            if job and 'continuation' in json.loads(job['input_json']):
+                raise ValueError('Reviewed repeats never dispatch provider requests.')
             grant=con.execute('SELECT * FROM alpha_generation_approvals WHERE job_id=?',(identity,)).fetchone()
             if not self.enabled or job['status']!='running' or grant['expires_at']<=time.time():raise ValueError('Generation stopped or approval expired.')
             if job['context_token']!=self.service.repo._state_token(con,self.store.owner_id):raise ValueError('Actual assessment/history changed during generation; stop before another call.')
@@ -300,14 +302,20 @@ class Generation:
             with closing(self.store.connect()) as con,con:
                 # SDK exceptions can contain credential fragments, request text
                 # or provider internals. Keep the type, not its unsafe message.
-                con.execute("UPDATE alpha_generation_jobs SET status='stopped',error=? WHERE id=?",(type(error).__name__+': Generation stopped. Operator review is required; no automatic retry.',identity))
-                con.execute("UPDATE alpha_generation_approvals SET status='stopped' WHERE job_id=?",(identity,))
+                owner=self.store.owner_id
+                stopped=con.execute("UPDATE alpha_generation_jobs SET status='stopped',error=? WHERE id=? AND owner_id=? AND status='running'",
+                    (type(error).__name__+': Generation stopped. Operator review is required; no automatic retry.',identity,owner))
+                if not stopped.rowcount:return
+                con.execute("UPDATE alpha_generation_approvals SET status='stopped' WHERE job_id=? AND owner_id=?",(identity,owner))
                 self.service.event(con,'generation_stopped',{'job_id':identity,'error_type':type(error).__name__,'automatic_retry':False,'unknown_reservations_retained':True})
     def _run(self,identity):
         with closing(self.store.connect()) as con,con:
-            row=con.execute('SELECT * FROM alpha_generation_jobs WHERE id=?',(identity,)).fetchone()
-            if row['status']!='queued':raise ValueError('No automatic restart/resume.')
+            con.execute('BEGIN IMMEDIATE')
+            row=con.execute('SELECT * FROM alpha_generation_jobs WHERE id=? AND owner_id=?',(identity,self.store.owner_id)).fetchone()
+            if not row or row['status']!='queued':return
             con.execute("UPDATE alpha_generation_jobs SET status='running' WHERE id=?",(identity,));data=json.loads(row['input_json'])
+        if 'continuation' in data:
+            return self._repeat(identity,data)
         options={'model':MODEL,'reasoning':{'effort':'low'},'max_output_tokens':OUTPUT,'store':False,'service_tier':'default','tools':[],'tool_choice':'none',
             'instructions':ROADMAP_INSTRUCTIONS,
             'input':canonical(data),'text':{'format':{'type':'json_schema','name':'alpha_roadmap','strict':True,'schema':ROADMAP_CALL_SCHEMA}}}
@@ -345,6 +353,25 @@ class Generation:
             'job_id':identity,'model':MODEL,'reasoning_effort':'low','request_ids':request_ids,
             'validation_status':checked['status'],'generated_at':datetime.now(timezone.utc).isoformat()})
         self.finish(identity,'awaiting_review',result,candidate['id'])
+    def _repeat(self,identity,data):
+        from .cohort import spending_enabled
+        if not self.enabled or not self.cohort_budget or not spending_enabled():
+            raise ValueError('Shared training generation is disabled.')
+        start=data['start_date']
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE')
+            _,source=self.service._repeat_source(con,identity,start)
+            _,body,ctx,receipt,token=self.service._context(con,start)
+        roadmap=source['roadmap']
+        authority=Authority(ctx,roadmap,receipt,flexibility=body['allow_time_flexibility'])
+        packet={**source,'assessment_token':token,'start_date':start,
+                'provenance':{'kind':'reviewed_repeat','reference':'Repeat of the previously reviewed prescription.'}}
+        packet['prescription'].update(authority_fingerprint=authority.token,
+                                      catalogue_fingerprint=fingerprint(authority.base.data['catalogue_contract']))
+        candidate=self.service.import_programme('continuation-'+identity,canonical(packet),continuation_job=identity)
+        result={'roadmap':roadmap,'continuation':data['continuation'],'independent_validation':candidate['validation']}
+        status='awaiting_review' if candidate['status']=='validated_pending_human_review' else 'rejected'
+        return self.finish(identity,status,result,candidate['id'])
     def finish(self,identity,status,result,candidate=None):
         with closing(self.store.connect()) as con,con:
             con.execute('UPDATE alpha_generation_jobs SET status=?,phase=?,result_json=?,candidate_id=? WHERE id=?',(status,'complete',json.dumps(result),candidate,identity))
