@@ -14,6 +14,7 @@ from .authority import Authority,POLICY,units_for
 from .wire import fingerprint,unpack
 from .frozen import assess,VERSION
 from .continuation import diary_targets
+from . import concerns
 from coaching.disciplines.hypertrophy_readiness import normalise,ABSENT
 from mobile_setup import require_claim
 
@@ -108,17 +109,20 @@ class Service:
             con.execute('UPDATE alpha_state SET screen_id=?,revision=revision+1 WHERE owner_id=?',(cur.lastrowid,self.owner.user_id))
             self.event(con,'readiness_saved',{'screen_id':cur.lastrowid,'status':value['status']})
         return self.status()
-    def _context(self,con,start):
+    def _context(self,con,start,*,require_resolved_concerns=False):
         state=self.state(con)
         if not state['assessment_id'] or not state['screen_id']:fail('invalid_input','Save your assessment and readiness screening first.')
         a=self._row(con,'alpha_assessments',state['assessment_id']);s=self._row(con,'alpha_screens',state['screen_id'])
         body=json.loads(a['body_json']);screen=json.loads(s['body_json'])
         if s['assessment_id']!=a['id']:fail('stale_revision','Screening does not match the current assessment.')
         actuals=[{**json.loads(r['snapshot_json']),'date':r['entry_date']} for r in con.execute('SELECT entry_date,snapshot_json FROM exercise_completions WHERE user_id=? ORDER BY entry_date,exercise_id',(self.owner.user_id,))]
-        reports=[json.loads(r['body_json']) for r in con.execute('SELECT body_json FROM coaching_review_reports WHERE user_id=? ORDER BY id',(self.owner.user_id,))]
-        structured_restriction=bool(reports and reports[-1]['limitations']['status']=='active')
+        reports=concerns.load_reports(con,self.owner.user_id)
+        unresolved=concerns.unresolved(con,self.owner.user_id,current_day(),reports)
+        if require_resolved_concerns and unresolved:
+            fail('review_required',concerns.HOLD_MESSAGE)
+        structured_restriction=any('limitations' in report['fields'] for report in unresolved)
         context={'body_details':body['body_details'],'profile':body['profile'],'effective_from':start,
-            'session_time_limits':body['session_time_limits'],'recent_results':actuals,'checkins':[{**r,'week_end':r['observed_on']} for r in reports],
+            'session_time_limits':body['session_time_limits'],'recent_results':actuals,'checkins':[{**r,'week_end':r['observed_on']} for _,r in reports],
             'feedback':'','previous_programme':None,'replaces_plan_id':None}
         ready=screen['status']=='completed_no_reported_concerns' and not structured_restriction
         receipt={'version':1,'status':'completed_passed' if ready else 'reported_restrictions',
@@ -279,7 +283,7 @@ class Service:
                 fail('invalid_input','Measurement conventions need a fresh import and individual review. Existing history is unchanged.')
             if start<=current_day():fail('stale_revision','Choose a future start, then prepare and review a fresh import.')
             # Rebuild trusted authority within the publication transaction; no provider.
-            _,body,ctx,receipt,token=self._context(con,start.isoformat())
+            _,body,ctx,receipt,token=self._context(con,start.isoformat(),require_resolved_concerns=True)
             if token!=packet['assessment_token']:fail('stale_revision','Assessment identity changed.')
             a=Authority(ctx,packet['roadmap'],receipt,flexibility=body['allow_time_flexibility']);valid=assess(a,packet['prescription'])
             if valid['status']!='valid_awaiting_qualitative_review':fail('validation_failed','The complete imported programme no longer passes independent validation.')
@@ -339,12 +343,8 @@ class Service:
             if row and (row['status']!='accepted' or not row['plan_id']):fail('invalid_input','Rollback can only restore an already reviewed and accepted version.')
             if row and (row['assessment_id'],row['screen_id'])!=(state['assessment_id'],state['screen_id']):
                 fail('stale_revision','The previous programme needs review against the current assessment before restoring routing.')
-            if row:
-                latest=con.execute('SELECT body_json FROM coaching_review_reports WHERE user_id=? ORDER BY id DESC LIMIT 1',(self.owner.user_id,)).fetchone()
-                if latest:
-                    report=json.loads(latest['body_json'])
-                    if report['recovery']=='poor' or report['technique']=='unsure' or report['limitations']['status']=='active':
-                        fail('review_required','Reported concerns require individual review before restoring a programme.')
+            if row and concerns.unresolved(con,self.owner.user_id,current_day()):
+                fail('review_required','Reported concerns require individual review before restoring a programme.')
             con.execute('UPDATE coaching_roadmaps SET status="superseded" WHERE user_id=? AND status="active"',(self.owner.user_id,))
             if row:con.execute('UPDATE coaching_roadmaps SET status="active" WHERE id=?',(row['roadmap_id'],))
             con.execute('UPDATE alpha_state SET active_candidate=?,revision=revision+1 WHERE owner_id=?',(target,self.owner.user_id))
@@ -404,6 +404,39 @@ class Service:
             'provenance':provenance}
     def save_observation(self,raw,key):
         report=validate_report(raw,current_day());return self.repo.save_report(self.owner,key,report)
+    def resolve_concern(self,identity,raw):
+        if (not isinstance(raw,dict) or set(raw)!={'evidence_report_id','confirm_resolution','review_reference'}
+                or raw['confirm_resolution'] is not True or type(raw['evidence_report_id']) is not int
+                or raw['evidence_report_id']<1):
+            fail('invalid_input','Confirm individual review of this concern and identify the follow-up observation.')
+        reference=text(raw['review_reference'],'individual review reference',10,500)
+        evidence_id=raw['evidence_report_id']
+        owner=self.owner.user_id
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE');self.writable(self.state(con))
+            today=current_day()
+            reports=dict(concerns.load_reports(con,owner))
+            report=reports.get(identity);evidence=reports.get(evidence_id)
+            if not report or not evidence:
+                fail('not_found','Owned concern and follow-up observations are required.')
+            superseded=concerns.superseded_reports(con,owner)
+            if evidence_id in superseded:
+                fail('stale_revision','The follow-up observation was superseded. Review the current evidence.')
+            prior=concerns.resolutions(con,owner,today,superseded).get(identity)
+            if prior:
+                if (prior['evidence_report_id'],prior['review_reference'])==(evidence_id,reference):
+                    return prior
+                fail('invalid_state','This concern already has a recorded resolution.')
+            fields=concerns.flagged_fields(report)
+            if (not fields or evidence_id<=identity or not report['observed_on']<=evidence['observed_on']<=today.isoformat()
+                    or not concerns.addresses(fields,evidence)):
+                fail('invalid_input','The later owned observation must explicitly address every flagged field in this concern.')
+            receipt={'schema_version':1,'report_id':identity,'evidence_report_id':evidence_id,'fields':fields,
+                'review_reference':reference,'resolved_on':today.isoformat(),'actor_user_id':owner,
+                'source':'owner_attested_individual_review','confirmed':True,'medical_certification':False}
+            self.event(con,concerns.RESOLUTION_EVENT,receipt)
+            con.execute('UPDATE alpha_state SET revision=revision+1 WHERE owner_id=?',(owner,))
+        return receipt
     def paused(self):
         with closing(self.store.connect()) as con:return bool(self.state(con)['paused'])
     def pause(self):
@@ -412,22 +445,28 @@ class Service:
             con.execute('UPDATE alpha_state SET paused=1,revision=revision+1 WHERE owner_id=?',(self.owner.user_id,))
             self.event(con,'kill_switch',{'history_preserved':True,'operator_required_to_resume':True})
     def manual_review(self):
-        from .continuation import workout_evidence
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN')
-            logs=self._logs(con)
-            reports=[json.loads(r['body_json']) for r in con.execute('SELECT body_json FROM coaching_review_reports WHERE user_id=? ORDER BY id',(self.owner.user_id,))]
-            events=[dict(r) for r in con.execute('SELECT * FROM alpha_events WHERE owner_id=? ORDER BY id',(self.owner.user_id,))]
-            active=self._plan(con)
+            return self._manual_review(con)
+
+    def _manual_review(self,con):
+        from .continuation import workout_evidence
+        owner=self.owner.user_id
+        today=current_day()
+        logs=self._logs(con)
+        reports=concerns.load_reports(con,owner)
+        unresolved=concerns.unresolved(con,owner,today,reports)
+        events=[dict(r) for r in con.execute('SELECT * FROM alpha_events WHERE owner_id=? ORDER BY id',(owner,))]
+        active=self._plan(con)
         # Only required exercises due in the active programme define its
         # performance-evidence gate. Earlier programmes and optional work stay
         # in the returned history but cannot hold or satisfy this programme.
-        outcomes=workout_evidence(active, logs, current_day())
+        outcomes=workout_evidence(active, logs, today)
         incomplete=not outcomes or any(w['status']!='recorded_complete' for w in outcomes)
-        concern=any(r['recovery']=='poor' or r['technique']=='unsure' or r['limitations']['status']=='active' for r in reports[-1:])
-        return {'action':'manual_review_required' if concern else 'hold','incomplete_performance_evidence':incomplete,
-            'automatic_progression':False,'provider_calls':0,'reason':'Reported concern needs individual review.' if concern else 'Keep the reviewed prescription. Completion or missing logs alone never authorise progression.',
-            'logs':logs,'reports':reports,'decision_history':events,'workout_evidence':outcomes}
+        return {'action':'manual_review_required' if unresolved else 'hold','incomplete_performance_evidence':incomplete,
+            'automatic_progression':False,'provider_calls':0,'reason':'Reported concern needs individual review.' if unresolved else 'Keep the reviewed prescription. Completion or missing logs alone never authorise progression.',
+            'logs':logs,'reports':[dict(report,report_id=identity) for identity,report in reports],
+            'unresolved_concerns':unresolved,'decision_history':events,'workout_evidence':outcomes}
 
     def _logs(self,con):
         return [{**json.loads(r['snapshot_json']),'date':r['entry_date'],'exercise_id':r['exercise_id'],'workout_id':r['workout_id']}
@@ -438,12 +477,12 @@ class Service:
         if not isinstance(raw,dict) or set(raw)!={'kind','reason','proposed_change'}:fail('invalid_input','Declare the adjustment kind, observed reason and proposed change.')
         if raw['kind'] not in ('maintain','reduce','substitute','progress'):fail('invalid_input','Choose a supported manual-review proposal kind.')
         reason=text(raw['reason'],'observed reason',10,2000);change=text(raw['proposed_change'],'proposed change',10,2000)
-        evidence=self.manual_review()
-        if not evidence['logs'] and not evidence['reports']:fail('invalid_state','Save actual training or recovery observations before proposing an adjustment.')
-        if raw['kind']=='progress' and (evidence['incomplete_performance_evidence'] or evidence['action']=='manual_review_required'):
-            fail('invalid_state','Incomplete performance or unresolved concerns hold progression. Record and review the evidence first.')
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN IMMEDIATE');state=self.state(con);self.writable(state)
+            evidence=self._manual_review(con)
+            if not evidence['logs'] and not evidence['reports']:fail('invalid_state','Save actual training or recovery observations before proposing an adjustment.')
+            if raw['kind']=='progress' and (evidence['incomplete_performance_evidence'] or evidence['action']=='manual_review_required'):
+                fail('invalid_state','Incomplete performance or unresolved concerns hold progression. Record and review the evidence first.')
             if not state['active_candidate']:fail('invalid_state','An accepted programme is required for an adjustment proposal.')
             note={'kind':raw['kind'],'reason':reason,'proposed_change':change,'candidate_id':state['active_candidate'],
                 'source':'owner_manual_proposal','status':'awaiting_individual_review','applied':False,

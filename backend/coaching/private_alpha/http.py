@@ -232,6 +232,9 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
     @app.get(route_prefix+'/manual-review')
     @owned()
     def manual_review():return service.manual_review()
+    @app.post(route_prefix+'/concerns/<int:identity>/resolve')
+    @owned(write=True)
+    def resolve_concern(identity):return service.resolve_concern(identity,payload())
     @app.post(route_prefix+'/manual-proposals')
     @owned(write=True)
     def manual_proposal():return service.propose_adjustment(payload()),201

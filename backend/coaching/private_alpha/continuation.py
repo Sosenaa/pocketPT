@@ -1,12 +1,12 @@
 """Eligibility for normal continuation after an accepted block expires."""
 from collections import defaultdict
 from datetime import timedelta
-import json
 
 from coaching.disciplines.hypertrophy_lifecycle import RULES, fresh_report
 from coaching.resistance.observations import number
 from tracking_dates import validate_date
 from training_review_policy import recent_week
+from . import concerns
 
 
 def required(workout):
@@ -90,15 +90,11 @@ def assess(service, con, state, today):
     if validate_date(plan['effective_until']) >= today:
         raise ValueError('Your current programme is already active.')
     owner = service.owner.user_id
-    reports = [(row['id'], json.loads(row['body_json'])) for row in con.execute(
-        'SELECT id,body_json FROM coaching_review_reports WHERE user_id=? AND observed_on<=? ORDER BY observed_on,id',
-        (owner, today.isoformat()))]
-    # The normal route has no explicit concern-resolution contract. No later
-    # report, including a generic benign report, clears a known concern here.
-    if any(r['recovery'] == 'poor' or r['technique'] == 'unsure' or
-           r['limitations']['status'] == 'active' or r['limitations']['avoid_exercises']
-           for _, r in reports):
-        _hold('continuation_unresolved_concern', 'A reported limitation, poor recovery or technique concern needs individual review before continuing.')
+    reports = concerns.load_reports(con, owner)
+    if concerns.unresolved(con, owner, today, reports):
+        raise ValueError(concerns.HOLD_MESSAGE)
+    reports = sorted(((identity, report) for identity, report in reports if report['observed_on'] <= today.isoformat()),
+                     key=lambda item: (item[1]['observed_on'], item[0]))
 
     logs = service._logs(con)
     outcomes = workout_evidence(plan, logs, today)

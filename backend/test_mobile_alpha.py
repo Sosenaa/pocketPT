@@ -56,6 +56,32 @@ class MobileTests(unittest.TestCase):
         return self.engine.approve(j['id'],'synthetic-approval-'+uuid.uuid4().hex,changes.get('cap',3*RESERVE),int(time.time())+3600,'Explicit synthetic fixture approval, not owner spending authority')
     def generated(self):
         j=self.prepared();self.approved(j);r=self.native_request('POST',f'generations/{j["id"]}/start',{'confirm_paid_generation':True});self.assertEqual(r.status_code,202,r.json);return r.json
+    def test_existing_job_with_unresolved_concern_cannot_queue_or_dispatch(self):
+        self.prepare();self.mobile()
+        self.service.save_observation({'schema_version':1,'observed_on':base.TODAY.isoformat(),
+                                       'recovery':'poor'},'synthetic-pf02-old-job-concern')
+        # Reproduce a job prepared before the explicit concern gate was added.
+        with patch('coaching.private_alpha.concerns.unresolved',return_value=[]):
+            job=self.prepared()
+        with self.assertRaisesRegex(ValueError,'continuation_unresolved_concern'):
+            self.approved(job)
+        self.assertIsNone(self.engine.job(job['id'])['approval'])
+        with patch('coaching.private_alpha.concerns.unresolved',return_value=[]):
+            grant=self.approved(job)
+        with patch.object(self.engine,'_launch',side_effect=AssertionError('Unresolved concern queued')):
+            with self.assertRaisesRegex(ValueError,'continuation_unresolved_concern'):
+                self.engine.start(job['id'])
+        self.assertEqual(self.engine.job(job['id'])['status'],'awaiting_authorisation')
+
+        # Apply the old queue transition locally to exercise the dispatch guard.
+        with closing(self.store.connect()) as con,con:
+            self.engine._queue(con,job['id'],grant['approval']['id'])
+        self.engine.run(job['id'])
+        stopped=self.engine.job(job['id'])
+        self.assertEqual(stopped['status'],'stopped')
+        self.assertEqual(self.provider.requests,[])
+        self.assertEqual(stopped['provider_requests'],[])
+
     def test_complete_mobile_generation_review_accept_log_history(self):
         self.prepare();self.mobile();job=self.generated()
         self.assertEqual(job['status'],'awaiting_review',job);self.assertEqual(len(self.provider.requests),3)

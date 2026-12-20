@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, closing, contextmanager
 from contextvars import copy_context
+from datetime import date
 import json
 import os
 from pathlib import Path
@@ -187,10 +188,114 @@ class P01ContinuationTest(unittest.TestCase):
                     normal.begin_training(1)
                 service.save_observation({**base,'recovery':'good','technique':'confident','difficulty':'manageable',
                     'energy':'good','limitations':{'status':'none','avoid_exercises':[]}},'p01-benign-update')
-                self.assertEqual(service.manual_review()['action'],'hold')
+                self.assertEqual(service.manual_review()['action'],'manual_review_required')
                 with self.assertRaisesRegex(ValueError,'continuation_unresolved_concern'):
                     normal.begin_training(1)
                 self.assert_unused_budget(service)
+
+    def test_p_f02_complete_performance_does_not_clear_a_reported_concern(self):
+        with self.fixture(end='2027-03-07',today='2027-03-07') as service:
+            proposal={'kind':'progress','reason':'Synthetic complete performance control.',
+                      'proposed_change':'Request a manual assessment with no applied change.'}
+            service.save_observation({'schema_version':1,'observed_on':'2027-03-06','recovery':'poor',
+                'limitations':{'status':'active','avoid_exercises':['bodyweight_squat']}},'pf02-original-report')
+            for key, fields in [('pf02-unknown-report',{}),('pf02-unrelated-benign',{'recovery':'good',
+                    'technique':'confident','limitations':{'status':'none','avoid_exercises':[]}})]:
+                service.save_observation({'schema_version':1,'observed_on':'2027-03-07',**fields},key)
+                review=service.manual_review()
+                self.assertFalse(review['incomplete_performance_evidence'])
+                self.assertEqual(review['action'],'manual_review_required')
+                with self.assertRaisesRegex(CoachingError,'unresolved concerns'):
+                    service.propose_adjustment(proposal)
+            self.assert_unused_budget(service)
+
+    def test_p_f02_only_explicit_covered_resolutions_restore_exact_repeat(self):
+        self.never_grant()
+        self.defer_worker()
+        with self.fixture() as service:
+            day={'schema_version':1,'observed_on':'2027-03-29'}
+            concern=service.save_observation({**day,'recovery':'poor','limitations':{'status':'unknown',
+                'avoid_exercises':['bodyweight_squat']}},'pf02-recovery-restriction')['id']
+            other=service.save_observation({**day,'technique':'unsure'},'pf02-separate-technique')['id']
+            partial=service.save_observation({**day,'recovery':'good'},'pf02-partial-evidence')['id']
+            evidence=service.save_observation({**day,'recovery':'good','technique':'confident','energy':'good',
+                'difficulty':'hard','limitations':{'status':'none','avoid_exercises':[]}},'pf02-complete-evidence')['id']
+            before=self.snapshot(service)
+            prior_revision=service.status()['state']['revision']
+            resolution={'confirm_resolution':True,'evidence_report_id':evidence,
+                        'review_reference':'Synthetic individual review of the named concern.'}
+            for invalid in ({**resolution,'evidence_report_id':partial}, {**resolution,'confirm_resolution':False},
+                            {**resolution,'evidence_report_id':concern}, {**resolution,'actor_user_id':2}):
+                with self.assertRaises(CoachingError):
+                    service.resolve_concern(concern,invalid)
+            self.assertEqual(service.status()['state']['revision'],prior_revision)
+            receipt=service.resolve_concern(concern,resolution)
+            self.assertEqual(receipt,service.resolve_concern(concern,resolution))
+            with self.assertRaisesRegex(CoachingError,'already has a recorded resolution'):
+                service.resolve_concern(concern,{**resolution,'review_reference':'A different synthetic review reference.'})
+            self.assertEqual(receipt['fields'],['recovery','limitations'])
+            self.assertEqual((receipt['report_id'],receipt['evidence_report_id'],receipt['actor_user_id']),(concern,evidence,1))
+            self.assertFalse(receipt['medical_certification'])
+            review=service.manual_review()
+            self.assertEqual([item['report_id'] for item in review['unresolved_concerns']],[other])
+            events=[event for event in review['decision_history'] if event['kind']=='reported_concern_resolved']
+            self.assertEqual([json.loads(event['body_json']) for event in events],[receipt])
+            self.assertEqual(service.status()['state']['revision'],prior_revision+1)
+            with self.assertRaisesRegex(ValueError,'continuation_unresolved_concern'):
+                normal.begin_training(1)
+            self.assert_unused_budget(service)
+            service.resolve_concern(other,resolution)
+            review=service.manual_review()
+            self.assertEqual(review['action'],'hold')
+            self.assertTrue(review['incomplete_performance_evidence'])
+            self.assertFalse(review['automatic_progression'])
+            job=self.run_worker(service,normal.begin_training(1))
+            self.assertEqual(job['status'],'awaiting_review')
+            self.assertFalse(job['result']['continuation']['progression_allowed'])
+            self.assertEqual(before,self.snapshot(service))
+            self.assert_unused_budget(service,jobs=1)
+
+    def test_p_f02_superseded_evidence_reopens_concern_and_retains_receipts(self):
+        from coaching.resistance.assessment import validate_report
+
+        self.never_grant()
+        with self.fixture() as service:
+            day={'schema_version':1,'observed_on':'2027-03-29'}
+            concern=service.save_observation({**day,'recovery':'poor'},'pf02-superseded-original')['id']
+            stale=service.save_observation({**day,'observed_on':'2027-03-28','recovery':'good'},
+                                           'pf02-backdated-evidence')['id']
+            evidence=service.save_observation({**day,'recovery':'good'},'pf02-superseded-evidence')['id']
+            body={'confirm_resolution':True,'evidence_report_id':evidence,
+                  'review_reference':'Synthetic review of the original concern.'}
+            revision=service.status()['state']['revision']
+            with self.assertRaises(CoachingError):
+                service.resolve_concern(concern,{**body,'evidence_report_id':stale})
+            self.assertEqual(service.status()['state']['revision'],revision)
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                calls=[pool.submit(copy_context().run,service.resolve_concern,concern,body) for _ in range(2)]
+                first,duplicate=[call.result(timeout=10) for call in calls]
+            self.assertEqual(first,duplicate)
+            self.assertEqual(service.status()['state']['revision'],revision+1)
+
+            corrected=validate_report({**day,'recovery':'unknown'},date.fromisoformat(day['observed_on']))
+            service.repo.save_report(service.owner,'pf02-corrected-evidence',corrected,supersedes=evidence)
+            self.assertEqual([r['report_id'] for r in service.manual_review()['unresolved_concerns']],[concern])
+            with self.assertRaisesRegex(CoachingError,'superseded'):
+                service.resolve_concern(concern,body)
+            self.assertEqual(service.status()['state']['revision'],revision+1)
+            with self.assertRaisesRegex(ValueError,'continuation_unresolved_concern'):
+                normal.begin_training(1)
+
+            later=service.save_observation({**day,'recovery':'good'},'pf02-new-reviewed-evidence')['id']
+            self.assertEqual([r['report_id'] for r in service.manual_review()['unresolved_concerns']],[concern])
+            second=service.resolve_concern(concern,{**body,'evidence_report_id':later})
+            review=service.manual_review()
+            self.assertEqual(review['unresolved_concerns'],[])
+            receipts=[json.loads(row['body_json']) for row in review['decision_history']
+                      if row['kind']=='reported_concern_resolved']
+            self.assertEqual(receipts,[first,second])
+            self.assertEqual(service.status()['state']['revision'],revision+2)
+            self.assert_unused_budget(service)
 
     def test_complete_baseline_reaches_existing_pre_reservation_boundary(self):
         with self.fixture(end='2027-01-31',block=1,today='2027-02-01') as service, patch.object(

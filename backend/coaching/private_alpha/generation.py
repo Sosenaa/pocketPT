@@ -13,7 +13,7 @@ from coaching.contracts import CoachingError
 from coaching.roadmaps import ROADMAP,validate_roadmap
 from tracking_dates import validate_date
 from .authority import Authority,POLICY,units_for
-from . import continuation
+from . import concerns, continuation
 from .wire import canonical,fingerprint,unpack,parse
 from .frozen import tool,schema,check_programme_draft,assess
 from .accounting import MODEL,OUTPUT,CONTEXT,RESERVE,cost
@@ -113,10 +113,14 @@ class Generation:
         if provider is not None and not self.store.synthetic:raise ValueError('Mock generation only in explicitly synthetic stores.')
         self.provider=provider;self.background=background
     def _input(self,con,start):
-        state,_,context,receipt,token=self.service._context(con,start)
+        state,_,context,receipt,token=self.service._context(con,start,require_resolved_concerns=True)
         self.service.writable(state)
         if receipt['status']!='completed_passed':raise ValueError('Complete readiness screening and resolve reported restrictions before generation.')
         return {'context':context,'screen':receipt,'assessment_token':token,'start_date':start}
+    def _require_resolved_concerns(self,con):
+        from progress_storage import current_day
+        if concerns.unresolved(con,self.store.owner_id,current_day()):
+            raise ValueError(concerns.HOLD_MESSAGE)
 
     def _prepare(self,con,key,data,digest,token):
         identity=uuid.uuid4().hex
@@ -164,6 +168,7 @@ class Generation:
             con.execute('BEGIN IMMEDIATE');row=con.execute('SELECT * FROM alpha_generation_jobs WHERE id=? AND owner_id=?',(identity,self.store.owner_id)).fetchone()
             if not row or row['status']!='awaiting_authorisation':raise ValueError('Only a fresh prepared owner request may be approved.')
             if row['context_token']!=self.service.repo._state_token(con,self.store.owner_id):raise ValueError('Assessment or observations changed; prepare a fresh request.')
+            self._require_resolved_concerns(con)
             self._grant(con,identity,approval_id,cap_nano,expires,source)
         return self.job(identity)
     def _grant(self,con,identity,approval_id,cap_nano,expires,source):
@@ -262,6 +267,7 @@ class Generation:
             grant=con.execute('SELECT * FROM alpha_generation_approvals WHERE job_id=? AND owner_id=?',(identity,self.store.owner_id)).fetchone()
             if not grant or grant['status']!='granted' or grant['expires_at']<=time.time():raise ValueError('A new, unexpired owner spending authorisation is required.')
             if row['context_token']!=self.service.repo._state_token(con,self.store.owner_id):raise ValueError('Assessment or observations changed after approval.')
+            self._require_resolved_concerns(con)
             self._queue(con,identity,grant['id'])
         return self._launch(identity)
     def request(self,identity,phase,options):
@@ -279,6 +285,7 @@ class Generation:
             grant=con.execute('SELECT * FROM alpha_generation_approvals WHERE job_id=?',(identity,)).fetchone()
             if not self.enabled or job['status']!='running' or grant['expires_at']<=time.time():raise ValueError('Generation stopped or approval expired.')
             if job['context_token']!=self.service.repo._state_token(con,self.store.owner_id):raise ValueError('Actual assessment/history changed during generation; stop before another call.')
+            self._require_resolved_concerns(con)
             spent=con.execute('SELECT count(*),COALESCE(sum(COALESCE(cost_nano,reservation_nano)),0) FROM alpha_generation_requests WHERE job_id=?',(identity,)).fetchone()
             if spent[0]>=3 or spent[1]+RESERVE>grant['cap_nano']:raise ValueError('Request count or reserved spending ceiling reached.')
             con.execute('INSERT INTO alpha_generation_requests(id,job_id,phase,request_hash,request_json,reservation_nano,status) VALUES(?,?,?,?,?,?,?)',

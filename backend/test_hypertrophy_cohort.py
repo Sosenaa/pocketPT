@@ -77,6 +77,29 @@ class CohortTests(unittest.TestCase):
     def call(self, n, method, path, body=None):
         return self.client.open(PREFIX+'/'+path, method=method, json=body, headers=self.headers[n])
 
+    def test_concern_resolution_requires_owned_reports_and_authenticated_confirmation(self):
+        def report(account,key,recovery):
+            response=self.call(account,'POST','observations',{'request_key':key,'report':{
+                'schema_version':1,'observed_on':TODAY.isoformat(),'recovery':recovery}})
+            self.assertEqual(response.status_code,200,response.json)
+            return response.json['id']
+
+        concern=report(0,'pf02-http-concern','poor')
+        evidence=report(0,'pf02-http-followup','good')
+        foreign=report(1,'pf02-http-other-followup','good')
+        path=f'concerns/{concern}/resolve'
+        body={'evidence_report_id':evidence,'confirm_resolution':True,'review_reference':'Synthetic individual review.'}
+        self.assertEqual(self.client.post(PREFIX+'/'+path,json=body).status_code,401)
+        self.assertEqual(self.call(1,'POST',path,body).status_code,404)
+        self.assertEqual(self.call(0,'POST',path,{**body,'evidence_report_id':foreign}).status_code,404)
+        self.assertEqual(self.call(0,'POST',path,{**body,'confirm_resolution':False}).status_code,422)
+        review=self.call(0,'GET','manual-review').json
+        self.assertEqual([item['report_id'] for item in review['unresolved_concerns']],[concern])
+        accepted=self.call(0,'POST',path,body)
+        self.assertEqual(accepted.status_code,200,accepted.json)
+        self.assertEqual(accepted.json['actor_user_id'],1)
+        self.assertEqual(self.call(0,'GET','manual-review').json['unresolved_concerns'],[])
+
     def setup_details(self, mode='macros'):
         from test_daily_tracking import TARGETS
         raw=deepcopy(FIX[1]['state']['original']['input'])
