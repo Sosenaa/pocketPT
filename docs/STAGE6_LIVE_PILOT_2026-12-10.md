@@ -37,7 +37,7 @@ The unchanged independent validator rejected these issues:
 |---|---:|---|
 | Back coverage | 9 equivalent sets | 10; redistribute or justify a specific permissible exception |
 | Hamstring coverage | 3 | 12 |
-| Hamstring priority distribution | One three-set occurrence | Review feasible frequency/distribution |
+| Hamstring prioritydistribution | One three-set occurrence | Review feasible frequency/distribution |
 | Biceps coverage | 4.5 equivalent sets | 6 |
 | Core coverage | 0 | 6 |
 

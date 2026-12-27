@@ -1,0 +1,16 @@
+# Initial generation review fixes
+
+The three defects from the [independent review](INITIAL_GENERATION_INDEPENDENT_REVIEW.md) were corrected in the existing weekly generation and review flow. The work used local fixtures and isolated SQLite. Paid spend was USD 0.00.
+
+| Defect and root cause | Correction and changed files |
+| --- | --- |
+| Mobile review called `.map()` on exit criteria that simplified metadata omits. | The workout opens directly for simplified candidates. Historical candidates with roadmap details retain their roadmap and exit criteria. The acceptance button still requires explicit confirmation. [Screen](../pocketpt-mobile/src/HypertrophyCoachScreen.tsx) · [Response types](../pocketpt-mobile/src/coachingTypes.ts) · [Mobile regressions](../pocketpt-mobile/__tests__/coaching-flows.test.tsx) |
+| The current validator allowed exercises and unresolved questions in the same programme. The workout projection then omitted those questions. | The validator rejects the mixed response and directs the bounded correction to return `needs_information` with the original questions and no exercises when information is essential. The completed job exposes the questions to the existing programme screen. [Generator and validator](../backend/coaching/private_alpha/generation.py) · [Backend regressions](../backend/test_mobile_alpha.py) |
+| A repeat used its source contract at import, then lost the identifier before acceptance. | Repeat import stores the contract from the trusted source. Acceptance rechecks that source and uses its contract, including for pending repeats created without a stored identifier. The eligibility and exact-prescription checks still apply. [Import and acceptance](../backend/coaching/private_alpha/service.py) · [Isolated SQLite regression](../backend/test_hypertrophy_cohort.py) |
+
+## Verification
+
+- **50 focused backend tests passed**, covering initial generation, explicit acceptance, shared-account isolation, readiness concerns, frozen-policy parity and explicit duration limits. The new repeat test records comparable actuals and a fresh check-in, verifies that acceptance without confirmation is blocked, then explicitly accepts the repeat through the normal application route with zero provider requests. The first run of this test expected HTTP 201 for an observation save. Correcting the test to match the existing HTTP 200 response resolved that fixture assertion.
+- **17 historical P01 continuation tests** passed, covering provider-free acceptance, preservation of historical rows, stale evidence, reported concerns and progression holds.
+- **12 mobile tests** and TypeScript type checking passed. Rendered tests cover historical and simplified candidates, explicit confirmation and readiness questions in the existing programme screen. Jest emitted Expo notification and React test-harness warnings. Mobile verification used the React Native test renderer with a mocked API.
+- The recorded offline replay matched the baseline. The empty proposal returned `no_training`, and the corrected **64-set** week had **zero mandatory failures**. The estimated session durations were **52.3, 41.0, 49.9 and 40.8 minutes**, with the same advisories. [Saved replay baseline](../.training-evaluation/initial_rule_correction_20261221/offline-replay-summary.json)

@@ -1,5 +1,7 @@
 # PocketPT project instructions
 
+- Initial workout generation uses goals, experience, equipment, priorities and available training days. This supersedes routine collection of session minutes in section 9 of the [master specification](docs/POCKETPT_MASTER_SPECIFICATION.txt). Keep explicit saved time restrictions. Otherwise calculate session duration for display and treat prescribed rest as guidance. The proposed deterministic duration optimisation work is cancelled.
+
 ## Current owner direction — single PocketPT app (13 December 2026)
 
 - The owner superseded the separate private-alpha app preference: use the original PocketPT mobile app, its existing account registration/login and the existing PocketPT backend/database. The hypertrophy journey is mounted in the normal app behind a server-side account allowlist and default-off feature flags; paid generation, acceptance and progression remain independently gated. Its production route is `/api/coaching/hypertrophy`. The separate Expo package/profile and browser preview screen/launcher have been removed.
