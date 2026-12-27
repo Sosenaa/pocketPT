@@ -1,4 +1,6 @@
 import { FoodDayScreen } from "./DiaryScreens";
+import { ReportIssue } from "../ReportIssue";
+import { workoutIssueContext } from "../issueDiagnostics";
 import { useEffect, useState } from "react";
 import { randomUUID } from "expo-crypto";
 import { MuscleMap } from "../MuscleMap";
@@ -94,7 +96,13 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
     void diary.refresh();
   }
   return (
-    <Screen refreshing={plan.loading || diary.loading} onRefresh={refresh}>
+    <Screen refreshing={plan.loading || diary.loading} onRefresh={refresh}
+      report={<ReportIssue screen="Train" context={{
+        date, programme_id: plan.data?.plan_id,
+        workouts: workout ? [workoutIssueContext(workout, date, diary.data)] : undefined,
+        recommendations: [plan.data?.adjustment?.reason],
+        errors: [!!plan.error && "plan_load", !!diary.error && "training_load", !!action.error && "workout_save"],
+      }} />}>
       <DateSelector value={date} onChange={setDate} disabled={action.busy} />
       <Loader
         loading={(plan.loading && !plan.data) || (diary.loading && !diary.data)}
@@ -355,8 +363,8 @@ export function TrainScreen({ route, navigation }: BottomTabScreenProps<Tabs, "T
     });
     return()=>{active=false;};
   },[memberId,attempt]);
-  if(gate.kind==='checking')return <Screen title="Train"><Loader loading error="" retry={()=>setAttempt(n=>n+1)} /></Screen>;
-  if(gate.kind==='error')return <Screen title="Train"><Notice error text={gate.message} /><Button title="Retry access check" secondary onPress={()=>setAttempt(n=>n+1)} /></Screen>;
+  if(gate.kind==='checking')return <Screen title="Train" report={<ReportIssue screen="Train" />}><Loader loading error="" retry={()=>setAttempt(n=>n+1)} /></Screen>;
+  if(gate.kind==='error')return <Screen title="Train" report={<ReportIssue screen="Train" context={{errors:["coaching_access"]}} />}><Notice error text={gate.message} /><Button title="Retry access check" secondary onPress={()=>setAttempt(n=>n+1)} /></Screen>;
   return gate.kind==='coaching'?<HypertrophyCoachScreen key={member?.id} intent={route.params} focused={focused} />:<LegacyTrainScreen route={route} />;
 }
 
@@ -364,7 +372,9 @@ export function ReplaceExerciseScreen({ route, navigation }: ScreenProps<'Replac
   const { date, exerciseId, name, revision } = route.params;
   const [reason, setReason] = useState(''), [requestId] = useState(randomUUID);
   const action = useAction();
-  return <Screen title="Replace exercise" onBack={navigation.goBack} footer={<Button title="Find a replacement" loading={action.busy} onPress={() => void action.run(async () => {
+  return <Screen title="Replace exercise" onBack={navigation.goBack}
+    report={<ReportIssue screen="Replace exercise" context={{ date, exercise_id: exerciseId, errors: [!!action.error && "coaching_action"] }} />}
+    footer={<Button title="Find a replacement" loading={action.busy} onPress={() => void action.run(async () => {
     await api(`trainingDiary/exercises/${exerciseId}/replace`, { method: 'POST', timeout: 55000, body: { date, reason, request_id: requestId, replacement_revision: revision } });
     navigation.goBack();
   })} />}>
@@ -393,6 +403,13 @@ export function LogExerciseScreen({
   return (
     <Screen
       title={p.name}
+      report={<ReportIssue screen="Log exercise" context={{
+        date: p.date, exercise_id: p.exerciseId,
+        workouts: [workoutIssueContext({ id: p.workoutId, exercises: [{
+          exercise_id: p.exerciseId, name: p.name, sets: p.sets, reps: p.reps,
+        }] }, p.date, diary.data)],
+        errors: [!!diary.error && "training_load", !!action.error && "workout_save"],
+      }} />}
       subtitle={`${p.sets} sets · ${p.reps}${timed ? "" : " reps"} · ${p.date}`}
       onBack={navigation.goBack}
       footer={

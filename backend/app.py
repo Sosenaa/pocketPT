@@ -74,7 +74,7 @@ CORS(app ,supports_credentials=True,
 @app.route("/api/health")
 def health():
     return {"status": "ok", "features": ["meal_occasions", "individual_sets", "progress_streaks", "ingredient_food_diary", "automatic_setup", "goal_aware_coaching", "food_replacement", "exercise_replacement", "daily_training_time", "automatic_food_swaps", "direct_food_amounts", "training_workload_audit", "stable_target_reviews", "plan_generation_progress"],
-            "capabilities": ["dated_home_training_v1","exercise_history_v1","meal_plan_preview_v1"]}, 200
+            "capabilities": ["dated_home_training_v1","exercise_history_v1","meal_plan_preview_v1","issue_reports_v1"]}, 200
 
 create_tables()
 
@@ -233,6 +233,40 @@ def mobile_sessions_do_not_issue_browser_cookies(response):
 @login_required
 def checkAuth():
     return jsonify({"authenticated": True}), 200
+
+
+@app.post('/api/issue-reports')
+@login_required
+def submit_issue_report():
+    from issue_reports import MAX_BODY, create_report
+    if not request.is_json:
+        return jsonify({'error': 'Send the issue report as JSON.'}), 415
+    if request.content_length is not None and request.content_length > MAX_BODY:
+        return jsonify({'error': 'The screen diagnostics are too large. You can send the report with diagnostics off.'}), 413
+    raw = request.stream.read(MAX_BODY + 1)
+    if len(raw) > MAX_BODY:
+        return jsonify({'error': 'The screen diagnostics are too large. You can send the report with diagnostics off.'}), 413
+    try:
+        body = json.loads(raw)
+    except (ValueError, RecursionError):
+        return jsonify({'error': 'The issue report contains invalid JSON.'}), 400
+    try:
+        report_id = create_report(session['id'], body)
+    except ValueError as error:
+        return jsonify({'error': str(error)}), 422
+    except sqlite3.Error:
+        return jsonify({'error': 'PocketPT could not save the report. Please try again.'}), 503
+    return jsonify({'id': report_id}), 201
+
+
+@app.get('/api/issue-reports/export')
+@login_required
+def download_issue_reports():
+    from issue_reports import export_reports
+    response = jsonify(export_reports(session['id']))
+    response.headers['Content-Disposition'] = 'attachment; filename="pocketpt-issue-reports.json"'
+    response.headers['Cache-Control'] = 'no-store'
+    return response
 
 
 @app.route("/api/progress", methods=["GET"])

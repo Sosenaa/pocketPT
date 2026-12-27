@@ -339,10 +339,11 @@ def _create_tables(con):
      from account_lifecycle import migrate as migrate_account_lifecycle
      from mobile_setup import migrate as migrate_mobile_setup
      from shopping_storage import migrate as migrate_shopping_ranges
+     from issue_reports import migrate as migrate_issue_reports
      con.execute('''CREATE TABLE IF NOT EXISTS pocketpt_schema_migrations(
           version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)''')
      for version, migrate in ((1,migrate_meal_previews),(2,migrate_account_lifecycle),
-                              (3,migrate_mobile_setup),(4,migrate_shopping_ranges)):
+                              (3,migrate_mobile_setup),(4,migrate_shopping_ranges),(5,migrate_issue_reports)):
           if not con.execute('SELECT 1 FROM pocketpt_schema_migrations WHERE version=?',(version,)).fetchone():
                migrate(con)
                con.execute('INSERT INTO pocketpt_schema_migrations(version) VALUES(?)',(version,))

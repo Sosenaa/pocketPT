@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ReportIssue } from "../ReportIssue";
 import { TrainingAuditSummary } from '../TrainingAuditSummary';
 import { api } from "../api";
 import { useAction, useResource } from "../hooks";
@@ -16,10 +17,19 @@ export default function CoachScreen({ navigation }: ScreenProps<"Coach">) {
   const [preview, setPreview] = useState<Preview | null>(null), [week, setWeek] = useState(1);
   const action = useAction();
   const generation = usePlanGeneration();
-  if (generation.active) return <Screen title="Your coach">
+  if (generation.active) return <Screen title="Your coach" report={<ReportIssue screen="Your coach" />}>
     <ProfessorProgress stage={generation.stage} goal={profile.data?.primary_goal} review />
   </Screen>;
-  return <Screen title="Your coach" onBack={navigation.goBack}>
+  return <Screen title="Your coach" onBack={navigation.goBack}
+    report={<ReportIssue screen="Your coach" context={{
+      recommendations: preview ? [preview.programme.assessment, ...preview.programme.questions] : undefined,
+      workouts: preview?.programme.weeks.find(w => w.week === week)?.workouts.map(day => ({
+        focus: day.focus, exercises: day.exercises.map(e => ({
+          name: e.name, targets: e.targets, recommendations: [e.instructions],
+        })),
+      })),
+      errors: [!!profile.error && "review_load", !!action.error && "review_action"],
+    }} />}>
     <Loader loading={profile.loading} error={profile.error} retry={() => void profile.refresh()} />
     {profile.data && <>
       <Card>

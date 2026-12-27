@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ReportIssue } from "../ReportIssue";
 import { randomUUID } from "expo-crypto";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { Tabs } from "../navigation";
@@ -64,6 +65,14 @@ export function HomeScreen() {
     status?.state==='review'?'Review programme':status?.state==='generating'?'View progress':status?.state==='ended'?'View training history':'View training options';
   function refresh(){void food.refresh();void training.refresh();void standard.refresh();void progress.refresh();}
   return <Screen onRefresh={refresh} refreshing={food.loading||training.loading}
+    report={<ReportIssue screen="Home" context={{
+      date, programme_id: !workout && legacy ? standard.data?.plan_id : undefined,
+      workouts: workout ? status?.sessions.map(session => ({
+        workout_id: session.id, focus: session.focus, planned_sets: session.planned,
+        logged_sets: session.done, completed: session.complete,
+      })) : legacy ? [{ workout_id: legacy.id, focus: legacy.focus }] : undefined,
+      errors: [!!food.error && "food_load", !!(training.error || standard.error) && "training_load", !!progress.error && "progress_load"],
+    }} />}
     headerRight={<RoundAction icon="person-outline" label="Your account" onPress={()=>nav.navigate('Main',{screen:'More'})} />}>
     <DateSelector value={date} onChange={setDate} />
     {date!==selectedToday && <Button title="Back to today" secondary onPress={()=>setDate(selectedToday)} />}
@@ -168,7 +177,11 @@ export function FoodDayScreen({
     });
   }
   return (
-    <Screen onBack={onBack} onRefresh={refresh} refreshing={diary.loading}>
+    <Screen onBack={onBack} onRefresh={refresh} refreshing={diary.loading}
+      report={<ReportIssue screen={planTools ? "Meal plan" : "Food"} context={{
+        date, meal_plan_id: day ? saved.data?.id : undefined,
+        errors: [!!diary.error && "food_load", !!saved.error && "plan_load", !!action.error && "food_action"],
+      }} />}>
       <DateSelector value={date} disabled={action.busy} onChange={setDate} />
       <Loader
         loading={diary.loading && !diary.data}

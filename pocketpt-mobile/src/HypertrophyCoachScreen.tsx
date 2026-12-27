@@ -1,4 +1,6 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
+import { ReportIssue } from "./ReportIssue";
+import { workoutIssueContext } from "./issueDiagnostics";
 import {AppState,BackHandler,View} from 'react-native';
 import {randomUUID} from 'expo-crypto';
 import {API_URL} from './api';
@@ -143,10 +145,33 @@ export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:Wo
     }finally{saveLock.current=false;}
   }
   const currentDay=status?.today || today();
-  if(loading)return <Screen title="Coaching"><Loader loading error="" retry={()=>{}} /></Screen>;
+  if(loading)return <Screen title="Coaching" report={<ReportIssue screen="Coaching" />}><Loader loading error="" retry={()=>{}} /></Screen>;
   if(!authenticated)return <Screen title="Coaching"><Notice error text="Sign in to your PocketPT account to continue." /></Screen>;
-  if(!status)return <Screen title="Coaching"><Loader loading error={error} retry={()=>void action(refresh)} /></Screen>;
+  if(!status)return <Screen title="Coaching" report={<ReportIssue screen="Coaching" context={{errors:[!!error && "training_load"]}} />}><Loader loading error={error} retry={()=>void action(refresh)} /></Screen>;
+  const reportScreen = pane==='assessment'?'Athlete assessment':pane==='screening'?'Readiness':pane==='programme'?'Programme':
+    pane==='train'?'Workout':pane==='history'?'Training history':pane==='feedback'?'Recovery & technique':'Coaching';
+  const shownCandidate = pane==='programme' && !editingReadiness && !activeJob && currentCandidate &&
+    (currentCandidate.status==='validated_pending_human_review'||currentCandidate.status==='reviewed_pending_acceptance') ? currentCandidate : null;
   return <Screen title={pane==='home'?'Coaching':pane==='assessment'?'Athlete assessment':pane==='screening'?'Readiness':pane==='programme'?'Your programme':pane==='train'?'Workout':pane==='history'?'Training history':'Recovery & technique'}
+    report={<ReportIssue screen={reportScreen} context={{
+      date: pane==='train' ? selectedDate : undefined,
+      programme_id: pane==='train' || pane==='programme' ? plan?.plan_id : undefined,
+      candidate_id: shownCandidate?.id ?? (pane==='train' ? plan?.candidate_id : undefined),
+      workouts: pane==='train' && workout ? [workoutIssueContext(workout,selectedDate,visibleDiary,
+        Boolean(plan?.active && status.enabled && !summary))] :
+        shownCandidate?.validation.block?.weeks.flatMap(week => week.workouts.filter(w => w.exercises.length).map(w => ({
+          focus:w.focus, exercises:w.exercises.map(e => ({
+            exercise_key:e.exercise_key, name:e.name, measurement_unit:shownCandidate.bundle.units[e.exercise_key],
+            targets:(e.targets ?? e.typed_prescription.sets).map((t,index)=>({ ...t, rir:t.rir ?? e.typed_prescription.sets[index]?.rir })),
+            recommendations:[e.instructions],
+          })),
+        }))),
+      recommendations: pane==='programme' ? [
+        plan?.assessment, shownCandidate?.bundle.prescription?.assessment ?? shownCandidate?.validation.block?.assessment,
+        ...(readinessQuestions ?? []),
+      ] : pane==='history' ? [review?.reason] : undefined,
+      errors: [(!!error || (pane==='programme' && !!durationFailure)) && "coaching_action"],
+    }} />}
     onBack={pane==='home'?undefined:()=>pane==='assessment' && assessmentStep>0?setAssessmentStep(assessmentStep-1):setPane('home')} onRefresh={()=>void action(refresh)} refreshing={busy}>
     <Notice error text={error} /><Notice text={notice} />{status.synthetic && <Notice text="SYNTHETIC TEST ENVIRONMENT - these observations are not real training evidence." />}
     {!status.enabled && <Notice error text="Hypertrophy coaching is paused. Your saved history remains available." />}

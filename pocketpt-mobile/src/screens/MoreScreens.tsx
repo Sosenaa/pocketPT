@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ReportIssue } from "../ReportIssue";
 import { Linking, Pressable, View } from "react-native";
 import Constants from "expo-constants";
 import { api, ApiError, API_URL } from "../api";
@@ -248,12 +249,16 @@ export function MoreScreen() {
   const hypertrophyRequested = coachingAccess.value?.hypertrophy_required === true || coaching.data?.primary_goal === 'hypertrophy';
   const coachingAvailable = coachingAccess.status === 'ready' && coachingAccess.value?.allowed === true && coachingAccess.value.enabled === true;
   const mayUseLegacyTraining = coachingAccess.status === 'ready' && coachingAccess.value?.hypertrophy_required === false && Boolean(coaching.data) && coaching.data?.primary_goal !== 'hypertrophy';
-  if (generation.active) return <Screen>
+  if (generation.active) return <Screen report={<ReportIssue screen="More" />}>
     <ProfessorProgress stage={generation.stage} goal={coaching.data?.primary_goal} />
   </Screen>;
   return (
     <Screen
       title="Your PocketPT"
+      report={<ReportIssue screen="More" context={{
+        errors: [!!prefs.error && "settings_load", coachingAccess.status === "error" && "coaching_access",
+          !!action.error && "coaching_action"],
+      }} />}
       subtitle={session.member?.username}
       onRefresh={prefs.refresh}
       refreshing={prefs.loading}

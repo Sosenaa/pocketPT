@@ -106,6 +106,7 @@ class IntegratedUpdateJourney(unittest.TestCase):
             con.execute("INSERT INTO mobile_setup(user_id,status,needs_meals) VALUES(1,'pending',1)")
             con.execute('ALTER TABLE mobile_setup DROP COLUMN attempt')
             con.execute('DROP TABLE shopping_range_checks')
+            con.execute('DROP TABLE issue_reports')
             con.execute('DELETE FROM pocketpt_schema_migrations WHERE version>=3')
         with patch('shopping_storage.migrate',side_effect=RuntimeError('fixture interruption')):
             with self.assertRaisesRegex(RuntimeError,'fixture interruption'):
@@ -121,7 +122,7 @@ class IntegratedUpdateJourney(unittest.TestCase):
             self.assertEqual(target.execute('PRAGMA quick_check').fetchone()[0],'ok')
             self.assertEqual(target.execute('PRAGMA foreign_key_check').fetchall(),[])
             self.assertEqual(target.execute('SELECT user_id,status,needs_meals,attempt FROM mobile_setup').fetchall(),[(1,'pending',1,0)])
-            self.assertEqual(target.execute('SELECT version FROM pocketpt_schema_migrations ORDER BY version').fetchall(),[(1,),(2,),(3,),(4,)])
+            self.assertEqual(target.execute('SELECT version FROM pocketpt_schema_migrations ORDER BY version').fetchall(),[(1,),(2,),(3,),(4,),(5,)])
             self.assertEqual(target.execute('SELECT id,username FROM users ORDER BY id').fetchall(),[(1,'alice'),(2,'bob')])
             self.assertEqual(target.execute('SELECT COUNT(*) FROM mobile_sessions').fetchone()[0],2)
 

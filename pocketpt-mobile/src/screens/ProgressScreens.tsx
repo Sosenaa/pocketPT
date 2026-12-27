@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ReportIssue } from "../ReportIssue";
 import { Pressable, View } from "react-native";
 import { api } from "../api";
 import { Trend } from "../components";
@@ -61,7 +62,8 @@ export function ProgressScreen() {
     );
   }
   return (
-    <Screen refreshing={resource.loading} onRefresh={resource.refresh}>
+    <Screen refreshing={resource.loading} onRefresh={resource.refresh}
+      report={<ReportIssue screen="Progress" context={{ date: end, days, errors: [!!resource.error && "progress_load"] }} />}>
       <View style={{ alignSelf: "flex-end" }}>
         <Button
           title={`Last ${days} days`}
@@ -366,6 +368,11 @@ export function CheckinScreen({ route, navigation }: ScreenProps<"Checkin">) {
   return (
     <Screen
       title={reviewing ? "Your weekly review" : "Weekly check-in"}
+      report={<ReportIssue screen="Weekly review" context={{
+        date: end, recommendations: reviewing ? resource.data?.recommendations.map(rec =>
+          [rec.title, rec.reason, rec.next_step].join("\n")) : undefined,
+        errors: [!!resource.error && "review_load", !!action.error && "review_action"],
+      }} />}
       subtitle={`Week ending ${end}`}
       onBack={() => {
         if (!reviewing && step > 0) setStep(step - 1);
@@ -509,6 +516,17 @@ export function AdjustmentsScreen({
   return (
     <Screen
       title="Training review"
+      report={<ReportIssue screen="Training adjustments" context={{
+        date: end, recommendations: resource.data?.proposals.flatMap(({ proposal }) =>
+          [[proposal.title, proposal.reason, ...proposal.questions].join("\n")]),
+        workouts: resource.data?.proposals.flatMap(({ proposal }) => proposal.changes.map(change => ({
+          date: change.date, exercises: [{
+            exercise_id: change.exercise_id, name: change.name, sets: change.after.sets,
+            reps: change.after.reps, load_kg: change.after.weight_kg, recommendations: [change.reason],
+          }],
+        }))),
+        errors: [!!resource.error && "review_load", !!action.error && "review_action"],
+      }} />}
       subtitle={`Check-in ${end}`}
       onBack={navigation.goBack}
       onRefresh={resource.refresh}

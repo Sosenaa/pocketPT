@@ -186,7 +186,7 @@ EXPORT_TABLES=('user_details','nutrition_preferences','food_diary_entries','food
                'coaching_requests','coaching_roadmaps','coaching_decisions',
                'coaching_roadmap_revisions','coaching_block_revisions','alpha_assessments',
                'alpha_screens','alpha_candidates','alpha_human_reviews','alpha_events',
-               'shopping_plan_checks','shopping_range_checks','meal_plan_commits')
+               'shopping_plan_checks','shopping_range_checks','meal_plan_commits','issue_reports')
 
 EXPORT_OWNER_COLUMN={name:('owner_id' if name.startswith('alpha_') else 'user_id') for name in EXPORT_TABLES}
 EXPORT_OWNER_COLUMN['coaching_requests']='user_id'

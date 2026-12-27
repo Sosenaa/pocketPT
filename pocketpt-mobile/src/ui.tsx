@@ -94,6 +94,7 @@ export function Screen({
   onRefresh,
   footer,
   headerRight,
+  report,
 }: {
   children: ReactNode;
   title?: string;
@@ -103,6 +104,7 @@ export function Screen({
   onRefresh?: () => void;
   footer?: ReactNode;
   headerRight?: ReactNode;
+  report?: ReactNode;
 }) {
   return (
     <SafeAreaView
@@ -173,6 +175,7 @@ export function Screen({
             </View>
           )}
           {children}
+          {report}
         </ScrollView>
         {footer && (
           <SafeAreaView edges={["bottom"]} style={s.footer}>
