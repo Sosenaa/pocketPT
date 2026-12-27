@@ -2,6 +2,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import type { CoachingProfile, TrainingTarget } from "./types";
 import { Button, Input, Row, Txt } from "./ui";
+import { loadWithUnit } from "./coachingUnits";
 
 export const trainingDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 export const coachingDefault: CoachingProfile = {
@@ -13,10 +14,10 @@ export const coachingDefault: CoachingProfile = {
 export const goalNames: Record<string, string> = {
   strength: "Strength", hypertrophy: "Build muscle", endurance: "Endurance", maintenance: "Maintain fitness", mixed: "Mixed goals",
 };
-export function targetLabel(t: TrainingTarget) {
+export function targetLabel(t: TrainingTarget, unit?: string | null) {
   const parts = [
     t.reps_min != null ? `${t.reps_min}${t.reps_max !== t.reps_min ? `–${t.reps_max}` : ""} reps` : "",
-    t.load_kg != null ? `${t.load_kg} kg` : "",
+    loadWithUnit(t.load_kg, unit) ?? "",
     t.seconds != null ? `${t.seconds} s` : "",
     t.distance_m != null ? `${t.distance_m} m` : "",
   ].filter(Boolean);

@@ -4,7 +4,7 @@ import { randomUUID } from "expo-crypto";
 import type { Exercise, ExerciseCompletion, LoggedSet } from "./types";
 import type { ComparableSets, WorkoutRecommendation } from "./contracts/tracking";
 import { Button, Card, Icon, Input, Notice, Row, Txt, c, confirm, font, num } from "./ui";
-import {unitName} from './coachingUnits';
+import {loadWithUnit,measurementConvention,startingLoadRecommendation} from './coachingUnits';
 import { targetLabel } from "./CoachingProfileForm";
 import { discardPreparedExercise } from './workoutNotifications';
 import {readWorkoutDraft,writeWorkoutDraft} from './workoutDrafts';
@@ -22,9 +22,6 @@ type DraftSet = {
 };
 const text = (value: number | null | undefined) =>
   value == null ? "" : String(value);
-const loadUnits: Record<string, string> = {
-  kg_total: 'kg total', kg_per_hand: 'kg per hand', kg_stack: 'kg on the stack', kg_added: 'kg added',
-};
 export function initialSets(
   exercise: Exercise,
   saved?: ExerciseCompletion,
@@ -124,6 +121,8 @@ export function ExerciseSets({
     [dirty, setDirty] = useState(false);
   const revision = saved?.revision || 0;
   const alpha=exercise.prescription?.alpha_policy==='pocketpt.private-alpha.stage84.v1';
+  const unit=exercise.prescription?.measurement_unit;
+  const hasKnownWorkingLoad=alpha&&exercise.prescription?.targets.some(target=>target.set_type!=='warmup'&&target.load_kg!=null);
   const guidance = saved ? undefined : recommendation;
   const lastPerformance = guidance?.previous ?? comparable;
   const unweighted=alpha && ['bodyweight','band_setup'].includes(exercise.prescription?.measurement_unit || '');
@@ -263,17 +262,21 @@ export function ExerciseSets({
       {open && (
         <>
           {guidance && <View style={{ gap: 4 }}>
-            <Txt bold size={13}>This workout’s recommendation</Txt>
+            <Txt bold size={13}>Progression guidance</Txt>
             <Txt muted size={12}>{guidance.message}</Txt>
             {guidance.suggested_load_kg != null && guidance.previous && <Txt size={13}>
-              Suggested working load · {guidance.suggested_load_kg} {loadUnits[guidance.previous.unit]}
+              Suggested working load · {loadWithUnit(guidance.suggested_load_kg, guidance.previous.unit)}
             </Txt>}
           </View>}
           {showGuidance && <View style={{ gap: 6 }}>
             {exercise.adjustment && <Txt muted>{exercise.adjustment.reason}</Txt>}
             {exercise.prescription && <>
-              <Txt muted size={13}>{exercise.prescription.instructions}</Txt>
-              {exercise.prescription.targets.map((target, i) => <Txt key={i} muted size={11}>Target {i + 1}: {targetLabel(target)}</Txt>)}
+              <Txt bold size={13}>Current prescription</Txt>
+              {exercise.prescription.targets.map((target, i) => <Txt key={i} muted size={11}>Target {i + 1}: {targetLabel(target, unit)}</Txt>)}
+              {exercise.prescription.instructions && <>
+                <Txt bold size={12}>Coaching note (not the current load prescription)</Txt>
+                <Txt muted size={12}>{exercise.prescription.instructions}</Txt>
+              </>}
             </>}
             <Txt muted size={12}>{alpha?'Record actual results in the stated convention. Leave bodyweight kilograms blank; RIR may remain unknown. Warmups do not add to working-set totals.':timed ? 'Enter the time or distance you actually completed, then tick Done to save.' : 'Enter the load and reps you actually completed, then tick Done to save each set. Use 0 kg for bodyweight. Only checked sets add to your totals.'}</Txt>
           </View>}
@@ -284,7 +287,7 @@ export function ExerciseSets({
             {saved?.sets?.map((set,i)=><Txt key={set.id ?? i} muted size={12}>{i+1}. {set.reps ?? '—'} reps · {set.weight ?? '—'} · {set.completed?'Done':'Open'}</Txt>)}
             <Button title="Keep my edits against the latest version" secondary onPress={()=>{setBaseRevision(revision);setLocalError('Review your edits, then save to confirm.');}} />
           </>}
-          {alpha && <Txt muted size={12}>{unitName[exercise.prescription?.measurement_unit || '']} - enter actual results. Blank RIR means unknown; 0 means no further reps. Starting load is not invented.</Txt>}
+          {alpha && <Txt muted size={12}>{measurementConvention(unit)} - enter actual results. Blank RIR means unknown; 0 means no further reps.{hasKnownWorkingLoad?' Starting loads shown are recommendations; record the load you actually use.':''}</Txt>}
           {alpha && exercise.prescription?.measurement_unit==='band_setup' && <Input label={`${exercise.name}, actual band and anchor setup`} value={rows[0]?.setup_note || ''} editable={!disabled && !saving} onChangeText={s=>{setRows(old=>old.map(r=>({...r,setup_note:s})));setDirty(true);}} />}
           {saved && !saved.sets && saved.sets_completed == null && (
             <Notice text="Previously completed without set details. Recording sets will replace that earlier completion." />
@@ -391,10 +394,15 @@ export function ExerciseSets({
               </Pressable>
             </View>
             {alpha && <Txt muted size={11}>{exercise.prescription?.targets[index]?.set_type==='warmup'?'Warm-up':'Working'} - {exercise.prescription?.targets[index]?.reps_min}-{exercise.prescription?.targets[index]?.reps_max} reps - planned RIR {exercise.prescription?.targets[index]?.rir ?? 'unknown'} - {exercise.prescription?.targets[index]?.rest_seconds}s rest</Txt>}
+            {alpha && (() => {
+              const target=exercise.prescription?.targets[index];
+              const startingLoad=target?startingLoadRecommendation(target,unit):null;
+              return startingLoad?<Txt muted size={11}>{startingLoad}</Txt>:null;
+            })()}
             {lastPerformance && exercise.prescription?.targets[index]?.set_type==='working' && (() => {
               const ordinal=exercise.prescription!.targets.slice(0,index+1).filter(t=>t.set_type==='working').length-1;
               const last=lastPerformance.sets[ordinal];
-              return last?<Txt muted size={12}>Last · {lastPerformance.date} · {last.reps} reps{last.weight==null?'':` · ${last.weight} ${loadUnits[lastPerformance.unit] ?? unitName[lastPerformance.unit] ?? lastPerformance.unit}`}{last.rir==null?'':` · RIR ${last.rir}`}</Txt>:null;
+              return last?<Txt muted size={12}>Last · {lastPerformance.date} · {last.reps} reps{last.weight==null?'':` · ${loadWithUnit(last.weight, lastPerformance.unit)}`}{last.rir==null?'':` · RIR ${last.rir}`}</Txt>:null;
             })()}
             </View>
           ))}

@@ -108,6 +108,111 @@ test('historical roadmap renders, accepts once and opens the mounted Train view'
   expect(await screen.findByRole('button',{name:/^Synthetic bench, .* sets logged$/})).toBeTruthy();
 });
 
+test('pending review shows start date, four-week assessment, materialised starting loads and distinct volumes',async()=>{
+  status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
+  status.state.revision=2;
+  status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null,state_revision:2}];
+  const targetFor=(set_type:'working'|'warmup',repeat:number,load_kg:number|null,rest_seconds=90)=>({repeat,reps_min:8,reps_max:10,load_kg,seconds:null,distance_m:null,rest_seconds,effort:'',set_type});
+  candidate={
+    ...candidate,
+    bundle:{...candidate.bundle,start_date:'2027-01-21',
+      units:{goblet_squat:'kg_per_hand',push_up:'bodyweight',assisted_pull_up:'kg_assistance',band_row:'band_setup'},
+      prescription:{assessment:'Four-week review: squat and row reached the top of range at 22.5 kg per hand; retain the current prescription and record actual results.'}},
+    validation:{...candidate.validation,
+      measurements:{weekly_working_sets:10,muscles:{}},
+      preparation:[
+        {day:'Monday',exercise_key:'goblet_squat',reserved:2,actual_ramp_sets:2},
+        {day:'Monday',exercise_key:'push_up',reserved:0,actual_ramp_sets:0},
+      ],
+      block:{weeks:[{workouts:[{day_name:'Monday',focus:'Synthetic upper',duration_minutes:30,exercises:[
+        {name:'Dumbbell Goblet Squat',exercise_key:'goblet_squat',
+          targets:[targetFor('warmup',2,null,60),targetFor('working',3,22.5,120)],
+          typed_prescription:{sets:[{...targetFor('warmup',2,null,60),rir:5},{...targetFor('working',3,22.5,120),rir:3}]}},
+        {name:'Push Up',exercise_key:'push_up',
+          targets:[{repeat:3,reps_min:6,reps_max:12,rest_seconds:90,effort:'Record actual reps',set_type:'working',load_kg:null,seconds:null,distance_m:null}],
+          typed_prescription:{sets:[{set_type:'working',repeat:3,reps_min:6,reps_max:12,rir:3,rest_seconds:90,load_kg:null}]}},
+        {name:'Assisted Pull Up',exercise_key:'assisted_pull_up',
+          targets:[{repeat:2,reps_min:6,reps_max:10,rest_seconds:90,effort:'Record actual assistance',set_type:'working',load_kg:null,seconds:null,distance_m:null}],
+          typed_prescription:{sets:[{set_type:'working',repeat:2,reps_min:6,reps_max:10,rir:3,rest_seconds:90,load_kg:null}]}},
+        {name:'Band Row',exercise_key:'band_row',
+          targets:[{repeat:2,reps_min:10,reps_max:15,rest_seconds:60,effort:'Record actual band and anchor',set_type:'working',load_kg:null,seconds:null,distance_m:null}],
+          typed_prescription:{sets:[{set_type:'working',repeat:2,reps_min:10,reps_max:15,rir:3,rest_seconds:60,load_kg:null}]}},
+      ]}]}]},
+    },
+  };
+  render(<HypertrophyCoachScreen />);
+  expect(await screen.findByText('Programme start date: 2027-01-21')).toBeTruthy();
+  expect(screen.getByText('Coaching assessment')).toBeTruthy();
+  expect(screen.getByText(/Four-week review: squat and row reached/)).toBeTruthy();
+  expect(screen.getAllByText('Current working prescription').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Coaching guidance (not the current load prescription)').length).toBeGreaterThan(0);
+  expect(screen.getByText('Weekly working sets: 10')).toBeTruthy();
+  expect(screen.getByText('Preparation sets (warm-ups): 2 - not counted in working-set volume')).toBeTruthy();
+  expect(screen.getByText('Starting load recommendation: 22.5 kg per hand')).toBeTruthy();
+  expect(screen.getByText('Preparation (warm-up): 2 × 8–10 reps · RIR 5 · 60s rest')).toBeTruthy();
+  expect(screen.getByText('Working: 3 × 8–10 reps · RIR 3 · 120s rest')).toBeTruthy();
+  expect(screen.queryByText(/RIR unknown/)).toBeNull();
+  expect(screen.getByText('Starting load recommendation: bodyweight — no external load')).toBeTruthy();
+  expect(screen.getByText('Starting load recommendation: assistance-based — no starting assistance load set; record the assistance used')).toBeTruthy();
+  expect(screen.getByText('Starting load recommendation: band / anchor setup — record the actual band and anchor setup')).toBeTruthy();
+  expect(screen.queryByText(/starting load unknown/)).toBeNull();
+  expect(screen.queryByText(/Starting load is not invented/)).toBeNull();
+  expect(requests.filter(r=>r.path==='accept-programme')).toHaveLength(0);
+});
+
+test('accepted programme overview shows start date, assessment and distinct volumes',async()=>{
+  status.today='2026-12-21';
+  status.state.assessment_id=1;status.state.active_candidate=1;
+  status.candidates=[{id:1,status:'accepted',plan_id:1}];
+  plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic reviewed programme',roadmap,
+    effective_from:'2027-01-21',effective_until:'2027-02-17',assessment:'Four-week review retained the current exercises.',
+    working_sets:49,preparation_sets:26,workouts:[]};
+  render(<HypertrophyCoachScreen />);
+  await click('Programme');
+  expect(await screen.findByText('Programme start date: 2027-01-21')).toBeTruthy();
+  expect(screen.getByText('Coaching assessment')).toBeTruthy();
+  expect(screen.getByText('Four-week review retained the current exercises.')).toBeTruthy();
+  expect(screen.getByText('Weekly working sets: 49')).toBeTruthy();
+  expect(screen.getByText('Preparation sets (warm-ups): 26 - not counted in working-set volume')).toBeTruthy();
+});
+
+test('current prescription and progression guidance stay separate with convention-aware starting loads',async()=>{
+  const calibrated:Exercise={
+    ...exercise,
+    prescription:{...exercise.prescription!,measurement_unit:'kg_per_hand',targets:[{...target,set_type:'warmup'},{...target,set_type:'working',load_kg:22.5}]},
+  };
+  const recommendation:WorkoutRecommendation={
+    status:'higher_load_in_range',message:'Repeat your last result at the same load.',suggested_load_kg:25,
+    previous:{date:'2027-01-18',unit:'kg_per_hand',sets:[{weight:22.5,reps:12,rir:3,seconds:null,completed:true}]},
+  };
+  render(<ExerciseSets exercise={calibrated} recommendation={recommendation} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
+  expect(await screen.findByText('Progression guidance')).toBeTruthy();
+  expect(screen.getByText('Suggested working load · 25 kg per hand')).toBeTruthy();
+  expect(screen.getAllByText('Starting load recommendation: 22.5 kg per hand').length).toBeGreaterThan(0);
+  fireEvent.press(screen.getByLabelText('Information for Synthetic bench'));
+  expect(await screen.findByText('Current prescription')).toBeTruthy();
+  expect(screen.getByText(/Target 2:.*22.5 kg per hand/)).toBeTruthy();
+});
+
+test('unknown, bodyweight and assistance loads are labelled truthfully without undefined units',async()=>{
+  const unknown:Exercise={...exercise,prescription:{...exercise.prescription!,measurement_unit:'kg_total',targets:[{...target,set_type:'warmup'},{...target,set_type:'working',load_kg:null}]}};
+  const {rerender}=render(<ExerciseSets exercise={unknown} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
+  expect(await screen.findByText('Starting load recommendation: unknown — choose a manageable load at the prescribed RIR')).toBeTruthy();
+  const body:Exercise={...exercise,prescription:{...exercise.prescription!,measurement_unit:'bodyweight',targets:[{...target,set_type:'warmup'},{...target,set_type:'working',load_kg:null}]}};
+  rerender(<ExerciseSets exercise={body} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
+  expect(await screen.findByText('Starting load recommendation: bodyweight — no external load')).toBeTruthy();
+  const assisted:Exercise={...exercise,prescription:{...exercise.prescription!,measurement_unit:'kg_assistance',targets:[{...target,set_type:'warmup'},{...target,set_type:'working',load_kg:null}]}};
+  const recommendation:WorkoutRecommendation={
+    status:'higher_load_in_range',message:'Repeat your last result at the same assistance.',suggested_load_kg:12,
+    previous:{date:'2027-01-18',unit:'kg_assistance',sets:[{weight:12,reps:8,rir:2,seconds:null,completed:true}]},
+  };
+  rerender(<ExerciseSets exercise={assisted} recommendation={recommendation} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
+  expect(await screen.findByText('Starting load recommendation: assistance-based — no starting assistance load set; record the assistance used')).toBeTruthy();
+  expect(screen.getByText('Suggested working load · 12 kg assistance (more = easier)')).toBeTruthy();
+  expect(screen.getByText(/Assistance kg \(more = easier\)/)).toBeTruthy();
+  expect(screen.queryByText(/undefined/)).toBeNull();
+});
+
 test('weekly Train keeps a calibrated prescription, recommendation and confirmed actual distinct',async()=>{
   const calibrated:Exercise={
     ...exercise,

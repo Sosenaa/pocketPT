@@ -34,6 +34,19 @@ def completion_recorded(snapshot):
     return ('sets' not in snapshot and 'alpha_policy' not in snapshot
             and {'name','planned_sets','planned_reps'} <= snapshot.keys())
 
+def weekly_volume(stored_plan):
+    """Authoritative accepted-week working and preparation totals."""
+    weeks=stored_plan.get('weeks') or []
+    working=preparation=0
+    for workout in weeks[0].get('workouts',[]) if weeks else ():
+        for exercise in workout.get('exercises',[]):
+            targets=exercise.get('targets') or (exercise.get('typed_prescription') or {}).get('sets') or []
+            for target in targets:
+                repeat=target.get('repeat',1) or 0
+                if target.get('set_type')=='working':working+=repeat
+                elif target.get('set_type')=='warmup':preparation+=repeat
+    return {'working_sets':working,'preparation_sets':preparation}
+
 class Repository(LifecycleRepository):
     def _state_token(self,con,user_id):
         state=dict(con.execute('SELECT * FROM alpha_state WHERE owner_id=?',(user_id,)).fetchone())
@@ -466,8 +479,10 @@ class Service:
             workouts.append({'id':w['id'],'day_name':w['day_name'],'date':day.isoformat(),'focus':w['focus'],'duration':w['exercise_duration'],'exercises':exercises})
         last_week = con.execute('SELECT MAX(week_index) FROM workouts WHERE plan_id=?',(p['id'],)).fetchone()[0]
         horizon = stored_metadata.get('block_horizon_weeks') or last_week or 1
+        volume = weekly_volume(stored_plan)
         return {'plan_id':p['id'],'candidate_id':identity,'active':identity==state['active_candidate'],'name':p['plan_name'],
             'effective_from':start.isoformat(),'effective_until':(start + timedelta(days=7*horizon-1)).isoformat(),
+            'assessment':stored_plan.get('assessment'),'working_sets':volume['working_sets'],'preparation_sets':volume['preparation_sets'],
             'roadmap':json.loads(row['bundle_json'])['roadmap'],'workouts':workouts,
             'provenance':provenance}
     def save_observation(self,raw,key):

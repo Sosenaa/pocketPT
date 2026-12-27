@@ -298,6 +298,18 @@ class AlphaTests(unittest.TestCase):
         self.assertIsNone(restricted['suggested_load_kg'])
         self.assertEqual(self.service.plan(), plan)
 
+    def test_plan_exposes_assessment_start_and_distinct_weekly_volumes(self):
+        self.prepare()
+        candidate=self.imported(horizon=4)
+        plan=self.accepted(candidate)
+        self.assertEqual(plan['effective_from'],candidate['bundle']['start_date'])
+        self.assertEqual(plan['assessment'],candidate['bundle']['prescription']['assessment'])
+        self.assertEqual(plan['working_sets'],candidate['validation']['measurements']['weekly_working_sets'])
+        self.assertEqual(plan['preparation_sets'],sum(row['actual_ramp_sets'] for row in candidate['validation']['preparation']))
+        self.assertGreater(plan['working_sets'],0)
+        self.assertGreater(plan['preparation_sets'],0)
+        self.assertEqual(self.service.plan(),plan)
+
     def test_frozen_policy_exact_parity_for_four_retained_outputs(self):
         policy_root=ROOT/'backend/coaching/private_alpha'
         manifest=json.loads((policy_root/'frozen_provenance.json').read_text())

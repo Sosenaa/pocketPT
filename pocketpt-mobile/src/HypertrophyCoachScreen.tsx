@@ -5,7 +5,7 @@ import {API_URL} from './api';
 import {coachingApi} from './coachingApi';
 import type {CoachingCandidate,CoachingJob,CoachingPlan,CoachingRoadmap,CoachingStatus} from './coachingTypes';
 import {ExerciseSets} from './ExerciseSets';
-import {unitName} from './coachingUnits';
+import {measurementConvention,startingLoadRecommendation,unitName} from './coachingUnits';
 import {ProfessorProgress} from './ProfessorProgress';
 import {MuscleMap} from './MuscleMap';
 import type {Exercise,ExerciseCompletion,LoggedSet,TrainingDiary} from './types';
@@ -25,6 +25,19 @@ function HistoricalRoadmap({value}:{value:CoachingRoadmap}) {
     <Txt muted>{phase.horizon_weeks} weeks{phase.exit_criteria?.length ? ' · Review at the exit criteria' : ''}</Txt>
     {phase.exit_criteria?.map((criterion,index)=><Txt key={index} muted size={12}>{criterion}</Txt>)}
   </View>)}</Card>;
+}
+function candidateWeeklyVolume(candidate:CoachingCandidate) {
+  const exercises=(candidate.validation.block?.weeks ?? []).flatMap(week=>week.workouts.flatMap(workout=>workout.exercises));
+  const targets:{set_type?:string;repeat:number}[]=exercises.flatMap(exercise=>
+    exercise.targets
+      ? exercise.targets.map(target=>({set_type:target.set_type,repeat:target.repeat}))
+      : exercise.typed_prescription.sets.map(target=>({set_type:target.set_type,repeat:target.repeat})));
+  return {
+    working:candidate.validation.measurements?.weekly_working_sets ?? targets.filter(target=>target.set_type==='working').reduce((total,target)=>total+target.repeat,0),
+    preparation:candidate.validation.preparation
+      ? candidate.validation.preparation.reduce((total,row)=>total+(row.actual_ramp_sets ?? 0),0)
+      : targets.filter(target=>target.set_type==='warmup').reduce((total,target)=>total+target.repeat,0),
+  };
 }
 
 export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:WorkoutIntent;focused?:boolean}={}) {
@@ -160,18 +173,55 @@ export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:Wo
       </Card> : durationFailure ? <Notice error text={durationFailure} />
       : (latestJob?.status==='stopped'||latestJob?.status==='rejected'||latestJob?.status==='needs_information') &&
         <Notice error text="The last programme could not be completed. Your assessment is saved. Review your details or try again when generation is available." />}
+      {plan && <Card>
+        {plan.effective_from && <Txt bold size={18}>Programme start date: {plan.effective_from}</Txt>}
+        {plan.effective_until && <Txt muted>Programme ends: {plan.effective_until}</Txt>}
+        {plan.working_sets != null && <Txt>Weekly working sets: {plan.working_sets}</Txt>}
+        {plan.preparation_sets != null && <Txt muted>Preparation sets (warm-ups): {plan.preparation_sets} - not counted in working-set volume</Txt>}
+        {plan.assessment && <><Txt bold>Coaching assessment</Txt><Txt>{plan.assessment}</Txt></>}
+      </Card>}
       {plan?.provenance?.model_identifier && <Txt muted>Programme model: {plan.provenance.model_identifier}</Txt>}
       {plan && <Button title="Open workouts" onPress={()=>setPane('train')} />}
       {!editingReadiness && !activeJob && currentCandidate && candidate && (candidate.status==='validated_pending_human_review'||candidate.status==='reviewed_pending_acceptance') && <>
         <HistoricalRoadmap value={candidate.bundle.roadmap} />
+        <Card>
+          <Txt bold size={18}>Programme start date: {candidate.bundle.start_date}</Txt>
+          {(()=>{const volume=candidateWeeklyVolume(candidate);return <>
+            <Txt>Weekly working sets: {volume.working}</Txt>
+            <Txt muted>Preparation sets (warm-ups): {volume.preparation} - not counted in working-set volume</Txt>
+          </>;})()}
+        </Card>
+        {(()=>{const assessment=candidate.bundle.prescription?.assessment ?? candidate.validation.block?.assessment;return assessment ? <Card>
+          <Txt bold size={18}>Coaching assessment</Txt>
+          <Txt>{assessment}</Txt>
+        </Card> : null;})()}
         {candidate.validation.coaching_observations?.filter(x=>x.kind==='material_coaching_concern').map((x,i)=><Notice key={i} error text={x.message || x.question || 'Review this concern before accepting.'} />)}
+        <Txt bold size={20}>Current working prescription</Txt>
         {candidate.validation.block?.weeks.map((week,wi)=><View key={wi} style={{gap:8}}>
           <Txt bold size={22}>Week {wi+1}</Txt>
-          {week.workouts.filter(w=>w.exercises.length>0).map(w=><Card key={w.day_name}><Txt bold size={20}>{w.day_name} · Est. {w.duration_minutes.toFixed(1)} min</Txt><Txt>{w.focus}</Txt>
-            {w.exercises.map((e,i)=><View key={e.exercise_key} style={{gap:5,marginVertical:7}}><Txt bold>{i+1}. {e.name}</Txt>
-              <Txt muted size={12}>{unitName[candidate.bundle.units[e.exercise_key]] || candidate.bundle.units[e.exercise_key]} · starting load unknown</Txt>
-              {e.typed_prescription.sets.map((t,n)=><Txt key={n} size={13}>{t.set_type==='warmup'?'Warm-up':'Working'}: {t.repeat} × {t.reps_min}–{t.reps_max} reps · RIR {t.rir} · {t.rest_seconds}s rest</Txt>)}
-            </View>)}</Card>)}
+          {week.workouts.filter(w=>w.exercises.length>0).map(w=>{
+            const exerciseNotes=w.exercises.filter(e=>e.instructions);
+            return <Card key={w.day_name}>
+              <Txt bold size={20}>{w.day_name} · Est. {w.duration_minutes.toFixed(1)} min</Txt>
+              <Txt bold size={14}>Current working prescription</Txt>
+              {w.exercises.map((e,i)=>{
+                const typed=e.typed_prescription.sets;
+                const targets=(e.targets ?? typed).map((t,index)=>t.rir==null && typed[index]?.rir!=null ? {...t,rir:typed[index].rir} : t);
+                const unit=candidate.bundle.units[e.exercise_key];
+                const startingLoads=Array.from(new Set(targets.filter(t=>t.set_type==='working').map(t=>startingLoadRecommendation(t,unit)).filter((label):label is string=>label!==null)));
+                return <View key={e.exercise_key} style={{gap:5,marginVertical:7}}><Txt bold>{i+1}. {e.name}</Txt>
+                  <Txt muted size={12}>{measurementConvention(unit)}</Txt>
+                  {startingLoads.map((label,n)=><Txt key={n} size={13}>{label}</Txt>)}
+                  {targets.map((t,n)=><Txt key={n} size={13}>{t.set_type==='warmup'?'Preparation (warm-up)':'Working'}: {t.repeat} × {t.reps_min}–{t.reps_max} reps · RIR {t.rir ?? 'unknown'} · {t.rest_seconds}s rest</Txt>)}
+                </View>;
+              })}
+              {(w.focus || exerciseNotes.length>0) && <View style={{gap:4,marginTop:6}}>
+                <Txt bold size={13}>Coaching guidance (not the current load prescription)</Txt>
+                {w.focus && <Txt muted size={12}>Session focus: {w.focus}</Txt>}
+                {exerciseNotes.map(e=><Txt key={e.exercise_key} muted size={11}>{e.name}: {e.instructions}</Txt>)}
+              </View>}
+            </Card>;
+          })}
         </View>)}
         <Txt muted>Review the complete programme and its suitability for you before accepting.</Txt>
         {candidate.status==='validated_pending_human_review' && <MeasurementChoices key={candidate.digest} candidate={candidate} disabled={busy||!status.enabled}

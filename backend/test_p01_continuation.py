@@ -32,6 +32,14 @@ SETTINGS = {
 
 
 class ContinuationProjectionTest(unittest.TestCase):
+    def test_continuation_brief_keeps_materialised_loads_authoritative(self):
+        from coaching.private_alpha.generation import CONTINUATION_INSTRUCTIONS
+        self.assertIn(
+            'Working loads are materialised deterministically from recorded evidence after your response. '
+            'Do not imply that the current starting load has changed. Discuss future progression conditionally, '
+            'leaving exercise-specific load recommendations to weekly progression guidance.',
+            CONTINUATION_INSTRUCTIONS)
+
     def test_historical_set_count_preserved_only_when_unrecoverable(self):
         history={'date':'2027-01-03','workout_id':1,'exercise_id':2,'planned_sets':'3'}
         typed={'typed_prescription':{'schema':'resistance.sets','sets':[
