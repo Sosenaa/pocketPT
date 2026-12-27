@@ -107,15 +107,21 @@ def _read(con, user_id, day, workout_id=None):
             "completed_workout_ids": completed, "latest_logs": latest_logs}
 
 
-def get_training_diary(user_id, day, workout_id=None):
-    validate_date(day)
+def get_training_diary(user_id, day, workout_id=None, *, progression_service=None):
+    selected_date = validate_date(day)
     if workout_id is not None:
         positive_id(workout_id)
     con = database.get_db_connection()
     try:
         with con:
             con.execute("BEGIN")
-            return _read(con, user_id, day, workout_id)
+            diary = _read(con, user_id, day, workout_id)
+            if progression_service is not None and workout_id is not None:
+                from progress_storage import current_day
+                from weekly_review import workout_recommendations
+                diary['recommendations'] = workout_recommendations(
+                    con, progression_service, selected_date, workout_id, current_day())
+            return diary
     finally:
         con.close()
 

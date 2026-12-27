@@ -39,15 +39,17 @@ class AlphaTests(unittest.TestCase):
         r=self.request('PUT','assessment',{'assessment':self.assessment(flex),'expected_revision':self.service.status()['state']['revision']});self.assertEqual(r.status_code,200,r.json)
         s=self.service.status();screen={'answers':{k:'no' for k in ('symptoms','clinician_limits','pain_injury_illness','other_uncertainty')},'restrictions':'','attested':True,'observed_on':TODAY.isoformat()}
         r=self.request('PUT','screening',{'screening':screen,'expected_revision':s['state']['revision']});self.assertEqual(r.status_code,200,r.json)
-    def packet(self):
+    def packet(self, *, horizon=None):
         roadmap=deepcopy(FIX[1]['base_data']['roadmap']);start='2026-12-14'
+        if horizon is not None:
+            roadmap['phases'][0]['horizon_weeks'] = horizon
         a,token,_=self.service.authority(roadmap,start)
         wire=deepcopy(FIX[1]['wire']);wire.update(authority_fingerprint=a.token,catalogue_fingerprint=fingerprint(a.base.data['catalogue_contract']))
         keys={e['exercise_key'] for s in wire['sessions'].values() for e in s['exercises']}
         return {'version':'alpha.reviewed-import.v1','policy_version':POLICY,'assessment_token':token,'start_date':start,'roadmap':roadmap,
             'prescription':wire,'units':{k:units_for(k)[0] for k in keys},'provenance':{'kind':'synthetic_fixture','reference':'Authored test use of a retained synthetic prescription; no human suitability claim.'}}
-    def imported(self,key='synthetic-import-key-0001'):
-        r=self.request('POST','import',{'request_key':key,'raw_bundle':json.dumps(self.packet())});self.assertEqual(r.status_code,201,r.json)
+    def imported(self,key='synthetic-import-key-0001', *, horizon=None):
+        r=self.request('POST','import',{'request_key':key,'raw_bundle':json.dumps(self.packet(horizon=horizon))});self.assertEqual(r.status_code,201,r.json)
         self.assertEqual(r.json['status'],'validated_pending_human_review',r.json.get('validation'));return r.json
     def reviewed(self,c):
         r=self.request('POST',f'candidates/{c["id"]}/review',{'candidate_digest':c['digest'],'reviewer_name':'Synthetic reviewer',
@@ -64,13 +66,238 @@ class AlphaTests(unittest.TestCase):
         with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
             r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':self.actuals(e),'expected_revision':0})
         self.assertEqual(r.status_code,200,r.json);return w,e,r.json
-    def log_required(self,plan,skip=None):
+    def log_required(self,plan,skip=None,*,before=None):
         for w in plan['workouts']:
+            if before is not None and w['date'] >= before:
+                continue
             for e in w['exercises']:
                 if e['prescription'].get('optional') or (w['date'],e['exercise_id'])==skip:continue
                 with patch('progress_storage.current_day',return_value=date.fromisoformat(w['date'])):
                     r=self.request('PUT',f'exercises/{e["exercise_id"]}/sets',{'date':w['date'],'sets':self.actuals(e),'expected_revision':0})
                 self.assertEqual(r.status_code,200,r.json)
+    def test_train_diary_projects_weekly_progression_without_writing(self):
+        from weekly_review import comparison_prescription
+
+        self.prepare()
+        plan = self.accepted(self.imported(horizon=4))
+        first = next(w for w in plan['workouts'] if any(
+            e['prescription']['measurement_unit'] in ('kg_per_hand', 'kg_total', 'kg_added')
+            for e in w['exercises']))
+        exercise = next(e for e in first['exercises'] if
+                        e['prescription']['measurement_unit'] in ('kg_per_hand', 'kg_total', 'kg_added'))
+        signature = comparison_prescription(exercise)
+        occurrences = [(w, e) for w in sorted(plan['workouts'], key=lambda w: w['date'])
+                       for e in w['exercises'] if comparison_prescription(e) == signature]
+        (older, old_exercise), (latest, last_exercise), (upcoming, next_exercise), (later, later_exercise) = occurrences[:4]
+        day = upcoming['date']
+        self.log_required(plan, before=day)
+
+        with closing(self.store.connect()) as con:
+            def snapshot(w, e):
+                return json.loads(con.execute("""SELECT snapshot_json FROM exercise_completions
+                    WHERE entry_date=? AND exercise_id=?""", (w['date'], e['exercise_id'])).fetchone()[0])
+            def save(w, e, record):
+                with con:
+                    con.execute("""UPDATE exercise_completions SET snapshot_json=?
+                        WHERE entry_date=? AND exercise_id=?""",
+                        (json.dumps(record), w['date'], e['exercise_id']))
+
+            original_old = snapshot(older, old_exercise)
+            original_latest = snapshot(latest, last_exercise)
+            def measured(original, weight, *, top=False, harder=False):
+                record = deepcopy(original)
+                for row, target in zip(record['sets'], record['prescription']['targets']):
+                    if row['set_type'] == 'working':
+                        row.update(weight=weight, rir=max(0, target['rir'] - int(harder)), setup_note='')
+                        if top:
+                            row['reps'] = target['reps_max']
+                return record
+
+            save(older, old_exercise, measured(original_old, 20))
+            today = date.fromisoformat(day)
+            path = f'diary?date={day}&workout_id={upcoming["id"]}'
+            eid = str(next_exercise['exercise_id'])
+            def guidance():
+                before = list(con.iterdump())
+                response = self.request('GET', path)
+                self.assertEqual(response.status_code, 200, response.json)
+                self.assertEqual(response.json['completions'], [])
+                self.assertEqual(list(con.iterdump()), before)
+                return response.json['recommendations'][eid]
+
+            with patch('progress_storage.current_day', return_value=today), patch(
+                    'coaching.private_alpha.service.current_day', return_value=today):
+                report = dict(schema_version=1, observed_on=day, recovery='good', energy='good',
+                              technique='confident', difficulty='manageable',
+                              limitations={'status': 'none', 'avoid_exercises': []})
+                save(latest, last_exercise, measured(original_latest, 22.5))
+                result = guidance()
+                self.assertIsNone(result['suggested_load_kg'])
+                self.assertNotIn('one more rep', result['message'])
+                result = self.request('POST', 'observations', {'report': report, 'request_key': 'progression-feedback'})
+                self.assertEqual(result.status_code, 200, result.json)
+                for weight, status, load in ((22.5, 'improved', 22.5), (20, 'steady', 20), (17.5, 'declining', None)):
+                    with self.subTest(status=status):
+                        save(latest, last_exercise, measured(original_latest, weight))
+                        result = guidance()
+                        self.assertEqual((result['status'], result['suggested_load_kg']), (status, load))
+                        self.assertEqual(result['previous']['date'], latest['date'])
+                        if status in ('improved', 'steady'):
+                            self.assertIn('one more rep', result['message'])
+                            self.assertIn('keep the prescribed effort', result['message'])
+                        else:
+                            self.assertIn('Avoid an increase', result['message'])
+
+                save(latest, last_exercise, measured(original_latest, 20, top=True))
+                result = guidance()
+                self.assertEqual(result['status'], 'improved')
+                self.assertIn('match your last reps', result['message'])
+                self.assertNotIn('load increase', result['message'])
+
+                save(older, old_exercise, measured(original_old, 20, top=True))
+                result = guidance()
+                self.assertTrue(all(t['load_kg'] is None for t in next_exercise['prescription']['targets']
+                                    if t['set_type'] == 'working'))
+                self.assertEqual(result['status'], 'steady')
+                self.assertIn('two comparable sessions', result['message'])
+                self.assertIn('smallest practical load increase', result['message'])
+                self.assertIsNone(result['suggested_load_kg'])
+
+                easier = measured(original_latest, 20, top=True)
+                for row in easier['sets']:
+                    if row['set_type'] == 'working':
+                        row['rir'] = min(10, row['rir'] + 1)
+                save(latest, last_exercise, easier)
+                self.assertIn('smallest practical load increase', guidance()['message'])
+
+                save(latest, last_exercise, measured(original_latest, 22.5, top=True))
+                result = guidance()
+                self.assertIn('match your last reps', result['message'])
+                self.assertNotIn('load increase', result['message'])
+
+                save(latest, last_exercise, measured(original_latest, 20, top=True, harder=True))
+                result = guidance()
+                self.assertNotIn('load increase', result['message'])
+                self.assertIsNone(result['suggested_load_kg'])
+
+                save(older, old_exercise, measured(original_old, 20))
+                for issue in ('incompatible unit', 'changed setup', 'missing RIR', 'partial exercise'):
+                    with self.subTest(issue=issue):
+                        record = measured(original_latest, 22.5)
+                        if issue == 'incompatible unit':
+                            record['measurement_unit'] = 'kg_assistance'
+                        elif issue == 'changed setup':
+                            for row in record['sets']:
+                                row['setup_note'] = 'Different equipment setup'
+                        elif issue == 'missing RIR':
+                            next(s for s in record['sets'] if s['set_type'] == 'working')['rir'] = None
+                        else:
+                            record['is_complete'] = False
+                        save(latest, last_exercise, record)
+                        result = guidance()
+                        self.assertEqual((result['status'], result['suggested_load_kg']), ('insufficient', None))
+                        self.assertNotIn('load increase', result['message'])
+                        self.assertNotIn('one more rep', result['message'])
+
+                save(latest, last_exercise, measured(original_latest, 22.5))
+                response = self.request('GET', f'diary?date={later["date"]}&workout_id={later["id"]}')
+                self.assertEqual(response.status_code, 200, response.json)
+                self.assertNotIn(str(later_exercise['exercise_id']), response.json['recommendations'])
+                save(older, old_exercise, measured(original_old, 20, top=True))
+                save(latest, last_exercise, measured(original_latest, 20, top=True))
+                poor = self.request('POST', 'observations', {'report': {**report, 'recovery': 'poor'},
+                                                           'request_key': 'progression-recovery'})
+                self.assertEqual(poor.status_code, 200, poor.json)
+                result = guidance()
+                self.assertEqual((result['status'], result['suggested_load_kg']), ('recovery_hold', None))
+                self.assertNotIn('load increase', result['message'])
+                self.assertNotIn('one more rep', result['message'])
+                self.assertEqual(self.service.plan(), plan)
+                logged = self.request('PUT', f'exercises/{eid}/sets', {
+                    'date': day, 'sets': self.actuals(next_exercise), 'expected_revision': 0})
+                self.assertEqual(logged.status_code, 200, logged.json)
+                self.assertNotIn(eid, self.request('GET', path).json['recommendations'])
+
+    def test_train_progresses_from_an_accepted_calibrated_load(self):
+        self.prepare()
+        plan = self.accepted(self.imported(horizon=4))
+        key = next(e['prescription']['exercise_key'] for w in plan['workouts'] for e in w['exercises']
+                   if e['prescription']['measurement_unit'] in ('kg_total', 'kg_per_hand', 'kg_added')
+                   and all(t['reps_min'] < t['reps_max'] for t in e['prescription']['targets']
+                           if t['set_type'] == 'working'))
+
+        # Seed calibrated working targets in the isolated accepted-plan fixture.
+        with closing(self.store.connect()) as con, con:
+            for w in plan['workouts']:
+                for exercise in w['exercises']:
+                    p = exercise['prescription']
+                    if p['exercise_key'] == key:
+                        for target in p['targets']:
+                            if target['set_type'] == 'working':
+                                target['load_kg'] = 20
+                        con.execute('UPDATE exercises SET prescription_json=? WHERE id=?',
+                                    (json.dumps(p), exercise['exercise_id']))
+        plan = self.service.plan()
+        workouts = sorted((w for w in plan['workouts'] if w['exercises']), key=lambda w: w['date'])
+        occurrences = [(w, e) for w in workouts for e in w['exercises'] if e['prescription']['exercise_key'] == key]
+        (third, third_exercise), (fourth, fourth_exercise) = occurrences[2:4]
+
+        def log_workout(workout, load, rep_target):
+            day = workout['date']
+            with patch('progress_storage.current_day', return_value=date.fromisoformat(day)):
+                for exercise in workout['exercises']:
+                    sets = self.actuals(exercise)
+                    if exercise['prescription']['exercise_key'] == key:
+                        for row, target in zip(sets, exercise['prescription']['targets']):
+                            if row['completed']:
+                                row.update(weight=load, reps=target[rep_target], rir=target['rir'], setup_note='')
+                    response = self.request('PUT', f'exercises/{exercise["exercise_id"]}/sets',
+                                            {'date': day, 'sets': sets, 'expected_revision': 0})
+                    self.assertEqual(response.status_code, 200, response.json)
+
+        def guidance(workout, exercise, **feedback):
+            day = workout['date']
+            report = dict(schema_version=1, observed_on=day, recovery='good', energy='good',
+                          technique='confident', difficulty='manageable',
+                          limitations={'status': 'none', 'avoid_exercises': []})
+            with patch('progress_storage.current_day', return_value=date.fromisoformat(day)), patch(
+                    'coaching.private_alpha.service.current_day', return_value=date.fromisoformat(day)):
+                reply = self.request('POST', 'observations', {
+                    'report': {**report, **feedback}, 'request_key': f'calibrated-advice-{day}-{len(feedback)}'})
+                self.assertEqual(reply.status_code, 200, reply.json)
+                with closing(self.store.connect()) as con:
+                    before = list(con.iterdump())
+                    response = self.request('GET', f'diary?date={day}&workout_id={workout["id"]}')
+                    self.assertEqual(response.status_code, 200, response.json)
+                    self.assertEqual(response.json['completions'], [])
+                    self.assertEqual(list(con.iterdump()), before)
+            return response.json['recommendations'][str(exercise['exercise_id'])]
+
+        for workout in workouts:
+            if workout['date'] < third['date']:
+                log_workout(workout, 20, 'reps_max')
+        result = guidance(third, third_exercise)
+        with self.subTest('load readiness with calibrated targets'):
+            self.assertIn('smallest practical load increase', result['message'])
+            self.assertIsNone(result['suggested_load_kg'])
+
+        for workout in workouts:
+            if third['date'] <= workout['date'] < fourth['date']:
+                log_workout(workout, 22.5, 'reps_min')
+        result = guidance(fourth, fourth_exercise)
+        with self.subTest('confirm a supported athlete-selected load'):
+            self.assertEqual(result['status'], 'higher_load_in_range')
+            self.assertIn('match your last reps', result['message'])
+            self.assertEqual(result['suggested_load_kg'], 22.5)
+            self.assertTrue(all(s['weight'] == 22.5 for s in result['previous']['sets']))
+            self.assertNotIn('load increase', result['message'])
+
+        restricted = guidance(fourth, fourth_exercise,
+                              limitations={'status': 'active', 'avoid_exercises': [key]})
+        self.assertEqual(restricted['status'], 'recovery_hold')
+        self.assertIsNone(restricted['suggested_load_kg'])
+        self.assertEqual(self.service.plan(), plan)
+
     def test_frozen_policy_exact_parity_for_four_retained_outputs(self):
         policy_root=ROOT/'backend/coaching/private_alpha'
         manifest=json.loads((policy_root/'frozen_provenance.json').read_text())

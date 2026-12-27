@@ -291,9 +291,15 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
   );
 }
 
-export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
+export function TrainScreen({ route, navigation }: BottomTabScreenProps<Tabs, "Train">) {
   const {member}=useSession();
   const memberId=member?.id;
+  const [focused, setFocused] = useState(() => navigation?.isFocused?.() ?? true);
+  useEffect(() => {
+    const focus = navigation?.addListener?.('focus', () => setFocused(true));
+    const blur = navigation?.addListener?.('blur', () => setFocused(false));
+    return () => { focus?.(); blur?.(); };
+  }, [navigation]);
   const [gate,setGate]=useState<{kind:'checking'|'legacy'|'coaching'|'error';message?:string}>({kind:'checking'});
   const [attempt,setAttempt]=useState(0);
   useEffect(()=>{
@@ -351,7 +357,7 @@ export function TrainScreen({ route }: BottomTabScreenProps<Tabs, "Train">) {
   },[memberId,attempt]);
   if(gate.kind==='checking')return <Screen title="Train"><Loader loading error="" retry={()=>setAttempt(n=>n+1)} /></Screen>;
   if(gate.kind==='error')return <Screen title="Train"><Notice error text={gate.message} /><Button title="Retry access check" secondary onPress={()=>setAttempt(n=>n+1)} /></Screen>;
-  return gate.kind==='coaching'?<HypertrophyCoachScreen key={member?.id} intent={route.params} />:<LegacyTrainScreen route={route} />;
+  return gate.kind==='coaching'?<HypertrophyCoachScreen key={member?.id} intent={route.params} focused={focused} />:<LegacyTrainScreen route={route} />;
 }
 
 export function ReplaceExerciseScreen({ route, navigation }: ScreenProps<'ReplaceExercise'>) {

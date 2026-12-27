@@ -27,7 +27,7 @@ function HistoricalRoadmap({value}:{value:CoachingRoadmap}) {
   </View>)}</Card>;
 }
 
-export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}={}) {
+export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:WorkoutIntent;focused?:boolean}={}) {
   const {member}=useSession();
   const authenticated=Boolean(member);
   const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
@@ -93,7 +93,7 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
   const saveLock=useRef(false), diaryVersion=useRef(0);
   const timer=useRestTimer(member?.id,workoutScope);
   const [summary,setSummary]=useState(false);
-  const diaryPath=workout?`diary?date=${selectedDate}&workout_id=${workout.id}`:'';
+  const diaryPath=pane==='train' && workout?`diary?date=${selectedDate}&workout_id=${workout.id}`:'';
   const reloadDiary=useCallback(async(signal?:AbortSignal)=>{
     if(!diaryPath)return;
     const version=++diaryVersion.current;
@@ -104,9 +104,9 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
   useEffect(()=>{
     const controller=new AbortController();
     setDiary(null);setSummary(false);
-    if(authenticated && diaryPath)void reloadDiary(controller.signal).catch(e=>{if(!controller.signal.aborted)setError(e.message);});
+    if(authenticated && focused && foreground && diaryPath)void reloadDiary(controller.signal).catch(e=>{if(!controller.signal.aborted)setError(e.message);});
     return()=>controller.abort();
-  },[authenticated,diaryPath,reloadDiary]);
+  },[authenticated,focused,foreground,diaryPath,reloadDiary]);
   async function action(fn:()=>Promise<void>) {if(actionLock.current)return;actionLock.current=true;setBusy(true);setError('');setNotice('');try{await fn();}catch(e){setError(e instanceof Error?e.message:'Could not complete this action.');}finally{actionLock.current=false;setBusy(false);}}
   async function saveSets(exercise:Exercise,sets:(LoggedSet&{id:string})[],expected_revision:number):Promise<ExerciseCompletion|undefined> {
     if(saveLock.current)throw new Error('Another set is being saved. Try again shortly.');
@@ -114,7 +114,11 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
     ++diaryVersion.current;
     try {
       const saved=await coachingApi<TrainingDiary>(`exercises/${exercise.exercise_id}/sets`,'PUT',{date:selectedDate,sets,expected_revision});
-      if(scope.current===workoutScope)setDiary(saved);
+      if(scope.current===workoutScope)setDiary(previous => ({
+        ...saved,
+        recommendations: previous?.date===saved.date && previous.workout_id===saved.workout_id
+          ? previous.recommendations : undefined,
+      }));
       return saved.completions.find(e=>e.exercise_id===exercise.exercise_id);
     }catch(error){
       const refreshed=scope.current===workoutScope?await reloadDiary().catch(()=>undefined):undefined;
@@ -204,6 +208,7 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
         {summary ? <Card><Txt>Your saved sets are kept. Unfinished sets stay open.</Txt><Button title="Resume workout" onPress={()=>setSummary(false)} /></Card> :
           workout.exercises.map(e=><ExerciseSets key={`${workoutScope}:${e.exercise_id}`} exercise={e}
             saved={visibleDiary?.completions.find(x=>x.exercise_id===e.exercise_id)} comparable={visibleDiary?.comparable_sets?.[e.exercise_id]}
+            recommendation={plan.active && status.enabled ? visibleDiary?.recommendations?.[e.exercise_id] : undefined}
             open={opened===e.exercise_id} onToggle={()=>setOpened(opened===e.exercise_id?null:e.exercise_id)}
             disabled={!status.enabled||!plan.active||selectedDate>currentDay||!visibleDiary} error=""
             draftScope={plan.active?`${API_URL}:${workoutScope}:${e.exercise_id}`:undefined}

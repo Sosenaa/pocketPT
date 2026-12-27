@@ -64,8 +64,16 @@ export type TrainingTotals = {
   logged_volume_kg: number;
   unmeasured_exercises: number;
 };
+export type ComparableSets = {date:string;unit:string;sets:LoggedSet[]};
+export type WorkoutRecommendation = {
+  status: 'improved' | 'steady' | 'declining' | 'higher_load_in_range' | 'insufficient' | 'recovery_hold';
+  message: string;
+  suggested_load_kg: number | null;
+  previous: ComparableSets | null;
+};
 export type TrainingDiary = {
-  comparable_sets?: Record<number, {date:string;unit:string;sets:LoggedSet[]}>;
+  comparable_sets?: Record<number, ComparableSets>;
+  recommendations?: Record<number, WorkoutRecommendation>;
   previous_sets: Record<number, LoggedSet[]>;
   date: string;
   workout_id: number | null;

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 import { randomUUID } from "expo-crypto";
 import type { Exercise, ExerciseCompletion, LoggedSet } from "./types";
+import type { ComparableSets, WorkoutRecommendation } from "./contracts/tracking";
 import { Button, Card, Icon, Input, Notice, Row, Txt, c, confirm, font, num } from "./ui";
 import {unitName} from './coachingUnits';
 import { targetLabel } from "./CoachingProfileForm";
@@ -21,6 +22,9 @@ type DraftSet = {
 };
 const text = (value: number | null | undefined) =>
   value == null ? "" : String(value);
+const loadUnits: Record<string, string> = {
+  kg_total: 'kg total', kg_per_hand: 'kg per hand', kg_stack: 'kg on the stack', kg_added: 'kg added',
+};
 export function initialSets(
   exercise: Exercise,
   saved?: ExerciseCompletion,
@@ -76,6 +80,7 @@ export function ExerciseSets({
   saved,
   previous,
   comparable,
+  recommendation,
   open,
   onToggle,
   disabled,
@@ -91,7 +96,8 @@ export function ExerciseSets({
   exercise: Exercise;
   saved?: ExerciseCompletion;
   previous?: LoggedSet[];
-  comparable?: {date:string;unit:string;sets:LoggedSet[]};
+  comparable?: ComparableSets;
+  recommendation?: WorkoutRecommendation;
   open: boolean;
   onToggle: () => void;
   disabled: boolean;
@@ -118,6 +124,8 @@ export function ExerciseSets({
     [dirty, setDirty] = useState(false);
   const revision = saved?.revision || 0;
   const alpha=exercise.prescription?.alpha_policy==='pocketpt.private-alpha.stage84.v1';
+  const guidance = saved ? undefined : recommendation;
+  const lastPerformance = guidance?.previous ?? comparable;
   const unweighted=alpha && ['bodyweight','band_setup'].includes(exercise.prescription?.measurement_unit || '');
   const [baseRevision, setBaseRevision] = useState(revision);
   const [recovered,setRecovered]=useState(false);
@@ -254,6 +262,13 @@ export function ExerciseSets({
       </Row>
       {open && (
         <>
+          {guidance && <View style={{ gap: 4 }}>
+            <Txt bold size={13}>This workout’s recommendation</Txt>
+            <Txt muted size={12}>{guidance.message}</Txt>
+            {guidance.suggested_load_kg != null && guidance.previous && <Txt size={13}>
+              Suggested working load · {guidance.suggested_load_kg} {loadUnits[guidance.previous.unit]}
+            </Txt>}
+          </View>}
           {showGuidance && <View style={{ gap: 6 }}>
             {exercise.adjustment && <Txt muted>{exercise.adjustment.reason}</Txt>}
             {exercise.prescription && <>
@@ -376,10 +391,10 @@ export function ExerciseSets({
               </Pressable>
             </View>
             {alpha && <Txt muted size={11}>{exercise.prescription?.targets[index]?.set_type==='warmup'?'Warm-up':'Working'} - {exercise.prescription?.targets[index]?.reps_min}-{exercise.prescription?.targets[index]?.reps_max} reps - planned RIR {exercise.prescription?.targets[index]?.rir ?? 'unknown'} - {exercise.prescription?.targets[index]?.rest_seconds}s rest</Txt>}
-            {comparable && exercise.prescription?.targets[index]?.set_type==='working' && (() => {
+            {lastPerformance && exercise.prescription?.targets[index]?.set_type==='working' && (() => {
               const ordinal=exercise.prescription!.targets.slice(0,index+1).filter(t=>t.set_type==='working').length-1;
-              const last=comparable.sets[ordinal];
-              return last?<Txt muted size={12}>Last · {comparable.date} · {last.reps} reps{last.weight==null?'':` · ${last.weight} ${unitName[comparable.unit] ?? comparable.unit}`}</Txt>:null;
+              const last=lastPerformance.sets[ordinal];
+              return last?<Txt muted size={12}>Last · {lastPerformance.date} · {last.reps} reps{last.weight==null?'':` · ${last.weight} ${loadUnits[lastPerformance.unit] ?? unitName[lastPerformance.unit] ?? lastPerformance.unit}`}{last.rir==null?'':` · RIR ${last.rir}`}</Txt>:null;
             })()}
             </View>
           ))}

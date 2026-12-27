@@ -126,8 +126,11 @@ class MobileTests(unittest.TestCase):
         with patch('coaching.private_alpha.service.current_day',return_value=base.date.fromisoformat(w['date'])):
             self.assertTrue(self.native_request('GET','manual-review').json['incomplete_performance_evidence'])
         raw=self.native_request('GET',f'diary?date={w["date"]}&workout_id={w["id"]}').json
+        self.assertTrue(raw.pop('recommendations'))
         self.assertEqual(self.native_request('POST','pause',{}).status_code,200)
-        self.assertEqual(self.native_request('GET',f'diary?date={w["date"]}&workout_id={w["id"]}').json,raw)
+        paused_diary=self.native_request('GET',f'diary?date={w["date"]}&workout_id={w["id"]}').json
+        self.assertNotIn('recommendations',paused_diary)
+        self.assertEqual(paused_diary,raw)
         self.assertEqual(self.native_request('PUT',f'exercises/{e["exercise_id"]}/sets',{}).status_code,503)
     def test_saved_actual_assessment_is_the_only_generation_context(self):
         self.prepare();self.mobile();self.generated()

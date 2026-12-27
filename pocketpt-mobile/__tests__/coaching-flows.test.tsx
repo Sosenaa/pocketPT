@@ -7,6 +7,7 @@ import {coachingApi} from '../src/coachingApi';
 import {secondsRemaining} from '../src/WorkoutRestTimer';
 import type {CoachingAssessment,CoachingCandidate,CoachingJob,CoachingPlan,CoachingStatus} from '../src/coachingTypes';
 import type {Exercise,LoggedSet} from '../src/types';
+import type {WorkoutRecommendation} from '../src/contracts/tracking';
 
 jest.mock('../src/coachingApi',()=>({coachingApi:jest.fn()}));
 jest.mock('../src/session',()=>({useSession:()=>({member:{id:1,username:'fixture-owner'}})}));
@@ -22,8 +23,9 @@ const target={repeat:1,reps_min:8,reps_max:10,load_kg:null,seconds:null,distance
 const exercise:Exercise={exercise_id:11,name:'Synthetic bench',sets:'1',reps:'8-10',prescription:{kind:'resistance',instructions:'Authored UI fixture only.',alpha_policy:'pocketpt.private-alpha.stage84.v1',measurement_unit:'kg_total',exercise_key:'barbell_bench',targets:[{...target,set_type:'warmup'},target]}};
 const roadmap={assessment:'Authored synthetic UI roadmap, not a suitability or professional assessment.',phases:[{id:'entry',purpose:'Synthetic application entry',horizon_weeks:2,exit_criteria:['Individual review before progressing'],milestones:['Record comparable actual results']}]};
 let status:CoachingStatus,job:CoachingJob|null,candidate:CoachingCandidate,plan:CoachingPlan|null,saved:LoggedSet[],requests:{path:string;method:string;body:any}[];
+let recommendations: Record<number, WorkoutRecommendation>;
 beforeEach(()=>{
-  jest.clearAllMocks();saved=[];requests=[];job=null;plan=null;
+  jest.clearAllMocks();saved=[];requests=[];job=null;plan=null;recommendations={};
   status={today:'2026-12-14',enabled:true,synthetic:true,generation_enabled:true,acceptance_allowed:true,state:{revision:0,assessment_id:null,screen_id:null,active_candidate:null},assessment:null,screening:null,candidates:[]};
   candidate={id:1,digest:'synthetic-digest',status:'validated_pending_human_review',bundle:{start_date:'2026-12-21',roadmap,units:{barbell_bench:'kg_total'}},validation:{status:'valid_awaiting_qualitative_review',mandatory_failures:[],block:{weeks:[{workouts:[{day_name:'Monday',focus:'Synthetic upper',duration_minutes:30,exercises:[{name:'Synthetic bench',exercise_key:'barbell_bench',typed_prescription:{sets:[{set_type:'working',repeat:1,reps_min:8,reps_max:10,rir:2,rest_seconds:90}]}}]}]}]}}};
   jest.spyOn(Alert,'alert').mockImplementation((_,__,buttons)=>{buttons?.find(b=>b.text==='Confirm')?.onPress?.();});
@@ -50,7 +52,7 @@ beforeEach(()=>{
     if(path==='candidates/1/review'){candidate={...candidate,status:'reviewed_pending_acceptance'};return candidate as any;}
     if(path==='accept-programme'){status.today='2026-12-21';plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic reviewed programme',roadmap,effective_from:'2026-12-21',effective_until:'2027-01-03',workouts:[{id:1,day_name:'Monday',date:'2026-12-21',focus:'Synthetic upper',duration:'30 Min',exercises:[exercise]}]};status.state.active_candidate=1;status.candidates=[{id:1,status:'accepted',plan_id:1}];return status as any;}
     if(path==='exercises/11/sets')saved=b.sets;
-    if(path.startsWith('diary?') || path==='exercises/11/sets')return {date:'2026-12-21',workout_id:1,previous_sets:{},completions:saved.length?[{exercise_id:11,sets:saved,revision:1,is_complete:true}]:[],completed_workout_ids:[],workout_totals:{completed_sets:saved.filter(s=>s.completed).length},day_totals:{},latest_logs:{}} as any;
+    if(path.startsWith('diary?') || path==='exercises/11/sets')return {date:'2026-12-21',workout_id:1,previous_sets:{},recommendations,completions:saved.length?[{exercise_id:11,sets:saved,revision:1,is_complete:true}]:[],completed_workout_ids:[],workout_totals:{completed_sets:saved.filter(s=>s.completed).length},day_totals:{},latest_logs:{}} as any;
     if(path==='observations')return {id:1} as any;
     if(path==='pause'){status.enabled=false;return {enabled:false} as any;}
     throw new Error(`Unexpected synthetic UI call ${method} ${path}`);
@@ -64,6 +66,10 @@ test('a 90-second rest reconstructs 55 seconds after 35 seconds away',()=>{
 });
 
 test('historical roadmap renders, accepts once and opens the mounted Train view',async()=>{
+  recommendations[11] = {
+    status:'improved', message:'Confirm that result within the planned targets.', suggested_load_kg:42,
+    previous:{date:'2026-12-14',unit:'kg_total',sets:[{weight:42,reps:9,rir:2,seconds:null,completed:true}]},
+  };
   status.state.revision=2;
   status.state.assessment_id=1;
   status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
@@ -73,7 +79,20 @@ test('historical roadmap renders, accepts once and opens the mounted Train view'
   expect(screen.getByText('Individual review before progressing')).toBeTruthy();
   await click('Accept programme');
   await click('Synthetic bench, 0 of 1 sets logged');
-  fireEvent.changeText(await screen.findByLabelText('Synthetic bench, set 2, weight in kilograms'),'40');
+  const actualLoad = await screen.findByLabelText('Synthetic bench, set 2, weight in kilograms');
+  expect(actualLoad.props.value).toBe('');
+  expect(screen.getByText('Suggested working load · 42 kg total')).toBeTruthy();
+  expect(screen.getByText('Last · 2026-12-14 · 9 reps · 42 kg total · RIR 2')).toBeTruthy();
+  expect(screen.getByText('Working - 8-10 reps - planned RIR 2 - 90s rest')).toBeTruthy();
+  result.rerender(<HypertrophyCoachScreen focused={false} />);
+  recommendations[11] = {
+    status:'recovery_hold', message:'Hold progression and review your training feedback before increasing demand.',
+    suggested_load_kg:null, previous:null,
+  };
+  result.rerender(<HypertrophyCoachScreen focused />);
+  expect(await screen.findByText(recommendations[11].message)).toBeTruthy();
+  expect(screen.queryByText('Suggested working load · 42 kg total')).toBeNull();
+  fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, weight in kilograms'),'40');
   fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, reps'),'8');
   fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, rir'),'0');
   fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
@@ -81,11 +100,54 @@ test('historical roadmap renders, accepts once and opens the mounted Train view'
   const actual=requests.find(r=>r.path==='exercises/11/sets')!.body.sets;
   expect(actual[1]).toMatchObject({weight:40,reps:8,rir:0,completed:true});
   expect(actual[0].completed).toBe(false);
+  await waitFor(()=>expect(screen.queryByText(recommendations[11].message)).toBeNull());
   expect(requests.filter(r=>r.path==='accept-programme')).toHaveLength(1);
   result.rerender(<HypertrophyCoachScreen intent={{date:'2026-12-22',intentId:'one'}} />);
   expect(await screen.findByText('Rest day')).toBeTruthy();
   result.rerender(<HypertrophyCoachScreen intent={{date:'2026-12-21',workoutId:1,intentId:'two'}} />);
   expect(await screen.findByRole('button',{name:/^Synthetic bench, .* sets logged$/})).toBeTruthy();
+});
+
+test('weekly Train keeps a calibrated prescription, recommendation and confirmed actual distinct',async()=>{
+  const calibrated:Exercise={
+    ...exercise,
+    prescription:{...exercise.prescription!,targets:[{...target,set_type:'warmup'},{...target,load_kg:40}]},
+  };
+  status.today='2026-12-21';
+  plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic reviewed programme',roadmap,
+    effective_from:'2026-12-21',effective_until:'2027-01-03',workouts:[
+      {id:1,day_name:'Monday',date:'2026-12-21',focus:'Synthetic upper',duration:'30 Min',exercises:[calibrated]},
+      {id:2,day_name:'Wednesday',date:'2026-12-30',focus:'Synthetic next session',duration:'30 Min',exercises:[calibrated]},
+    ]};
+  recommendations[11]={status:'higher_load_in_range',message:'Aim to match your last reps at the same resistance.',
+    suggested_load_kg:42,previous:{date:'2026-12-14',unit:'kg_total',
+      sets:[{weight:42,reps:9,rir:2,seconds:null,completed:true}]}};
+
+  render(<HypertrophyCoachScreen />);
+  await click('Next week');
+  expect(await screen.findByText('Week of 2026-12-28')).toBeTruthy();
+  expect(screen.getByRole('button',{name:'Wednesday - Synthetic next session'})).toBeTruthy();
+  await click('Previous week');
+  expect(await screen.findByText('Week of 2026-12-21')).toBeTruthy();
+
+  await click('Information for Synthetic bench');
+  expect(await screen.findByText(/Target 2:.*40 kg/)).toBeTruthy();
+  expect(screen.getByText('Suggested working load · 42 kg total')).toBeTruthy();
+  const actualLoad=screen.getByLabelText('Synthetic bench, set 2, weight in kilograms');
+  expect(actualLoad.props.value).toBe('');
+  fireEvent.changeText(actualLoad,'41');
+  fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, reps'),'8');
+  fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, rir'),'2');
+  fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
+  await waitFor(()=>expect(requests.find(r=>r.path==='exercises/11/sets')?.body.sets[1])
+    .toMatchObject({weight:41,reps:8,rir:2,completed:true}));
+  await waitFor(()=>expect(screen.queryByText('Suggested working load · 42 kg total')).toBeNull());
+  expect(screen.getByText(/Target 2:.*40 kg/)).toBeTruthy();
+
+  await click('Finish for now');
+  expect(await screen.findByText('Your saved sets are kept. Unfinished sets stay open.')).toBeTruthy();
+  await click('Resume workout');
+  expect(await screen.findByRole('button',{name:'Synthetic bench, 1 of 1 sets logged'})).toBeTruthy();
 });
 
 test('simplified candidate opens directly to the workout and waits for explicit confirmation',async()=>{

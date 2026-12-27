@@ -58,6 +58,58 @@ def save_weekly_checkin(user_id, payload):
         con.close()
 
 
+def comparison_prescription(exercise):
+    from coaching.private_alpha.continuation import working
+
+    prescription = exercise['prescription']
+    return (prescription.get('exercise_key'), prescription.get('measurement_unit'),
+            prescription.get('variant'), prescription.get('equipment_setup'),
+            working(prescription.get('targets', [])))
+
+
+def compare_hypertrophy_sets(before, old, after, new):
+    from coaching.private_alpha.continuation import measured_working_sets
+    from exercise_history import identity
+
+    _, unit, _, _, targets = comparison_prescription(after)
+    weighted = unit in ('kg_total', 'kg_per_hand', 'kg_stack', 'kg_added')
+    if not (weighted or unit in ('bodyweight', 'band_setup')) or (
+            comparison_prescription(before) != comparison_prescription(after)):
+        return None, [], False
+    if any(not record.get('prescription') or comparison_prescription(
+            {'prescription': record['prescription']}) != comparison_prescription(exercise)
+           for exercise, record in ((before, old), (after, new))):
+        return None, [], False
+    previous = measured_working_sets(before, old)
+    latest = measured_working_sets(after, new)
+    if not previous or not latest:
+        return None, [], False
+    pairs = list(zip(previous, latest))
+    if any(a.get('setup_note', '') != b.get('setup_note', '') or not identity(old, a)
+           or identity(old, a) != identity(new, b) or (weighted and (not a['weight'] or not b['weight']))
+           for a, b in pairs):
+        return None, [], False
+    metrics = ('weight', 'reps', 'rir') if weighted else ('reps', 'rir')
+    load_ready = weighted and all(
+        a['weight'] == b['weight'] and min(a['reps'], b['reps']) >= t['reps_max']
+        and min(a['rir'], b['rir']) >= t['rir'] for (a, b), t in zip(pairs, targets)
+    )
+    if all(all(a[k] == b[k] for k in metrics) for a, b in pairs):
+        return 'steady', latest, load_ready
+    if (all(all(b[k] >= a[k] for k in metrics) for a, b in pairs)
+            and any((weighted and b['weight'] > a['weight']) or b['reps'] > a['reps'] for a, b in pairs)):
+        return 'improved', latest, load_ready
+    if all(all(b[k] <= a[k] for k in metrics) for a, b in pairs):
+        return 'declining', latest, load_ready
+    if weighted and any(b['weight'] > a['weight'] for a, b in pairs) and all(
+        b['weight'] >= a['weight'] and a['reps'] >= t['reps_max']
+        and t['reps_min'] <= b['reps'] <= t['reps_max']
+        and min(a['rir'], b['rir']) >= t['rir'] for (a, b), t in zip(pairs, targets)
+    ):
+        return 'higher_load_in_range', latest, load_ready
+    return None, latest, load_ready
+
+
 def hypertrophy_performance(con, user_id, end_date):
     from coaching.private_alpha import concerns, continuation
     from coaching.private_alpha.integrated import active_plan_id
@@ -95,31 +147,126 @@ def hypertrophy_performance(con, user_id, end_date):
         (before_date, before, old), (after_date, after, new) = sessions[-2:]
         if before_date == after_date or after_date < first:
             continue
-        p, q = before['prescription'], after['prescription']
-        unit = q['measurement_unit']
-        targets = continuation.working(q['targets'])
-        if (unit not in ('kg_total', 'kg_per_hand', 'kg_stack', 'kg_added')
-                or p['measurement_unit'] != unit or continuation.working(p['targets']) != targets):
+        if after['prescription']['measurement_unit'] not in ('kg_total', 'kg_per_hand', 'kg_stack', 'kg_added'):
             continue
-        previous = continuation.measured_working_sets(before, old)
-        latest = continuation.measured_working_sets(after, new)
-        if not previous or not latest:
-            continue
-        pairs = list(zip(previous, latest))
-        if any(a.get('setup_note', '') != b.get('setup_note', '') or not a['weight'] or not b['weight'] for a, b in pairs):
-            continue
-        if all(a['weight'] == b['weight'] and min(a['reps'], b['reps']) >= t['reps_max']
-               and min(a['rir'], b['rir']) >= t['rir'] for (a, b), t in zip(pairs, targets)):
+        finding, _, load_ready = compare_hypertrophy_sets(before, old, after, new)
+        if load_ready:
             finding = 'ready'
-        elif (all(b['weight'] >= a['weight'] and b['reps'] >= a['reps'] and b['rir'] >= a['rir'] for a, b in pairs)
-              and any(b['weight'] > a['weight'] or b['reps'] > a['reps'] for a, b in pairs)):
-            finding = 'improved'
-        elif all((a['weight'], a['reps'], a['rir']) == (b['weight'], b['reps'], b['rir']) for a, b in pairs):
-            finding = 'steady'
-        else:
-            continue
-        findings.append((finding, key, after, before_date, after_date))
+        if finding in ('ready', 'improved', 'steady'):
+            findings.append((finding, key, after, before_date, after_date))
     return 'review', findings
+
+
+def workout_recommendations(con, service, day, workout_id, today):
+    """Project weekly guidance onto the next unstarted, matching Train exercise."""
+    from coaching.disciplines.hypertrophy_lifecycle import fresh_report, good_report
+    from coaching.private_alpha import concerns, continuation
+    from exercise_history import identity
+
+    if not today <= day <= today + timedelta(days=6):
+        return {}
+    state = service.state(con)
+    if state['paused'] or not state['active_candidate']:
+        return {}
+    candidate = service._row(con, 'alpha_candidates', state['active_candidate'])
+    if candidate['status'] != 'accepted':
+        return {}
+    plan = service._plan(con, state['active_candidate'])
+    date_key = day.isoformat()
+    selected = next((w for w in plan['workouts'] if w['id'] == workout_id and w['date'] == date_key), None)
+    if not selected:
+        return {}
+    screen = (service._row(con, 'alpha_screens', state['screen_id']) if state['screen_id'] else None)
+    ready = (screen and candidate['assessment_id'] == state['assessment_id'] == screen['assessment_id']
+             and json.loads(screen['body_json'])['status'] == 'completed_no_reported_concerns')
+
+    user_id = service.owner.user_id
+    end = min(today, day - timedelta(days=1))
+    first = (end - timedelta(days=6)).isoformat()
+    start = (end - timedelta(days=27)).isoformat()
+    logs = [{**json.loads(row['snapshot_json']), 'date': row['entry_date'],
+             'workout_id': row['workout_id'], 'exercise_id': row['exercise_id']} for row in con.execute(
+        """SELECT c.* FROM exercise_completions c JOIN workouts w ON w.id=c.workout_id
+           WHERE c.user_id=? AND w.plan_id=? AND c.entry_date BETWEEN ? AND ?""",
+        (user_id, plan['plan_id'], start, date_key))]
+    records = {(r['date'], r['workout_id'], r['exercise_id']): r for r in logs}
+    outcomes = [w for w in continuation.workout_evidence(plan, logs, end) if w['date'] >= first]
+    complete = bool(outcomes) and all(w['status'] == 'recorded_complete' for w in outcomes)
+
+    reports = concerns.load_reports(con, user_id)
+    current = today.isoformat()
+    report = max(((report['observed_on'], i, report) for i, report in reports
+                  if report['observed_on'] <= current), default=('', 0, None))[2]
+    report = fresh_report({'review_report': report, 'effective_from': (today + timedelta(days=1)).isoformat()})
+    checkin = con.execute("""SELECT feedback_json FROM weekly_checkins WHERE user_id=?
+        AND week_end BETWEEN ? AND ? ORDER BY week_end DESC LIMIT 1""",
+        (user_id, (today - timedelta(days=6)).isoformat(), current)).fetchone()
+    feedback = json.loads(checkin['feedback_json']) if checkin else None
+    concern = (concerns.unresolved(con, user_id, today, reports)
+               or report and (report['interruption_days'] or any(
+                   item['effort'] == 'too_hard' for item in report['exercise_feedback'])))
+    positive = bool(report or feedback) and (not report or good_report(report)) and (
+        not feedback or (feedback['recovery'] == 'good' and feedback['energy'] == 'good'
+                         and feedback['difficulty'] in ('easy', 'manageable')
+                         and feedback['technique'] == 'confident' and feedback['hunger'] != 'high'))
+
+    opportunities = [(w['date'], w['id'], e) for w in plan['workouts']
+                     for e in continuation.required(w) if start <= w['date'] <= date_key]
+    recommendations = {}
+    for exercise in continuation.required(selected):
+        _, unit, _, _, targets = signature = comparison_prescription(exercise)
+        exercise_id = exercise['exercise_id']
+        matching = sorted(((d, w, e['exercise_id'], e) for d, w, e in opportunities
+                           if comparison_prescription(e) == signature),
+                          key=lambda row: row[:3])
+        upcoming = next((row[:3] for row in matching if row[0] >= current and row[:3] not in records), None)
+        if upcoming != (date_key, workout_id, exercise_id):
+            continue
+        history = [row for row in matching if row[0] <= end.isoformat()][-2:]
+        result = {'status': 'insufficient', 'message': 'Keep the planned targets and record comparable working sets.',
+                  'suggested_load_kg': None, 'previous': None}
+        if not ready:
+            result.update(status='recovery_hold', message='Hold progression until your current training details and readiness are reviewed.')
+        elif concern or ((report or feedback) and not positive):
+            result.update(status='recovery_hold', message='Hold progression and review your training feedback before increasing demand.')
+        elif complete and len(history) == 2 and history[0][0] < history[1][0] and history[1][0] >= first:
+            older, latest = history
+            latest_record = records.get(latest[:3], {})
+            finding, sets, load_ready = compare_hypertrophy_sets(
+                older[3], records.get(older[:3], {}), latest[3], latest_record)
+            if sets:
+                result['previous'] = {'date': latest[0], 'unit': unit, 'sets': sets}
+            if finding == 'declining':
+                result.update(status=finding, message='Recent matching sets show less performance or higher effort. Avoid an increase and review how the next session feels.')
+            elif finding or load_ready:
+                observation = {'improved': 'You recorded more reps or load at comparable effort.',
+                               'steady': 'Recent load and reps held steady.',
+                               'higher_load_in_range': 'You used more resistance within the prescribed rep range and effort.'}.get(finding, '')
+                objective = 'Repeat manageable work within the planned targets.'
+                expected = identity({'prescription': exercise['prescription']}, {})
+                load = sets[0]['weight']
+                within_effort = positive and expected and all(
+                    identity(latest_record, s) == expected and s['rir'] >= t['rir']
+                    for s, t in zip(sets, targets)
+                )
+                within_range = all(t['reps_min'] <= s['reps'] <= t['reps_max']
+                                   for s, t in zip(sets, targets))
+                if within_effort and load_ready:
+                    objective = ('You reached the top of the rep range at the prescribed effort in two comparable sessions. '
+                                 'Consider the smallest practical load increase if you can stay within the prescribed rep range and effort.')
+                elif within_effort and within_range:
+                    if finding != 'higher_load_in_range' and any(
+                        s['reps'] < t['reps_max'] for s, t in zip(sets, targets)
+                    ):
+                        objective = ('Keep the same resistance. Try one more rep on a working set below its upper target '
+                                     'if you can keep the prescribed effort.')
+                    else:
+                        objective = 'Aim to match your last reps at the same resistance and prescribed effort.'
+                    if load is not None and all(s['weight'] == load for s in sets):
+                        result['suggested_load_kg'] = load
+                result.update(status=finding or 'steady', message=f'{observation} {objective}'.strip())
+        recommendations[exercise_id] = result
+    return recommendations
 
 
 def build_guidance(progress, end_date, profile, feedback, history, measurements, hypertrophy=None):

@@ -221,7 +221,8 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
             if (not plan['effective_from'] or day<plan['effective_from'] or
                 WEEKDAYS[selected.weekday()]!=workout['day_name'] or week_index(plan,day)!=workout['week_index']):
                 raise TrackingNotFound('This workout is not scheduled for that date.')
-        return get_training_diary(store.owner_id,day,workout_id)
+        return get_training_diary(store.owner_id,day,workout_id,
+                                  progression_service=service if app.config['ALPHA_ENABLED'] else None)
     @app.put(route_prefix+'/exercises/<int:identity>/sets')
     @owned(write=True)
     def actuals(identity):return set_exercise_sets(store.owner_id,identity,payload())
