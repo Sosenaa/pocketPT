@@ -133,7 +133,7 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
                       {workout.optional ? ' · Optional' : ''}
                     </Txt>
                     <Txt muted size={13}>
-                      {workout.exercise_duration} · {workout.exercises.length}{" "}
+                      Est. {workout.exercise_duration} · {workout.exercises.length}{" "}
                       exercises
                     </Txt>
                   </View>
@@ -281,7 +281,7 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
                 {item.optional ? ' · Optional' : ''}
               </Txt>
               <Txt muted size={13}>
-                {item.exercises.length} exercises · {item.exercise_duration}
+                {item.exercises.length} exercises · Est. {item.exercise_duration}
               </Txt>
             </Card>
           ))}

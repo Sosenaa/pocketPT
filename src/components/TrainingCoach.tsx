@@ -5,7 +5,7 @@ import TrainingAuditSummary from './TrainingAuditSummary';
 import type { TrainingAudit, TrainingStrategy } from './TrainingAuditSummary';
 
 type Profile = { primary_goal: string; sport: string; experience: string; available_days: string[];
-  session_minutes: number; weekly_minutes: number; specific_focus: string; secondary_goal: string;
+  session_minutes?: number; weekly_minutes?: number; specific_focus: string; secondary_goal: string;
   baseline: string; equipment: string; limitations: string; event_type: string; event_date: string | null };
 type Target = { repeat: number; reps_min: number | null; reps_max: number | null; load_kg: number | null;
   seconds: number | null; distance_m: number | null; rest_seconds: number; effort: string };
@@ -53,7 +53,7 @@ export default function TrainingCoach() {
         <label>Activity <select value={profile.sport} onChange={e => set('sport', e.target.value)}>{['resistance', 'running', 'cycling', 'swimming', 'triathlon', 'other'].map(v => <option key={v}>{v}</option>)}</select></label>
         <label>Experience <select value={profile.experience} onChange={e => set('experience', e.target.value)}>{['beginner', 'intermediate', 'advanced'].map(v => <option key={v}>{v}</option>)}</select></label>
         <div role="group" aria-label="Available training days">{days.map(day => <label key={day} style={{ marginRight: 12 }}><input type="checkbox" checked={profile.available_days.includes(day)} onChange={() => set('available_days', profile.available_days.includes(day) ? profile.available_days.filter(d => d !== day) : [...profile.available_days, day])} /> {day.slice(0, 3)}</label>)}</div>
-        <label>Time available per training day (minutes) <input type="number" min="10" max="360" value={profile.session_minutes} onChange={e => set('session_minutes', Number(e.target.value))} /></label>
+        {profile.session_minutes != null && <p>Saved session limit · {profile.session_minutes} min per training day</p>}
         <details><summary>Add a specific focus or event</summary><div style={{ display: 'grid', gap: 12, marginTop: 12 }}>
           {([['specific_focus', 'Specific focus'], ['secondary_goal', 'Secondary goal'], ['baseline', 'What can you comfortably do now?'], ['equipment', 'Equipment and access'], ['limitations', 'Anything affecting your training?'], ['event_type', 'Event / contest type']] as const).map(([key, label]) => <label key={key}>{label} <input value={profile[key]} maxLength={1200} onChange={e => set(key, e.target.value)} /></label>)}
           <label>Event date <input type="date" value={profile.event_date || ''} onChange={e => set('event_date', e.target.value || null)} /></label>
@@ -68,7 +68,7 @@ export default function TrainingCoach() {
       {preview.programme.questions.map(q => <p key={q}>{q}</p>)}
       {preview.programme.weeks.map(w => <details key={w.week} style={{ marginBottom: 20 }}><summary>Week {w.week}</summary><p>{w.intent}</p>
         <TrainingAuditSummary audit={preview.programme.coaching_metadata?.audit} strategy={preview.programme.strategy} week={w.week} />
-        {w.workouts.map(d => <div key={d.day_name} style={{ borderTop: '1px solid #343a30', padding: 12 }}><h3>{d.day_name} · {d.focus} · {d.duration_minutes} min</h3>
+        {w.workouts.map(d => <div key={d.day_name} style={{ borderTop: '1px solid #343a30', padding: 12 }}><h3>{d.day_name} · {d.focus}{d.exercises.length > 0 && (' · Est. ' + d.duration_minutes + ' min')}</h3>
           {d.exercises.map(e => <div key={e.name}><h4>{e.name}</h4><p>{e.instructions}</p>{e.targets.map((t, i) => <p key={i}>{t.repeat} × {t.reps_min != null ? `${t.reps_min}–${t.reps_max} reps · ` : ''}{t.load_kg != null ? `${t.load_kg} kg · ` : ''}{t.seconds ? `${t.seconds}s · ` : ''}{t.distance_m ? `${t.distance_m}m · ` : ''}{t.effort} · {t.rest_seconds}s rest</p>)}</div>)}
         </div>)}
       </details>)}

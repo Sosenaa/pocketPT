@@ -58,7 +58,71 @@ def save_weekly_checkin(user_id, payload):
         con.close()
 
 
-def build_guidance(progress, end_date, profile, feedback, history, measurements):
+def hypertrophy_performance(con, user_id, end_date):
+    from coaching.private_alpha import concerns, continuation
+    from coaching.private_alpha.integrated import active_plan_id
+    from coaching.private_alpha.service import Service
+    from coaching.private_alpha.shared_store import SharedDatabaseStore
+
+    end = end_date.isoformat()
+    if not active_plan_id(user_id, end, con):
+        return None
+    service = Service(SharedDatabaseStore(user_id))
+    plan = service._plan(con)
+    logs = service._logs(con)
+    first = (end_date - timedelta(days=6)).isoformat()
+    history_start = (end_date - timedelta(days=27)).isoformat()
+    outcomes = [workout for workout in continuation.workout_evidence(plan, logs, end_date)
+                if workout['date'] >= first]
+    if concerns.unresolved(con, user_id, end_date):
+        return 'concern', []
+    if not outcomes or any(workout['status'] != 'recorded_complete' for workout in outcomes):
+        return 'incomplete', []
+
+    records = {(log['date'], log['workout_id'], log['exercise_id']): log for log in logs}
+    series = {}
+    for workout in sorted(plan['workouts'], key=lambda item: item['date']):
+        if history_start <= workout['date'] <= end:
+            for exercise in continuation.required(workout):
+                key = exercise['prescription']['exercise_key']
+                actual = records.get((workout['date'], workout['id'], exercise['exercise_id']), {})
+                series.setdefault(key, []).append((workout['date'], exercise, actual))
+
+    findings = []
+    for key, sessions in series.items():
+        if len(sessions) < 2:
+            continue
+        (before_date, before, old), (after_date, after, new) = sessions[-2:]
+        if before_date == after_date or after_date < first:
+            continue
+        p, q = before['prescription'], after['prescription']
+        unit = q['measurement_unit']
+        targets = continuation.working(q['targets'])
+        if (unit not in ('kg_total', 'kg_per_hand', 'kg_stack', 'kg_added')
+                or p['measurement_unit'] != unit or continuation.working(p['targets']) != targets):
+            continue
+        previous = continuation.measured_working_sets(before, old)
+        latest = continuation.measured_working_sets(after, new)
+        if not previous or not latest:
+            continue
+        pairs = list(zip(previous, latest))
+        if any(a.get('setup_note', '') != b.get('setup_note', '') or not a['weight'] or not b['weight'] for a, b in pairs):
+            continue
+        if all(a['weight'] == b['weight'] and min(a['reps'], b['reps']) >= t['reps_max']
+               and min(a['rir'], b['rir']) >= t['rir'] for (a, b), t in zip(pairs, targets)):
+            finding = 'ready'
+        elif (all(b['weight'] >= a['weight'] and b['reps'] >= a['reps'] and b['rir'] >= a['rir'] for a, b in pairs)
+              and any(b['weight'] > a['weight'] or b['reps'] > a['reps'] for a, b in pairs)):
+            finding = 'improved'
+        elif all((a['weight'], a['reps'], a['rir']) == (b['weight'], b['reps'], b['rir']) for a, b in pairs):
+            finding = 'steady'
+        else:
+            continue
+        findings.append((finding, key, after, before_date, after_date))
+    return 'review', findings
+
+
+def build_guidance(progress, end_date, profile, feedback, history, measurements, hypertrophy=None):
     end = end_date.isoformat()
     recent = progress["daily"][-7:]
     logged_days = sum(bool(day["food_entries"]) for day in recent)
@@ -142,7 +206,7 @@ def build_guidance(progress, end_date, profile, feedback, history, measurements)
     if feedback["technique"] == "unsure":
         add("technique", "Build confidence in technique", "Your check-in says you are unsure about exercise technique.",
             "Practise controlled repetitions and review exercise demonstrations or ask a qualified trainer before adding load.", "/Plan")
-    elif not needs_recovery and feedback["hunger"] != "high" and feedback["energy"] == "good" and feedback["recovery"] == "good":
+    elif hypertrophy is None and not needs_recovery and feedback["hunger"] != "high" and feedback["energy"] == "good" and feedback["recovery"] == "good":
         candidates = []
         for exercise_id, points in measurements.items():
             if len(points) < 2:
@@ -163,7 +227,36 @@ def build_guidance(progress, end_date, profile, feedback, history, measurements)
             add(f"progress_exercise_{exercise_id}", f"Consider a small progression for {latest['name']}",
                 f"You recorded {latest['weight']:g} kg for at least {min(before['reps'], latest['reps'])} reps and {latest['sets_completed']} sets in your latest two measured sessions, and reported good energy, recovery and confident technique.",
                 "If those repetitions were controlled, consider the smallest practical increase in added weight next time while keeping the prescribed sets and rep range. Review this during your workout; no load is changed automatically.", "/Plan")
-    if not any(card["id"].startswith("progress_exercise_") for card in cards) and not needs_recovery:
+    if hypertrophy is not None:
+        status, findings = hypertrophy
+        if status == 'concern':
+            add('training_concern', 'Review your reported training concern',
+                'A saved training concern still needs individual review.',
+                'Hold progression and review the concern in your coaching history.', '/Plan')
+        elif status == 'incomplete' and not needs_recovery:
+            add('training_evidence_incomplete', 'Hold progression while training evidence is incomplete',
+                'Recent scheduled work is missing or only partly recorded.',
+                'Record the sets you actually performed and review any barriers to completing your sessions.', '/Plan')
+        elif (not needs_recovery and feedback['hunger'] != 'high' and feedback['energy'] == 'good'
+              and feedback['recovery'] == 'good' and feedback['technique'] == 'confident'):
+            for kind, key, exercise, before, after in sorted(
+                    findings, key=lambda item: ('ready', 'improved', 'steady').index(item[0]))[:2]:
+                name = exercise['name']
+                dates = f'Your comparable sessions on {before} and {after}'
+                if kind == 'ready':
+                    add(f"progress_exercise_{exercise['exercise_id']}", f'Consider a small progression for {name}',
+                        f'{dates} reached the top of the prescribed rep ranges at the same load and within the prescribed effort.',
+                        'If those repetitions were controlled, consider the smallest practical load increase while keeping the prescribed sets and rep range.', '/Plan')
+                elif kind == 'improved':
+                    add(f'performance_improved_{key}', f'You recorded improvement in {name}',
+                        f'{dates} show more reps or load at comparable effort.',
+                        'Keep logging this prescription and confirm the result before considering another load increase.', '/Plan')
+                else:
+                    add(f'performance_steady_{key}', f'Your recorded performance held steady for {name}',
+                        f'{dates} show the same load, reps and effort.',
+                        'Repeat a manageable load and review your results before increasing training demand.', '/Plan')
+    training_card = ('progress_exercise_', 'performance_', 'training_evidence_', 'training_concern')
+    if not any(card["id"].startswith(training_card) for card in cards) and not needs_recovery:
         add("repeat_training", "Build on your recorded sessions", f"You completed {workouts} workouts in the review week.",
             "Record actual sets, reps and added weight next time. Repeat manageable loads until you can compare consistent performances.", "/Plan")
     return {"status": "recovery" if needs_recovery else "review", "summary": "Next steps based on your saved goal, recorded activity and this week's feedback.",
@@ -190,7 +283,8 @@ def get_weekly_review(user_id, end=None):
                 snapshot = json.loads(row["snapshot_json"])
                 if snapshot.get("sets_completed") is not None and snapshot.get('is_complete', True):
                     measurements.setdefault(row["exercise_id"], []).append({"date": row["entry_date"], **snapshot})
-            guidance = build_guidance(progress, end_date, profile, feedback, history, measurements)
+            hypertrophy = hypertrophy_performance(con, user_id, end_date) if feedback else None
+            guidance = build_guidance(progress, end_date, profile, feedback, history, measurements, hypertrophy)
             return {"start": (end_date-timedelta(days=6)).isoformat(), "end": end_date.isoformat(),
                     "feedback": feedback, "history": history[:6], **guidance}
     finally:

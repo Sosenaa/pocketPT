@@ -171,7 +171,14 @@ export default function SetupScreen({
                 ([key]) => typeof parsed.draft.targets?.[key] === "string",
               )
             ) {
-              next = { ...parsed.draft, coaching: parsed.draft.coaching || coaching };
+              const draftCoaching = { ...coaching, ...parsed.draft.coaching } as CoachingProfile;
+              // Old drafts can carry the former default. Saved limits come from the account.
+              delete draftCoaching.session_minutes;
+              delete draftCoaching.weekly_minutes;
+              if (coaching.session_minutes != null) {
+                draftCoaching.session_minutes = coaching.session_minutes;
+              }
+              next = { ...parsed.draft, coaching: draftCoaching };
               setStep(Math.min(5, Math.max(0, Number(parsed.step) || 0)));
               setDraftNote("Your saved setup has been restored.");
             }
@@ -267,7 +274,7 @@ export default function SetupScreen({
     )
       return "Enter age 18–120, weight 20–400 kg, height 100–250 cm and the sex input for the calorie equation.";
     if (index === 2 && !p.activity) return "Choose your usual activity level.";
-    if (index === 2 && (!draft.coaching.available_days.length || draft.coaching.session_minutes < 10 || draft.coaching.session_minutes > 360)) return "Choose training days and the time available per day (10–360 minutes).";
+    if (index === 2 && !draft.coaching.available_days.length) return "Choose your available training days.";
     if (index === 3 && !p.trainingEnvironment)
       return "Choose your training environment.";
     if (
@@ -497,7 +504,7 @@ export default function SetupScreen({
               ))}
               <Card>
                 <Txt bold>{goalNames[draft.coaching.primary_goal]} · {draft.coaching.sport}</Txt>
-                <Txt muted>{draft.coaching.available_days.map(d => d.slice(0, 3)).join(', ')} · {draft.coaching.session_minutes} min/session · {draft.coaching.experience}</Txt>
+                <Txt muted>{draft.coaching.available_days.map(d => d.slice(0, 3)).join(', ')} · {draft.coaching.experience}</Txt>
                 <Button title={showTraining ? 'Hide training preferences' : 'Change training preferences or add a focus'} secondary onPress={() => setShowTraining(!showTraining)} />
                 {showTraining && <CoachingProfileForm value={draft.coaching} onChange={coaching => setDraft(previous => ({ ...previous, coaching }))} />}
               </Card>
@@ -650,7 +657,7 @@ export default function SetupScreen({
               <Card>
                 <Txt muted>Training focus</Txt>
                 <Txt bold>{goalNames[draft.coaching.primary_goal]} · {draft.coaching.sport}</Txt>
-                <Txt>{draft.coaching.available_days.map(d => d.slice(0, 3)).join(', ')} · up to {draft.coaching.session_minutes} min/day</Txt>
+                <Txt>{draft.coaching.available_days.map(d => d.slice(0, 3)).join(', ')}</Txt>
                 {!!draft.coaching.specific_focus && <Txt>{draft.coaching.specific_focus}</Txt>}
                 <Button title="Edit training focus" secondary onPress={() => { setShowTraining(true); setStep(2); }} />
               </Card>

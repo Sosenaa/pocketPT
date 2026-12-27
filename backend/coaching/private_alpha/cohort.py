@@ -6,7 +6,7 @@ import database
 from .accounting import RESERVE
 
 MAX_MEMBERS = 4
-MAX_BUDGET_NANO = MAX_MEMBERS * 3 * RESERVE
+MAX_BUDGET_NANO = MAX_MEMBERS * 2 * RESERVE
 
 
 def spending_enabled():

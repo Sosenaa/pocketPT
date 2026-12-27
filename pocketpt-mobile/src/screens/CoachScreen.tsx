@@ -24,7 +24,7 @@ export default function CoachScreen({ navigation }: ScreenProps<"Coach">) {
     {profile.data && <>
       <Card>
         <Txt bold>{goalNames[profile.data.primary_goal]} · {profile.data.sport}</Txt>
-        <Txt muted>{profile.data.available_days.map(d => d.slice(0, 3)).join(', ')} · up to {profile.data.session_minutes} min/day</Txt>
+        <Txt muted>{profile.data.available_days.map(d => d.slice(0, 3)).join(', ')}</Txt>
         <Button title={editing ? "Cancel changes" : "Edit goal and starting point"} secondary disabled={action.busy} onPress={() => { if (editing) void profile.refresh(); setEditing(!editing); }} />
         {editing && <>
           <CoachingProfileForm value={profile.data} onChange={v => { profile.setData(v); setPreview(null); }} />
@@ -57,7 +57,7 @@ export default function CoachScreen({ navigation }: ScreenProps<"Coach">) {
         <Txt>{w.intent}</Txt>
         {week === w.week && <TrainingAuditSummary audit={preview.programme.coaching_metadata?.audit} strategy={preview.programme.strategy} week={w.week} />}
         {week === w.week && w.workouts.map(day => <Card key={day.day_name}>
-          <Txt bold>{day.day_name} · {day.focus} · {day.duration_minutes} min</Txt>
+          <Txt bold>{day.day_name} · {day.focus}{day.exercises.length > 0 && (' · Est. ' + day.duration_minutes + ' min')}</Txt>
           {day.exercises.map(e => <Card key={e.name}>
             <Txt bold>{e.name}</Txt><Txt muted>{e.instructions}</Txt>
             {e.targets.map((t, i) => <Txt key={i} size={12}>{t.repeat} × {targetLabel(t)}</Txt>)}

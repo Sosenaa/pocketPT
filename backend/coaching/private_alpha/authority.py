@@ -3,20 +3,33 @@
 No proposal/generation/optimisation. Catalogue derivation is independent of imports.
 """
 from copy import deepcopy
+from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
 import hashlib,json
 from coaching.adapters.bootstrap import default_registry
 from coaching.contracts import Request
+from exercise_catalogue import available
 from training_audit import starting_volume_caps
 from . import catalogue,strategy
 from .wire import fingerprint
 from .timing import duration
 from .purposes import purpose_requirements
+from .focus import parse_focus
 from .screening_contract import screening
 from .frozen import VERSION,schema
 
 POLICY='pocketpt.private-alpha.stage84.v1'
+
+def eligible_catalogue(ctx):
+    preferences=ctx.get('exercise_preferences') or ctx.get('review_report',{}).get('preferences',{})
+    avoided=set(preferences.get('avoid',[]))
+    return sorted((catalogue.enrich(e,catalogue.ALIGNED) for e in available(ctx) if e['key'] not in avoided),key=lambda e:e['key'])
+
+def full_contract(ctx,entries):
+    contract=catalogue.contract(ctx,catalogue.ALIGNED)
+    contract.update(entries_sha256=fingerprint(entries),selection='all_eligible_except_explicit_avoids')
+    return contract
 
 def verify_frozen():
     root=Path(__file__).parent
@@ -26,37 +39,61 @@ def verify_frozen():
             raise ValueError('Frozen experimental policy source changed; review a new version before importing.')
 
 class Authority:
-    def __init__(self,input_context,roadmap,screen,*,flexibility=False):
+    def __init__(self,input_context,roadmap,screen,*,flexibility=False,full_catalogue=False,initial_contract=False):
         verify_frozen();self.input=deepcopy(input_context)
         module=default_registry().resolve('hypertrophy')
         if input_context['profile']['primary_goal']!='hypertrophy' or input_context['profile']['sport']!='resistance':
             raise ValueError('This isolated alpha supports reviewed hypertrophy only.')
         ctx=module.constraints(Request('hypertrophy',deepcopy(input_context)))
-        domain=strategy.default(ctx,catalogue.historical.candidates(ctx));focus=domain['focus']
-        if focus['unsupported_detail']:raise ValueError('The requested regional detail requires review: '+str(focus['unsupported_detail']))
-        entries,_=catalogue.pool(ctx,focus,catalogue.ALIGNED);patterns={e['pattern'] for e in entries}
-        purposes={d:[p for p in domain['session_purposes'][d] if all(required & patterns for required in purpose_requirements(p,focus))]
-                  for d in ctx['profile']['available_days']}
-        if any(not p for p in purposes.values()):raise ValueError('Equipment does not represent the selected session purposes.')
-        data={'matched_catalogue':entries,'catalogue_contract':catalogue.contract(ctx,catalogue.ALIGNED),
+        domain=None if initial_contract else strategy.default(ctx,catalogue.historical.candidates(ctx))
+        focus=parse_focus(ctx['profile'].get('specific_focus','')) if initial_contract else domain['focus']
+        if focus['unsupported_detail'] and not initial_contract:raise ValueError('The requested regional detail requires review: '+str(focus['unsupported_detail']))
+        # Retain the sealed historical catalogue for old candidates and replays.
+        # Current initial generation applies eligibility and explicit avoids only.
+        self.full_catalogue=full_catalogue
+        entries=eligible_catalogue(ctx) if full_catalogue else catalogue.pool(ctx,focus,catalogue.ALIGNED)[0]
+        patterns={e['pattern'] for e in entries} if not initial_contract else set()
+        purposes=({} if initial_contract else {d:[p for p in domain['session_purposes'][d] if all(required & patterns for required in purpose_requirements(p,focus))]
+                  for d in ctx['profile']['available_days']})
+        if not initial_contract and any(not p for p in purposes.values()):raise ValueError('Equipment does not represent the selected session purposes.')
+        data={'matched_catalogue':entries,'catalogue_contract':full_contract(ctx,entries) if full_catalogue else catalogue.contract(ctx,catalogue.ALIGNED),
               'purposes':purposes,'roadmap':deepcopy(roadmap)}
         self.base=SimpleNamespace(context=ctx,data=data,p={'domain':SimpleNamespace(base={'focus':focus})})
+        self.initial_contract=initial_contract
         self._base_hash=fingerprint({'context':ctx,'data':data})
         self.base.verify=self.verify_base
         self.times={}
         for day in ctx['profile']['available_days']:
             explicit=ctx.get('session_time_limits',{}).get(day)
-            if not flexibility:explicit=min(v for v in (explicit,ctx['profile']['session_minutes']) if v is not None)
-            self.times[day]=duration(ctx['profile']['session_minutes'],explicit)
+            saved=ctx['profile'].get('session_minutes')
+            if not flexibility and saved is not None:
+                explicit=min(explicit,saved) if explicit is not None else saved
+            if initial_contract and saved is None:
+                timing={'explicit_strict_minutes':explicit,
+                    'maximum_seconds':str(Decimal(str(explicit))*60) if explicit is not None else None}
+            else:
+                timing=duration(saved,explicit)
+                if initial_contract:
+                    # Match the sealed authority of candidates generated from old assessments.
+                    timing.update(maximum_seconds=str(Decimal(str(explicit))*60) if explicit is not None else None,
+                        mode='explicit_athlete_maximum' if explicit is not None else 'preferred_duration_advisory',
+                        source='Saved assessment; only explicit maximum or refusal of flexibility is mandatory.')
+            self.times[day]=timing
         self.screen=screening(ctx,screen)
         self.safeguards={'group_maxima':{g:s['max_sets'] for g,s in ctx['workload_budget']['groups'].items()},
             'direct_muscle_maxima':starting_volume_caps(ctx)}
         self.token=fingerprint(self.state())
     def verify_base(self):
         if self._base_hash!=fingerprint({'context':self.base.context,'data':self.base.data}):raise ValueError('Athlete authority changed.')
-        catalogue.verify(self.base.context,catalogue.ALIGNED,self.base.data['catalogue_contract'])
+        if self.full_catalogue:
+            expected=eligible_catalogue(self.base.context)
+            if self.base.data['matched_catalogue']!=expected or self.base.data['catalogue_contract']!=full_contract(self.base.context,expected):
+                raise ValueError('Eligible catalogue changed.')
+        else:catalogue.verify(self.base.context,catalogue.ALIGNED,self.base.data['catalogue_contract'])
     def state(self):
-        return {'adapter':POLICY,'policy':VERSION,'input':self.input,'base':self._base_hash,'times':self.times,'screen':self.screen,'safeguards':self.safeguards}
+        state={'adapter':POLICY,'policy':VERSION,'input':self.input,'base':self._base_hash,'times':self.times,'screen':self.screen,'safeguards':self.safeguards}
+        if self.initial_contract:state['initial_contract']='initial-prescription.3'
+        return state
     def verify(self):
         self.verify_base()
         if fingerprint(self.state())!=self.token:raise ValueError('Caller-owned alpha authority changed.')

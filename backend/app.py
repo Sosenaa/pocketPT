@@ -209,9 +209,11 @@ def sync_stage84_assessment(user_id, *, setup_attempt=None):
     from coaching.private_alpha.integrated import coaching_body
     service=Service(SharedDatabaseStore(user_id));current=service.status()
     previous=current['assessment']
+    saved_minutes=(previous or {}).get('profile',{}).get('session_minutes')
+    if 'session_minutes' not in profile and saved_minutes is not None:
+        profile.update(session_minutes=saved_minutes,weekly_minutes=saved_minutes*len(profile['available_days']))
     flex=previous.get('allow_time_flexibility',False) if previous else False
-    days=set(profile['available_days'])
-    limits={day:value for day,value in (previous or {}).get('session_time_limits',{}).items() if day in days}
+    limits=(previous or {}).get('session_time_limits',{})
     value={'body_details':coaching_body(body),
         'profile':profile,'allow_time_flexibility':flex,'session_time_limits':limits}
     if previous and {k:previous.get(k) for k in value}==value:

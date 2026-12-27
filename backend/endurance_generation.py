@@ -22,7 +22,13 @@ def generate_block(client,context,draft=None,issues=None):
     exercise=object_schema({'name':text(3,70),'kind':{'type':'string','enum':kinds+['timed']},
         'instructions':text(15,180),'optional':{'type':'boolean'},
         'intervals':{'type':'array','items':interval,'minItems':1,'maxItems':5}})
-    days={day:object_schema({'focus':text(3,90),'duration_minutes':{'type':'integer','minimum':0,'maximum':profile['session_minutes'] if day in profile['available_days'] else 0},
+    def duration_field(day):
+        limit = profile.get('session_minutes', context.get('session_time_limits', {}).get(day))
+        if day not in profile['available_days']:
+            limit = 0
+        return {} if limit is None else {'duration_minutes':{'type':'integer','minimum':0,'maximum':limit}}
+
+    days={day:object_schema({'focus':text(3,90),**duration_field(day),
         'optional':{'type':'boolean'},'session_type':{'type':'string','enum':['training','recovery','event','rest']},
         'exercises':{'type':'array','items':exercise,'maxItems':5 if day in profile['available_days'] else 0}}) for day in WEEKDAYS}
     event=profile.get('event_date'); delta=(date.fromisoformat(event)-date.fromisoformat(context['effective_from'])).days if event else None
@@ -47,14 +53,13 @@ distribution across disciplines, not mostly gym. Unknown swimming confidence/acc
 never unsupervised open water. A beginner with an unrealistic event timeline needs clarification, not
 a promised finish. No diagnoses, medical protocols, guaranteed adaptations or invented event cutoffs.
 Each interval has its OWN work duration in seconds, repeat and between-interval rest. Code adds units
-and computes totals. Aim to fit every work interval, recovery, warmup and cooldown within duration_minutes,
-with the stated 20% calculated timing tolerance.
+and computes totals. Respect any explicit time limit, including recovery, warmup and cooldown.
+Choose a manageable training dose based on the athlete's goals and recent training.
 If intervals are part of a run/ride, subtract them from the continuous portion; do not add them on top
 of a full-duration session. Prefer time-based targets when pace is unknown; distance_m=null then.
 Never invent pace, heart-rate zones or power without measured evidence. Give understandable talk-test
 efforts. Do not double the client's longest effort or jump to a bigger available budget.
-Give actual named activities and concise instructions. Preserve stable main activity names. Rest has
-zero duration and no exercises. Optional sessions/exercises must be explicitly optional. Choose enough
+Give actual named activities and concise instructions. Preserve stable main activity names. Rest days have no exercises. Optional sessions/exercises must be explicitly optional. Choose enough
 recovery between demanding days. Build from baseline; later increases require actual results and good
 recovery, not automatic weekly progression. Give explicit increase, hold and reduce guidance in intent.
 Use the exact supplied calendar. session_type=event ONLY on the actual event date, never simply week4.

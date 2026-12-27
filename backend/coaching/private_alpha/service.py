@@ -53,23 +53,47 @@ class Service:
         con.execute('INSERT INTO alpha_events(owner_id,kind,from_candidate,to_candidate,body_json) VALUES (?,?,?,?,?)',
             (self.owner.user_id,kind,before,after,json.dumps(body)))
     def save_assessment(self,raw,expected,*,setup_attempt=None):
-        if not isinstance(raw,dict) or set(raw)!={'body_details','profile','allow_time_flexibility','session_time_limits'}:fail('invalid_input','Complete the declared alpha assessment.')
+        required={'body_details','profile'}
+        if not isinstance(raw,dict) or not required<=set(raw)<=required|{'allow_time_flexibility','session_time_limits'}:
+            fail('invalid_input','Complete the declared alpha assessment.')
         body=raw['body_details'];profile=validate_profile(raw['profile'])
+        supplied=raw['profile'];frequency=supplied.get('requested_sessions_per_week')
+        committed=supplied.get('committed_days',[])
+        if frequency is not None and (type(frequency) is not int or not 1<=frequency<=len(profile['available_days'])):
+            fail('invalid_input','Requested weekly sessions must fit available days.')
+        if (not isinstance(committed,list) or any(not isinstance(day,str) for day in committed) or
+            len(set(committed))!=len(committed) or any(day not in profile['available_days'] for day in committed) or
+            frequency is not None and len(committed)>frequency):
+            fail('invalid_input','Committed days must be distinct available days within the requested frequency.')
+        if frequency is not None:profile['requested_sessions_per_week']=frequency
+        if committed:profile['committed_days']=[day for day in WEEKDAYS if day in committed]
         if profile['primary_goal']!='hypertrophy' or profile['sport']!='resistance':fail('invalid_input','This alpha supports resistance hypertrophy only.')
         if not isinstance(body,dict) or set(body)!={'age','weight','height','gender','goal','trainingEnvironment','activity'}:fail('invalid_input','Complete your body and facility details.')
         if body['trainingEnvironment'] not in ('full_gym','home','limited_gym') or body['goal']!='gain_muscle':fail('invalid_input','Confirm the hypertrophy objective and facilities.')
         for key in ('age','weight','height'):number(body[key],key,minimum=1,integer=key=='age')
         for key in ('gender','activity'):text(body[key],key,1,50)
-        if type(raw['allow_time_flexibility']) is not bool:fail('invalid_input','Choose whether extra session time is available.')
-        limits=raw['session_time_limits']
-        if not isinstance(limits,dict) or set(limits)-set(profile['available_days']):fail('invalid_input','Match any explicit day limits to your training days.')
-        for v in limits.values():number(v,'day time limit',minimum=1)
-        value={**deepcopy(raw),'profile':profile,'source':'synthetic_test' if self.store.synthetic else 'owner_report'}
+        if 'allow_time_flexibility' in raw and type(raw['allow_time_flexibility']) is not bool:
+            fail('invalid_input','Invalid session time flexibility.')
+        if 'session_time_limits' in raw:
+            limits=raw['session_time_limits']
+            if not isinstance(limits,dict) or set(limits)-set(WEEKDAYS):
+                fail('invalid_input','Use a valid weekday for each explicit time limit.')
+            for v in limits.values():number(v,'day time limit',minimum=1)
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN IMMEDIATE');state=self.state(con)
             require_claim(con,self.owner.user_id,setup_attempt)
             self.writable(state)
             if type(expected) is not int or expected!=state['revision']:fail('stale_revision','Assessment changed. Reload before saving.')
+            saved=self._row(con,'alpha_assessments',state['assessment_id']) if state['assessment_id'] else None
+            previous=json.loads(saved['body_json']) if saved else {}
+            saved_minutes=previous.get('profile',{}).get('session_minutes')
+            if 'session_minutes' not in profile and saved_minutes is not None:
+                profile.update(session_minutes=saved_minutes,weekly_minutes=saved_minutes*len(profile['available_days']))
+            limits=dict(previous.get('session_time_limits',{}))
+            limits.update(raw.get('session_time_limits',{}))
+            value={'body_details':body,'profile':profile,'session_time_limits':limits,
+                'allow_time_flexibility':raw.get('allow_time_flexibility',previous.get('allow_time_flexibility',False)),
+                'source':'synthetic_test' if self.store.synthetic else 'owner_report'}
             cur=con.execute('INSERT INTO alpha_assessments(owner_id,body_json,digest) VALUES (?,?,?)',(self.owner.user_id,json.dumps(value),fingerprint(value)))
             con.execute('UPDATE alpha_state SET assessment_id=?,screen_id=NULL,revision=revision+1 WHERE owner_id=?',(cur.lastrowid,self.owner.user_id))
             self.event(con,'assessment_saved',{'assessment_id':cur.lastrowid,'previous':state['assessment_id']})
@@ -115,7 +139,7 @@ class Service:
         a=self._row(con,'alpha_assessments',state['assessment_id']);s=self._row(con,'alpha_screens',state['screen_id'])
         body=json.loads(a['body_json']);screen=json.loads(s['body_json'])
         if s['assessment_id']!=a['id']:fail('stale_revision','Screening does not match the current assessment.')
-        actuals=[{**json.loads(r['snapshot_json']),'date':r['entry_date']} for r in con.execute('SELECT entry_date,snapshot_json FROM exercise_completions WHERE user_id=? ORDER BY entry_date,exercise_id',(self.owner.user_id,))]
+        actuals=self._logs(con)
         reports=concerns.load_reports(con,self.owner.user_id)
         unresolved=concerns.unresolved(con,self.owner.user_id,current_day(),reports)
         if require_resolved_concerns and unresolved:
@@ -130,13 +154,22 @@ class Service:
             'evidence_ref':f'alpha_screen:{s["id"]}:{s["digest"]}','reported_restrictions':screen['restrictions'] if ready else (screen['restrictions'] or 'Unresolved screening or structured limitation concern')}
         token=fingerprint({'assessment':a['digest'],'screen':s['digest'],'ids':[a['id'],s['id']]})
         return state,body,context,receipt,token
-    def authority(self,roadmap,start):
-        validate_roadmap(roadmap)
-        if roadmap['feasibility']!='supported':fail('invalid_input','Import requires a reviewed supported roadmap.')
+    def authority(self,roadmap,start,*,full_catalogue=False,initial_contract=False):
+        if initial_contract:
+            if (not isinstance(roadmap,dict) or set(roadmap)!={'assessment','phases'} or
+                not isinstance(roadmap['assessment'],str) or not roadmap['assessment'].strip() or
+                not isinstance(roadmap['phases'],list) or len(roadmap['phases'])!=1 or
+                not isinstance(roadmap['phases'][0],dict) or set(roadmap['phases'][0])!={'id','purpose','horizon_weeks'} or
+                not all(isinstance(roadmap['phases'][0][key],str) and roadmap['phases'][0][key].strip() for key in ('id','purpose')) or
+                type(roadmap['phases'][0]['horizon_weeks']) is not int or not 1<=roadmap['phases'][0]['horizon_weeks']<=6):
+                fail('invalid_input','Invalid initial workout storage metadata.')
+        else:
+            validate_roadmap(roadmap)
+            if roadmap['feasibility']!='supported':fail('invalid_input','Import requires a reviewed supported roadmap.')
         start=validate_date(start).isoformat()
         with closing(self.store.connect()) as con:
             state,body,ctx,receipt,token=self._context(con,start)
-            authority=Authority(ctx,roadmap,receipt,flexibility=body['allow_time_flexibility'])
+            authority=Authority(ctx,roadmap,receipt,flexibility=body['allow_time_flexibility'],full_catalogue=full_catalogue,initial_contract=initial_contract)
             return authority,token,state
     def _repeat_source(self,con,identity,start,*,candidate_id=None):
         from .continuation import assess as assess_continuation
@@ -170,7 +203,10 @@ class Service:
         if provenance['kind'] not in allowed:
             fail('invalid_input','Synthetic benchmark programmes cannot be imported as an owner programme.')
         if provenance['kind']=='stage84_ai_generated':
-            if not isinstance(generated_by,dict) or generated_by.get('model')!='gpt-6-luna' or generated_by.get('reasoning_effort')!='low' or generated_by.get('validation_status')!='valid_awaiting_qualitative_review' or not isinstance(generated_by.get('request_ids'),list) or len(generated_by['request_ids'])!=3 or any(not isinstance(v,str) or not v for v in generated_by['request_ids']):
+            contract=generated_by.get('generation_contract') if isinstance(generated_by,dict) else None
+            ids=generated_by.get('request_ids') if isinstance(generated_by,dict) else None
+            count_valid=(contract in ('initial-prescription.2','initial-prescription.3','initial-prescription.4') and isinstance(ids,list) and 1<=len(ids)<=2) or (contract is None and isinstance(ids,list) and len(ids)==3)
+            if not isinstance(generated_by,dict) or not count_valid or generated_by.get('model')!='gpt-6-luna' or generated_by.get('reasoning_effort')!='low' or generated_by.get('validation_status')!='valid_awaiting_qualitative_review' or any(not isinstance(v,str) or not v for v in ids):
                 fail('invalid_input','AI provenance can only be assigned by a completed, independently validated Stage 8.4 generation job.')
         elif generated_by is not None and not (self.store.synthetic and provenance['kind']=='synthetic_fixture'):
             fail('invalid_input','Generation provenance is reserved for the integrated generation service.')
@@ -178,14 +214,28 @@ class Service:
             # Store execution evidence inside the immutable candidate packet;
             # it cannot be supplied through the public import route.
             packet['provenance']={**provenance,**deepcopy(generated_by)}
-        if continuation_job is not None:
-            packet['provenance']={**provenance,'job_id':continuation_job}
         text(provenance['reference'],'programme source',10,500)
-        a,token,state=self.authority(packet['roadmap'],packet['start_date'])
+        generation_contract=(generated_by or provenance).get('generation_contract')
+        repeat_plan = None
+        if continuation_job is not None:
+            with closing(self.store.connect()) as con:
+                repeat_plan,source=self._repeat_source(con,continuation_job,packet['start_date'])
+            generation_contract=source['provenance'].get('generation_contract')
+            packet['provenance']={**provenance,'job_id':continuation_job}
+            if generation_contract is not None:
+                packet['provenance']['generation_contract']=generation_contract
+        full_catalogue=generation_contract in ('initial-prescription.2','initial-prescription.3','initial-prescription.4')
+        initial_contract=generation_contract in ('initial-prescription.3','initial-prescription.4')
+        a,token,state=self.authority(packet['roadmap'],packet['start_date'],full_catalogue=full_catalogue,initial_contract=initial_contract)
         if token!=packet['assessment_token']:fail('stale_revision','The programme was not prepared for this exact assessment and screening.')
-        result=assess(a,packet['prescription'])
-        units=packet['units'];keys={e['exercise_key'] for s in packet['prescription'].get('sessions',{}).values() for e in s.get('exercises',[])}
-        if not isinstance(units,dict) or set(units)!=keys or any(unit not in units_for(k) for k,unit in units.items()):fail('invalid_input','Review the measurement convention for every exact exercise variant.')
+        units=packet['units']
+        if not isinstance(units,dict):fail('invalid_input','Review the measurement convention for every exact exercise variant.')
+        if initial_contract:
+            from .generation import assess_initial
+            result=assess_initial(a,packet['prescription'],units,repeat_plan=repeat_plan)
+        else:result=assess(a,packet['prescription'],units,repeat_plan=repeat_plan)
+        keys={e['exercise_key'] for s in packet['prescription'].get('sessions',{}).values() for e in s.get('exercises',[])}
+        if set(units)!=keys or any(unit not in units_for(k) for k,unit in units.items()):fail('invalid_input','Review the measurement convention for every exact exercise variant.')
         digest=fingerprint(packet)
         with closing(self.store.connect()) as con:
             existing=con.execute('SELECT id,digest FROM alpha_candidates WHERE owner_id=? AND request_key=?',(self.owner.user_id,key)).fetchone()
@@ -285,16 +335,33 @@ class Service:
             # Rebuild trusted authority within the publication transaction; no provider.
             _,body,ctx,receipt,token=self._context(con,start.isoformat(),require_resolved_concerns=True)
             if token!=packet['assessment_token']:fail('stale_revision','Assessment identity changed.')
-            a=Authority(ctx,packet['roadmap'],receipt,flexibility=body['allow_time_flexibility']);valid=assess(a,packet['prescription'])
+            provenance=packet['provenance']
+            generation_contract=provenance.get('generation_contract')
+            repeat_plan = None
+            if provenance['kind']=='reviewed_repeat':
+                repeat_plan,source=self._repeat_source(con,provenance['job_id'],start.isoformat(),candidate_id=identity)
+                source_contract=source['provenance'].get('generation_contract')
+                if 'generation_contract' in provenance and generation_contract!=source_contract:
+                    fail('validation_failed','The repeat validation contract does not match the reviewed source programme.')
+                # Pending repeats created before the contract was stored retain their original source authority.
+                generation_contract=source_contract
+            initial_contract=generation_contract in ('initial-prescription.3','initial-prescription.4')
+            a=Authority(ctx,packet['roadmap'],receipt,flexibility=body['allow_time_flexibility'],
+                        full_catalogue=generation_contract in ('initial-prescription.2','initial-prescription.3','initial-prescription.4'),initial_contract=initial_contract)
+            if initial_contract:
+                from .generation import assess_initial
+                valid=assess_initial(a,packet['prescription'],packet['units'],repeat_plan=repeat_plan)
+            else:valid=assess(a,packet['prescription'],packet['units'],repeat_plan=repeat_plan)
             if valid['status']!='valid_awaiting_qualitative_review':fail('validation_failed','The complete imported programme no longer passes independent validation.')
+            reviewed_block = json.loads(row['validation_json'])['block']
+            if fingerprint(valid['block']) != fingerprint(reviewed_block):
+                fail('stale_revision','The projected prescription changed. Import a fresh candidate for individual review.')
             from coaching.resistance.prescriptions import clone_block
             block=clone_block(valid['block'],packet['roadmap']['phases'][0]['horizon_weeks'])
             block['plan_name']='Private alpha · reviewed hypertrophy'
-            provenance=packet['provenance']
             if provenance['kind']=='reviewed_repeat':
                 from .continuation import verify_repeat
-                source_plan,_=self._repeat_source(con,provenance['job_id'],start.isoformat(),candidate_id=identity)
-                verify_repeat(source_plan,valid['block'],packet['units'])
+                verify_repeat(repeat_plan,valid['block'],packet['units'])
                 provider_mode='provider_free_repeat';model=None;reasoning=None;origin='reviewed_repeat'
                 generation_job_id=provenance['job_id'];request_ids=[];generated_at=None
             elif provenance['kind']=='stage84_ai_generated':
@@ -307,6 +374,7 @@ class Service:
             block['coaching_metadata']={'engine_version':4,'module_id':'hypertrophy-private-alpha','module_version':POLICY,'policy_version':VERSION,
                 'effective_from':start.isoformat(),'block_horizon_weeks':len(block['weeks']),'repeat_stable_template':False,
                 'origin':origin,'generation_job_id':generation_job_id,'provider_request_ids':request_ids,
+                'provider_request_count':len(request_ids),'generation_contract':generation_contract,
                 'model_identifier':model,'reasoning_effort':reasoning,'provider_mode':provider_mode,
                 'independent_validation':'valid_awaiting_qualitative_review','generated_at':generated_at,
                 'human_review_id':None,'accepted_at':None,'roadmap_id':row['roadmap_id'],
@@ -389,7 +457,7 @@ class Service:
         stored_plan=json.loads(p['coaching_json'] or '{}')
         stored_metadata=stored_plan.get('coaching_metadata',{})
         provenance={key:stored_metadata.get(key) for key in (
-            'origin','model_identifier','reasoning_effort','provider_mode','generated_at',
+            'origin','model_identifier','reasoning_effort','provider_mode','generated_at','generation_contract','provider_request_count',
             'accepted_at','independent_validation','block_horizon_weeks') if key in stored_metadata}
         for w in con.execute('SELECT * FROM workouts WHERE plan_id=? ORDER BY id',(p['id'],)):
             day=start+timedelta(days=(w['week_index']-1)*7+(WEEKDAYS.index(w['day_name'])-start.weekday())%7)

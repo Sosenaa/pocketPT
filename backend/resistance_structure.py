@@ -109,12 +109,34 @@ def target_for(context, slot):
             'distance_m':None, 'rest_seconds':rest, 'effort':f'Leave {3 if stage != "build" else 2} reps in reserve', 'set_type':'working'}
 
 
-def session_seconds(session):
-    if not session['exercises']: return 0
-    seconds = 300 + 60*max(0, len(session['exercises'])-1)
-    for exercise in session['exercises']:
+def session_seconds(session, *, breakdown=False):
+    """Estimate session time, optionally retaining the components of the same calculation."""
+    exercises = session['exercises']
+    general_preparation = 300 if exercises else 0
+    seconds = general_preparation
+    details = []
+    for index, exercise in enumerate(exercises):
+        transition = 60 if index else 0
         flat = [t for t in exercise['targets'] for _ in range(t['repeat'])]
-        seconds += sum((t['reps_max'] or 0)*3+(t['seconds'] or 0)+(t['rest_seconds'] if i < len(flat)-1 else 0) for i,t in enumerate(flat))
+        preparation = warmup_sets = working = rest = 0
+        for set_index, target in enumerate(flat):
+            execution = (target['reps_max'] or 0)*3 + (target['seconds'] or 0)
+            if target.get('set_type') == 'warmup':
+                preparation += execution
+                warmup_sets += 1
+            else:
+                working += execution
+            if set_index < len(flat)-1:
+                rest += target['rest_seconds']
+        exercise_seconds = transition + preparation + working + rest
+        seconds += exercise_seconds
+        if breakdown:
+            details.append({'exercise_key':exercise['exercise_key'],
+                'preparation_sets':warmup_sets,'preparation_set_seconds':preparation,
+                'working_sets':len(flat)-warmup_sets,'working_set_seconds':working,
+                'rest_seconds':rest,'transition_before_seconds':transition,'total_seconds':exercise_seconds})
+    if breakdown:
+        return {'general_preparation_seconds':general_preparation,'exercises':details,'total_seconds':seconds}
     return seconds
 
 
@@ -150,11 +172,20 @@ def construct(context, design, selections, assessment, conservative=False):
     def importance(exercise):
         credit = credits(exercise['exercise_key'])
         return sum(v*(4 if budget['groups'][g]['priority'] else 1) for g,v in credit.items()) + (2 if BY_KEY[exercise['exercise_key']]['pattern'] in COMPOUNDS else 0)
-    # Pack the requested time, never intentionally consume the 20% estimate buffer.
+    limits = context.get('session_time_limits', {})
+    saved = profile.get('session_minutes')
+    def limit_for(day):
+        explicit = limits.get(day)
+        return min(explicit, saved) if explicit is not None and saved is not None else explicit if explicit is not None else saved
+
+    # Trim only for a saved restriction, before applying the workload budget.
     for session in workouts:
-        while session_seconds(session) > profile['session_minutes']*60 and len(session['exercises']) > 2:
+        limit = limit_for(session['day_name'])
+        if limit is None:
+            continue
+        while session_seconds(session) > limit*60 and len(session['exercises']) > 2:
             session['exercises'].remove(min(session['exercises'], key=importance))
-        while session_seconds(session) > profile['session_minutes']*60:
+        while session_seconds(session) > limit*60:
             candidates = [e for e in session['exercises'] if e['targets'][0]['repeat'] > 1]
             if not candidates: break
             min(candidates, key=importance)['targets'][0]['repeat'] -= 1
@@ -172,6 +203,7 @@ def construct(context, design, selections, assessment, conservative=False):
     for _ in range(150):
         counts = count_groups(workouts); candidates = []
         for session in workouts:
+            limit = limit_for(session['day_name'])
             for exercise in session['exercises']:
                 target = exercise['targets'][0]
                 max_sets = 2 if budget['phase'] != 'build' or conservative else 3 if profile['experience'] == 'beginner' else 5
@@ -180,10 +212,11 @@ def construct(context, design, selections, assessment, conservative=False):
                 score = sum(v * (3 if spec['priority'] else 1) * max(0, spec['target_sets']-counts[g]['equivalent_sets']) / max(1,spec['target_sets']) for g,spec in budget['groups'].items() for v in [credit[g]])
                 if score <= 0: continue
                 target['repeat'] += 1
-                permitted = session_seconds(session) <= profile['session_minutes']*60 and not validate_budget(workouts, budget)[0]
+                permitted = (limit is None or session_seconds(session) <= limit*60) and not validate_budget(workouts, budget)[0]
                 target['repeat'] -= 1
                 # Prefer spreading comparable stimulus across the available sessions.
-                score -= .12*session_seconds(session)/max(1,profile['session_minutes']*60)
+                if limit is not None:
+                    score -= .12*session_seconds(session)/(limit*60)
                 if 'upper back' in profile.get('specific_focus', '').lower() and 'upper_back' in BY_KEY[exercise['exercise_key']]['primary']:
                     score += .10
                 if permitted and score > 0: candidates.append((score, session, exercise))
@@ -192,7 +225,8 @@ def construct(context, design, selections, assessment, conservative=False):
     # Non-lifting work remains explicit and sport-specific.
     for day in design['run_days']:
         session = by_day[day]
-        minutes = min(30, profile['session_minutes'])
+        limit = limit_for(day)
+        minutes = min(30, limit) if limit is not None else 30
         session.update(focus='Easy run', session_type='training', duration_minutes=minutes,
             exercises=[{'name':'Easy conversational run', 'kind':'running', 'optional':False, 'load_reference':None,
                 'instructions':'Use a comfortable conversational effort. Walk when needed; do not chase a pace.',
@@ -201,7 +235,8 @@ def construct(context, design, selections, assessment, conservative=False):
     if 'posing' in (profile.get('specific_focus', '')+' '+profile.get('event_type', '')).lower():
         for day in design['gym_days'][:2]:
             session=by_day[day]
-            if session_seconds(session)+660 <= profile['session_minutes']*60:
+            limit = limit_for(day)
+            if limit is None or session_seconds(session)+660 <= limit*60:
                 session['exercises'].append({'name':'Posing practice','kind':'timed','optional':False,'load_reference':None,
                     'instructions':'Practise familiar required poses with comfortable breathing; follow your competition coach’s feedback.',
                     'targets':[{'repeat':1,'reps_min':None,'reps_max':None,'load_kg':None,'seconds':600,'distance_m':None,
@@ -210,7 +245,9 @@ def construct(context, design, selections, assessment, conservative=False):
         if not session['exercises']:
             session.update(focus='Rest', session_type='rest'); continue
         if session['exercises'][0]['kind'] == 'running': continue
-        session['duration_minutes'] = min(profile['session_minutes'], math.ceil(session_seconds(session)/60))
+        estimate = math.ceil(session_seconds(session)/60)
+        limit = limit_for(session['day_name'])
+        session['duration_minutes'] = min(limit, estimate) if limit is not None else estimate
         for exercise in session['exercises']:
             if exercise['kind'] != 'resistance': continue
             load, reference = measured_load(context, exercise['exercise_key'], exercise['targets'][0])

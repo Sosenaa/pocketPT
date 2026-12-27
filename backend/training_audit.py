@@ -221,8 +221,8 @@ def audit_programme(programme, context, strict=True):
             if resistance_count > 8:
                 warnings.append(f"{session['day_name']}: many exercise changes; review redundancy, setup demands and whether fewer complementary exercises would serve the goal better.")
             allocated = context.get('session_time_limits', {}).get(session['day_name']) if session.get('session_type') != 'event' else None
-            allowed_minutes = estimated_limit_minutes(session['duration_minutes'], context['profile']['session_minutes'], allocated)
-            if seconds > allowed_minutes*60 + 1e-6:
+            allowed_minutes = estimated_limit_minutes(session['duration_minutes'], context['profile'].get('session_minutes'), allocated)
+            if allowed_minutes is not None and seconds > allowed_minutes*60 + 1e-6:
                 errors.append(f"Week {week['week']} {session['day_name']}: calculated work/rest/preparation/transition estimate {estimated_minutes} min exceeds the {allowed_minutes:g} min limit including 20% timing tolerance (labelled {session['duration_minutes']} min).")
             if continuity is not None and working_keys != continuity.get(session['day_name'], []):
                 errors.append(f"Week {week['week']} {session['day_name']}: preserve the successful split and exercise identities {continuity.get(session['day_name'], [])}. Adjust targets, not the routine, unless the client requests structural changes or their saved constraints change.")

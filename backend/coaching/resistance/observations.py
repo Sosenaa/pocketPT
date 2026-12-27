@@ -24,6 +24,7 @@ class Exposure:
     rpe: tuple
     quality: str
     phase_id: str|None=None
+    rir: tuple=()
 
     def as_dict(self):return asdict(self)
 
@@ -56,13 +57,15 @@ def exposures(context,days=42):
                 and 1<=t['reps_min']<=t['reps_max']<=100)
             valid=valid and okay
             if okay:working.append((s['weight'],s['reps'],t['reps_min'],t['reps_max'],
-                s.get('rpe') if number(s.get('rpe'),1,10) else None))
+                s.get('rpe') if number(s.get('rpe'),1,10) else None,
+                s.get('rir') if number(s.get('rir'),0,10) else None))
         expected=sum(t.get('set_type','working')=='working' for t in targets)
         complete=bool(expected and valid and row.get('is_complete') is True and len(working)==expected)
         result.append(Exposure(ref,key,observed.isoformat(),complete,len(working),
             tuple(x[0] for x in working),tuple(x[1] for x in working),tuple(x[2] for x in working),
             tuple(x[3] for x in working),tuple(x[4] for x in working),
-            'recorded_working_sets' if complete else 'incomplete_or_invalid_measurement',p.get('lifecycle_phase_id')))
+            'recorded_working_sets' if complete else 'incomplete_or_invalid_measurement',p.get('lifecycle_phase_id'),
+            tuple(x[5] for x in working)))
     return sorted(result,key=lambda e:(e.observed_on,e.reference))
 
 

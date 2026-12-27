@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 from coaching.contracts import CoachingError
 from coaching.private_alpha import cohort, normal
-from coaching.private_alpha.generation import Generation
+from coaching.private_alpha.generation import Generation, compact_continuation
 from coaching.private_alpha.service import Service
 from coaching.private_alpha.shared_store import SharedDatabaseStore
 from training_diary import set_exercise_sets
@@ -28,6 +28,30 @@ SETTINGS = {
     'POCKETPT_HYPERTROPHY_SHARED_APPROVAL': '1',
     'POCKETPT_HYPERTROPHY_TEST_BUDGET_NANO': str(cohort.MAX_BUDGET_NANO),
 }
+
+
+class ContinuationProjectionTest(unittest.TestCase):
+    def test_historical_set_count_preserved_only_when_unrecoverable(self):
+        history={'date':'2027-01-03','workout_id':1,'exercise_id':2,'planned_sets':'3'}
+        typed={'typed_prescription':{'schema':'resistance.sets','sets':[
+            {'repeat':1,'set_type':'warmup'},{'repeat':2,'set_type':'working'}]}}
+        athlete={'profile':{},'previous_programme':{
+            'coaching_metadata':{'effective_from':'2027-01-04'},'weeks':[]},
+            'recent_results':[history.copy(),{**history,'planned_sets':'4'},
+                              {**history,'prescription':typed},
+                              {**history,'prescription':typed,'planned_sets':'4'}]}
+
+        compact_continuation(athlete, ())
+
+        first,second,recoverable,mismatch=athlete['recent_results']
+        field='unclassified_historical_set_count'
+        self.assertEqual(first,{**second,field:'3'})
+        self.assertEqual(second[field],'4')
+        self.assertNotIn(field,recoverable)
+        self.assertEqual(mismatch[field],'4')
+        for result in athlete['recent_results']:
+            self.assertNotIn('planned_sets',result)
+            self.assertNotIn('planned_working_sets',result)
 
 
 @unittest.skipUnless((REVIEW / 'probe_lifecycle.py').is_file(), 'Local sealed P01 fixtures are required')
@@ -313,8 +337,9 @@ class P01ContinuationTest(unittest.TestCase):
                 normal.begin_training(2)
             with con:
                 con.execute("UPDATE alpha_candidates SET status='validated_pending_human_review' WHERE id=3")
-            with self.assertRaisesRegex(ValueError,'accepted_programme_required'):
+            with self.assertRaisesRegex(ValueError,'Review the accepted programme before continuing'):
                 normal.begin_training(1)
+            self.assert_unused_budget(service)
             with con:
                 con.execute('UPDATE alpha_state SET screen_id=NULL WHERE owner_id=1')
             with self.assertRaisesRegex(CoachingError,'Save your assessment and readiness'):
@@ -403,6 +428,51 @@ class P01ContinuationTest(unittest.TestCase):
             self.assertEqual(new['status'],'awaiting_review')
             self.assert_unused_budget(service,jobs=2)
 
+    def test_repeat_keeps_blank_load_and_preparation_with_reusable_exact_evidence(self):
+        from coaching.private_alpha.continuation import final_week_workouts
+        from coaching.private_alpha.frozen import project
+
+        self.never_grant()
+        self.defer_worker()
+        with self.fixture() as service:
+            source = service.plan()
+            job = self.run_worker(service, normal.begin_training(1))
+            self.assertEqual(job['status'], 'awaiting_review', job)
+            candidate = service.candidate(job['candidate_id'])
+            bundle = candidate['bundle']
+            authority, _, _ = service.authority(bundle['roadmap'], bundle['start_date'])
+            _, _, calibration = project(authority, bundle['prescription'], bundle['units'])
+            reused = [entry for entry in calibration if entry['status'] == 'reused_exact']
+            self.assertTrue(reused, 'An ordinary projection must reuse a load for this regression')
+            accepted_slots = {
+                (workout['day_name'], e['prescription']['exercise_key']): e['prescription']
+                for workout in final_week_workouts(source) for e in workout['exercises']
+            }
+            with closing(service.store.connect()) as con:
+                logs = service._logs(con)
+            for entry in reused:
+                key = entry['exercise_key']
+                _, exercise_id, day, reference_key = entry['reference'].split(':')
+                self.assertEqual(reference_key, key)
+                matches = [row for row in logs if row['date'] == day and str(row['exercise_id']) == exercise_id
+                           and row['prescription']['exercise_key'] == key]
+                self.assertEqual(len(matches), 1)
+                self.assertIsNotNone(matches[0]['workout_id'])
+                self.assertEqual({s['weight'] for s in matches[0]['sets'] if s['set_type'] == 'working'},
+                                 {entry['suggested_kg']})
+                accepted = accepted_slots[(entry['day'], key)]
+                self.assertTrue(all(t['load_kg'] is None for t in accepted['targets'] if t['set_type'] == 'working'))
+
+            self.assertEqual(service.plan()['plan_id'], source['plan_id'])
+            normal.accept_training(1, candidate['id'], candidate['digest'], candidate['state_revision'], True)
+            for workout in service.plan()['workouts']:
+                for exercise in workout['exercises']:
+                    actual = exercise['prescription']
+                    accepted = accepted_slots[(workout['day_name'], actual['exercise_key'])]
+                    for field in ('measurement_unit', 'targets', 'typed_prescription', 'load_reference'):
+                        self.assertEqual(actual[field], accepted[field], (workout['day_name'], actual['exercise_key'], field))
+            self.assert_unused_budget(service, jobs=1)
+
     def test_new_concern_after_candidate_blocks_acceptance(self):
         self.never_grant()
         self.defer_worker()
@@ -421,8 +491,8 @@ class P01ContinuationTest(unittest.TestCase):
     def test_revalidation_cannot_add_load_to_either_repeat_representation(self):
         from coaching.private_alpha.service import assess
 
-        def validation_with_new_load(*args):
-            result=assess(*args)
+        def validation_with_new_load(*args, **kwargs):
+            result=assess(*args, **kwargs)
             self.assertEqual(result['status'],'valid_awaiting_qualitative_review')
             exercise=next(e for w in result['block']['weeks'][0]['workouts'] for e in w['exercises'])
             targets=exercise['typed_prescription']['sets'] if representation=='typed' else exercise['targets']

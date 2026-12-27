@@ -6,7 +6,7 @@ export type CoachingStatus={today:string;enabled:boolean;synthetic:boolean;gener
   state:{revision:number;assessment_id:number|null;screen_id:number|null;active_candidate:number|null};assessment:CoachingAssessment|null;
   screening:{status:string;answers:Record<string,string>;restrictions:string;observed_on:string}|null;
   candidates:{id:number;status:string;plan_id:number|null;state_revision?:number}[]};
-export type CoachingRoadmap={assessment:string;phases:{id:string;purpose:string;horizon_weeks:number;exit_criteria:string[];milestones:string[]}[]};
+export type CoachingRoadmap={assessment:string;phases:{id:string;purpose:string;horizon_weeks:number;exit_criteria?:string[];milestones?:string[]}[]};
 export type CoachingWorkout={id:number;day_name:string;date:string;focus:string;duration:string;exercises:Exercise[]};
 export type CoachingPlan={plan_id:number;candidate_id:number;active:boolean;name:string;roadmap:CoachingRoadmap;workouts:CoachingWorkout[];
   effective_from?:string;effective_until?:string;
@@ -16,4 +16,7 @@ export type CoachingCandidate={id:number;digest:string;status:string;unit_option
     measurements?:{weekly_working_sets:number;muscles:Record<string,{direct_sets:number;supporting_sets:number;equivalent_sets:number}>};block?:{weeks:{workouts:{day_name:string;focus:string;duration_minutes:number;
     exercises:{name:string;exercise_key:string;typed_prescription:{sets:{set_type:string;repeat:number;reps_min:number;reps_max:number;rir:number;rest_seconds:number}[]}}[]}[]}[]}}};
 export type CoachingJob={id:string;request_key:string;status:string;phase:string;candidate_id:number|null;error:string|null;max_total_nano:number;
-  approval:{status:string;cap_nano:number;expires_at:number}|null;result?:{roadmap?:CoachingRoadmap;independent_validation?:{questions?:string[]}}};
+  approval:{status:string;cap_nano:number;expires_at:number}|null;result?:{roadmap?:CoachingRoadmap;independent_validation?:{
+    questions?:string[];
+    mandatory_failures?:{id:string;message?:string}[];
+  }}};

@@ -69,7 +69,7 @@ export function HomeScreen() {
     {date!==selectedToday && <Button title="Back to today" secondary onPress={()=>setDate(selectedToday)} />}
     <Loader loading={training.loading || standard.loading} error={training.error || standard.error} retry={()=>{void training.refresh();void standard.refresh();}} />
     {!training.error && !standard.error && !training.loading && !standard.loading && <WorkoutHero eyebrow="TRAINING" title={title}
-      subtitle={workout?`${workout.duration} · ${workout.done} / ${workout.planned} working sets`:legacy?`${legacy.exercise_duration} · ${legacy.exercises.length} exercises`:'View your schedule'}>
+      subtitle={workout?`Est. ${workout.duration} · ${workout.done} / ${workout.planned} working sets`:legacy?`Est. ${legacy.exercise_duration} · ${legacy.exercises.length} exercises`:'View your schedule'}>
       <Button title={action} icon="barbell-outline" onPress={()=>{
         if((status?.state==='upcoming'||status?.state==='rest')&&status.next)openTrain(status.next.date,status.next.id);
         else openTrain(date,workout?.id);

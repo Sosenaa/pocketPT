@@ -52,7 +52,7 @@ export type TrainingTarget = {
 };
 export type CoachingProfile = {
   primary_goal: string; sport: string; experience: string; available_days: string[];
-  session_minutes: number; weekly_minutes: number; specific_focus: string; secondary_goal: string;
+  session_minutes?: number; weekly_minutes?: number; specific_focus: string; secondary_goal: string;
   baseline: string; equipment: string; limitations: string; event_type: string; event_date: string | null;
   primary_priority_kind?: '' | 'exercise_performance' | 'muscle_development'; primary_priority?: string;
   secondary_priority_kind?: '' | 'exercise_performance' | 'muscle_development'; secondary_priority?: string;

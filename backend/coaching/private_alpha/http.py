@@ -292,7 +292,7 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
             if engine is None:return {'jobs':[]}
             with closing(store.connect()) as con:
                 rows=[dict(r) for r in con.execute('SELECT id,input_digest,status,phase,created_at FROM alpha_generation_jobs WHERE owner_id=? ORDER BY rowid DESC LIMIT 20',(store.owner_id,))]
-            return {'jobs':rows,'max_requests':3,'reservation_nano':598125000,'public_gate':'CLOSED'}
+            return {'jobs':rows,'max_requests':2,'reservation_nano':598125000,'public_gate':'CLOSED'}
         @app.post(route_prefix+'/operator/approve')
         @operator_only
         def operator_approve():

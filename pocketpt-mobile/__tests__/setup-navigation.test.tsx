@@ -162,7 +162,14 @@ beforeEach(() => {
   });
 });
 
-test("a new user finishing the real setup form reaches the dashboard without restarting", async () => {
+test("a new user finishes setup without reusing a cached default duration", async () => {
+  jest.mocked(SecureStore.getItemAsync).mockResolvedValue(JSON.stringify({
+    ...savedDraft,
+    draft: {
+      ...savedDraft.draft,
+      coaching: { ...coachingDefault, session_minutes: 45, weekly_minutes: 135 },
+    },
+  }));
   render(<Harness />);
   await screen.findByText("Your goal");
   fireEvent.press(await screen.findByText("Finish setup"));
@@ -177,6 +184,11 @@ test("a new user finishing the real setup form reaches the dashboard without res
   );
   expect(await screen.findByText("Dashboard fixture")).toBeTruthy();
   expect(screen.queryByText("Ready when you are")).toBeNull();
+  const coachingSave = mockAPI.mock.calls.find(([path, options]) =>
+    path === "trainingCoach/profile" && options?.method === "PUT");
+  expect(coachingSave?.[1]?.body).toHaveProperty("available_days");
+  expect(coachingSave?.[1]?.body).not.toHaveProperty("session_minutes");
+  expect(coachingSave?.[1]?.body).not.toHaveProperty("weekly_minutes");
   expect(mockAPI).toHaveBeenCalledWith(
     "mobile/setup/complete",
     expect.objectContaining({ method: "POST" }),

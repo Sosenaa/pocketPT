@@ -21,6 +21,8 @@ class EnduranceWireTests(unittest.TestCase):
                 items.append({'name':exercise['name'],'kind':exercise['kind'],'instructions':exercise['instructions'],'optional':True,'intervals':intervals})
             sessions[session['day_name']]={**session,'session_type':'training' if items else 'rest','optional':False,'exercises':items}
             sessions[session['day_name']].pop('day_name')
+            if items:
+                sessions[session['day_name']].pop('duration_minutes')
         week['workouts']=sessions; wire['weeks']=[week]
         provider=SimpleNamespace(responses=SimpleNamespace(create=lambda **options:SimpleNamespace(output_text=json.dumps(wire))))
         parsed=generate_block(provider,context)
@@ -28,6 +30,7 @@ class EnduranceWireTests(unittest.TestCase):
         self.assertTrue(parsed['weeks'][0]['workouts'][1]['optional'])
         self.assertEqual(parsed['weeks'][0]['workouts'][1]['exercises'][0]['targets'][0]['seconds'],1200)
         coach.validate_programme(parsed,context)
+        self.assertEqual(parsed['weeks'][0]['workouts'][1]['duration_minutes'],25)
 
 
 if __name__=='__main__': unittest.main()

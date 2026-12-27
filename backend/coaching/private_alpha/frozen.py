@@ -26,20 +26,23 @@ def schema(a):
 def tool(a):return {'type':'function','name':NAME,'strict':True,'description':'Calculate your complete draft independently: workload, preparation, duration, mandatory safeguards and coaching observations. Read-only; no replacement prescription or acceptance.',
     'parameters':obj({'draft':schema(a)})}
 
-def project(a,w):
+def project(a,w,units=None,*,repeat_plan=None):
     """Disclosed mechanical projection only; preserve every AI working choice/order."""
-    raw,prep,calibration=raw_from_wire(a.base,w);sessions=[]
+    raw,prep,calibration=raw_from_wire(a.base,w,units,repeat_plan=repeat_plan);sessions=[]
     for day,s in raw['workouts'].items():
         exercises=[]
         for e in s['exercises']:
-            targets=[{k:v for k,v in t.items() if k!='rir'}|{'seconds':None,'distance_m':None} for t in e['sets']]
+            targets=[{k:v for k,v in t.items() if k!='rir'}|{'seconds':None,'distance_m':None} for t in e.get('accepted_targets',e['sets'])]
             exercises.append({'exercise_key':e['exercise_key'],'name':BY_KEY[e['exercise_key']]['name'],'kind':'resistance','role':e['role'],
-                'selection_reason':e['selection_reason'],'instructions':e['selection_reason'],'load_reference':None,'optional':False,'targets':targets,
+                'selection_reason':e['selection_reason'],'instructions':e['selection_reason'],'load_reference':e['load_reference'],'optional':e.get('optional',False),'targets':targets,
                 'typed_prescription':{'schema':'resistance.sets','version':1,'sets':deepcopy(e['sets'])}})
-        sessions.append({'day_name':day,'focus':s['focus'],'duration_minutes':s['duration_minutes'],'optional':False,'session_type':'training' if exercises else 'rest','exercises':exercises})
+        sessions.append({'day_name':day,'focus':s['focus'],'optional':False,'session_type':'training' if exercises else 'rest','exercises':exercises})
         seconds=calculations.session_seconds(sessions[-1])
-        sessions[-1].update(duration_seconds=seconds,duration_minutes=seconds/60,
-            preferred_duration_minutes=a.times[day]['preferred_minutes'] if exercises else 0)
+        sessions[-1].update(duration_seconds=seconds,duration_minutes=seconds/60)
+        if exercises and 'preferred_minutes' in a.times[day]:
+            sessions[-1]['preferred_duration_minutes']=a.times[day]['preferred_minutes']
+        elif not exercises and not getattr(a,'initial_contract',False):
+            sessions[-1]['preferred_duration_minutes']=0
     block={'decision':'programme','plan_name':'Stage8 research week','assessment':w['assessment'],'questions':[],
         'weeks':[{'week':1,'intent':a.base.data['roadmap']['phases'][0]['purpose'],'workouts':sessions}]}
     return block,prep,calibration
@@ -65,7 +68,7 @@ def validate_structural(a,block):
         'validation_only_day_ceilings':limits,'extra_tolerance_in_structural_validator':False,
         'original_athlete_context_modified':False,'shared_code_and_globals_modified':False}
 
-def assess(a,response):
+def assess(a,response,units=None,*,repeat_plan=None):
     a.verify();base={'policy':VERSION,'authority':a.token,'accepted':False,'publication':None,'private_alpha_eligible':False,'screening':a.screen,'mandatory_failures':[],'coaching_observations':[]}
     try:w=parse(response,schema(a))
     except (ValueError,TypeError,KeyError) as e:return {**base,'status':'invalid_arguments_or_prescription','mandatory_failures':[{'id':'data_or_identity','message':str(e)}]}
@@ -90,7 +93,7 @@ def assess(a,response):
             for t in e['working']:
                 if t['reps_min']>t['reps_max']:fail('rep_range',t,'min<=max',location)
     if failures:return {**base,'status':'mandatory_rejection'}
-    block,prep,calibration=project(a,w);sessions=block['weeks'][0]['workouts']
+    block,prep,calibration=project(a,w,units,repeat_plan=repeat_plan);sessions=block['weeks'][0]['workouts']
     # Existing structural/numerical validator is reused unchanged. No target or
     # quality validator is falsely called/presented as passed under the new policy.
     structural=None

@@ -63,12 +63,14 @@ test('a 90-second rest reconstructs 55 seconds after 35 seconds away',()=>{
   expect(secondsRemaining(190000,200000)).toBe(0);
 });
 
-test('review accepts once and an explicit date reaches the mounted Train view',async()=>{
+test('historical roadmap renders, accepts once and opens the mounted Train view',async()=>{
   status.state.revision=2;
   status.state.assessment_id=1;
   status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
   status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null,state_revision:2}];
   const result=render(<HypertrophyCoachScreen />);
+  expect(await screen.findByText('Your roadmap')).toBeTruthy();
+  expect(screen.getByText('Individual review before progressing')).toBeTruthy();
   await click('Accept programme');
   await click('Synthetic bench, 0 of 1 sets logged');
   fireEvent.changeText(await screen.findByLabelText('Synthetic bench, set 2, weight in kilograms'),'40');
@@ -84,6 +86,51 @@ test('review accepts once and an explicit date reaches the mounted Train view',a
   expect(await screen.findByText('Rest day')).toBeTruthy();
   result.rerender(<HypertrophyCoachScreen intent={{date:'2026-12-21',workoutId:1,intentId:'two'}} />);
   expect(await screen.findByRole('button',{name:/^Synthetic bench, .* sets logged$/})).toBeTruthy();
+});
+
+test('simplified candidate opens directly to the workout and waits for explicit confirmation',async()=>{
+  status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
+  status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null,state_revision:0}];
+  candidate.bundle.roadmap={assessment:'Review actual results before changing training.',
+    phases:[{id:'initial_workout',purpose:'Initial weekly hypertrophy workout',horizon_weeks:4}]};
+  jest.mocked(Alert.alert).mockImplementationOnce(()=>{});
+  render(<HypertrophyCoachScreen />);
+  expect(await screen.findByText('Monday · Est. 30.0 min')).toBeTruthy();
+  expect(screen.getByText('1. Synthetic bench')).toBeTruthy();
+  expect(screen.queryByText('Your roadmap')).toBeNull();
+  expect(screen.queryByText('Initial weekly hypertrophy workout')).toBeNull();
+  expect(requests.filter(r=>r.path==='accept-programme')).toHaveLength(0);
+  await click('Accept programme');
+  expect(requests.filter(r=>r.path==='accept-programme')).toHaveLength(0);
+  const buttons=jest.mocked(Alert.alert).mock.calls[0][2];
+  await act(async()=>{buttons?.find(b=>b.text==='Confirm')?.onPress?.();});
+  expect(await screen.findByRole('button',{name:'Synthetic bench, 0 of 1 sets logged'})).toBeTruthy();
+  expect(requests.filter(r=>r.path==='accept-programme')).toEqual([{path:'accept-programme',method:'POST',
+    body:{candidate_id:1,digest:candidate.digest,expected_revision:0,confirm_acceptance:true}}]);
+});
+
+test('readiness questions appear on the programme screen without a candidate to accept',async()=>{
+  status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
+  const questions=['Which movement is limited?','What equipment is available for the alternative?'];
+  job={id:'readiness-hold',request_key:'readiness-hold',status:'needs_information',phase:'complete',candidate_id:null,
+    error:null,max_total_nano:1196250000,approval:null,result:{independent_validation:{questions}}};
+  render(<HypertrophyCoachScreen />);
+  expect(await screen.findByText('More information needed')).toBeTruthy();
+  questions.forEach(question=>expect(screen.getByText(question)).toBeTruthy());
+  expect(screen.getByRole('button',{name:'Update readiness'})).toBeTruthy();
+  expect(screen.queryByRole('button',{name:'Accept programme'})).toBeNull();
+  expect(requests.some(r=>r.path==='start-training'||r.path==='accept-programme')).toBe(false);
+});
+
+test('failed duration correction shows the final limit and excess on the programme screen',async()=>{
+  const message='Monday is estimated at 35 min 54 sec, 54 sec over the 35-minute maximum.';
+  job={id:'duration-rejection',request_key:'duration-rejection',status:'rejected',phase:'complete',candidate_id:null,
+    error:null,max_total_nano:1196250000,approval:null,
+    result:{independent_validation:{mandatory_failures:[{id:'explicit_duration',message}]}}};
+  render(<HypertrophyCoachScreen />);
+  expect(await screen.findByText(message)).toBeTruthy();
+  expect(screen.queryByText(/The last programme could not be completed/)).toBeNull();
+  expect(screen.queryByRole('button',{name:'Accept programme'})).toBeNull();
 });
 
 test('bodyweight and bands keep null kilograms and alpha cannot add unreviewed sets',async()=>{

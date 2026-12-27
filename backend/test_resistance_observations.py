@@ -21,6 +21,50 @@ class ObservationTests(unittest.TestCase):
         raw['recent_results'][0]['prescription']['exercise_key']='incline_barbell_press'
         self.assertEqual(len(comparable(exposures(raw))),1)
 
+    def test_calibration_preserves_effort_scales_and_reuses_only_exact_load(self):
+        from coaching.private_alpha.calibration import reuse
+        record = row(key='dumbbell_bench')
+        record.update(name='Dumbbell Bench Press', measurement_unit='kg_total')
+        record['prescription']['measurement_unit'] = 'kg_total'
+        for actual, rir in zip(record['sets'], (0, 2)):
+            actual['rir'] = rir
+        context = {'effective_from': '2026-12-08', 'recent_results': [record],
+                   'workload_budget': {'phase': 'build'},
+                   'checkins': [{'recovery': 'good', 'technique': 'confident', 'energy': 'good'}]}
+        original = deepcopy(context)
+        observed = exposures(context)[0]
+        self.assertEqual(observed.rir, (0, 2))
+        self.assertEqual(observed.rpe, (7, 7))
+
+        def calibrate(history, unit='kg_total', rir=2):
+            target = {**record['prescription']['targets'][0], 'rir': rir}
+            exercise = {'exercise_key': 'dumbbell_bench', 'sets': [target]}
+            report = reuse(exercise, history, unit)
+            return report['status'], target['load_kg']
+
+        self.assertEqual(calibrate(context), ('reused_exact', 25))
+        self.assertEqual(calibrate(context, 'kg_per_hand'), ('incompatible_measurement_convention', None))
+        self.assertEqual(calibrate(context, rir=1), ('recent_exact', None))
+        self.assertEqual(context, original)
+
+        variants = deepcopy(context)
+        actual = variants['recent_results'][0]['sets'][0]
+        actual['setup_note'] = 'Different bench and grip setup'
+        self.assertEqual(calibrate(variants), ('unconfirmed_equipment_setup', None))
+        actual.pop('setup_note')
+        actual.pop('rir')
+        self.assertEqual(calibrate(variants), ('incompatible_effort_scale', None))
+        actual.pop('rpe')
+        self.assertEqual(calibrate(variants), ('missing_effort', None))
+
+    def test_initial_units_keep_accepted_convention_for_retained_exercise(self):
+        from coaching.private_alpha.generation import initial_units
+        retained = {'exercise_key': 'dumbbell_bench', 'measurement_unit': 'kg_total'}
+        previous = {'weeks': [{'workouts': [{'exercises': [retained]}]}]}
+        wire = {'sessions': {'Monday': {'exercises': [retained, {'exercise_key': 'dumbbell_row'}]}}}
+        self.assertEqual(initial_units(wire, previous),
+                         {'dumbbell_bench': 'kg_total', 'dumbbell_row': 'kg_per_hand'})
+
     def test_missing_partial_future_optional_and_warmup_do_not_earn_progress(self):
         raw={'effective_from':'2026-12-08','recent_results':[row()]}
         for value in (None,True,float('nan')):

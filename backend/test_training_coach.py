@@ -73,8 +73,13 @@ class CoachingTests(unittest.TestCase):
         return response.get_json()
 
     def test_four_weeks_are_dated_and_do_not_repeat_after_block(self):
-        self.generate()
+        raw = programme()
+        for week in raw['weeks']:
+            for workout in week['workouts']:
+                workout.pop('duration_minutes')
+        self.generate(raw)
         first, second = self.plan(), self.plan('2026-12-08')
+        self.assertGreater(int(first['workouts'][1]['exercise_duration'].split()[0]), 0)
         self.assertEqual(first['coaching']['week'], 1)
         self.assertEqual(second['coaching']['week'], 2)
         self.assertNotEqual(first['workouts'][1]['id'], second['workouts'][1]['id'])
@@ -161,7 +166,7 @@ class CoachingTests(unittest.TestCase):
         self.assertEqual(self.app.test_client().get('/api/trainingCoach/profile').status_code, 401)
 
     def test_budget_schema_keeps_available_days_independent_and_typed_units(self):
-        profile = self.profile()
+        profile = self.profile(session_minutes=45)
         captured = []
         def provider(**kwargs):
             captured.append(kwargs)
@@ -249,11 +254,17 @@ class CoachingTests(unittest.TestCase):
                 coach.validate_programme(raw, context)
         raw = programme('running')
         raw['weeks'][0]['workouts'][1]['exercises'][0]['targets'][0]['seconds'] = 3000
+        coach.validate_programme(deepcopy(raw), context)
+        context['profile'] = self.profile(session_minutes=45)
         with self.assertRaisesRegex(ValueError, 'session duration'):
             coach.validate_programme(raw, context)
+        updated = dict(context['profile'])
+        updated.pop('session_minutes')
+        response = self.client.put('/api/trainingCoach/profile', json=updated)
+        self.assertEqual(response.get_json()['session_minutes'], 45)
 
     def test_endurance_timing_allows_twenty_percent_but_preserves_requested_duration(self):
-        context = {'profile': self.profile(), 'recent_results': []}
+        context = {'profile': self.profile(session_minutes=45), 'recent_results': []}
         raw = programme('running')
         target = raw['weeks'][0]['workouts'][1]['exercises'][0]['targets'][0]
         target['seconds'] = 2160  # 36 minutes of work for a 30-minute target.

@@ -67,7 +67,10 @@ class BoundedPrescriptionTests(unittest.TestCase):
                     for session in programme['weeks'][0]['workouts']:
                         keys = [e['exercise_key'] for e in session['exercises'] if e['kind']=='resistance']
                         self.assertEqual(len(keys),len(set(keys)))
-                        if keys: self.assertLessEqual(session_seconds(session),context['profile']['session_minutes']*60)
+                        if keys and 'session_minutes' in context['profile']:
+                            self.assertLessEqual(session_seconds(session),context['profile']['session_minutes']*60)
+                        elif keys:
+                            self.assertGreaterEqual(session['duration_minutes']*60,session_seconds(session))
 
     def test_chest_baseline_is_preserved_and_thirty_one_sets_cannot_pass(self):
         context = audit.planning_context(dict(upgrade_scenarios())['advanced_chest_4x60'])

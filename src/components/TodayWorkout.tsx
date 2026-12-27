@@ -14,7 +14,7 @@ export default function TodayWorkout({ workout, onNextWorkout, dayLabel = "Today
   const complete = Boolean(workout && diary.data?.completed_workout_ids.includes(workout.id));
   async function changed(action: Promise<boolean>) { const saved = await action; if (saved) onChanged?.(); return saved; }
   return <div className="pt-workout-content pt-daily-workout">
-    <div className="pt-workout-sheet-header"><div><h2>{dayLabel}</h2><p>{workout?.focus} · {workout?.exercise_duration} · {date}</p></div><button type="button" disabled={Boolean(diary.busy)} className="pt-small-action" onClick={onNextWorkout}>Next day<UiIcon name="chevron" size={16} /></button></div>
+    <div className="pt-workout-sheet-header"><div><h2>{dayLabel}</h2><p>{workout?.focus}{workout?.exercise_duration && ' · Est. ' + workout.exercise_duration} · {date}</p></div><button type="button" disabled={Boolean(diary.busy)} className="pt-small-action" onClick={onNextWorkout}>Next day<UiIcon name="chevron" size={16} /></button></div>
     <TrainingProgress diary={diary} exerciseCount={workout?.exercises.length ?? 0} />
     <div className="pt-exercise-table-head" aria-hidden="true"><span>Exercise</span><span>Sets</span><span>Reps / time</span><span>Last weight</span><span>Done</span></div>
     {workout?.exercises.map((exercise, index) => {

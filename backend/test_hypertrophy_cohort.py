@@ -145,13 +145,13 @@ class CohortTests(unittest.TestCase):
                     continue
                 self.log_exercise(workout,exercise,account=account)
 
-    def accept_generated_plan(self):
+    def accept_generated_plan(self,provider=None):
         from coaching.private_alpha.normal import service_for
         clear=self.setup_details()
         original=Generation.__init__
         def synchronous(instance,*args,**kwargs):
             original(instance,*args,**kwargs);instance.background=False
-        provider=MockProvider()
+        provider=provider if provider is not None else MockProvider()
         with patch.object(Generation,'__init__',synchronous),patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=provider.send):
             self.assertEqual(self.finish_setup(clear).status_code,200)
         job=self.call(0,'GET','generations').json['jobs'][0]
@@ -207,7 +207,7 @@ class CohortTests(unittest.TestCase):
         self.assertEqual(one.status_code,202,one.json)
         self.assertEqual(two.status_code,202,two.json)
         self.assertEqual(one.json['id'],two.json['id'])
-        self.assertEqual(len(provider.requests),3)
+        self.assertEqual(len(provider.requests),1)
         with closing(database.get_db_connection()) as con:
             self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_approvals').fetchone()[0],1)
 
@@ -284,7 +284,7 @@ class CohortTests(unittest.TestCase):
             self.assertNotEqual(second.json['id'],first.json['id'])
             self.assertEqual(self.call(0,'GET',f"candidates/{old_candidate['id']}").json['status'],'superseded')
             self.assertNotEqual(self.call(0,'POST','accept-programme',{'candidate_id':old_candidate['id'],'digest':old_candidate['digest'],'expected_revision':old_candidate['state_revision'],'confirm_acceptance':True}).status_code,200)
-        self.assertEqual(len(provider.requests),3)
+        self.assertEqual(len(provider.requests),1)
         with closing(database.get_db_connection()) as con:
             self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_approvals').fetchone()[0],2)
             self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_candidates WHERE owner_id=1').fetchone()[0],1)
@@ -300,7 +300,7 @@ class CohortTests(unittest.TestCase):
         engine=Generation(service_for(1),enabled=True,cohort_budget=True)
         legacy=engine.prepare('fixture-interrupted-before-queue',(TODAY+timedelta(days=1)).isoformat())
         grant='shared-historical-fixture'
-        engine.approve(legacy['id'],grant,3*RESERVE,int(time.time()+900),'Owner-approved application-wide testing budget')
+        engine.approve(legacy['id'],grant,2*RESERVE,int(time.time()+900),'Owner-approved application-wide testing budget')
         self.assertEqual(self.call(0,'GET','generations').json['jobs'][0]['status'],'awaiting_authorisation')
         def launch(_instance,identity):
             duplicate=self.call(0,'POST','start-training',{})
@@ -336,7 +336,69 @@ class CohortTests(unittest.TestCase):
             self.assertEqual(next_job.status_code,202,next_job.json)
             self.assertNotEqual(next_job.json['id'],job['id'])
         self.assertEqual(service_for(1).plan()['plan_id'],plan['plan_id'])
-        self.assertEqual(len(provider.requests),3)
+        self.assertEqual(len(provider.requests),1)
+
+    def test_explicit_acceptance_of_eligible_current_contract_repeat(self):
+        from datetime import date,timedelta
+        from coaching.private_alpha.generation import CONTRACT
+        from coaching.private_alpha.normal import service_for
+
+        provider=MockProvider()
+        send=provider.send
+        def measurable_workout(request):
+            response=send(request)
+            part=response['output'][0]['content'][0]
+            proposal=json.loads(part['text'])
+            for session in proposal['sessions'].values():
+                for exercise in session['exercises']:
+                    if exercise['exercise_key']=='assisted_pull_up':
+                        exercise.update(exercise_key='lat_pulldown',reason='Measurable pull for repeat evidence fixture.')
+            part['text']=json.dumps(proposal)
+            return response
+        with patch.object(provider,'send',side_effect=measurable_workout):
+            source,_,_=self.accept_generated_plan(provider)
+        self.assertEqual(source['provenance']['generation_contract'],CONTRACT)
+        end=date.fromisoformat(source['effective_until'])
+        today=end+timedelta(days=1)
+        for workout in source['workouts']:
+            if date.fromisoformat(workout['date'])>end-timedelta(days=14):
+                for exercise in workout['exercises']:
+                    self.log_exercise(workout,exercise)
+
+        def launch(engine,identity):
+            engine.run(identity)
+            return engine.job(identity)
+        with patch('progress_storage.current_day',return_value=today),patch('coaching.private_alpha.service.current_day',return_value=today), \
+                patch.object(Generation,'_launch',autospec=True,side_effect=launch), \
+                patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=AssertionError('Repeat must be provider-free')) as dispatch:
+            report=self.call(0,'POST','observations',{'request_key':'synthetic-current-repeat-checkin','report':{
+                'schema_version':1,'observed_on':today.isoformat(),'recovery':'good','technique':'confident',
+                'difficulty':'manageable','energy':'good','limitations':{'status':'none','avoid_exercises':[]}}})
+            self.assertEqual(report.status_code,200,report.json)
+            queued=self.call(0,'POST','start-training',{})
+            self.assertEqual(queued.status_code,202,queued.json)
+            job=queued.json
+            self.assertEqual(job['status'],'awaiting_review',job)
+            self.assertEqual(job['result']['continuation']['reason_code'],'later_comparable_evidence')
+            self.assertFalse(job['result']['continuation']['progression_allowed'])
+            self.assertEqual(job['provider_requests'],[])
+            self.assertIsNone(job['approval'])
+            candidate=self.call(0,'GET',f'candidates/{job["candidate_id"]}').json
+            self.assertEqual(candidate['bundle']['provenance']['generation_contract'],CONTRACT)
+            payload={'candidate_id':candidate['id'],'digest':candidate['digest'],
+                'expected_revision':candidate['state_revision'],'confirm_acceptance':False}
+            blocked=self.call(0,'POST','accept-programme',payload)
+            self.assertEqual(blocked.status_code,422,blocked.json)
+            self.assertEqual(service_for(1).plan()['plan_id'],source['plan_id'])
+            accepted=self.call(0,'POST','accept-programme',{**payload,'confirm_acceptance':True})
+            self.assertEqual(accepted.status_code,200,accepted.json)
+            self.assertEqual(accepted.json['state']['active_candidate'],candidate['id'])
+            dispatch.assert_not_called()
+        repeated=service_for(1).plan()
+        self.assertEqual(repeated['provenance']['generation_contract'],CONTRACT)
+        self.assertEqual(repeated['provenance']['provider_mode'],'provider_free_repeat')
+        self.assertEqual(repeated['provenance']['provider_request_count'],0)
+        self.assertEqual(service_for(1).plan(source['candidate_id'])['workouts'],source['workouts'])
 
     def test_incomplete_active_evidence_blocks_continuation_despite_legacy_history(self):
         from datetime import date,timedelta
@@ -362,7 +424,7 @@ class CohortTests(unittest.TestCase):
             held_incomplete=self.call(0,'POST','start-training',{})
             self.assertEqual(held_incomplete.status_code,422,held_incomplete.json)
             self.assertEqual(len(self.call(0,'GET','generations').json['jobs']),1)
-        self.assertEqual(len(provider.requests),3)
+        self.assertEqual(len(provider.requests),1)
         self.assertEqual(service_for(1).plan()['plan_id'],plan['plan_id'])
 
     def test_completion_evidence_is_scoped_to_each_account(self):
@@ -387,7 +449,7 @@ class CohortTests(unittest.TestCase):
         self.assertTrue(other['incomplete_performance_evidence'])
         self.assertEqual([row.get('name') for row in other['logs']],['Other account unstated'])
         self.assertNotIn('Legacy press',[row.get('name') for row in other['logs']])
-        self.assertEqual(len(provider.requests),3)
+        self.assertEqual(len(provider.requests),1)
 
     def test_partial_history_and_optional_work_do_not_block_required_continuation(self):
         from datetime import date,timedelta
@@ -421,7 +483,7 @@ class CohortTests(unittest.TestCase):
             self.assertEqual(next_job.status_code,202,next_job.json)
             self.assertNotEqual(next_job.json['id'],job['id'])
         self.assertEqual(service_for(1).plan()['plan_id'],plan['plan_id'])
-        self.assertEqual(len(provider.requests),3)
+        self.assertEqual(len(provider.requests),1)
 
 
     def test_normal_onboarding_generation_acceptance_and_isolation(self):
@@ -472,12 +534,12 @@ class CohortTests(unittest.TestCase):
                 self.assertEqual(scheduled.json['sessions'][0]['id'],workout['id'],scheduled.json)
                 invalid=self.call(n,'GET',f"diary?date={TODAY.isoformat()}&workout_id={workout['id']}")
                 self.assertEqual(invalid.status_code,404)
-                self.assertEqual(len(providers[n].requests),3)
+                self.assertEqual(len(providers[n].requests),1)
                 if n==0:
                     self.assertEqual(self.call(1,'GET',f'candidates/{cid}').status_code,404)
                 r=self.call(n,'POST','start-training',{})
                 self.assertEqual(r.status_code,422,r.json)
-                self.assertEqual(len(providers[n].requests),3)
+                self.assertEqual(len(providers[n].requests),1)
         with closing(database.get_db_connection()) as con:
             self.assertEqual(con.execute('SELECT COUNT(DISTINCT user_id) FROM training_plans').fetchone()[0],2)
 
@@ -533,15 +595,15 @@ class CohortTests(unittest.TestCase):
         with closing(database.get_db_connection()) as con, con:
             for n in range(3):
                 con.execute('INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)',
-                    (f'fixture-active-{n}',1,f'fixture-active-job-{n}',3*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
+                    (f'fixture-active-{n}',1,f'fixture-active-job-{n}',2*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
             con.execute('INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)',
-                ('fixture-released',1,'fixture-released-job',3*RESERVE,9999999999,'released','Owner-approved application-wide testing budget'))
+                ('fixture-released',1,'fixture-released-job',2*RESERVE,9999999999,'released','Owner-approved application-wide testing budget'))
         with closing(database.get_db_connection()) as con, con:
-            cohort.reserve_approval(con,1,3*RESERVE)
+            cohort.reserve_approval(con,1,2*RESERVE)
             con.execute('INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)',
-                ('fixture-active-3',1,'fixture-active-job-3',3*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
+                ('fixture-active-3',1,'fixture-active-job-3',2*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
             with self.assertRaisesRegex(ValueError,'shared testing spending ceiling'):
-                cohort.reserve_approval(con,1,3*RESERVE)
+                cohort.reserve_approval(con,1,2*RESERVE)
 
     def test_repeated_failed_reconciliations_cannot_exceed_original_budget(self):
         from coaching.private_alpha import cohort
@@ -549,17 +611,17 @@ class CohortTests(unittest.TestCase):
         from coaching.private_alpha.generation import reconcile_stopped
         from coaching.private_alpha.shared_store import SharedDatabaseStore
         store=SharedDatabaseStore(1)
-        for n in range(5):
+        for n in range(4):
             job=f'fixture-repeated-job-{n}'
             grant=f'fixture-repeated-grant-{n}'
             with closing(database.get_db_connection()) as con, con:
                 con.execute('BEGIN IMMEDIATE')
-                cohort.reserve_approval(con,1,3*RESERVE)
+                cohort.reserve_approval(con,1,2*RESERVE)
                 con.execute('INSERT INTO alpha_generation_jobs(id,owner_id,request_key,input_digest,input_json,context_token,status,phase,error) VALUES(?,?,?,?,?,?,?,?,?)',
                     (job,1,f'fixture-repeated-key-{n}','digest','{}','token','stopped','draft','CoachingError: Generation stopped.'))
                 con.execute('INSERT INTO alpha_generation_approvals(id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)',
-                    (grant,1,job,3*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
-                for phase in ('roadmap','draft'):
+                    (grant,1,job,2*RESERVE,9999999999,'stopped','Owner-approved application-wide testing budget'))
+                for phase in ('initial','correction'):
                     con.execute('INSERT INTO alpha_generation_requests(id,job_id,phase,request_hash,request_json,reservation_nano,status,response_id,response_json,usage_json,cost_nano,latency) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
                         (f'{grant}-{phase}',job,phase,'hash','{}',RESERVE,'accounted',f'resp-{n}-{phase}','{}','{}',RESERVE,1.0))
             result=reconcile_stopped(store,job,operator_reference=f'Owner-approved repeated fixture reconciliation {n}')
@@ -567,16 +629,16 @@ class CohortTests(unittest.TestCase):
             self.assertEqual(result['accounted_cost_nano'],2*RESERVE)
             self.assertFalse(result['already_reconciled'])
         with closing(database.get_db_connection()) as con, con:
-            self.assertEqual(tuple(con.execute("SELECT COUNT(*),COALESCE(SUM(cost_nano),0) FROM alpha_generation_requests WHERE status='accounted'").fetchone()), (10,10*RESERVE))
-            self.assertEqual(con.execute("SELECT COUNT(*) FROM alpha_generation_approvals WHERE status='released'").fetchone()[0],5)
-            self.assertEqual(con.execute("SELECT COUNT(*) FROM alpha_events WHERE owner_id=1 AND kind='operator_reconciliation'").fetchone()[0],5)
-            for n in range(5):
+            self.assertEqual(tuple(con.execute("SELECT COUNT(*),COALESCE(SUM(cost_nano),0) FROM alpha_generation_requests WHERE status='accounted'").fetchone()), (8,8*RESERVE))
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM alpha_generation_approvals WHERE status='released'").fetchone()[0],4)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM alpha_events WHERE owner_id=1 AND kind='operator_reconciliation'").fetchone()[0],4)
+            for n in range(4):
                 self.assertEqual(con.execute('SELECT status FROM alpha_generation_jobs WHERE id=?',(f'fixture-repeated-job-{n}',)).fetchone()[0],'reconciled')
             with self.assertRaisesRegex(ValueError,'shared testing spending ceiling'):
-                cohort.reserve_approval(con,1,3*RESERVE)
-            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_approvals').fetchone()[0],5)
-            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_jobs').fetchone()[0],5)
-        self.assertLessEqual(10*RESERVE,cohort.MAX_BUDGET_NANO)
+                cohort.reserve_approval(con,1,2*RESERVE)
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_approvals').fetchone()[0],4)
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_jobs').fetchone()[0],4)
+        self.assertLessEqual(8*RESERVE,cohort.MAX_BUDGET_NANO)
 
     def test_shared_budget_and_readiness_block_paid_calls(self):
         from coaching.private_alpha.normal import begin_training

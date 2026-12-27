@@ -89,7 +89,7 @@ test('offline logout asks before clearing device data and states that remote rev
   }
 });
 
-test('session time is the only time input and stays consistent when training days change', () => {
+test('training days can be changed without a duration input', () => {
   const changed = jest.fn();
   function Form() {
     const [value, setValue] = useState(coachingDefault);
@@ -97,10 +97,12 @@ test('session time is the only time input and stays consistent when training day
   }
   render(<Form />);
   expect(screen.queryByText(/Total training time/)).toBeNull();
-  fireEvent.changeText(screen.getByLabelText('Time available per training day (minutes)'), '60');
-  expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ session_minutes: 60, weekly_minutes: 180 }));
+  expect(screen.queryByLabelText('Time available per training day (minutes)')).toBeNull();
   fireEvent.press(screen.getByRole('button', { name: 'Fri' }));
-  expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ session_minutes: 60, weekly_minutes: 120, available_days: ['Monday', 'Wednesday'] }));
+  const profile = changed.mock.lastCall![0];
+  expect(profile.available_days).toEqual(['Monday', 'Wednesday']);
+  expect(profile).not.toHaveProperty('session_minutes');
+  expect(profile).not.toHaveProperty('weekly_minutes');
 });
 
 test('exercise guidance is collapsed and replacement uses its own accessible icon', () => {

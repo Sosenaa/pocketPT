@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { View } from "react-native";
 import type { CoachingProfile, TrainingTarget } from "./types";
-import { Button, Card, Input, Row, Txt } from "./ui";
+import { Button, Input, Row, Txt } from "./ui";
 
 export const trainingDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 export const coachingDefault: CoachingProfile = {
   primary_goal: "maintenance", sport: "resistance", experience: "beginner",
-  available_days: ["Monday", "Wednesday", "Friday"], session_minutes: 45, weekly_minutes: 135,
+  available_days: ["Monday", "Wednesday", "Friday"],
   specific_focus: "", secondary_goal: "", baseline: "", equipment: "", limitations: "", event_type: "", event_date: null,
   primary_priority_kind: '', primary_priority: '', secondary_priority_kind: '', secondary_priority: '',
 };
@@ -26,9 +26,7 @@ export function targetLabel(t: TrainingTarget) {
 export function CoachingProfileForm({ value, onChange }: { value: CoachingProfile; onChange: (v: CoachingProfile) => void }) {
   const [specific, setSpecific] = useState(!!(value.specific_focus || value.primary_priority || value.secondary_priority || value.event_type || value.baseline || value.limitations));
   const set = <K extends keyof CoachingProfile>(key: K, next: CoachingProfile[K]) => {
-    const updated = { ...value, [key]: next };
-    updated.weekly_minutes = updated.session_minutes * updated.available_days.length;
-    onChange(updated);
+    onChange({ ...value, [key]: next });
   };
   return <>
     <Txt bold>Your training goal</Txt>
@@ -44,9 +42,7 @@ export function CoachingProfileForm({ value, onChange }: { value: CoachingProfil
     <Row style={{ flexWrap: "wrap" }}>{["beginner", "intermediate", "advanced"].map(key => <Button key={key} title={key} secondary={value.experience !== key} onPress={() => set("experience", key)} />)}</Row>
     <Txt bold>Days that work for you</Txt>
     <Row style={{ flexWrap: "wrap" }}>{trainingDays.map(day => <Button key={day} title={day.slice(0, 3)} secondary={!value.available_days.includes(day)} onPress={() => set("available_days", value.available_days.includes(day) ? value.available_days.filter(d => d !== day) : [...value.available_days, day])} />)}</Row>
-    <Card>
-      <Input label="Time available per training day (minutes)" keyboardType="number-pad" value={String(value.session_minutes)} onChangeText={s => set("session_minutes", Number(s) || 0)} />
-    </Card>
+    {value.session_minutes != null && <Txt muted>Saved session limit · {value.session_minutes} min per training day</Txt>}
     <Button title={specific ? "Hide specific focus" : "+ Add a specific focus or event"} secondary onPress={() => setSpecific(!specific)} />
     {specific && <View style={{ gap: 12 }}>
       {value.primary_goal === 'hypertrophy' ? <>

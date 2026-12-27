@@ -53,7 +53,7 @@ def _hold(code, message):
     raise ValueError(f'{code}. {message}')
 
 
-def _measured(exercise, record):
+def measured_working_sets(exercise, record):
     p = exercise['prescription']
     actual = working(record.get('sets', []))
     targets = working(p['targets'])
@@ -135,8 +135,8 @@ def assess(service, con, state, today):
             if before_slots != after_slots:
                 _hold('continuation_incomparable', 'Review the changed exercise prescriptions before repeating this block.')
             for p, c in zip(previous, current):
-                before = _measured(p, actual.get((earlier['date'], earlier['id'], p['exercise_id']), {}))
-                after = _measured(c, actual.get((recent['date'], recent['id'], c['exercise_id']), {}))
+                before = measured_working_sets(p, actual.get((earlier['date'], earlier['id'], p['exercise_id']), {}))
+                after = measured_working_sets(c, actual.get((recent['date'], recent['id'], c['exercise_id']), {}))
                 if not before or not after or any(x.get('setup_note') != y.get('setup_note') for x, y in zip(before, after)):
                     _hold('continuation_incomparable', 'Review the actual reps, effort, load or equipment setup for the recent matching sessions.')
                 targets = working(c['prescription']['targets'])
@@ -150,10 +150,14 @@ def assess(service, con, state, today):
             'sessions': [{'date': w['date'], 'workout_id': w['id']} for w in selected]}
 
 
+def final_week_workouts(plan):
+    end = validate_date(plan['effective_until'])
+    return [w for w in plan['workouts'] if end - timedelta(days=6) <= validate_date(w['date']) <= end]
+
+
 def verify_repeat(plan, block, units):
     """Reject changes to the accepted working prescription, including inferred load."""
-    end = validate_date(plan['effective_until'])
-    final_week = [w for w in plan['workouts'] if end - timedelta(days=6) <= validate_date(w['date']) <= end]
+    final_week = final_week_workouts(plan)
 
     def dose(exercise, unit, targets):
         return (exercise['exercise_key'], unit, exercise.get('optional', False),

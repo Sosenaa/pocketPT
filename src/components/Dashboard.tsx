@@ -92,7 +92,7 @@ export default function Dashboard() {
             aria-expanded={workoutOpen} aria-controls="pt-dashboard-workout">
             <span className="pt-action-icon"><UiIcon name={hasExercises ? "dumbbell" : "rest"} size={30} /></span>
             <span className="pt-plan-description"><strong>{hasExercises ? "Workout" : "Rest day"}</strong>
-              <span>{hasExercises ? `${workout?.focus} · ${workout?.exercise_duration}` : "No exercises scheduled."}</span></span>
+              <span>{hasExercises ? `${workout?.focus} · Est. ${workout?.exercise_duration}` : "No exercises scheduled."}</span></span>
             {hasExercises && <span className="pt-play"><UiIcon name={workoutOpen ? "close" : "play"} size={17} /></span>}
           </button>
           : <Link to="/UserForm" className="pt-plan-action"><span className="pt-action-icon"><UiIcon name="dumbbell" size={30} /></span>

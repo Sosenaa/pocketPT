@@ -18,7 +18,14 @@ import {useRestTimer,RestTimerCard} from './WorkoutRestTimer';
 function localDate(d: Date) {return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function shift(day:string,n:number) {const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return localDate(d);}
 function monday(day:string) {const d=new Date(day+'T12:00:00');return shift(day,-((d.getDay()+6)%7));}
-function Roadmap({value}:{value:CoachingRoadmap}) {return <Card><Txt bold>Your roadmap</Txt><Txt>{value.assessment}</Txt>{value.phases.map(p=><View key={p.id} style={{gap:6}}><Txt bold>{p.purpose}</Txt><Txt muted>{p.horizon_weeks} weeks - reviewed at the exit criteria, not automatic progression.</Txt>{p.exit_criteria.map((x,i)=><Txt key={i} muted size={12}>{x}</Txt>)}</View>)}</Card>;}
+function HistoricalRoadmap({value}:{value:CoachingRoadmap}) {
+  if(!value.phases.some(phase=>phase.exit_criteria || phase.milestones))return null;
+  return <Card><Txt bold>Your roadmap</Txt><Txt>{value.assessment}</Txt>{value.phases.map(phase=><View key={phase.id} style={{gap:6}}>
+    <Txt bold>{phase.purpose}</Txt>
+    <Txt muted>{phase.horizon_weeks} weeks{phase.exit_criteria?.length ? ' · Review at the exit criteria' : ''}</Txt>
+    {phase.exit_criteria?.map((criterion,index)=><Txt key={index} muted size={12}>{criterion}</Txt>)}
+  </View>)}</Card>;
+}
 
 export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}={}) {
   const {member}=useSession();
@@ -56,6 +63,12 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
   useEffect(()=>{let cancelled=false;if(latestCandidate && pane==='programme') void coachingApi<CoachingCandidate>('candidates/'+latestCandidate.id).then(c=>{if(!cancelled)setCandidate(c);}).catch(e=>{if(!cancelled)setError(e.message);});return()=>{cancelled=true;};},[latestCandidate,pane]);
   const currentCandidate=latestCandidate && candidate?.id===latestCandidate.id?candidate:null;
   const activeJob=jobs.find(j=>j.status==='queued'||j.status==='running');
+  const latestJob=jobs[0];
+  const readinessQuestions=latestJob?.status==='needs_information'?latestJob.result?.independent_validation?.questions:undefined;
+  const durationFailure=latestJob?.status==='rejected'
+    ? latestJob.result?.independent_validation?.mandatory_failures
+      ?.filter(failure=>failure.id==='explicit_duration').map(failure=>failure.message).filter(Boolean).join('\n')
+    : undefined;
   const expiredCandidate=Boolean(currentCandidate && currentCandidate.bundle.start_date<=(status?.today || today()));
   useEffect(()=>{const subscription=AppState.addEventListener('change',state=>{
     setForeground(state==='active');
@@ -136,15 +149,21 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
         <Button title={plan?'Request next reviewed programme':jobs.length?'Generate training again':'Generate training'} disabled={busy||!status.enabled||!status.generation_enabled} onPress={()=>void action(async()=>{await coachingApi('start-training','POST',{});await refresh();})} />
         {!status.generation_enabled && <Notice text="Training generation is temporarily unavailable. Your details are saved." />}</Card>
       </>}
-      {jobs.filter(j=>j.status==='stopped'||j.status==='rejected'||j.status==='needs_information').slice(0,1).map(j=><Notice key={j.id} error text="The last programme could not be completed. Your assessment is saved. Review your details or try again when generation is available." />)}
+      {readinessQuestions?.length ? <Card>
+        <Txt bold>More information needed</Txt>
+        {readinessQuestions.map((question,index)=><Txt key={index}>{question}</Txt>)}
+        <Txt muted>Review your assessment or update readiness before requesting training again.</Txt>
+      </Card> : durationFailure ? <Notice error text={durationFailure} />
+      : (latestJob?.status==='stopped'||latestJob?.status==='rejected'||latestJob?.status==='needs_information') &&
+        <Notice error text="The last programme could not be completed. Your assessment is saved. Review your details or try again when generation is available." />}
       {plan?.provenance?.model_identifier && <Txt muted>Programme model: {plan.provenance.model_identifier}</Txt>}
       {plan && <Button title="Open workouts" onPress={()=>setPane('train')} />}
       {!editingReadiness && !activeJob && currentCandidate && candidate && (candidate.status==='validated_pending_human_review'||candidate.status==='reviewed_pending_acceptance') && <>
-        <Roadmap value={candidate.bundle.roadmap} />
+        <HistoricalRoadmap value={candidate.bundle.roadmap} />
         {candidate.validation.coaching_observations?.filter(x=>x.kind==='material_coaching_concern').map((x,i)=><Notice key={i} error text={x.message || x.question || 'Review this concern before accepting.'} />)}
         {candidate.validation.block?.weeks.map((week,wi)=><View key={wi} style={{gap:8}}>
           <Txt bold size={22}>Week {wi+1}</Txt>
-          {week.workouts.filter(w=>w.exercises.length>0).map(w=><Card key={w.day_name}><Txt bold size={20}>{w.day_name} · {w.duration_minutes.toFixed(1)} min</Txt><Txt>{w.focus}</Txt>
+          {week.workouts.filter(w=>w.exercises.length>0).map(w=><Card key={w.day_name}><Txt bold size={20}>{w.day_name} · Est. {w.duration_minutes.toFixed(1)} min</Txt><Txt>{w.focus}</Txt>
             {w.exercises.map((e,i)=><View key={e.exercise_key} style={{gap:5,marginVertical:7}}><Txt bold>{i+1}. {e.name}</Txt>
               <Txt muted size={12}>{unitName[candidate.bundle.units[e.exercise_key]] || candidate.bundle.units[e.exercise_key]} · starting load unknown</Txt>
               {e.typed_prescription.sets.map((t,n)=><Txt key={n} size={13}>{t.set_type==='warmup'?'Warm-up':'Working'}: {t.repeat} × {t.reps_min}–{t.reps_max} reps · RIR {t.rir} · {t.rest_seconds}s rest</Txt>)}
@@ -169,7 +188,8 @@ export default function HypertrophyCoachScreen({intent}:{intent?:WorkoutIntent}=
       <Row><Button title="Previous week" secondary onPress={()=>{setSelectedDate(shift(selectedDate,-7));setRequestedWorkout(undefined);}} /><Button title="Next week" secondary onPress={()=>{setSelectedDate(shift(selectedDate,7));setRequestedWorkout(undefined);}} /></Row>
       <Txt muted>Week of {monday(selectedDate)}</Txt>
       {plan.workouts.filter(w=>w.exercises.length>0 && monday(w.date)===monday(selectedDate)).map(w=><Button key={w.id} title={`${w.day_name} - ${w.focus}`} secondary onPress={()=>{setSelectedDate(w.date);setRequestedWorkout(w.id);setOpened(null);}} />)}
-      {workout && <><Txt bold size={22}>{workout.focus}</Txt><Txt>{workout.duration} estimated</Txt>
+      {workout && <><Txt bold size={22}>{workout.focus}</Txt><Txt>Est. {workout.duration}</Txt>
+        <Txt muted>Adjust the suggested rest between sets to suit your recovery.</Txt>
         <MuscleMap exercises={workout.exercises} />
         {selectedDate>currentDay && <Notice text="Preview only. You can log this workout on the day." />}
         {visibleDiary && (() => {
