@@ -258,9 +258,10 @@ def compact_continuation(athlete, dated_workouts):
         slot,accepted_ref,accepted_prescription=slots.get(identity,(None,None,None))
         if slot is not None:
             result['slot']=slot
-        if ref is not None and ref!=accepted_ref:
-            result['prescription_ref']=ref
-        known=prescriptions.get(ref or accepted_ref,{})
+        linked_ref=ref if ref is not None and ref!=accepted_ref else accepted_ref
+        if linked_ref is not None:
+            result['prescription_ref']=linked_ref
+        known=prescriptions.get(linked_ref,{})
         # Keep variant or unit differences even when a record points to an accepted slot.
         typed_actual='alpha_policy' in result
         for field in ('name','exercise_key','measurement_unit'):

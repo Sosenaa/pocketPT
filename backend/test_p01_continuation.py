@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, closing, contextmanager
 from contextvars import copy_context
+from copy import deepcopy
 from datetime import date
 import json
 import os
@@ -52,6 +53,65 @@ class ContinuationProjectionTest(unittest.TestCase):
         for result in athlete['recent_results']:
             self.assertNotIn('planned_sets',result)
             self.assertNotIn('planned_working_sets',result)
+
+    def prescription(self,key,rir=3):
+        return {'kind':'resistance','exercise_key':key,'name':key.replace('_',' ').title(),
+            'measurement_unit':'kg_per_hand','targets':[
+                {'set_type':'warmup','repeat':1,'reps_min':5,'reps_max':5,'rest_seconds':60,'rir':5},
+                {'set_type':'working','repeat':3,'reps_min':8,'reps_max':12,'rest_seconds':120,'rir':rir}]}
+
+    def test_verified_results_expose_accepted_prescription_ref(self):
+        squat=self.prescription('goblet_squat')
+        row=self.prescription('dumbbell_row')
+        split=self.prescription('split_squat')
+        first={'date':'2027-01-04','workout_id':10,'exercise_id':101,'is_complete':True,
+               'sets':[{'completed':True,'set_type':'working','reps':8,'weight':20.0,'rir':3.0}]}
+        second={**deepcopy(first),'exercise_id':102,'prescription':deepcopy(row)}
+        original=deepcopy((first,second))
+        athlete={'profile':{},'previous_programme':{
+            'coaching_metadata':{'effective_from':'2027-01-04'},
+            'weeks':[{'week':1,'workouts':[
+                {'day_name':'Monday','exercises':[squat,row]},
+                {'day_name':'Wednesday','exercises':[split]}]}]},
+            'recent_results':[first,second]}
+        dated=[{'id':10,'date':'2027-01-04','exercise_ids':[101,102]},
+               {'id':11,'date':'2027-01-06','exercise_ids':[201]}]
+
+        compact_continuation(athlete,dated)
+
+        results=athlete['recent_results']
+        self.assertEqual([(r['slot'],r['prescription_ref']) for r in results],[(1,'p1'),(2,'p2')])
+        self.assertEqual(set(athlete['exercise_prescriptions']),{'p1','p2','p3'})
+        for result,observation in zip(results,original):
+            for field in ('date','workout_id','exercise_id','is_complete','sets'):
+                self.assertEqual(result[field],observation[field])
+
+    def test_historical_override_is_preserved_and_unverified_result_stays_unlinked(self):
+        accepted=self.prescription('split_squat')
+        override=self.prescription('split_squat',rir=2)
+        recorded={'date':'2027-01-06','workout_id':11,'exercise_id':201,'is_complete':True,
+                  'sets':[{'completed':True,'set_type':'working','reps':10,'weight':20.0,'rir':2.0}],
+                  'prescription':deepcopy(override)}
+        unverified={'date':'2026-12-30','workout_id':99,'exercise_id':999,'is_complete':True,
+                    'sets':[{'completed':True,'set_type':'working','reps':5,'weight':20.0}]}
+        original=deepcopy((recorded,unverified))
+        athlete={'profile':{},'previous_programme':{
+            'coaching_metadata':{'effective_from':'2027-01-04'},
+            'weeks':[{'week':1,'workouts':[{'day_name':'Wednesday','exercises':[accepted]}]}]},
+            'recent_results':[recorded,unverified]}
+
+        compact_continuation(athlete,[{'id':11,'date':'2027-01-06','exercise_ids':[201]}])
+
+        linked,unmatched=athlete['recent_results']
+        self.assertEqual((linked['slot'],linked['prescription_ref']),(1,'p2'))
+        self.assertEqual(set(athlete['exercise_prescriptions']),{'p1','p2'})
+        self.assertEqual(athlete['exercise_prescriptions']['p1']['targets'][1]['rir'],3)
+        self.assertEqual(athlete['exercise_prescriptions']['p2']['targets'][1]['rir'],2)
+        self.assertNotIn('slot',unmatched)
+        self.assertNotIn('prescription_ref',unmatched)
+        for result,observation in zip((linked,unmatched),original):
+            for field in ('date','workout_id','exercise_id','is_complete','sets'):
+                self.assertEqual(result[field],observation[field])
 
 
 @unittest.skipUnless((REVIEW / 'probe_lifecycle.py').is_file(), 'Local sealed P01 fixtures are required')
