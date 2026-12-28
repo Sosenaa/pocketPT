@@ -118,6 +118,295 @@ class CohortTests(unittest.TestCase):
     def finish_setup(self, readiness):
         return self.client.post('/api/mobile/setup/complete',json={'readiness':readiness},headers=self.headers[0])
 
+    def test_normal_resistance_routes_keep_history_and_require_readiness_after_goal_switch(self):
+        from app import app
+
+        client = app.test_client()
+        browser = app.test_client()
+        with browser.session_transaction() as browser_session:
+            browser_session['id'] = 1
+        prefix = '/api/training/programmes/'
+        raw = FIX[1]['state']['original']['input']
+        profile = deepcopy(raw['profile'])
+        readiness = {'answers': dict.fromkeys(('symptoms', 'clinician_limits', 'pain_injury_illness',
+                     'other_uncertainty'), 'no'), 'restrictions': '', 'attested': True,
+                     'observed_on': TODAY.isoformat()}
+
+        def call(method, path, data=None, account=0, status=200, web=False):
+            response = (browser if web else client).open(
+                path, method=method, headers={} if web else self.headers[account], json=data)
+            self.assertEqual(response.status_code, status, (path, response.json))
+            return response.json
+
+        def start(goal, instructions, old_goal=None):
+            web = goal == 'strength'
+            saved = {**profile, 'primary_goal': goal, 'session_minutes': 75}
+            call('POST', '/api/userDetails', {**raw['body_details'], 'training_profile': saved})
+            access = call('GET', prefix + 'access')
+            self.assertTrue(access['programme_required'])
+            self.assertEqual(access['hypertrophy_required'], goal == 'hypertrophy')
+            status = call('GET', prefix + 'status')
+            self.assertEqual(status['assessment']['profile']['primary_goal'], goal)
+            self.assertIsNone(status['screening'])
+            if old_goal:
+                self.assertEqual(call('GET', prefix + 'plan')['plan']['training_goal'], old_goal)
+            call('POST', prefix + 'start-training', {}, status=422)
+            status = call('PUT', prefix + 'screening', {'screening': readiness,
+                          'expected_revision': status['state']['revision']}, web=web)
+            provider = MockProvider()
+            original = Generation.__init__
+
+            def synchronous(instance, *args, **kwargs):
+                original(instance, *args, **kwargs)
+                instance.background = False
+
+            def fixture_response(options):
+                response = provider.send(options)
+                if goal == 'strength':
+                    output = response['output'][0]['content'][0]
+                    proposal = json.loads(output['text'])
+                    proposal['assessment'] = 'Practise the target presses with repeatable effort and support them with pulling and lower-body work.'
+                    proposal['sessions'] = {day: {'reason': '', 'exercises': []} for day in proposal['sessions']}
+                    proposal['sessions']['Monday'] = {'reason': 'Bench practice and complementary work', 'exercises': [
+                        {'exercise_key': key, 'reason': reason, 'working': [{'repeat': sets, 'reps_min': reps,
+                         'reps_max': reps + 2, 'rest_seconds': rest, 'rir': 3}]}
+                        for key, reason, sets, reps, rest in (
+                            ('barbell_bench', 'Prioritise the bench press while fresh.', 4, 4, 180),
+                            ('chest_supported_row', 'Train upper back with support.', 3, 6, 120),
+                            ('hack_squat', 'Maintain lower-body strength within recovery.', 2, 6, 150),
+                        )]}
+                    output['text'] = json.dumps(proposal)
+                return response
+
+            with patch.object(Generation, '__init__', synchronous), \
+                 patch('coaching.private_alpha.generation.LiveProvider.send', side_effect=fixture_response):
+                request = {'request_key': f'controlled-goal-switch-{goal}-{status["state"]["revision"]}'}
+                job = call('POST', prefix + 'start-training', request, status=202, web=web)
+                duplicate = call('POST', prefix + 'start-training', request, status=202)
+            self.assertEqual(job['status'], 'awaiting_review',
+                             [item['message'] for item in (job.get('result') or {}).get('independent_validation', {}).get('mandatory_failures', [])])
+            self.assertEqual(job['id'], duplicate['id'])
+            self.assertEqual(len(provider.requests), 1)
+            self.assertIn(instructions, provider.requests[0]['instructions'])
+            sent=json.loads(provider.requests[0]['input'])
+            self.assertEqual(sent['athlete']['profile']['primary_goal'], goal)
+            self.assertIn(f'Develop {goal}',sent['roadmap']['assessment'])
+            candidate = call('GET', prefix + f"candidates/{job['candidate_id']}")
+            call('GET', prefix + f"candidates/{candidate['id']}", account=1, status=404)
+            acceptance = {'candidate_id': candidate['id'], 'digest': candidate['digest'],
+                          'expected_revision': status['state']['revision'], 'confirm_acceptance': True}
+            with patch.dict(os.environ, {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED':'0'}):
+                call('POST', prefix + 'accept-programme', acceptance, status=503)
+            call('POST', prefix + 'accept-programme', acceptance, web=web)
+            accepted = call('GET', prefix + 'plan')['plan']
+            self.assertEqual(accepted['training_goal'], goal)
+            if goal == 'strength':
+                session = next(workout for workout in accepted['workouts'] if workout['exercises'])
+                prescriptions = [exercise['prescription'] for exercise in session['exercises']]
+                self.assertEqual([row['exercise_key'] for row in prescriptions],
+                                 ['barbell_bench', 'chest_supported_row', 'hack_squat'])
+                sets = [[row for row in exercise['targets'] if row['set_type'] == 'working'] for exercise in prescriptions]
+                self.assertEqual([len(targets) for targets in sets], [4, 3, 2])
+                self.assertEqual([(row['reps_min'], row['reps_max'], row['rest_seconds'], row['rir']) for row in sets[0]],
+                                 [(4, 6, 180, 3)] * 4)
+            return accepted
+
+        with patch.dict(os.environ, {
+            'POCKETPT_TRAINING_GENERATION_ENABLED': '1',
+            'POCKETPT_TRAINING_ACCEPTANCE_ENABLED': '1',
+            'POCKETPT_TRAINING_SHARED_APPROVAL': '1',
+            'POCKETPT_TRAINING_TEST_BUDGET_NANO': str(cohort.MAX_BUDGET_NANO),
+        }):
+            strength = start('strength', 'Prioritise sustainable performance')
+            hypertrophy = start('hypertrophy', 'Review the accepted training block', 'strength')
+            next_strength = start('strength', 'Prioritise sustainable performance', 'hypertrophy')
+        self.assertNotEqual(next_strength['plan_id'], strength['plan_id'])
+        historic = call('GET', prefix + f"plan?candidate_id={strength['candidate_id']}")['plan']
+        self.assertEqual(historic['workouts'], strength['workouts'])
+        self.assertFalse(historic['active'])
+        call('POST', '/api/generateTrainingPlan', {}, status=422)
+        call('POST', prefix + 'generate', {}, status=404)
+        workout, exercise = self.sample_exercise(next_strength)
+        from datetime import date
+        day = date.fromisoformat(workout['date'])
+        with patch('progress_storage.current_day', return_value=day), patch('app.current_day', return_value=day):
+            page = call('GET', f'/api/home/training?date={day.isoformat()}')
+            self.assertEqual(page['plan_id'], next_strength['plan_id'])
+            self.assertIn(workout['id'], [session['id'] for session in page['sessions']])
+            call('POST', f"/api/trainingDiary/exercises/{exercise['exercise_id']}/replace",
+                 {'date': day.isoformat(), 'request_id': 'reviewed-plan-swap-test'}, status=409)
+            saved = call('PUT', prefix + f"exercises/{exercise['exercise_id']}/sets",
+                         {'date': day.isoformat(), 'sets': self.actual_sets(exercise), 'expected_revision': 0})
+            actual = next(row for row in saved['completions'] if row['exercise_id'] == exercise['exercise_id'])
+            diary = call('GET', prefix + f"diary?date={day.isoformat()}&workout_id={workout['id']}")
+            self.assertIn(actual, diary['completions'])
+
+        self.assertFalse(call('GET', prefix + 'status')['replacement_needed'])
+        call('PUT', '/api/trainingCoach/profile', {**profile, 'primary_goal': 'strength', 'session_minutes': 60})
+        call('GET', prefix + 'access')
+        updated = call('GET', prefix + 'status')
+        self.assertTrue(updated['replacement_needed'])
+        self.assertIsNone(updated['screening'])
+        call('PUT', prefix + 'screening', {'screening': readiness,
+             'expected_revision': updated['state']['revision']}, web=True)
+        from coaching.private_alpha import continuation
+        from coaching.private_alpha.normal import service_for
+        service = service_for(1)
+        with closing(service.store.connect()) as connection:
+            self.assertIsNone(continuation.assess(service, connection, service.state(connection), TODAY))
+        self.assertEqual(call('GET', prefix + 'plan')['plan']['plan_id'], next_strength['plan_id'])
+
+    def test_goal_transition_clears_readiness_without_rewriting_history(self):
+        from app import app
+        from test_training_coach import programme
+
+        self.setup_details()
+        client = app.test_client()
+        headers = self.headers[0]
+        prefix = '/api/training/programmes/'
+        raw = FIX[1]['state']['original']['input']
+        old_plan, _, _ = self.accept_generated_plan()
+        initial = client.get(prefix + 'status', headers=headers).json
+        self.assertIsNotNone(initial['screening'])
+        endurance = {**raw['profile'], 'primary_goal': 'endurance', 'sport': 'running',
+                     'available_days': ['Tuesday'], 'baseline': 'Comfortable twenty-minute runs.'}
+        saved = client.post('/api/userDetails', headers=headers, json={
+            **raw['body_details'], 'training_profile': endurance,
+        })
+        self.assertEqual(saved.status_code, 200, saved.json)
+        access = client.get(prefix + 'access', headers=headers).json
+        self.assertTrue(access['programme_required'])
+        self.assertFalse(access['hypertrophy_required'])
+        saved_profile = client.get('/api/trainingCoach/profile', headers=headers).json
+        self.assertEqual((saved_profile['primary_goal'], saved_profile['sport']), ('endurance', 'running'))
+        self.assertIsNone(client.get(prefix + 'status', headers=headers).json['screening'])
+        self.assertEqual(client.post(prefix + 'start-training', headers=headers, json={}).status_code, 422)
+
+        with patch('app.OpenAI') as legacy:
+            review = client.post('/api/trainingCoach/review', headers=headers, json={'feedback': ''})
+            self.assertEqual(review.status_code, 422, review.json)
+            legacy.assert_not_called()
+        status=client.get(prefix+'status',headers=headers).json
+        ready={'answers':dict.fromkeys(('symptoms','clinician_limits','pain_injury_illness','other_uncertainty'),'no'),
+               'restrictions':'','attested':True,'observed_on':TODAY.isoformat()}
+        screen=client.put(prefix+'screening',headers=headers,json={'screening':ready,'expected_revision':status['state']['revision']})
+        self.assertEqual(screen.status_code,200,screen.json)
+        timed=programme('running')
+        for week in timed['weeks']:
+            week['workouts']={day.pop('day_name'):day for day in week['workouts']}
+        provider=MockProvider()
+        def send_activity(options):
+            sent=json.loads(options['input'])
+            self.assertEqual(sent['profile']['sport'],'running')
+            self.assertIn('Develop endurance through running',sent['roadmap']['assessment'])
+            reply=provider.send(options)
+            reply['output'][0]['content'][0]['text']=json.dumps(timed)
+            return reply
+        original=Generation.__init__
+        def synchronous(instance,*args,**kwargs):
+            original(instance,*args,**kwargs)
+            instance.background=False
+        with patch.dict(os.environ, {
+                'POCKETPT_TRAINING_GENERATION_ENABLED':'1','POCKETPT_TRAINING_ACCEPTANCE_ENABLED':'1',
+                'POCKETPT_TRAINING_SHARED_APPROVAL':'1','POCKETPT_TRAINING_TEST_BUDGET_NANO':str(cohort.MAX_BUDGET_NANO),
+            }), patch.object(Generation,'__init__',synchronous), patch(
+                'coaching.private_alpha.generation.LiveProvider.send',side_effect=send_activity):
+            job=client.post(prefix+'start-training',headers=headers,json={'request_key':'running-transition-smoke'})
+            self.assertEqual(job.status_code,202,job.json)
+            self.assertEqual(job.json['status'],'awaiting_review',job.json)
+            candidate=client.get(prefix+f"candidates/{job.json['candidate_id']}",headers=headers).json
+            with closing(database.get_db_connection()) as connection:
+                self.assertEqual(connection.execute('SELECT COUNT(*) FROM training_plans WHERE user_id=1').fetchone()[0],1)
+            published=client.post(prefix+'accept-programme',headers=headers,json={
+                'candidate_id':candidate['id'],'digest':candidate['digest'],'expected_revision':candidate['state_revision'],
+                'confirm_acceptance':True})
+            self.assertEqual(published.status_code,200,published.json)
+        plan=client.get(prefix+'plan',headers=headers).json['plan']
+        self.assertEqual(plan['training_goal'],'endurance')
+        self.assertEqual(len(provider.requests),1)
+        self.assertEqual(len(plan['workouts']),28)
+        from datetime import date
+        from coaching.private_alpha.continuation import workout_evidence
+        workout,exercise=self.sample_exercise(plan)
+        day=date.fromisoformat(workout['date'])
+        with patch('app.OpenAI') as retired_replacement:
+            rejected=client.post(f"/api/trainingDiary/exercises/{exercise['exercise_id']}/replace",
+                                 headers=headers,json={'date':workout['date'],'reason':'Different route',
+                                                       'request_id':'shared-activity-replacement'})
+        self.assertEqual(rejected.status_code,409,rejected.json)
+        retired_replacement.assert_not_called()
+        with patch('progress_storage.current_day', return_value=day):
+            logged=client.put(prefix+f"exercises/{exercise['exercise_id']}/sets",headers=headers,json={
+                'date':workout['date'],'expected_revision':0,
+                'sets':[{'id':'run','weight':None,'reps':None,'seconds':1230,'distance_m':3100,'rpe':4,'completed':True}]})
+            self.assertEqual(logged.status_code,200,logged.json)
+            self.assertEqual(logged.json['day_totals']['logged_seconds'],1230)
+            self.assertEqual(logged.json['day_totals']['logged_distance_m'],3100)
+            evidence=client.get(prefix+'manual-review',headers=headers).json
+            self.assertEqual(workout_evidence(plan,evidence['logs'],day)[0]['status'],'recorded_complete')
+            self.assertEqual(workout_evidence(plan,[],day)[0]['status'],'unknown')
+        from datetime import timedelta
+        review_day=date.fromisoformat(plan['effective_until'])+timedelta(days=1)
+        with patch('progress_storage.current_day',return_value=review_day), \
+             patch('coaching.private_alpha.service.current_day',return_value=review_day), \
+             patch('coaching.private_alpha.generation.LiveProvider.send',
+                   side_effect=AssertionError('Incomplete activity results must not call the provider')) as sender:
+            continuation=client.post(prefix+'start-training',headers=headers,json={'request_key':'running-incomplete-hold'})
+        self.assertEqual(continuation.status_code,422,continuation.json)
+        sender.assert_not_called()
+        with closing(database.get_db_connection()) as connection:
+            self.assertEqual(connection.execute('SELECT COUNT(*) FROM training_plans WHERE user_id=1').fetchone()[0], 2)
+        scheduled = client.get('/api/getTrainingPlan', headers=headers, query_string={'date': plan['effective_from']})
+        self.assertEqual(scheduled.status_code, 200, scheduled.json)
+        self.assertEqual(scheduled.json['plan_id'], plan['plan_id'])
+        incompatible = client.put('/api/trainingCoach/profile', headers=headers, json={
+            **endurance, 'primary_goal': 'hypertrophy',
+        })
+        self.assertEqual(incompatible.status_code, 422, incompatible.json)
+        self.assertEqual(client.get('/api/trainingCoach/profile', headers=headers).json['sport'], 'running')
+
+        returned = client.put('/api/trainingCoach/profile', headers=headers, json={
+            **raw['profile'], 'primary_goal': 'strength', 'sport': 'resistance',
+        })
+        self.assertEqual(returned.status_code, 200, returned.json)
+        self.assertTrue(client.get(prefix + 'access', headers=headers).json['programme_required'])
+        current = client.get(prefix + 'status', headers=headers).json
+        self.assertIsNone(current['screening'])
+        self.assertEqual(current['state']['active_candidate'],plan['candidate_id'])
+        self.assertTrue(current['replacement_needed'])
+        self.assertGreater(current['state']['revision'], initial['state']['revision'])
+        self.assertEqual(current['assessment']['profile']['primary_goal'], 'strength')
+        history = client.get(prefix + f"plan?candidate_id={old_plan['candidate_id']}", headers=headers).json['plan']
+        self.assertEqual(history['workouts'], old_plan['workouts'])
+        scheduled = client.get('/api/getTrainingPlan', headers=headers, query_string={'date': plan['effective_from']})
+        self.assertEqual(scheduled.json['plan_id'], plan['plan_id'])
+        blocked = client.post(prefix + 'start-training', headers=headers, json={})
+        self.assertEqual(blocked.status_code, 422, blocked.json)
+
+    def test_new_deployment_settings_override_legacy_values(self):
+        self.assertTrue(cohort.generation_enabled())
+        self.assertTrue(cohort.acceptance_enabled())
+        self.assertFalse(cohort.generation_enabled('strength'))
+        self.assertFalse(cohort.acceptance_enabled('strength'))
+        with patch.dict(os.environ, {
+            'POCKETPT_TRAINING_GENERATION_ENABLED': '1',
+            'POCKETPT_TRAINING_ACCEPTANCE_ENABLED': '1',
+            'POCKETPT_TRAINING_SHARED_APPROVAL': '1',
+            'POCKETPT_TRAINING_TEST_BUDGET_NANO': str(cohort.MAX_BUDGET_NANO),
+        }):
+            self.assertTrue(cohort.generation_enabled('strength'))
+            self.assertTrue(cohort.acceptance_enabled('strength'))
+        with patch.dict(os.environ, {'POCKETPT_TRAINING_GENERATION_ENABLED': '0'}):
+            self.assertFalse(cohort.generation_enabled())
+            self.assertTrue(cohort.acceptance_enabled())
+        with patch.dict(os.environ, {'POCKETPT_TRAINING_SHARED_APPROVAL': '0'}):
+            self.assertFalse(cohort.generation_enabled())
+        with patch.dict(os.environ, {'POCKETPT_TRAINING_TEST_BUDGET_NANO': 'invalid'}):
+            self.assertFalse(cohort.generation_enabled())
+        with patch.dict(os.environ, {'POCKETPT_TRAINING_PROGRAMMES_ENABLED': '0'}):
+            self.assertFalse(cohort.generation_enabled())
+            self.assertFalse(cohort.acceptance_enabled())
+
     @staticmethod
     def actual_sets(exercise):
         prescription=exercise['prescription'];unweighted=prescription['measurement_unit'] in ('bodyweight','band_setup')
@@ -161,6 +450,37 @@ class CohortTests(unittest.TestCase):
             'expected_revision':status['state']['revision'],'confirm_acceptance':True})
         self.assertEqual(accepted.status_code,200,accepted.json)
         return service_for(1).plan(),provider,job
+
+    def test_unified_accept_rolls_back_on_exercise_storage_failure(self):
+        clear=self.setup_details()
+        original=Generation.__init__
+        def synchronous(instance,*args,**kwargs):
+            original(instance,*args,**kwargs);instance.background=False
+        provider=MockProvider()
+        with patch.object(Generation,'__init__',synchronous), patch(
+                'coaching.private_alpha.generation.LiveProvider.send',side_effect=provider.send):
+            self.assertEqual(self.finish_setup(clear).status_code,200)
+        job=self.call(0,'GET','generations').json['jobs'][0]
+        candidate=self.call(0,'GET',f"candidates/{job['candidate_id']}").json
+        status=self.call(0,'GET','status').json
+        body={'candidate_id':candidate['id'],'digest':candidate['digest'],
+              'expected_revision':status['state']['revision'],'confirm_acceptance':True}
+        with closing(database.get_db_connection()) as con,con:
+            before=tuple(con.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
+                         for table in ('training_plans','workouts','exercises','exercise_completions'))
+            con.execute("CREATE TRIGGER fail_unified_exercise BEFORE INSERT ON exercises BEGIN SELECT RAISE(ABORT,'fixture failure'); END")
+        from app import app
+        with patch.dict(app.config,{'TESTING':False}):
+            failed=app.test_client().post('/api/training/programmes/accept-programme',
+                                          headers=self.headers[0],json=body)
+        self.assertEqual(failed.status_code,500)
+        with closing(database.get_db_connection()) as con,con:
+            self.assertEqual(tuple(con.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
+                                   for table in ('training_plans','workouts','exercises','exercise_completions')),before)
+            self.assertIsNone(con.execute('SELECT active_candidate FROM alpha_state WHERE owner_id=1').fetchone()[0])
+            con.execute('DROP TRIGGER fail_unified_exercise')
+        accepted=self.call(0,'POST','accept-programme',body)
+        self.assertEqual(accepted.status_code,200,accepted.json)
 
     @staticmethod
     def insert_completion(user_id,day,exercise_id,workout_id,snapshot):

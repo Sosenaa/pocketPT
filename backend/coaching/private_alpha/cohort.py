@@ -7,10 +7,40 @@ from .accounting import RESERVE
 
 MAX_MEMBERS = 4
 MAX_BUDGET_NANO = MAX_MEMBERS * 2 * RESERVE
+LEGACY_GRANT_SOURCE = 'Owner-approved application-wide testing budget'
+RESISTANCE_GRANT_SOURCE = 'Owner-approved shared resistance testing budget'
+ACTIVITY_GRANT_SOURCE = 'Owner-approved shared activity testing budget'
+
+def setting(name, legacy):
+    """An explicit training setting takes precedence over a deployment's old key."""
+    return os.environ.get(name, os.environ.get(legacy, '0'))
+
+
+def training_enabled():
+    return setting('POCKETPT_TRAINING_PROGRAMMES_ENABLED', 'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED') == '1'
+
+
+def generation_enabled(goal='hypertrophy'):
+    if goal not in ('hypertrophy', 'strength', 'maintenance', 'mixed', 'endurance'):
+        return False
+    approved_scope = goal == 'hypertrophy' or (
+        os.environ.get('POCKETPT_TRAINING_GENERATION_ENABLED') == '1'
+        and os.environ.get('POCKETPT_TRAINING_SHARED_APPROVAL') == '1'
+        and 'POCKETPT_TRAINING_TEST_BUDGET_NANO' in os.environ)
+    return (training_enabled()
+            and approved_scope
+            and setting('POCKETPT_TRAINING_GENERATION_ENABLED', 'POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED') == '1'
+            and spending_enabled())
+
+
+def acceptance_enabled(goal='hypertrophy'):
+    enabled = (setting('POCKETPT_TRAINING_ACCEPTANCE_ENABLED', 'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCEPTANCE_ENABLED')
+               if goal == 'hypertrophy' else os.environ.get('POCKETPT_TRAINING_ACCEPTANCE_ENABLED'))
+    return training_enabled() and enabled == '1'
 
 
 def spending_enabled():
-    return os.environ.get('POCKETPT_HYPERTROPHY_SHARED_APPROVAL') == '1' and budget() > 0
+    return setting('POCKETPT_TRAINING_SHARED_APPROVAL', 'POCKETPT_HYPERTROPHY_SHARED_APPROVAL') == '1' and budget() > 0
 
 
 def ensure_user(user_id):
@@ -22,7 +52,7 @@ def ensure_user(user_id):
 
 def budget():
     try:
-        value = int(os.environ.get('POCKETPT_HYPERTROPHY_TEST_BUDGET_NANO', '0'))
+        value = int(setting('POCKETPT_TRAINING_TEST_BUDGET_NANO', 'POCKETPT_HYPERTROPHY_TEST_BUDGET_NANO'))
     except ValueError:
         return 0
     return value if 0 < value <= MAX_BUDGET_NANO else 0

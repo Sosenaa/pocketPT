@@ -426,12 +426,13 @@ class WeeklyCatalogueTests(unittest.TestCase):
             self.assertEqual(len(plan["days"]), 7)
             self.assertEqual(plan["meals_per_day"], count)
             self.assertTrue(all(len(day["meals"]) == count for day in plan["days"]))
-        with patch.object(self.module, "trainingPlanGen", return_value=({"ok": True}, 201)) as training:
+        with patch.object(self.module, "start_hypertrophy_training", return_value=({"id": "fixture-job", "status": "queued"}, 202)) as training:
             result = client.post("/api/generateFullPlan", json={"targets": TARGETS, "meals_per_day": 5})
-            self.assertEqual(result.status_code, 201)
-            self.assertEqual(result.get_json()["plan"]["meals_per_day"], 5)
+            self.assertEqual(result.status_code, 202)
+            self.assertEqual(result.get_json()["meal_plan"]["plan"]["meals_per_day"], 5)
+            self.assertEqual(result.get_json()["training_job"]["id"], "fixture-job")
             training.assert_called_once()
-        with patch.object(self.module, "trainingPlanGen") as training:
+        with patch.object(self.module, "start_hypertrophy_training") as training:
             result = client.post("/api/generateFullPlan", json={"targets": {**TARGETS, "fat_g": 0}})
             self.assertEqual(result.status_code, 422)
             training.assert_not_called()
@@ -491,7 +492,7 @@ class WeeklyCatalogueTests(unittest.TestCase):
             with self.subTest(count=count):
                 payload = {"targets": TARGETS, "meals_per_day": count}
                 self.assertEqual(client.post("/api/weeklyDietPlan", json=payload).status_code, 422)
-                with patch.object(self.module, "trainingPlanGen") as training:
+                with patch.object(self.module, "start_hypertrophy_training") as training:
                     self.assertEqual(client.post("/api/generateFullPlan", json=payload).status_code, 422)
                     training.assert_not_called()
         self.assertEqual(client.get("/api/weeklyDietPlan").status_code, 404)
@@ -576,10 +577,10 @@ class WeeklyCatalogueTests(unittest.TestCase):
         manual = client.post("/api/weeklyDietPlan", json={"target_mode": "manual", "targets": TARGETS})
         self.assertEqual(manual.get_json()["plan"]["targets"], TARGETS)
         self.assertEqual(manual.get_json()["plan"]["target_calculation"]["mode"], "manual")
-        with patch.object(self.module, "trainingPlanGen", return_value=({"ok": True}, 201)) as training:
+        with patch.object(self.module, "start_hypertrophy_training", return_value=({"id": "fixture-job", "status": "queued"}, 202)) as training:
             combined = client.post("/api/generateFullPlan", json={"target_mode": "automatic"})
-            self.assertEqual(combined.status_code, 201)
-            self.assertEqual(combined.get_json()["plan"]["targets"], estimate["targets"])
+            self.assertEqual(combined.status_code, 202)
+            self.assertEqual(combined.get_json()["meal_plan"]["plan"]["targets"], estimate["targets"])
             training.assert_called_once()
 
     def test_missing_profile_is_actionable_and_not_another_users(self):

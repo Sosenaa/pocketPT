@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../api";
 import { parseDate } from "../utils/dates";
 import UiIcon from "./UiIcon";
-import AITrainingAdjustment from "./AITrainingAdjustment";
 
 type Answers = { hunger: string; energy: string; recovery: string; difficulty: string;
   food_logging: string; plan_following: string; technique: string; notes: string };
@@ -32,13 +31,11 @@ export default function WeeklyReview({ end, refreshKey, blocked, onBusyChange, o
   const [state, setState] = useState<{ key: string; data: Review | null; error: string }>({ key: "", data: null, error: "" });
   const [drafts, setDrafts] = useState<Record<string, Answers>>({});
   const [saving, setSaving] = useState(false);
-  const [adjustmentBusy, setAdjustmentBusy] = useState(false);
   const [notice, setNotice] = useState({ end: "", error: "", message: "" });
   const pending = useRef<AbortController | null>(null);
   const data = state.key === key ? state.data : null;
   const answers = drafts[end] ?? data?.feedback ?? empty;
-  const disabled = saving || blocked || adjustmentBusy;
-  const adjustmentBusyChanged = useCallback((value: boolean) => { setAdjustmentBusy(value); onBusyChange(value); }, [onBusyChange]);
+  const disabled = saving || blocked;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -60,7 +57,7 @@ export default function WeeklyReview({ end, refreshKey, blocked, onBusyChange, o
 
   async function save(event: React.FormEvent) {
     event.preventDefault();
-    if (pending.current || blocked || adjustmentBusy || !data) return;
+    if (pending.current || blocked || !data) return;
     const controller = new AbortController(); pending.current = controller;
     setSaving(true); onBusyChange(true); setNotice({ end, error: "", message: "" });
     try {
@@ -103,7 +100,7 @@ export default function WeeklyReview({ end, refreshKey, blocked, onBusyChange, o
         <details className="pt-weekly-method"><summary>How we choose these suggestions</summary><p>We compare your saved goal, recorded sessions, weekly weight averages and check-in answers. Missing logs are not treated as missed meals. A target review needs four weeks with weigh-ins, confirmed complete food diaries, mostly following the plan and consistent saved targets.</p><p>These are cautious app rules, not a guarantee of progress. Suggestions do not change calories, exercise loads or past records. Recheck your answers if a suggestion doesn’t fit.</p><a href="https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/" target="_blank" rel="noreferrer">NHS: building strength gradually</a></details>
       </div>
     </div>}
-    {data && <AITrainingAdjustment key={end} end={end} refreshKey={`${revision}:${refreshKey}`} hasFeedback={Boolean(data.feedback)} blocked={saving || blocked} onBusyChange={adjustmentBusyChanged} />}
+    {data && <p className="pt-progress-note">For programme changes, review your saved results and readiness in <Link to="/TrainingCoach">Training review</Link>.</p>}
     {data && data.history.length > 0 && <details className="pt-weekly-history"><summary>Previous check-ins</summary><ul>{data.history.map(entry => <li key={entry.week_end}><div><strong>Week ending {labelDate(entry.week_end)}</strong><span>Hunger: {entry.hunger} · Energy: {entry.energy} · Recovery: {entry.recovery}</span>{entry.notes && <p>{entry.notes}</p>}</div><button type="button" disabled={disabled || entry.week_end === end} onClick={() => onSelectDate(entry.week_end)}>{entry.week_end === end ? "Viewing" : "View & edit"}</button></li>)}</ul></details>}
   </section>;
 }

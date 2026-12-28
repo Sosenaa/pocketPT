@@ -1,6 +1,7 @@
 """Eligibility for normal continuation after an accepted block expires."""
 from collections import defaultdict
 from datetime import timedelta
+import json
 
 from coaching.disciplines.hypertrophy_lifecycle import RULES, fresh_report
 from coaching.resistance.observations import number
@@ -34,9 +35,7 @@ def workout_evidence(plan, logs, today):
         if not exercises or validate_date(workout['date']) > today:
             continue
         records = [actual.get((workout['date'], workout['id'], e['exercise_id']), {}) for e in exercises]
-        if all(completion_recorded(r) and not any(s.get('completed') and
-               (s.get('rir') is None or s.get('reps') is None) for s in working(r.get('sets', [])))
-               for r in records):
+        if all(measured_session(e['prescription'], r) for e, r in zip(exercises, records)):
             status = 'recorded_complete'
         elif all(r.get('skipped') is True and r.get('is_complete') is False for r in records):
             status = 'confirmed_skipped'
@@ -47,6 +46,24 @@ def workout_evidence(plan, logs, today):
             status = 'unknown'
         outcomes.append({'workout_id': workout['id'], 'date': workout['date'], 'status': status})
     return outcomes
+
+
+def measured_session(prescription, record):
+    from .service import completion_recorded
+    if not completion_recorded(record):
+        return False
+    if prescription.get('alpha_policy') or 'typed_prescription' in prescription or 'kind' not in prescription:
+        return not any(s.get('completed') and (s.get('rir') is None or s.get('reps') is None)
+                       for s in working(record.get('sets', [])))
+    rows = record.get('sets', [])
+    if not rows or len(rows) != sum(t['repeat'] for t in prescription.get('targets', [])):
+        return False
+    fields = ('seconds', 'distance_m')
+    if prescription['kind'] == 'resistance':
+        fields = ('reps',)
+    elif prescription['kind'] == 'timed':
+        fields = ('seconds',)
+    return all(s.get('completed') and any((s.get(field) or 0) > 0 for field in fields) for s in rows)
 
 
 def _hold(code, message):
@@ -76,6 +93,17 @@ def measured_working_sets(exercise, record):
     return actual
 
 
+def replacement_needed(previous, current):
+    """Recognise an incompatible accepted prescription after a saved constraint change."""
+    profile_fields = ('primary_goal', 'sport', 'equipment', 'limitations', 'available_days',
+                      'session_minutes', 'requested_sessions_per_week', 'committed_days',
+                      'event_date', 'event_type')
+    old_profile, new_profile = previous['profile'], current['profile']
+    return (any(old_profile.get(field) != new_profile.get(field) for field in profile_fields)
+            or previous['body_details']['trainingEnvironment'] != current['body_details']['trainingEnvironment']
+            or previous.get('session_time_limits', {}) != current.get('session_time_limits', {}))
+
+
 def assess(service, con, state, today):
     """Use the caller's write transaction. Return a receipt for a repeat only."""
     identity = state['active_candidate']
@@ -84,8 +112,14 @@ def assess(service, con, state, today):
     candidate = service._row(con, 'alpha_candidates', identity)
     if candidate['status'] != 'accepted' or not candidate['plan_id']:
         _hold('accepted_programme_required', 'Open and review your current programme before continuing.')
-    if candidate['assessment_id'] != state['assessment_id']:
-        _hold('continuation_assessment_changed', 'Your assessment changed. Review the current prescription against your updated details.')
+    assessment_changed = candidate['assessment_id'] != state['assessment_id']
+    if assessment_changed:
+        before = service._row(con, 'alpha_assessments', candidate['assessment_id'])
+        current = service._row(con, 'alpha_assessments', state['assessment_id'])
+        if replacement_needed(json.loads(before['body_json']), json.loads(current['body_json'])):
+            # Replacing an incompatible plan requires a new reviewed prescription.
+            # Readiness and unresolved concerns are checked before this decision.
+            return None
     plan = service._plan(con, identity)
     if validate_date(plan['effective_until']) >= today:
         raise ValueError('Your current programme is already active.')
@@ -101,6 +135,10 @@ def assess(service, con, state, today):
     gaps = [r for r in outcomes if r['status'] != 'recorded_complete']
     if outcomes and not gaps:
         return None
+    if plan.get('provenance', {}).get('generation_contract') == 'activity-block.1':
+        _hold('incomplete_activity_results', 'Record the missing intervals and recovery before reviewing progression.')
+    if assessment_changed:
+        _hold('continuation_assessment_changed', 'Your training details changed and the previous block has gaps. Record completed work or request an individual review before continuing.')
     last_gap = max(gaps, key=lambda r: r['date']) if gaps else None
     later = defaultdict(list)
     for workout in plan['workouts']:

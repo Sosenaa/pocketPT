@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { API_BASE_URL } from "../api";
 import UiIcon from "./UiIcon";
@@ -7,7 +7,6 @@ import type { TrainingExercise } from "./TrainingExerciseRow";
 import { useTrainingDiary } from "../hooks/useDailyTracking";
 import { dateKey, parseDate, moveDate, validDateKey } from "../utils/dates";
 import TrainingProgress from "./TrainingProgress";
-import type { TrainingAdjustment } from "./AITrainingAdjustment";
 import TrainingAuditSummary from './TrainingAuditSummary';
 import type { TrainingAudit, TrainingStrategy } from './TrainingAuditSummary';
 
@@ -15,7 +14,9 @@ type Workout = {
   id: number; day_name: string; focus: string; exercise_duration: string;
   exercises: TrainingExercise[];
 };
-type TrainingPlanData = { plan_name: string; workouts: Workout[]; adjustment: TrainingAdjustment | null;
+type HistoricalAdjustment = { start_date: string; end_date: string; status: string; stopped_on: string | null;
+  proposal: { title: string; follow_up: string } };
+type TrainingPlanData = { plan_name: string; workouts: Workout[]; adjustment: HistoricalAdjustment | null;
   coaching?: {week:number; assessment:string; profile_status?:string; audit?:TrainingAudit; strategy?:TrainingStrategy} };
 type View = "day" | "week" | "plan";
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -36,9 +37,6 @@ export default function TrainingPlan() {
   const selectedDate = parseDate(selectedDateKey);
   const selectedDay = weekdays[(selectedDate.getDay() + 6) % 7];
   const plan = loadedDate === selectedDateKey ? savedPlan : null;
-  const [generating, setGenerating] = useState(false);
-  const mutation = useRef(false);
-  const pending = useRef<AbortController | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -46,7 +44,10 @@ export default function TrainingPlan() {
       try {
         const response = await fetch(`${API_BASE_URL}/api/getTrainingPlan?date=${selectedDateKey}`, { credentials: "include", signal: controller.signal });
         if (response.status === 401) { navigate("/Login"); return; }
-        if (response.status === 404) { if (!controller.signal.aborted) setPlan(null); return; }
+        if (response.status === 404 || response.status === 409) {
+          if (!controller.signal.aborted) { setPlan(null); setError(""); }
+          return;
+        }
         if (!response.ok) throw new Error("Could not load your training plan. Refresh the page to try again.");
         const data: TrainingPlanData = await response.json();
         if (!controller.signal.aborted) { setPlan(data); setError(""); }
@@ -57,12 +58,12 @@ export default function TrainingPlan() {
       }
     }
     void loadPlan();
-    return () => { controller.abort(); pending.current?.abort(); };
+    return () => controller.abort();
   }, [navigate, selectedDateKey]);
 
   const workout = plan?.workouts.find(entry => entry.day_name === selectedDay);
   const tracking = useTrainingDiary(selectedDateKey, workout?.id);
-  const busy = generating || Boolean(tracking.busy);
+  const busy = Boolean(tracking.busy);
   const exercises = workout?.exercises ?? [];
   const isToday = selectedDateKey === dateKey();
   const complete = Boolean(workout && tracking.data?.completed_workout_ids.includes(workout.id));
@@ -72,7 +73,7 @@ export default function TrainingPlan() {
     .map(name => plan?.workouts.find(entry => entry.day_name === name)).find(entry => entry && entry.exercises.length > 0);
 
   function selectDay(name: string) {
-    if (mutation.current || busy) return;
+    if (busy) return;
     setSelectedDateKey(moveDate(selectedDateKey, weekdays.indexOf(name) - weekdays.indexOf(selectedDay)));
     setMessage("");
     setView("day");
@@ -84,37 +85,6 @@ export default function TrainingPlan() {
 
   async function markComplete() {
     if (workout && !busy && await tracking.completeWorkout(workout.id)) setMessage(`Workout completed for ${selectedDateKey}.`);
-  }
-
-  async function regenerate() {
-    if (mutation.current || tracking.busy) return;
-    mutation.current = true;
-    setGenerating(true);
-    setError("");
-    setMessage("");
-    const controller = new AbortController();
-    pending.current = controller;
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/regenerateWorkout`, {
-        method: "POST", credentials: "include", signal: controller.signal,
-      });
-      if (response.status === 401) { navigate("/Login"); return; }
-      if (!response.ok) throw new Error("Could not generate a new training plan. Please try again.");
-      const refreshed = await fetch(`${API_BASE_URL}/api/getTrainingPlan?date=${selectedDateKey}`, { credentials: "include", signal: controller.signal });
-      if (refreshed.status === 401) { navigate("/Login"); return; }
-      if (!refreshed.ok) throw new Error("Your new plan could not be loaded. Refresh the page to try again.");
-      const data: TrainingPlanData = await refreshed.json();
-      if (!controller.signal.aborted) {
-        setPlan(data); setLoadedDate(selectedDateKey);
-        setView("day");
-        setMessage("Your new training plan is ready.");
-      }
-    } catch (err) {
-      if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Could not generate your plan.");
-    } finally {
-      mutation.current = false;
-      if (!controller.signal.aborted) setGenerating(false);
-    }
   }
 
   return <main className="pt-training-page">
@@ -185,7 +155,7 @@ export default function TrainingPlan() {
         const active = Boolean(entry?.exercises.length);
         return <button type="button" key={name} className={`pt-training-day-card${name === todayName ? " is-today" : ""}`} onClick={() => selectDay(name)}><span className="pt-training-day-name">{name}{name === todayName && <small>Today</small>}</span><UiIcon name={active ? "dumbbell" : "rest"} size={28} /><strong>{entry?.focus || "Recovery day"}</strong><span>{active ? `Est. ${entry?.exercise_duration} · ${entry?.exercises.length} exercises` : "Rest & recover"}</span><span className="pt-training-view-day">View day<UiIcon name="arrow" size={16} /></span></button>;
       })}</div></section>}
-      {view === "plan" && <section className="pt-panel pt-training-plan-settings"><p className="pt-eyebrow">YOUR SAVED PLAN</p><h2>{plan.plan_name}</h2><p>A weekly structure with {trainingDays} training days. Your exercises, sets and rep ranges are saved with this plan.</p><div className="pt-training-plan-summary"><span><UiIcon name="calendar" />7 days</span><span><UiIcon name="dumbbell" />{plan.workouts.reduce((sum, entry) => sum + entry.exercises.length, 0)} exercise slots</span></div><Link to="/UserForm" className="pt-panel-link">Update goals or training preferences<UiIcon name="arrow" size={17} /></Link><div className="pt-training-generate"><h3>Ready for a new routine?</h3><p>Generate a new plan using your saved details. It becomes your active training plan.</p><button type="button" className="pt-primary-button" disabled={busy} onClick={() => void regenerate()}><UiIcon name="refresh" size={17} />{busy ? "Building your plan…" : "Generate new plan"}</button></div></section>}
+      {view === "plan" && <section className="pt-panel pt-training-plan-settings"><p className="pt-eyebrow">YOUR SAVED PLAN</p><h2>{plan.plan_name}</h2><p>A weekly structure with {trainingDays} training days.</p><div className="pt-training-plan-summary"><span><UiIcon name="calendar" />7 days</span><span><UiIcon name="dumbbell" />{plan.workouts.reduce((sum, entry) => sum + entry.exercises.length, 0)} exercise slots</span></div><Link to="/TrainingCoach" className="pt-panel-link">Update training preferences or review a replacement<UiIcon name="arrow" size={17} /></Link></section>}
     </>}
   </main>;
 }

@@ -130,9 +130,8 @@ class HoldWorkflowTests(unittest.TestCase):
             before = training_coach.state_token(con, 1)
         with patch('app.OpenAI') as provider:
             response = self.client.post('/api/trainingCoach/review', json={'feedback': ''})
-        self.assertEqual(response.status_code, 200, response.get_json())
-        self.assertIsNone(response.get_json()['id'])
-        self.assertEqual(response.get_json()['programme']['decision'], 'keep')
+        self.assertEqual(response.status_code, 422, response.get_json())
+        self.assertIn('temporarily unavailable', response.get_json()['error'])
         provider.return_value.responses.create.assert_not_called()
         with closing(self.connection()) as con:
             self.assertEqual(training_coach.state_token(con, 1), before)

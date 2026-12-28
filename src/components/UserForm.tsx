@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../api";
 import NutritionTargetFields from "./NutritionTargetFields";
 import MealCountField from "./MealCountField";
@@ -95,8 +95,8 @@ export default function UserForm() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || data.message || "Could not save your details.");
       if (!generateOnSave) { navigate("/Dashboard"); return; }
-      const endpoint = action === "generatedDietPlan" ? "weeklyDietPlan" : action;
-      const actionResponse = await fetch(`${API_BASE_URL}/api/${endpoint}`, {
+      if (action === "generateTrainingPlan") { navigate("/TrainingCoach"); return; }
+      const actionResponse = await fetch(`${API_BASE_URL}/api/weeklyDietPlan`, {
         credentials: "include", method: "POST", signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ meals_per_day: mealsPerDay,
@@ -105,7 +105,7 @@ export default function UserForm() {
       if (actionResponse.status === 401) { navigate("/Login"); return; }
       const actionData = await actionResponse.json();
       if (!actionResponse.ok) throw new Error(actionData.error || "Could not generate your plan. Please try again.");
-      if (!controller.signal.aborted) navigate(action === "generatedDietPlan" ? "/DietPlan" : "/Plan");
+      if (!controller.signal.aborted) navigate(action === "generatedDietPlan" ? "/DietPlan" : "/TrainingCoach");
     } catch (err) {
       if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Something went wrong while creating your plan.");
     } finally {
@@ -140,9 +140,10 @@ export default function UserForm() {
           <section className="pt-panel pt-user-section" aria-labelledby="goals-heading">
             <header className="pt-user-section-heading"><span>02</span><div><h2 id="goals-heading">Goals & lifestyle</h2><p>Tell us what you’re working towards.</p></div><UiIcon name="target" size={23} /></header>
             <div className="pt-user-fields">
-              <label htmlFor="goal">Your main goal<select id="goal" required value={goal} onChange={event => setGoal(event.target.value)}><option value="">Choose your goal</option>{goals.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+              <label htmlFor="goal">Nutrition goal<select id="goal" required value={goal} onChange={event => setGoal(event.target.value)}><option value="">Choose your goal</option>{goals.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
               <label htmlFor="activity">Activity level<select id="activity" required value={activity} aria-describedby="activity-help" onChange={event => setActivity(event.target.value)}><option value="">Choose your activity level</option>{activities.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
             </div>
+            {hasProfile && <Link to="/TrainingCoach">Edit your training goal</Link>}
             <p id="activity-help" className="pt-user-help">{activities.find(([value]) => value === activity)?.[2] || "Consider your usual movement and exercise across the week."}</p>
             <div className="pt-user-training-field"><label htmlFor="training-environment"><UiIcon name="dumbbell" size={17} /> Where do you train?<select id="training-environment" required value={trainingEnvironment} onChange={event => setTrainingEnvironment(event.target.value)}><option value="">Choose your training environment</option>{environments.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label></div>
           </section>

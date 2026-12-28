@@ -20,6 +20,17 @@ from .screening_contract import screening
 from .frozen import VERSION,schema
 
 POLICY='pocketpt.private-alpha.stage84.v1'
+RESISTANCE_GOALS = ('hypertrophy', 'strength', 'maintenance', 'mixed')
+
+
+def supports_profile(profile):
+    return profile.get('sport') == 'resistance' and profile.get('primary_goal') in RESISTANCE_GOALS
+
+
+def programme_supported(profile):
+    from training_coach import SPORTS, GOALS
+    return supports_profile(profile) or (profile.get('sport') in SPORTS and profile['sport'] != 'resistance'
+        and profile.get('primary_goal') in GOALS and profile['primary_goal'] not in ('strength', 'hypertrophy'))
 
 def eligible_catalogue(ctx):
     preferences=ctx.get('exercise_preferences') or ctx.get('review_report',{}).get('preferences',{})
@@ -41,12 +52,17 @@ def verify_frozen():
 class Authority:
     def __init__(self,input_context,roadmap,screen,*,flexibility=False,full_catalogue=False,initial_contract=False):
         verify_frozen();self.input=deepcopy(input_context)
-        module=default_registry().resolve('hypertrophy')
-        if input_context['profile']['primary_goal']!='hypertrophy' or input_context['profile']['sport']!='resistance':
-            raise ValueError('This isolated alpha supports reviewed hypertrophy only.')
-        ctx=module.constraints(Request('hypertrophy',deepcopy(input_context)))
+        profile = input_context['profile']
+        if not supports_profile(profile) or (not initial_contract and profile['primary_goal'] != 'hypertrophy'):
+            raise ValueError('Choose a supported resistance training goal.')
+        if profile['primary_goal'] == 'hypertrophy':
+            module=default_registry().resolve('hypertrophy')
+            ctx=module.constraints(Request('hypertrophy',deepcopy(input_context)))
+        else:
+            from training_audit import planning_context
+            ctx=planning_context(deepcopy(input_context))
         domain=None if initial_contract else strategy.default(ctx,catalogue.historical.candidates(ctx))
-        focus=parse_focus(ctx['profile'].get('specific_focus','')) if initial_contract else domain['focus']
+        focus=parse_focus(ctx['profile'].get('specific_focus','') if profile['primary_goal']=='hypertrophy' else '') if initial_contract else domain['focus']
         if focus['unsupported_detail'] and not initial_contract:raise ValueError('The requested regional detail requires review: '+str(focus['unsupported_detail']))
         # Retain the sealed historical catalogue for old candidates and replays.
         # Current initial generation applies eligibility and explicit avoids only.

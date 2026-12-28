@@ -30,6 +30,10 @@ class PlanWorkflowTests(unittest.TestCase):
         progress_tests.ProgressTests.setUp(self)
         self.patches.enter_context(patch("diet_storage.get_db_connection", side_effect=self.connection))
 
+    def use_supported_general_activity(self):
+        from training_coach import default_profile
+        self.assertEqual(self.client.put('/api/trainingCoach/profile', json={**default_profile(PROFILE), 'sport':'other'}).status_code, 200)
+
     def counts(self):
         with closing(self.connection()) as con:
             return tuple(con.execute(f"SELECT count(*) FROM {table}").fetchone()[0] for table in
@@ -54,28 +58,27 @@ class PlanWorkflowTests(unittest.TestCase):
         return response.get_json()
 
     def test_initial_plan_accepts_rep_ranges_timed_exercises_and_rest_days(self):
-        with self.provider():
+        self.use_supported_general_activity()
+        from training_plan_validation import validate_training_plan
+        self.assertEqual(validate_training_plan(deepcopy(PLAN))['workouts'][0]['exercises'][1]['reps'], '30 seconds')
+        before=self.counts()
+        with self.provider(), patch('coaching.private_alpha.normal.begin_training', return_value={'id':'fixture-job','status':'queued'}) as shared:
             response = self.client.post("/api/generateTrainingPlan", json={})
-        self.assertEqual(response.status_code, 201)
-        self.assertIn("Training", response.get_json()["message"])
-        with closing(self.connection()) as con:
-            self.assertEqual(con.execute("SELECT reps FROM exercises WHERE exercise_name='Plank'").fetchone()[0], "30 seconds")
+        self.assertEqual(response.status_code, 202)
+        self.assertEqual(response.json['status'], 'queued')
+        shared.assert_called_once()
+        self.assertEqual(self.counts(),before)
 
     def test_invalid_generation_propagates_on_all_routes_without_partial_writes(self):
+        self.use_supported_general_activity()
         routes = ("generateTrainingPlan", "regenerateWorkout", "generateFullPlan")
-        bad = deepcopy(PLAN)
-        bad["workouts"][0]["exercises"][0]["sets"] = "0"
-        with self.provider(bad):
+        with patch('app.OpenAI') as legacy, patch('coaching.private_alpha.normal.begin_training', side_effect=ValueError('Readiness required')) as shared:
             for route in routes:
-                before = self.counts()
-                self.assertEqual(self.client.post("/api/" + route, json={}).status_code, 502, route)
-                self.assertEqual(self.counts(), before)
-        with patch("app.OpenAI") as provider:
-            provider.return_value.responses.create.return_value = SimpleNamespace(output_text="not JSON")
-            self.assertEqual(self.client.post("/api/generateTrainingPlan", json={}).status_code, 502)
-        with patch("app.OpenAI", side_effect=OpenAIError("offline")):
-            for route in routes:
-                self.assertEqual(self.client.post("/api/" + route, json={}).status_code, 502)
+                before=self.counts()
+                self.assertEqual(self.client.post('/api/'+route,json={}).status_code,422)
+                self.assertEqual(self.counts(),before)
+            self.assertEqual(shared.call_count,3)
+            legacy.assert_not_called()
 
     def test_structurally_bad_or_nonsensical_plans_are_rejected(self):
         from training_plan_validation import validate_training_plan
@@ -89,12 +92,11 @@ class PlanWorkflowTests(unittest.TestCase):
             with self.subTest(plan=bad), self.assertRaises(ValueError):
                 validate_training_plan(bad)
 
-    def test_storage_failure_rolls_back_the_entire_generated_week(self):
+    def test_legacy_generation_route_does_not_write_when_readiness_missing(self):
+        self.use_supported_general_activity()
         before = self.counts()
-        with closing(self.connection()) as con, con:
-            con.execute("CREATE TRIGGER fail_new_exercise BEFORE INSERT ON exercises BEGIN SELECT RAISE(ABORT, 'test failure'); END")
-        with self.provider(), self.assertRaises(sqlite3.IntegrityError):
-            self.client.post("/api/generateTrainingPlan", json={})
+        with patch('coaching.private_alpha.normal.begin_training',side_effect=ValueError('Readiness required')):
+            self.assertEqual(self.client.post('/api/generateTrainingPlan',json={}).status_code,422)
         self.assertEqual(self.counts(), before)
 
     def test_missing_profile_and_guest_cannot_generate(self):

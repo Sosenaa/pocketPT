@@ -12,6 +12,15 @@ from datetime import datetime, timezone
 
 import database
 
+TRAINING_DDL = '''
+CREATE TABLE IF NOT EXISTS alpha_state(owner_id INTEGER PRIMARY KEY,revision INTEGER NOT NULL DEFAULT 0,assessment_id INTEGER,screen_id INTEGER,active_candidate INTEGER,paused INTEGER NOT NULL DEFAULT 0,legacy_fallback_plan_id INTEGER);
+CREATE TABLE IF NOT EXISTS alpha_assessments(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,body_json TEXT NOT NULL,digest TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS alpha_screens(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,assessment_id INTEGER NOT NULL,body_json TEXT NOT NULL,digest TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS alpha_candidates(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,request_key TEXT NOT NULL,digest TEXT NOT NULL,assessment_id INTEGER NOT NULL,screen_id INTEGER NOT NULL,state_revision INTEGER NOT NULL,roadmap_id INTEGER,plan_id INTEGER,status TEXT NOT NULL,bundle_json TEXT NOT NULL,validation_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(owner_id,request_key));
+CREATE TABLE IF NOT EXISTS alpha_human_reviews(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,candidate_id INTEGER NOT NULL,digest TEXT NOT NULL,body_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS alpha_events(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,kind TEXT NOT NULL,from_candidate INTEGER,to_candidate INTEGER,body_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+'''
+
 
 class SharedDatabaseStore:
     def __init__(self, owner_id: int):
@@ -35,14 +44,13 @@ def install(owner_id: int):
         raise ValueError("A valid PocketPT account ID is required.")
     from coaching.adapters.lifecycle_store import migrate_lifecycle
     from .generation import DDL as GENERATION_DDL
-    from .http import EXPERIMENTAL_DDL
 
     with closing(database.get_db_connection()) as con:
         if not con.execute("SELECT 1 FROM users WHERE id=?", (owner_id,)).fetchone():
             raise ValueError("The selected PocketPT account does not exist.")
         migrate_lifecycle(con)
         with con:
-            con.executescript(EXPERIMENTAL_DDL)
+            con.executescript(TRAINING_DDL)
             con.executescript(GENERATION_DDL)
             columns={row[1] for row in con.execute('PRAGMA table_info(alpha_state)')}
             if 'legacy_fallback_plan_id' not in columns:
@@ -55,11 +63,10 @@ def install_cohort_schema():
     """Explicit additive installation for the shared testing cohort."""
     from coaching.adapters.lifecycle_store import migrate_lifecycle
     from .generation import DDL as GENERATION_DDL
-    from .http import EXPERIMENTAL_DDL
     with closing(database.get_db_connection()) as con:
         migrate_lifecycle(con)
         with con:
-            con.executescript(EXPERIMENTAL_DDL)
+            con.executescript(TRAINING_DDL)
             con.executescript(GENERATION_DDL)
             columns={row[1] for row in con.execute('PRAGMA table_info(alpha_state)')}
             if 'legacy_fallback_plan_id' not in columns:

@@ -1,6 +1,5 @@
 """Normal PocketPT onboarding and programme actions over the frozen engine."""
 from datetime import timedelta
-import os
 from coaching.contracts import CoachingError
 
 from . import cohort
@@ -25,16 +24,14 @@ def save_readiness(user_id, answers, *, setup_attempt=None, replay_only=False):
         current['state']['revision'],setup_attempt=setup_attempt,replay=True,replay_only=replay_only)
 
 
-def begin_training(user_id, *, setup_attempt=None):
+def begin_training(user_id, *, setup_attempt=None, request_key=None):
     """Start once under the operator-approved shared budget. Never retry a dispatch."""
-    if (os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED') != '1' or
-        os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED') != '1' or
-        not cohort.spending_enabled()):
+    if not cohort.generation_enabled():
         raise ValueError('Training generation is temporarily unavailable. Your details are saved.')
     from progress_storage import current_day
     service = service_for(user_id)
     engine = Generation(service, enabled=True, cohort_budget=True)
-    return engine.start_shared((current_day()+timedelta(days=1)).isoformat(),setup_attempt=setup_attempt)
+    return engine.start_shared((current_day()+timedelta(days=1)).isoformat(),setup_attempt=setup_attempt,request_key=request_key)
 
 
 def accept_training(user_id, candidate_id, digest, revision, confirmed):

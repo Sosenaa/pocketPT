@@ -11,7 +11,7 @@ test('coaching uses the original PocketPT account token and backend API',async()
   const fetcher=jest.spyOn(global,'fetch').mockResolvedValue({ok:true,status:200,json:async()=>({service:'pocketpt_hypertrophy_coaching',policy_version:'stage84'})} as Response);
   await shared.storeToken(token);
   await coach.coachingApi('status');
-  expect(fetcher).toHaveBeenCalledWith('https://pocketpt.onrender.com/api/coaching/hypertrophy/status',expect.objectContaining({credentials:'omit',headers:expect.objectContaining({Authorization:`Bearer ${token}`})}));
+  expect(fetcher).toHaveBeenCalledWith('https://pocketpt.onrender.com/api/training/programmes/status',expect.objectContaining({credentials:'omit',headers:expect.objectContaining({Authorization:`Bearer ${token}`})}));
 });
 
 test('the coaching account gate is read through the normal API session',async()=>{
@@ -20,5 +20,5 @@ test('the coaching account gate is read through the normal API session',async()=
   await shared.storeToken('synthetic-device-session-token');
   const fetcher=jest.spyOn(global,'fetch').mockResolvedValue({ok:true,status:200,json:async()=>({enabled:false})} as Response);
   await expect(coach.coachingApi('access')).resolves.toEqual({enabled:false});
-  expect(fetcher).toHaveBeenCalledWith('https://pocketpt.onrender.com/api/coaching/hypertrophy/access',expect.anything());
+  expect(fetcher).toHaveBeenCalledWith('https://pocketpt.onrender.com/api/training/programmes/access',expect.anything());
 });

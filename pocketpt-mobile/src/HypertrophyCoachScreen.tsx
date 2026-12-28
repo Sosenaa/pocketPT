@@ -33,7 +33,7 @@ function candidateWeeklyVolume(candidate:CoachingCandidate) {
   const targets:{set_type?:string;repeat:number}[]=exercises.flatMap(exercise=>
     exercise.targets
       ? exercise.targets.map(target=>({set_type:target.set_type,repeat:target.repeat}))
-      : exercise.typed_prescription.sets.map(target=>({set_type:target.set_type,repeat:target.repeat})));
+      : (exercise.typed_prescription?.sets ?? []).map(target=>({set_type:target.set_type,repeat:target.repeat})));
   return {
     working:candidate.validation.measurements?.weekly_working_sets ?? targets.filter(target=>target.set_type==='working').reduce((total,target)=>total+target.repeat,0),
     preparation:candidate.validation.preparation
@@ -42,7 +42,7 @@ function candidateWeeklyVolume(candidate:CoachingCandidate) {
   };
 }
 
-export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:WorkoutIntent;focused?:boolean}={}) {
+export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorkouts}:{intent?:WorkoutIntent;focused?:boolean;onSavedWorkouts?:()=>void}={}) {
   const {member}=useSession();
   const authenticated=Boolean(member);
   const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
@@ -52,14 +52,14 @@ export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:Wo
   const [foreground,setForeground]=useState(AppState.currentState!=='background');
   const [status,setStatus]=useState<CoachingStatus|null>(null),[plan,setPlan]=useState<CoachingPlan|null>(null),[jobs,setJobs]=useState<CoachingJob[]>([]),[candidate,setCandidate]=useState<CoachingCandidate|null>(null);
   const [selectedDate,setSelectedDate]=useState(today()),[diary,setDiary]=useState<TrainingDiary|null>(null),[opened,setOpened]=useState<number|null>(null),[review,setReview]=useState<{reason:string;action:string;incomplete_performance_evidence:boolean;logs:unknown[];reports:unknown[];decision_history?:{id:number;kind:string;body_json:string}[]}|null>(null);
-  const [assessmentStep,setAssessmentStep]=useState(0);
   const actionLock=useRef(false);
+  const generationKey=useRef<string | null>(null);
   const refresh=useCallback(async()=>{
     const [s,p,j,r]=await Promise.all([coachingApi<CoachingStatus>('status'),coachingApi<{plan:CoachingPlan|null}>('plan'),coachingApi<{jobs:CoachingJob[]}>('generations'),coachingApi<typeof review>('manual-review')]);
     setStatus(s);setPlan(p.plan);setJobs(j.jobs);setReview(r);
   },[]);
   useEffect(()=>{let active=true;void refresh().catch(e=>{if(active)setError(e instanceof Error?e.message:'Could not connect to coaching.');}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[refresh,member?.id]);
-  useEffect(()=>{const back=BackHandler.addEventListener('hardwareBackPress',()=>{if(pane==='assessment' && assessmentStep>0){setAssessmentStep(assessmentStep-1);return true;}if(pane!=='home'){setPane('home');return true;}return false;});return()=>back.remove();},[pane,assessmentStep]);
+  useEffect(()=>{const back=BackHandler.addEventListener('hardwareBackPress',()=>{if(pane!=='home'){setPane('home');return true;}return false;});return()=>back.remove();},[pane]);
   const handledIntent=useRef<WorkoutIntent|undefined>(undefined);
   const initialPlan=useRef(false);
   const [requestedWorkout,setRequestedWorkout]=useState<number>();
@@ -138,21 +138,24 @@ export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:Wo
     }catch(error){
       const refreshed=scope.current===workoutScope?await reloadDiary().catch(()=>undefined):undefined;
       const recorded=refreshed?.completions.find(e=>e.exercise_id===exercise.exercise_id);
-      const fields=['id','weight','reps','seconds','rir','setup_note','completed'] as const;
+      const fields=['id','weight','reps','seconds','distance_m','rpe','rir','setup_note','completed'] as const;
       if(recorded?.sets?.length===sets.length && recorded.sets.every((row,i)=>
         fields.every(field=>(row[field]??null)===(sets[i][field]??null))))return recorded;
       throw error;
     }finally{saveLock.current=false;}
   }
   const currentDay=status?.today || today();
+  const trainingGoal = status?.assessment?.profile?.primary_goal;
+  const goalChanged = Boolean(plan?.training_goal && trainingGoal && plan.training_goal !== trainingGoal);
+  const replacementNeeded = status?.replacement_needed ?? goalChanged;
   if(loading)return <Screen title="Coaching" report={<ReportIssue screen="Coaching" />}><Loader loading error="" retry={()=>{}} /></Screen>;
   if(!authenticated)return <Screen title="Coaching"><Notice error text="Sign in to your PocketPT account to continue." /></Screen>;
   if(!status)return <Screen title="Coaching" report={<ReportIssue screen="Coaching" context={{errors:[!!error && "training_load"]}} />}><Loader loading error={error} retry={()=>void action(refresh)} /></Screen>;
-  const reportScreen = pane==='assessment'?'Athlete assessment':pane==='screening'?'Readiness':pane==='programme'?'Programme':
+  const reportScreen = pane==='programme'?'Programme':
     pane==='train'?'Workout':pane==='history'?'Training history':pane==='feedback'?'Recovery & technique':'Coaching';
   const shownCandidate = pane==='programme' && !editingReadiness && !activeJob && currentCandidate &&
     (currentCandidate.status==='validated_pending_human_review'||currentCandidate.status==='reviewed_pending_acceptance') ? currentCandidate : null;
-  return <Screen title={pane==='home'?'Coaching':pane==='assessment'?'Athlete assessment':pane==='screening'?'Readiness':pane==='programme'?'Your programme':pane==='train'?'Workout':pane==='history'?'Training history':'Recovery & technique'}
+  return <Screen title={pane==='home'?'Train':pane==='programme'?'Your programme':pane==='train'?'Workout':pane==='history'?'Training history':'Recovery & technique'}
     report={<ReportIssue screen={reportScreen} context={{
       date: pane==='train' ? selectedDate : undefined,
       programme_id: pane==='train' || pane==='programme' ? plan?.plan_id : undefined,
@@ -162,7 +165,7 @@ export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:Wo
         shownCandidate?.validation.block?.weeks.flatMap(week => week.workouts.filter(w => w.exercises.length).map(w => ({
           focus:w.focus, exercises:w.exercises.map(e => ({
             exercise_key:e.exercise_key, name:e.name, measurement_unit:shownCandidate.bundle.units[e.exercise_key],
-            targets:(e.targets ?? e.typed_prescription.sets).map((t,index)=>({ ...t, rir:t.rir ?? e.typed_prescription.sets[index]?.rir })),
+            targets:(e.targets ?? e.typed_prescription?.sets ?? []).map((t,index)=>({ ...t, rir:t.rir ?? e.typed_prescription?.sets[index]?.rir })),
             recommendations:[e.instructions],
           })),
         }))),
@@ -172,9 +175,9 @@ export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:Wo
       ] : pane==='history' ? [review?.reason] : undefined,
       errors: [(!!error || (pane==='programme' && !!durationFailure)) && "coaching_action"],
     }} />}
-    onBack={pane==='home'?undefined:()=>pane==='assessment' && assessmentStep>0?setAssessmentStep(assessmentStep-1):setPane('home')} onRefresh={()=>void action(refresh)} refreshing={busy}>
+    onBack={pane==='home'?undefined:()=>setPane('home')} onRefresh={()=>void action(refresh)} refreshing={busy}>
     <Notice error text={error} /><Notice text={notice} />{status.synthetic && <Notice text="SYNTHETIC TEST ENVIRONMENT - these observations are not real training evidence." />}
-    {!status.enabled && <Notice error text="Hypertrophy coaching is paused. Your saved history remains available." />}
+    {!status.enabled && <Notice error text="Programme changes are paused. You can view your saved training history." />}
     {pane==='programme' && <>
       {status.screening?.status==='requires_review' && <Notice text="Your latest readiness answers need review before PocketPT can prepare or accept training." />}
       {status.screening?.status==='completed_no_reported_concerns' && !editingReadiness &&
@@ -184,11 +187,16 @@ export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:Wo
         <TrainingReadiness value={readiness} onChange={setReadiness} />
         <Button title="Save readiness" disabled={busy||!status.enabled||!status.assessment||!readinessComplete(readiness)} onPress={()=>void action(async()=>{await coachingApi('screening','PUT',{screening:{...readiness,observed_on:currentDay},expected_revision:status.state.revision});await refresh();setReadiness(emptyReadiness());setEditingReadiness(false);})} />
       </> : null}
-      {activeJob && <ProfessorProgress stage={activeJob.phase==='roadmap'?'reviewing':activeJob.phase==='draft'?'building':'checking'} goal="hypertrophy" />}
-      {!activeJob && !editingReadiness && (!latestCandidate || expiredCandidate) && (!plan || (plan.active && !!plan.effective_until && plan.effective_until<currentDay)) && status.screening?.status==='completed_no_reported_concerns' && <>
+      {activeJob && <ProfessorProgress stage={activeJob.phase==='roadmap'?'reviewing':activeJob.phase==='draft'?'building':'checking'} goal={trainingGoal} />}
+      {!activeJob && !editingReadiness && (!latestCandidate || expiredCandidate) && (!plan || replacementNeeded || (plan.active && !!plan.effective_until && plan.effective_until<currentDay)) && status.screening?.status==='completed_no_reported_concerns' && <>
         <Card><Txt bold size={22}>Your training programme</Txt><Txt muted>{plan?'Your completed programme and actual results remain in history. Review them before requesting another programme.':'Your saved assessment is ready for training preparation.'}</Txt>
-        {expiredCandidate && <Notice text="This unaccepted programme's start date has passed. Request a new candidate for a future date, then review and accept it. This may use the existing generation budget." />}
-        <Button title={plan?'Request next reviewed programme':jobs.length?'Generate training again':'Generate training'} disabled={busy||!status.enabled||!status.generation_enabled} onPress={()=>void action(async()=>{await coachingApi('start-training','POST',{});await refresh();})} />
+        {expiredCandidate && <Notice text="This programme’s start date has passed. Request a new programme to review and accept." />}
+        <Button title={replacementNeeded?'Request a replacement programme':plan?'Request next reviewed programme':jobs.length?'Generate training again':'Generate training'} disabled={busy||!status.enabled||!status.generation_enabled} onPress={()=>void action(async()=>{
+          generationKey.current ??= randomUUID();
+          await coachingApi('start-training','POST',{request_key:generationKey.current});
+          generationKey.current=null;
+          await refresh();
+        })} />
         {!status.generation_enabled && <Notice text="Training generation is temporarily unavailable. Your details are saved." />}</Card>
       </>}
       {readinessQuestions?.length ? <Card>
@@ -211,7 +219,7 @@ export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:Wo
         <HistoricalRoadmap value={candidate.bundle.roadmap} />
         <Card>
           <Txt bold size={18}>Programme start date: {candidate.bundle.start_date}</Txt>
-          {(()=>{const volume=candidateWeeklyVolume(candidate);return <>
+          {!candidate.validation.block?.weeks.some(week=>week.workouts.some(w=>w.exercises.some(e=>e.kind))) && (()=>{const volume=candidateWeeklyVolume(candidate);return <>
             <Txt>Weekly working sets: {volume.working}</Txt>
             <Txt muted>Preparation sets (warm-ups): {volume.preparation} - not counted in working-set volume</Txt>
           </>;})()}
@@ -230,7 +238,11 @@ export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:Wo
               <Txt bold size={20}>{w.day_name} · Est. {w.duration_minutes.toFixed(1)} min</Txt>
               <Txt bold size={14}>Current working prescription</Txt>
               {w.exercises.map((e,i)=>{
-                const typed=e.typed_prescription.sets;
+                const typed=e.typed_prescription?.sets ?? [];
+                if (e.kind) return <View key={i} style={{gap:5,marginVertical:7}}>
+                  <Txt bold>{i+1}. {e.name}</Txt>
+                  {e.targets?.map((t,n)=><Txt key={n}>{t.repeat} × {t.seconds ? `${t.seconds}s ` : ''}{t.distance_m ? `${t.distance_m} m ` : ''}{t.reps_min ? `${t.reps_min}–${t.reps_max} reps ` : ''}{t.effort} · {t.rest_seconds}s rest</Txt>)}
+                </View>;
                 const targets=(e.targets ?? typed).map((t,index)=>t.rir==null && typed[index]?.rir!=null ? {...t,rir:typed[index].rir} : t);
                 const unit=candidate.bundle.units[e.exercise_key];
                 const startingLoads=Array.from(new Set(targets.filter(t=>t.set_type==='working').map(t=>startingLoadRecommendation(t,unit)).filter((label):label is string=>label!==null)));
@@ -298,7 +310,7 @@ export default function HypertrophyCoachScreen({intent,focused=true}:{intent?:Wo
         {!summary && selectedDate<=currentDay && <Button title="Finish for now" secondary onPress={()=>{timer.stop();setSummary(true);}} />}
       </>}
     </>}
-    {pane==='history' && <><Txt>{review?.reason}</Txt><Txt muted>{review?.incomplete_performance_evidence?'Incomplete evidence - progression held.':'Available for manual review; no automatic progression.'}</Txt>{status.candidates.filter(x=>x.status==='accepted').map(x=><Card key={x.id}><Txt bold>Accepted programme {x.id}{x.id===status.state.active_candidate?' - current':''}</Txt><Button title="View saved workouts" secondary onPress={()=>void action(async()=>{setPlan((await coachingApi<{plan:CoachingPlan}>(`plan?candidate_id=${x.id}`)).plan);setPane('train');})} />{x.id!==status.state.active_candidate && <Button title="Restore this reviewed version" disabled={busy||!status.enabled||!status.acceptance_allowed} secondary onPress={()=>confirm('Restore reviewed programme?','Only routing changes. All dated actuals and old prescriptions remain in history.',()=>void action(async()=>{await coachingApi('rollback','POST',{expected_revision:status.state.revision,candidate_id:x.id});await refresh();}))} />}</Card>)}
+    {pane==='history' && <><Txt>{review?.reason}</Txt><Txt muted>{review?.incomplete_performance_evidence?'Incomplete evidence - progression held.':'Available for manual review; no automatic progression.'}</Txt>{onSavedWorkouts && <Button title="Browse workouts by date" secondary onPress={onSavedWorkouts} />}{status.candidates.filter(x=>x.status==='accepted').map(x=><Card key={x.id}><Txt bold>Accepted programme {x.id}{x.id===status.state.active_candidate?' - current':''}</Txt><Button title="View saved workouts" secondary onPress={()=>void action(async()=>{setPlan((await coachingApi<{plan:CoachingPlan}>(`plan?candidate_id=${x.id}`)).plan);setPane('train');})} />{x.id!==status.state.active_candidate && <Button title="Restore this reviewed version" disabled={busy||!status.enabled||!status.acceptance_allowed} secondary onPress={()=>confirm('Restore reviewed programme?','Only routing changes. All dated actuals and old prescriptions remain in history.',()=>void action(async()=>{await coachingApi('rollback','POST',{expected_revision:status.state.revision,candidate_id:x.id});await refresh();}))} />}</Card>)}
       {review?.logs.map((raw,i)=>{const entry=raw as {name?:string;date?:string;measurement_unit?:string;sets?:LoggedSet[]};return <Card key={i}><Txt bold>{entry.date} - {entry.name}</Txt><Txt muted>{unitName[entry.measurement_unit || '']}</Txt>{entry.sets?.map((s,n)=><Txt key={n} size={13}>{s.set_type==='warmup'?'Warm-up':'Working'} {n+1}: {s.reps ?? '?'} reps{s.weight==null?'':` - ${s.weight} kg`} - RIR {s.rir ?? 'unknown'} - {s.completed?'done':'partial'}</Txt>)}</Card>;})}
       {review?.decision_history?.filter(e=>e.kind==='manual_adjustment_proposed').map(e=>{const n=JSON.parse(e.body_json) as {kind:string;reason:string;proposed_change:string};return <Card key={e.id}><Txt bold>Proposed {n.kind} - awaiting review</Txt><Txt>{n.reason}</Txt><Txt>{n.proposed_change}</Txt><Txt muted>Your prescription has not changed.</Txt></Card>;})}</>}
     {pane==='feedback' && <><Feedback disabled={busy||!status.enabled} onSave={r=>action(async()=>{await coachingApi('observations','POST',{request_key:randomUUID(),report:{schema_version:1,observed_on:currentDay,...r}});await refresh();setNotice('Feedback saved for individual review. No automatic progression or regeneration.');})} onPause={()=>confirm('Pause PocketPT coaching?','New changes stop; history stays readable. Resuming requires the operator.',()=>void action(async()=>{await coachingApi('pause','POST',{});await refresh();}))} />

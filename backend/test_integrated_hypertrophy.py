@@ -7,7 +7,7 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
-from flask import Flask,session
+from flask import Flask
 
 import database
 from coaching.private_alpha.shared_store import SharedDatabaseStore, install_cohort_schema
@@ -130,22 +130,26 @@ class IntegratedHypertrophyTests(unittest.TestCase):
             con.execute('INSERT INTO coaching_profiles(user_id,profile_json) VALUES(1,?)',
                         (json.dumps({'primary_goal':'hypertrophy','sport':'resistance'}),))
         with patch.dict('os.environ', {'POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID':'1'}):
-            from app import legacy_training_write_blocked
-            with self.app.test_request_context('/api/generateTrainingPlan'):
-                session['id']=1
-                response=legacy_training_write_blocked()
-        self.assertEqual(response[1],409)
-        self.assertEqual(response[0].json['code'],'stage84_pathway_required')
+            from app import app as main
+            client=main.test_client()
+            with client.session_transaction() as browser:
+                browser['id']=1
+            with patch('app.OpenAI') as legacy:
+                response=client.post('/api/generateTrainingPlan',json={})
+            legacy.assert_not_called()
+        self.assertNotEqual(response.status_code,201)
 
     def test_unallowlisted_hypertrophy_account_cannot_fall_back_to_legacy_generation(self):
         with closing(database.get_db_connection()) as con, con:
             con.execute("INSERT INTO user_details(age,weight,height,gender,goal,trainingEnvironment,activity,user_id) VALUES(32,80,180,'male','gain_muscle','full_gym','medium_activity',2)")
-        from app import legacy_training_write_blocked
-        with self.app.test_request_context('/api/generateTrainingPlan'):
-            session['id']=2
-            response=legacy_training_write_blocked()
-        self.assertEqual(response[1],409)
-        self.assertEqual(response[0].json['code'],'stage84_pathway_required')
+        from app import app as main
+        client=main.test_client()
+        with client.session_transaction() as browser:
+            browser['id']=2
+        with patch('app.OpenAI') as legacy:
+            response=client.post('/api/generateTrainingPlan',json={})
+        legacy.assert_not_called()
+        self.assertNotEqual(response.status_code,201)
 
     def test_existing_registration_data_and_workout_tables_remain_in_same_database(self):
         with closing(database.get_db_connection()) as con:
@@ -188,7 +192,7 @@ class IntegratedHypertrophyTests(unittest.TestCase):
             future=con.execute("INSERT INTO training_plans(user_id,plan_name,effective_from) VALUES(1,'Stage84',?)",((TODAY.replace(day=TODAY.day+1)).isoformat(),)).lastrowid
             con.execute("INSERT INTO alpha_candidates(id,owner_id,request_key,digest,assessment_id,screen_id,state_revision,plan_id,status,bundle_json,validation_json) VALUES(1,1,'route-fixture-00001','route-digest',1,1,0,?,'accepted','{}','{}')",(future,))
             con.execute('UPDATE alpha_state SET active_candidate=1,legacy_fallback_plan_id=? WHERE owner_id=1',(legacy,))
-        with closing(database.get_db_connection()) as con, patch('coaching.private_alpha.integrated.allowlisted_account_id',return_value=1):
+        with closing(database.get_db_connection()) as con:
             self.assertIsNone(active_plan_id(1,TODAY.isoformat(),con))
             self.assertEqual(active_plan_id(1,(TODAY.replace(day=TODAY.day+1)).isoformat(),con),future)
             self.assertIsNone(active_plan_id(2,TODAY.isoformat(),con))

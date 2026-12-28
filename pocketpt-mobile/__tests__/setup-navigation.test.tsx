@@ -185,10 +185,10 @@ test("a new user finishes setup without reusing a cached default duration", asyn
   expect(await screen.findByText("Dashboard fixture")).toBeTruthy();
   expect(screen.queryByText("Ready when you are")).toBeNull();
   const coachingSave = mockAPI.mock.calls.find(([path, options]) =>
-    path === "trainingCoach/profile" && options?.method === "PUT");
-  expect(coachingSave?.[1]?.body).toHaveProperty("available_days");
-  expect(coachingSave?.[1]?.body).not.toHaveProperty("session_minutes");
-  expect(coachingSave?.[1]?.body).not.toHaveProperty("weekly_minutes");
+    path === "userDetails" && options?.method === "POST");
+  expect(coachingSave?.[1]?.body).toHaveProperty("training_profile.available_days");
+  expect(coachingSave?.[1]?.body).not.toHaveProperty("training_profile.session_minutes");
+  expect(coachingSave?.[1]?.body).not.toHaveProperty("training_profile.weekly_minutes");
   expect(mockAPI).toHaveBeenCalledWith(
     "mobile/setup/complete",
     expect.objectContaining({ method: "POST" }),

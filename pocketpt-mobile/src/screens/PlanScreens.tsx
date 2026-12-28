@@ -48,7 +48,7 @@ export function MealPlanScreen({ route, navigation }: ScreenProps<"MealPlan">) {
     />
   );
 }
-function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">['route']}) {
+function SavedWorkoutScreen({ route, onProgramme }: {route:BottomTabScreenProps<Tabs, "Train">['route']; onProgramme?: () => void}) {
   const {member} = useSession();
   const nav = useNav(),
     [date, setDate] = useSelectedDate(),
@@ -104,6 +104,7 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
         errors: [!!plan.error && "plan_load", !!diary.error && "training_load", !!action.error && "workout_save"],
       }} />}>
       <DateSelector value={date} onChange={setDate} disabled={action.busy} />
+      {onProgramme && <Button title="Back to your programme" secondary onPress={onProgramme} />}
       <Loader
         loading={(plan.loading && !plan.data) || (diary.loading && !diary.data)}
         error={plan.error || diary.error}
@@ -278,9 +279,9 @@ function LegacyTrainScreen({ route }: {route:BottomTabScreenProps<Tabs, "Train">
               <Txt>{plan.data.coaching.roadmap.find(w => w.week === plan.data?.coaching?.week)?.intent || 'Review your actual results and recovery with your coach before starting another block.'}</Txt>
               <TrainingAuditSummary audit={plan.data.coaching.audit} strategy={plan.data.coaching.strategy} week={plan.data.coaching.week} />
             </>}
-            <Button title="Review my programme" secondary icon="chatbubble-ellipses-outline" onPress={() => nav.navigate('Coach')} />
+            {!onProgramme && <Button title="Review my programme" secondary icon="chatbubble-ellipses-outline" onPress={() => nav.navigate('Main', {screen:'Train'})} />}
           </Card>}
-          {!plan.data.coaching && <Button title="Review my programme" secondary icon="chatbubble-ellipses-outline" onPress={() => nav.navigate('Coach')} />}
+          {!plan.data.coaching && !onProgramme && <Button title="Review my programme" secondary icon="chatbubble-ellipses-outline" onPress={() => nav.navigate('Main', {screen:'Train'})} />}
           <Button title={showWeek ? 'Hide weekly schedule' : 'View weekly schedule'} secondary onPress={() => setShowWeek(!showWeek)} />
           {showWeek && [...plan.data.workouts].sort((a, b) => (a.date || '').localeCompare(b.date || '')).map((item) => (
             <Card key={item.id}>
@@ -310,24 +311,30 @@ export function TrainScreen({ route, navigation }: BottomTabScreenProps<Tabs, "T
   }, [navigation]);
   const [gate,setGate]=useState<{kind:'checking'|'legacy'|'coaching'|'error';message?:string}>({kind:'checking'});
   const [attempt,setAttempt]=useState(0);
+  const [history,setHistory]=useState(false);
+  const savedWorkout = route.params?.savedWorkout;
+  const intentId = route.params?.intentId;
+  useEffect(() => { void Promise.resolve().then(() => setHistory(Boolean(savedWorkout))); }, [intentId, savedWorkout]);
   useEffect(()=>{
     let active=true;
+    if (!focused) return () => { active=false; };
     void Promise.resolve().then(()=>{if(active)setGate({kind:'checking'});});
     if(!memberId){void Promise.resolve().then(()=>{if(active)setGate({kind:'error',message:'Your PocketPT session is unavailable. Sign in again to load training.'});});return()=>{active=false;};}
-    if(!API_BASE_URL_CONFIGURED){void Promise.resolve().then(()=>{if(active)setGate({kind:'error',message:'PocketPT cannot check coaching access because this build has no backend address. Update the app or contact support; no legacy plan was loaded.'});});return()=>{active=false;};}
+    if(!API_BASE_URL_CONFIGURED){void Promise.resolve().then(()=>{if(active)setGate({kind:'error',message:'PocketPT cannot connect to training. Update the app or contact support.'});});return()=>{active=false;};}
     void coachingApi<CoachingAccess>('access').then(result=>{
-      if(!result || typeof result.allowed!=='boolean')throw new Error('The backend returned an invalid coaching access response. Retry the check; no legacy plan was loaded.');
+      if(!result || typeof result.allowed!=='boolean')throw new Error('Training availability could not be checked. Try again.');
       if(!active)return;
-      if(typeof result.hypertrophy_required!=='boolean' && result.code!=='backend_unavailable')throw new Error('The backend could not confirm your training goal. Retry the check; no legacy plan was loaded.');
+      const programmeRequired = result.programme_required ?? result.hypertrophy_required;
+      if(typeof programmeRequired!=='boolean' && result.code!=='backend_unavailable')throw new Error('The backend could not confirm your training goal. Try again.');
       if(result.code==='account_not_found'){
-        setGate({kind:'error',message:'PocketPT could not match this session to an account. Sign in again; no legacy plan was loaded.'});return;
+        setGate({kind:'error',message:'PocketPT could not match this session to an account. Sign in again.'});return;
       }
       if(result.code==='backend_unavailable'){
-        setGate({kind:'error',message:'The coaching service could not read its account setup. Check your connection and retry; no legacy plan was loaded.'});return;
+        setGate({kind:'error',message:'Training could not be loaded. Check your connection and try again.'});return;
       }
-      if(result.hypertrophy_required===false){setGate({kind:'legacy'});return;}
+      if(programmeRequired===false){setGate({kind:'legacy'});return;}
       if(!result.allowed){
-        if(result.hypertrophy_required){
+        if(programmeRequired){
           const message=result.code==='account_configuration_missing'
             ?'Hypertrophy coaching is not configured for this PocketPT service yet. Your existing training history is untouched; no legacy workout was loaded.'
             :result.code==='not_allowlisted'
@@ -338,15 +345,9 @@ export function TrainScreen({ route, navigation }: BottomTabScreenProps<Tabs, "T
         setGate({kind:'legacy'});return;
       }
       if(result.code==='schema_missing'){
-        setGate({kind:'error',message:'Your account is authorised for Stage 8.4, but its coaching data setup is incomplete. Please retry shortly; your existing training history is untouched.'});return;
+        setGate({kind:'error',message:'Your coaching data setup is incomplete. Retry shortly or contact support.'});return;
       }
-      if(result.code==='account_not_found'){
-        setGate({kind:'error',message:'The configured coaching account could not be found. Please contact support; no legacy plan was loaded.'});return;
-      }
-      if(result.code==='backend_unavailable'){
-        setGate({kind:'error',message:'The coaching service could not read its account setup. Check your connection and retry; no legacy plan was loaded.'});return;
-      }
-      if(!result.enabled){
+      if(!result.enabled && result.programme_required===undefined){
         setGate({kind:'error',message:result.code==='paused'
           ?'Hypertrophy coaching is paused for this account. Your existing training history is untouched.'
           :'Hypertrophy coaching is temporarily disabled for this account. Your existing training history is untouched.'});return;
@@ -354,18 +355,19 @@ export function TrainScreen({ route, navigation }: BottomTabScreenProps<Tabs, "T
       setGate({kind:'coaching'});
     }).catch(error=>{
       if(!active)return;
-      let message='Could not verify your coaching access. Check your connection and retry; no legacy plan was loaded.';
+      let message='Could not verify your coaching access. Check your connection and try again.';
       if(error instanceof ApiError && error.status===401)message='Your PocketPT session expired. Sign in again to load training.';
-      else if(error instanceof ApiError && error.status===404)message='This backend version cannot verify coaching access. Update the PocketPT service or retry later; no legacy plan was loaded.';
-      else if(error instanceof ApiError && error.status===0)message=`Could not verify your coaching access: ${error.message} Retry the check; no legacy plan was loaded.`;
-      else if(error instanceof Error && error.message)message=`Could not verify your coaching access: ${error.message} Retry the check; no legacy plan was loaded.`;
+      else if(error instanceof ApiError && error.status===404)message='Training is unavailable with this app and service version. Update the app or contact support.';
+      else if(error instanceof Error && error.message)message=`Could not verify your coaching access. ${error.message}`;
       setGate({kind:'error',message});
     });
     return()=>{active=false;};
-  },[memberId,attempt]);
+  },[memberId,attempt,focused]);
   if(gate.kind==='checking')return <Screen title="Train" report={<ReportIssue screen="Train" />}><Loader loading error="" retry={()=>setAttempt(n=>n+1)} /></Screen>;
   if(gate.kind==='error')return <Screen title="Train" report={<ReportIssue screen="Train" context={{errors:["coaching_access"]}} />}><Notice error text={gate.message} /><Button title="Retry access check" secondary onPress={()=>setAttempt(n=>n+1)} /></Screen>;
-  return gate.kind==='coaching'?<HypertrophyCoachScreen key={member?.id} intent={route.params} focused={focused} />:<LegacyTrainScreen route={route} />;
+  if (gate.kind !== 'coaching') return <SavedWorkoutScreen route={route} />;
+  if (history) return <SavedWorkoutScreen route={route} onProgramme={() => setHistory(false)} />;
+  return <HypertrophyCoachScreen key={member?.id} intent={route.params} focused={focused} onSavedWorkouts={() => setHistory(true)} />;
 }
 
 export function ReplaceExerciseScreen({ route, navigation }: ScreenProps<'ReplaceExercise'>) {

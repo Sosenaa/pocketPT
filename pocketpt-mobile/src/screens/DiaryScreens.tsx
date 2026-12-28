@@ -54,7 +54,7 @@ export function HomeScreen() {
   const legacy=standard.data?.workouts.find(w=>w.day_name===weekDay(date) && w.exercises.length>0);
   const workout=status?.sessions[0];
   const selectedToday=status?.today ?? current;
-  const openTrain=(selected=date,workoutId?:number)=>nav.navigate('Main',{screen:'Train',params:{date:selected,workoutId,intentId:randomUUID()}});
+  const openTrain=(selected=date,workoutId?:number,savedWorkout=false)=>nav.navigate('Main',{screen:'Train',params:{date:selected,workoutId,intentId:randomUUID(),...(savedWorkout ? {savedWorkout} : {})}});
   const title=workout?.focus ?? legacy?.focus ?? ({
     review:'Programme ready to review',generating:'Your programme is being prepared',options:'Your training options',
     upcoming:`Programme starts ${status?.start ?? ''}`,ended:'Programme complete',rest:'Rest day',standard:standard.data?'Rest day':'Your training',workout:'Your workout',
@@ -81,7 +81,7 @@ export function HomeScreen() {
       subtitle={workout?`Est. ${workout.duration} · ${workout.done} / ${workout.planned} working sets`:legacy?`Est. ${legacy.exercise_duration} · ${legacy.exercises.length} exercises`:'View your schedule'}>
       <Button title={action} icon="barbell-outline" onPress={()=>{
         if((status?.state==='upcoming'||status?.state==='rest')&&status.next)openTrain(status.next.date,status.next.id);
-        else openTrain(date,workout?.id);
+        else openTrain(date,workout?.id ?? legacy?.id,Boolean(legacy));
       }} />
       {status?.sessions.slice(1).map(session=><Button key={session.id} title={session.focus} secondary onPress={()=>openTrain(date,session.id)} />)}
     </WorkoutHero>}

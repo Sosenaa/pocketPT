@@ -56,7 +56,7 @@ class Service:
     def __init__(self,store):self.store=store;self.owner=Owner(store.owner_id);self.repo=Repository(store.connect)
     def state(self,con):return dict(con.execute('SELECT * FROM alpha_state WHERE owner_id=?',(self.owner.user_id,)).fetchone())
     def writable(self,state):
-        if state['paused']:fail('engine_disabled','Private alpha is paused; existing history remains readable.')
+        if state['paused']:fail('engine_disabled','Programme changes are paused for this account.')
     def _row(self,con,table,identity):
         if table not in ('alpha_assessments','alpha_screens','alpha_candidates'):raise ValueError('Unknown alpha record.')
         row=con.execute('SELECT * FROM '+table+' WHERE id=? AND owner_id=?',(identity,self.owner.user_id)).fetchone()
@@ -80,9 +80,10 @@ class Service:
             fail('invalid_input','Committed days must be distinct available days within the requested frequency.')
         if frequency is not None:profile['requested_sessions_per_week']=frequency
         if committed:profile['committed_days']=[day for day in WEEKDAYS if day in committed]
-        if profile['primary_goal']!='hypertrophy' or profile['sport']!='resistance':fail('invalid_input','This alpha supports resistance hypertrophy only.')
+        from .authority import programme_supported
+        if not programme_supported(profile):fail('invalid_input','Choose a compatible training goal and activity.')
         if not isinstance(body,dict) or set(body)!={'age','weight','height','gender','goal','trainingEnvironment','activity'}:fail('invalid_input','Complete your body and facility details.')
-        if body['trainingEnvironment'] not in ('full_gym','home','limited_gym') or body['goal']!='gain_muscle':fail('invalid_input','Confirm the hypertrophy objective and facilities.')
+        if body['trainingEnvironment'] not in ('full_gym','home','limited_gym'):fail('invalid_input','Confirm your training facilities.')
         for key in ('age','weight','height'):number(body[key],key,minimum=1,integer=key=='age')
         for key in ('gender','activity'):text(body[key],key,1,50)
         if 'allow_time_flexibility' in raw and type(raw['allow_time_flexibility']) is not bool:
@@ -152,15 +153,25 @@ class Service:
         a=self._row(con,'alpha_assessments',state['assessment_id']);s=self._row(con,'alpha_screens',state['screen_id'])
         body=json.loads(a['body_json']);screen=json.loads(s['body_json'])
         if s['assessment_id']!=a['id']:fail('stale_revision','Screening does not match the current assessment.')
+        today=current_day()
         actuals=self._logs(con)
         reports=concerns.load_reports(con,self.owner.user_id)
-        unresolved=concerns.unresolved(con,self.owner.user_id,current_day(),reports)
+        unresolved=concerns.unresolved(con,self.owner.user_id,today,reports)
         if require_resolved_concerns and unresolved:
             fail('review_required',concerns.HOLD_MESSAGE)
         structured_restriction=any('limitations' in report['fields'] for report in unresolved)
         context={'body_details':body['body_details'],'profile':body['profile'],'effective_from':start,
             'session_time_limits':body['session_time_limits'],'recent_results':actuals,'checkins':[{**r,'week_end':r['observed_on']} for _,r in reports],
             'feedback':'','previous_programme':None,'replaces_plan_id':None}
+        checkins = con.execute('SELECT week_end,feedback_json FROM weekly_checkins WHERE user_id=? AND week_end<=? '
+                               'ORDER BY week_end DESC LIMIT 4', (self.owner.user_id,today.isoformat()))
+        context['checkins'].extend({**json.loads(row['feedback_json']), 'week_end':row['week_end']} for row in checkins)
+        superseded = concerns.superseded_reports(con,self.owner.user_id)
+        preferred = max(((report['observed_on'], identity, report['preferences']) for identity,report in reports
+                         if identity not in superseded and report['observed_on']<=today.isoformat() and 'preferences' in report),
+                        default=None)
+        if preferred:
+            context['exercise_preferences'] = preferred[2]
         ready=screen['status']=='completed_no_reported_concerns' and not structured_restriction
         receipt={'version':1,'status':'completed_passed' if ready else 'reported_restrictions',
             'source':'Persisted alpha owner readiness self-report; not medical certification.',
@@ -169,12 +180,24 @@ class Service:
         return state,body,context,receipt,token
     def authority(self,roadmap,start,*,full_catalogue=False,initial_contract=False):
         if initial_contract:
-            if (not isinstance(roadmap,dict) or set(roadmap)!={'assessment','phases'} or
-                not isinstance(roadmap['assessment'],str) or not roadmap['assessment'].strip() or
-                not isinstance(roadmap['phases'],list) or len(roadmap['phases'])!=1 or
-                not isinstance(roadmap['phases'][0],dict) or set(roadmap['phases'][0])!={'id','purpose','horizon_weeks'} or
-                not all(isinstance(roadmap['phases'][0][key],str) and roadmap['phases'][0][key].strip() for key in ('id','purpose')) or
-                type(roadmap['phases'][0]['horizon_weeks']) is not int or not 1<=roadmap['phases'][0]['horizon_weeks']<=6):
+            allowed_roadmap = {'assessment','phases','review_cadence_weeks','event_timing','goal','sport'}
+            allowed_phase = {'id','purpose','horizon_weeks','start_date','end_date','horizon_reason','entry_criteria','exit_criteria','milestones','measurements','provisional'}
+            phases = roadmap.get('phases') if isinstance(roadmap,dict) else None
+            seen_ids = set()
+            valid = (isinstance(roadmap,dict) and {'assessment','phases'} <= set(roadmap) <= allowed_roadmap
+                and isinstance(roadmap['assessment'],str) and roadmap['assessment'].strip()
+                and isinstance(phases,list) and 1<=len(phases)<=5)
+            if valid:
+                for idx, phase in enumerate(phases):
+                    max_weeks = 104 if (idx > 0 and phase.get('provisional') is True) else 6
+                    if (not isinstance(phase,dict) or not {'id','purpose','horizon_weeks'} <= set(phase) <= allowed_phase
+                        or not all(isinstance(phase[key],str) and phase[key].strip() for key in ('id','purpose'))
+                        or phase['id'] in seen_ids
+                        or type(phase['horizon_weeks']) is not int or not 1<=phase['horizon_weeks']<=max_weeks):
+                        valid = False
+                        break
+                    seen_ids.add(phase['id'])
+            if not valid:
                 fail('invalid_input','Invalid initial workout storage metadata.')
         else:
             validate_roadmap(roadmap)
@@ -215,10 +238,13 @@ class Service:
             allowed=('reviewed_repeat',)
         if provenance['kind'] not in allowed:
             fail('invalid_input','Synthetic benchmark programmes cannot be imported as an owner programme.')
+        activity = (generated_by or {}).get('generation_contract') == 'activity-block.1'
+        if activity and provenance['kind'] not in ('stage84_ai_generated', 'synthetic_fixture'):
+            fail('invalid_input','Activity prescriptions require a completed generation job.')
         if provenance['kind']=='stage84_ai_generated':
             contract=generated_by.get('generation_contract') if isinstance(generated_by,dict) else None
             ids=generated_by.get('request_ids') if isinstance(generated_by,dict) else None
-            count_valid=(contract in ('initial-prescription.2','initial-prescription.3','initial-prescription.4') and isinstance(ids,list) and 1<=len(ids)<=2) or (contract is None and isinstance(ids,list) and len(ids)==3)
+            count_valid=(contract in ('initial-prescription.2','initial-prescription.3','initial-prescription.4','activity-block.1') and isinstance(ids,list) and 1<=len(ids)<=2) or (contract is None and isinstance(ids,list) and len(ids)==3)
             if not isinstance(generated_by,dict) or not count_valid or generated_by.get('model')!='gpt-6-luna' or generated_by.get('reasoning_effort')!='low' or generated_by.get('validation_status')!='valid_awaiting_qualitative_review' or any(not isinstance(v,str) or not v for v in ids):
                 fail('invalid_input','AI provenance can only be assigned by a completed, independently validated Stage 8.4 generation job.')
         elif generated_by is not None and not (self.store.synthetic and provenance['kind']=='synthetic_fixture'):
@@ -239,11 +265,23 @@ class Service:
                 packet['provenance']['generation_contract']=generation_contract
         full_catalogue=generation_contract in ('initial-prescription.2','initial-prescription.3','initial-prescription.4')
         initial_contract=generation_contract in ('initial-prescription.3','initial-prescription.4')
-        a,token,state=self.authority(packet['roadmap'],packet['start_date'],full_catalogue=full_catalogue,initial_contract=initial_contract)
+        if activity:
+            with closing(self.store.connect()) as con:
+                state,_,context,receipt,token=self._context(con,packet['start_date'],require_resolved_concerns=True)
+                job=con.execute('SELECT context_token,status FROM alpha_generation_jobs WHERE owner_id=? AND id=?',
+                    (self.owner.user_id,generated_by['job_id'])).fetchone()
+                if not job or job['status']!='running' or job['context_token']!=self.repo._state_token(con,self.owner.user_id):
+                    fail('stale_revision','Training evidence changed. Request a fresh programme.')
+        else:
+            a,token,state=self.authority(packet['roadmap'],packet['start_date'],full_catalogue=full_catalogue,initial_contract=initial_contract)
+            context=a.base.context
         if token!=packet['assessment_token']:fail('stale_revision','The programme was not prepared for this exact assessment and screening.')
         units=packet['units']
         if not isinstance(units,dict):fail('invalid_input','Review the measurement convention for every exact exercise variant.')
-        if initial_contract:
+        if activity:
+            from .generation import assess_activity
+            result=assess_activity(packet['prescription'],context)
+        elif initial_contract:
             from .generation import assess_initial
             result=assess_initial(a,packet['prescription'],units,repeat_plan=repeat_plan)
         else:result=assess(a,packet['prescription'],units,repeat_plan=repeat_plan)
@@ -257,20 +295,26 @@ class Service:
                 return self.candidate(existing['id'])
         roadmap_id=None
         if result['status']=='valid_awaiting_qualitative_review':
-            context={**a.base.context,'_state_token':None}
+            context={**context,'_state_token':None}
             with closing(self.store.connect()) as con,con:
                 con.execute('BEGIN')
                 context['_state_token']=self.repo._state_token(con,self.owner.user_id)
+                if activity and context['_state_token']!=job['context_token']:
+                    fail('stale_revision','Training evidence changed during validation.')
                 if continuation_job is not None:
                     from .continuation import verify_repeat
                     source_plan,source=self._repeat_source(con,continuation_job,packet['start_date'])
                     if packet['roadmap']!=source['roadmap'] or units!=source['units']:
                         fail('validation_failed','A repeat must retain the reviewed roadmap and measurement units.')
                     verify_repeat(source_plan,result['block'],units)
-            claim=self.repo.claim(self.owner,key,digest,'hypertrophy-private-alpha',context)
+            discipline=context['profile']['sport'] if activity else 'hypertrophy-private-alpha'
+            claim=self.repo.claim(self.owner,key,digest,discipline,context)
             if claim['existing']:fail('invalid_state','An earlier import was interrupted; retain it and review before using a new key.')
             try:
-                goal={'schema_version':1,'objective':'build_muscle','priority':'primary','target_date':None,'parameters':{'focus':context['profile']['specific_focus']}}
+                primary = context['profile']['primary_goal']
+                goal={'schema_version':1,'objective':'build_muscle' if primary=='hypertrophy' else primary,
+                      'priority':'primary','target_date':context['profile'].get('event_date'),
+                      'parameters':{'focus':context['profile']['specific_focus']}}
                 roadmap_id=self.repo.save_roadmap(self.owner,claim['id'],goal,packet['roadmap'],context)
                 self.repo.finish(self.owner,claim['id'],{'status':'proposal','block':result['block'],'policy_version':POLICY,'provider_mode':'disabled-reviewed-import'})
             except BaseException:
@@ -359,19 +403,28 @@ class Service:
                 # Pending repeats created before the contract was stored retain their original source authority.
                 generation_contract=source_contract
             initial_contract=generation_contract in ('initial-prescription.3','initial-prescription.4')
-            a=Authority(ctx,packet['roadmap'],receipt,flexibility=body['allow_time_flexibility'],
-                        full_catalogue=generation_contract in ('initial-prescription.2','initial-prescription.3','initial-prescription.4'),initial_contract=initial_contract)
+            activity=generation_contract=='activity-block.1'
+            if activity:
+                from .generation import assess_activity
+                valid=assess_activity(packet['prescription'],ctx)
+            else:
+                a=Authority(ctx,packet['roadmap'],receipt,flexibility=body['allow_time_flexibility'],
+                            full_catalogue=generation_contract in ('initial-prescription.2','initial-prescription.3','initial-prescription.4'),initial_contract=initial_contract)
             if initial_contract:
                 from .generation import assess_initial
                 valid=assess_initial(a,packet['prescription'],packet['units'],repeat_plan=repeat_plan)
-            else:valid=assess(a,packet['prescription'],packet['units'],repeat_plan=repeat_plan)
+            elif not activity:valid=assess(a,packet['prescription'],packet['units'],repeat_plan=repeat_plan)
             if valid['status']!='valid_awaiting_qualitative_review':fail('validation_failed','The complete imported programme no longer passes independent validation.')
             reviewed_block = json.loads(row['validation_json'])['block']
             if fingerprint(valid['block']) != fingerprint(reviewed_block):
                 fail('stale_revision','The projected prescription changed. Import a fresh candidate for individual review.')
             from coaching.resistance.prescriptions import clone_block
-            block=clone_block(valid['block'],packet['roadmap']['phases'][0]['horizon_weeks'])
-            block['plan_name']='Private alpha · reviewed hypertrophy'
+            if activity:
+                block=valid['block']
+            else:
+                block=clone_block(valid['block'],packet['roadmap']['phases'][0]['horizon_weeks'])
+                block['plan_name']={'hypertrophy':'Build muscle', 'strength':'Strength', 'maintenance':'Maintain fitness',
+                                    'mixed':'Mixed resistance training'}[ctx['profile']['primary_goal']]
             if provenance['kind']=='reviewed_repeat':
                 from .continuation import verify_repeat
                 verify_repeat(repeat_plan,valid['block'],packet['units'])
@@ -392,11 +445,14 @@ class Service:
                 'independent_validation':'valid_awaiting_qualitative_review','generated_at':generated_at,
                 'human_review_id':None,'accepted_at':None,'roadmap_id':row['roadmap_id'],
                 'profile':ctx['profile'],'training_environment':ctx['body_details']['trainingEnvironment']}
-            for week in block['weeks']:
-                for workout in week['workouts']:
-                    for e in workout['exercises']:
-                        e.update(alpha_policy=POLICY,measurement_unit=packet['units'][e['exercise_key']])
-                        e['targets']=diary_targets(e)
+            if activity:
+                block['coaching_metadata']['module_id']=ctx['profile']['sport']
+            else:
+                for week in block['weeks']:
+                    for workout in week['workouts']:
+                        for e in workout['exercises']:
+                            e.update(alpha_policy=POLICY,measurement_unit=packet['units'][e['exercise_key']])
+                            e['targets']=diary_targets(e)
             plan_id=save_programme(con,self.owner.user_id,block,start.isoformat())
             if block['coaching_metadata']['origin']=='stage84_ai_generated':
                 # Acceptance is the durable human-review event, distinct from generation.
@@ -437,6 +493,13 @@ class Service:
             state=self.state(con)
             assessment=json.loads(self._row(con,'alpha_assessments',state['assessment_id'])['body_json']) if state['assessment_id'] else None
             screen=json.loads(self._row(con,'alpha_screens',state['screen_id'])['body_json']) if state['screen_id'] else None
+            replacement=False
+            if assessment and state['active_candidate']:
+                accepted=self._row(con,'alpha_candidates',state['active_candidate'])
+                if accepted['assessment_id']!=state['assessment_id']:
+                    from .continuation import replacement_needed
+                    previous=self._row(con,'alpha_assessments',accepted['assessment_id'])
+                    replacement=replacement_needed(json.loads(previous['body_json']),assessment)
             candidates=[]
             token=None
             for row in con.execute('''SELECT id,digest,status,plan_id,created_at,state_revision,
@@ -456,7 +519,8 @@ class Service:
                             candidate['status']='stale'
                 candidates.append(candidate)
         return {'policy_version':POLICY,'synthetic':self.store.synthetic,'state':state,'assessment':assessment,'screening':screen,
-            'candidates':candidates,'autonomous_generation':False,'automatic_progression':False,'public_gate':'CLOSED'}
+            'candidates':candidates,'replacement_needed':replacement,
+            'autonomous_generation':False,'automatic_progression':False,'public_gate':'CLOSED'}
     def plan(self,identity=None):
         with closing(self.store.connect()) as con:
             return self._plan(con,identity)
@@ -481,6 +545,7 @@ class Service:
         horizon = stored_metadata.get('block_horizon_weeks') or last_week or 1
         volume = weekly_volume(stored_plan)
         return {'plan_id':p['id'],'candidate_id':identity,'active':identity==state['active_candidate'],'name':p['plan_name'],
+            'training_goal':stored_metadata.get('profile',{}).get('primary_goal'),
             'effective_from':start.isoformat(),'effective_until':(start + timedelta(days=7*horizon-1)).isoformat(),
             'assessment':stored_plan.get('assessment'),'working_sets':volume['working_sets'],'preparation_sets':volume['preparation_sets'],
             'roadmap':json.loads(row['bundle_json'])['roadmap'],'workouts':workouts,

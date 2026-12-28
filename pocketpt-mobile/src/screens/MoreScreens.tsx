@@ -5,8 +5,6 @@ import Constants from "expo-constants";
 import { api, ApiError, API_URL } from "../api";
 import { coachingApi } from "../coachingApi";
 import { useAction, useResource, useToday } from "../hooks";
-import { usePlanGeneration } from '../planGeneration';
-import { ProfessorProgress } from '../ProfessorProgress';
 import { useNav, type ScreenProps } from "../navigation";
 import { useSession } from "../session";
 import type { CoachingProfile, Preferences, Shopping } from "../types";
@@ -229,7 +227,6 @@ export function ShoppingScreen({ navigation, route }: ScreenProps<"Shopping">) {
   );
 }
 export function MoreScreen() {
-  const generation = usePlanGeneration();
   const coaching = useResource<CoachingProfile>('trainingCoach/profile');
   const nav = useNav(),
     session = useSession(),
@@ -245,13 +242,9 @@ export function MoreScreen() {
       .then(value => { if (active) setCoachingAccess({status:'ready',value}); })
       .catch(error => { if (active) setCoachingAccess({status:'error',error:error instanceof Error ? error.message : 'The coaching access check failed.'}); });
     return () => { active = false; };
-  }, [memberId,accessAttempt]);
-  const hypertrophyRequested = coachingAccess.value?.hypertrophy_required === true || coaching.data?.primary_goal === 'hypertrophy';
+  }, [memberId,accessAttempt,coaching.data?.primary_goal,coaching.data?.sport]);
+  const programmeRequested = (coachingAccess.value?.programme_required ?? coachingAccess.value?.hypertrophy_required) === true;
   const coachingAvailable = coachingAccess.status === 'ready' && coachingAccess.value?.allowed === true && coachingAccess.value.enabled === true;
-  const mayUseLegacyTraining = coachingAccess.status === 'ready' && coachingAccess.value?.hypertrophy_required === false && Boolean(coaching.data) && coaching.data?.primary_goal !== 'hypertrophy';
-  if (generation.active) return <Screen report={<ReportIssue screen="More" />}>
-    <ProfessorProgress stage={generation.stage} goal={coaching.data?.primary_goal} />
-  </Screen>;
   return (
     <Screen
       title="Your PocketPT"
@@ -323,48 +316,20 @@ export function MoreScreen() {
         icon="chatbubble-ellipses-outline"
         onPress={() => nav.navigate("Checkin", {})}
       />
-      {hypertrophyRequested && <Card>
-        <Heading title="Hypertrophy coaching" />
+      {(programmeRequested || coaching.data) && <Card>
+        <Heading title="Your training programme" />
         <Notice error={!coachingAvailable} text={coachingAvailable
-          ? 'Available in the Train tab. Programme generation, review and acceptance remain separately controlled.'
+          ? 'Open Train to generate or review your programme.'
           : coachingAccess.status === 'checking'
-          ? 'Checking whether Stage 8.4 coaching is available for this account. No legacy programme will be generated.'
+          ? 'Checking training availability.'
           : coachingAccess.status === 'error'
-            ? `Could not verify coaching access: ${coachingAccess.error} No legacy programme will be generated.`
+            ? `Could not verify training availability. ${coachingAccess.error}`
             : coachingAccess.value?.code === 'schema_missing'
-              ? 'Coaching is authorised but its account setup is incomplete. Your existing training history is untouched; no legacy programme will be generated.'
-              : coachingAccess.value?.code === 'temporarily_disabled' || coachingAccess.value?.code === 'paused'
-                ? 'Hypertrophy coaching is temporarily unavailable. Your existing training history is untouched; no legacy programme will be generated.'
-                : 'Hypertrophy coaching is not enabled for this account yet. Your existing training history is untouched; no legacy programme will be generated.'} />
+              ? 'Training setup is incomplete. Contact support if the problem continues.'
+              : 'Programme generation is temporarily unavailable. Open Train to view your saved workouts.'} />
         {!coachingAvailable && <Button title="Retry access check" secondary onPress={() => setAccessAttempt(value => value + 1)} />}
       </Card>}
-      {mayUseLegacyTraining && <Card>
-        <Heading title="Your training programme" />
-        <Txt muted>
-          Create a four-week block from your training goal and starting point. This replaces
-          your active programme; earlier logs remain saved.
-        </Txt>
-        <Notice error text={action.error} />
-        <Button
-          title="Generate training plan"
-          loading={action.busy}
-          icon="barbell-outline"
-          onPress={() =>
-            confirm(
-              "Create a training plan?",
-              "AI will use your saved personal details to generate a new programme. This may take a minute. Your current programme will be replaced.",
-              () =>
-                void action.run(async () => {
-                  await generation.run("generateTrainingPlan", {
-                    body: {},
-                    timeout: 140000,
-                  });
-                  nav.navigate("Main", { screen: "Train" });
-                }),
-            )
-          }
-        />
-      </Card>}
+
       <Button
         title="About PocketPT"
         secondary

@@ -138,18 +138,19 @@ class ProgressTests(unittest.TestCase):
             self.assertEqual(con.execute('SELECT COUNT(*) FROM weight_checkins WHERE user_id=1').fetchone()[0],0)
 
     def test_profile_save_records_baseline_and_regeneration_uses_updated_profile(self):
+        from training_coach import default_profile
         payload={'age':'30','weight':'83','height':'178','gender':'male','goal':'lose_weight','trainingEnvironment':'home_gym','activity':'medium_activity'}
+        payload['training_profile'] = {**default_profile(payload), 'sport':'other'}
         self.assertEqual(self.client.post('/api/userDetails',json=payload).status_code,200)
         self.assertEqual(self.progress()['weight']['latest'],{'date':'2026-12-01','weight_kg':83})
-        with patch('app.OpenAI') as model:
-            model.return_value.with_options.return_value = model.return_value
-            model.return_value.responses.create.return_value=SimpleNamespace(output_text=json.dumps({'plan_name':'Updated','workouts':[{
-                'day_name':'Monday','focus':'Full body','exercise_duration':'45 Min',
-                'exercises':[{'name':'Squat','sets':'3','reps':'8–12'}]}]}))
-            self.assertEqual(self.client.post('/api/regenerateWorkout',json={}).status_code,201)
-            prompt=model.return_value.responses.create.call_args.kwargs['input']
-            self.assertEqual(json.loads(prompt)['body_details']['weight'], 83)
-            self.assertIn('home_gym',prompt)
+        from training_coach import get_profile
+        self.assertEqual(get_profile(1,payload)['sport'],'other')
+        with patch('app.OpenAI') as old_provider, patch('coaching.private_alpha.normal.begin_training',return_value={'id':'fixture-job','status':'queued'}) as shared:
+            response=self.client.post('/api/regenerateWorkout',json={})
+        self.assertEqual(response.status_code,202,response.json)
+        shared.assert_called_once()
+        old_provider.assert_not_called()
+        self.assertEqual(self.client.get('/api/userDetails').json['profile']['trainingEnvironment'],'home_gym')
 
 
 if __name__ == "__main__":

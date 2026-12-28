@@ -8,7 +8,7 @@ import type { FoodEntry, MealOccasion } from "./types";
 export type Tabs = {
   Home: undefined;
   Food: { date?: string } | undefined;
-  Train: { date?: string; workoutId?: number; intentId?: string } | undefined;
+  Train: { date?: string; workoutId?: number; intentId?: string; savedWorkout?: boolean } | undefined;
   Progress: undefined;
   More: undefined;
 };
@@ -44,8 +44,6 @@ export type RootStack = {
     weight?: number | null;
   };
   Checkin: { end?: string } | undefined;
-  Adjustments: { end: string };
-  Coach: undefined;
   ReplaceExercise: { date: string; exerciseId: number; name: string; revision: number };
   About: undefined;
   Notifications: undefined;

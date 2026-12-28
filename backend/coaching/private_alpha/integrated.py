@@ -5,17 +5,11 @@ users.db. The separate loopback preview factory remains available to synthetic
 tests until alpha records have been safely archived and the old preview retired.
 """
 from contextlib import closing
-from functools import wraps
-import logging
-import os
 import sqlite3
-import json
-from secrets import token_urlsafe
 
 from flask import current_app, jsonify, request, session
 
 from .shared_store import SharedDatabaseStore
-from .http import create_preview
 
 PREFIX = "/api/coaching/hypertrophy"
 
@@ -66,7 +60,7 @@ def access_snapshot(user_id):
         return {"allowed": owner_id is not None and user_id == owner_id,
                 "enabled": False, "code": "backend_unavailable", "hypertrophy_required": None}
 
-    enabled = os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED") == "1" and not paused
+    enabled = cohort.training_enabled() and not paused
     if paused:
         code = "paused"
     elif not enabled:
@@ -78,8 +72,8 @@ def access_snapshot(user_id):
         "enabled": enabled,
         "code": code,
         **intent,
-        "generation_enabled": enabled and os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED") == "1" and cohort.spending_enabled(),
-        "acceptance_allowed": enabled and os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCEPTANCE_ENABLED") == "1",
+        "generation_enabled": enabled and intent['programme_required'] and cohort.generation_enabled(intent['training_goal']),
+        "acceptance_allowed": enabled and intent['programme_required'] and cohort.acceptance_enabled(intent['training_goal']),
     }
 
 
@@ -93,19 +87,14 @@ def athlete_intent(connection, user_id):
     detail = connection.execute(
         "SELECT goal FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1", (user_id,)
     ).fetchone()
-    profile = connection.execute(
-        "SELECT profile_json FROM coaching_profiles WHERE user_id=?", (user_id,)
-    ).fetchone()
-    profile_goal = None
-    if profile:
-        try:
-            value = json.loads(profile["profile_json"])
-            profile_goal = value.get("primary_goal") if isinstance(value, dict) else None
-        except (TypeError, ValueError):
-            # An invalid profile cannot erase a known gain-muscle setup goal.
-            profile_goal = None
-    hypertrophy = (bool(detail and detail["goal"] == "gain_muscle") or profile_goal == "hypertrophy")
-    return {"hypertrophy_required": hypertrophy}
+    from training_coach import default_profile, saved_profile
+    from .authority import programme_supported
+    selected = saved_profile(connection, user_id)
+    if selected is None:
+        selected = default_profile(dict(detail)) if detail else {}
+    return {"training_goal": selected.get('primary_goal'),
+            "hypertrophy_required": selected.get('primary_goal') == 'hypertrophy',
+            "programme_required": programme_supported(selected)}
 
 
 def register_access_endpoint(app):
@@ -128,17 +117,16 @@ def register_access_endpoint(app):
             if user_id is None:
                 return jsonify({"error": "Unauthorized", "code": "unauthorized"}), 401
         result = access_snapshot(user_id)
-        if result.get('hypertrophy_required') and result.get('enabled'):
-            with closing(SharedDatabaseStore(user_id).connect()) as con:
-                state = con.execute('SELECT assessment_id FROM alpha_state WHERE owner_id=?', (user_id,)).fetchone()
-                profile = con.execute('SELECT 1 FROM coaching_profiles WHERE user_id=?', (user_id,)).fetchone()
-            if state and not state['assessment_id'] and profile:
-                sync = current_app.extensions.get('sync_stage84_assessment')
-                if sync:
-                    try:
-                        sync(user_id)
-                    except (ValueError, sqlite3.Error):
-                        logging.getLogger(__name__).warning('Saved training details need updating in setup.')
+        if result.get('programme_required') and result.get('enabled'):
+            sync = current_app.extensions.get('sync_stage84_assessment')
+            if sync:
+                from coaching.contracts import CoachingError
+                try:
+                    sync(user_id)
+                except (ValueError, CoachingError) as error:
+                    return jsonify(error=str(error), code='training_profile_requires_update'), 409
+                except sqlite3.Error:
+                    return jsonify(error='Training details could not be loaded. Try again.', code='backend_unavailable'), 503
         status = 503 if result["code"] == "backend_unavailable" else 200
         return jsonify(result), status
 
@@ -146,6 +134,10 @@ def register_access_endpoint(app):
 
 
 def mount(app, store, owner_id, *, enabled=False, acceptance=False, generation=False):
+    from functools import wraps
+    from secrets import token_urlsafe
+    from .http import create_preview
+
     register_access_endpoint(app)
     with closing(store.connect()) as con:
         user_exists = con.execute("SELECT 1 FROM users WHERE id=?", (owner_id,)).fetchone()
@@ -192,16 +184,6 @@ def mount(app, store, owner_id, *, enabled=False, acceptance=False, generation=F
     return True
 
 
-def allowlisted_account_id():
-    """Return only a validated configured account id; never resolve by username."""
-    raw = os.environ.get("POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCOUNT_ID", "")
-    try:
-        value = int(raw)
-        return value if value > 0 else None
-    except (TypeError, ValueError):
-        return None
-
-
 def active_plan_id(user_id, selected_date, connection):
     """Resolve the Stage 8.4 accepted plan for integrated app read routes.
 
@@ -231,7 +213,6 @@ def install(app):
 
 
 def account_enabled(user_id, con=None):
-    from . import cohort
     if con is None:
         with closing(SharedDatabaseStore(user_id).connect()) as connection:
             return account_enabled(user_id, connection)
@@ -247,10 +228,13 @@ def mount_cohort(app):
     Each generation worker retains its own fixed account store after dispatch.
     The template supplies the existing route contracts without holding user data.
     """
+    import logging
+    from secrets import token_urlsafe
     from . import cohort
-    enabled = os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_ENABLED') == '1'
-    acceptance = enabled and os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_ACCEPTANCE_ENABLED') == '1'
-    generation = enabled and os.environ.get('POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED') == '1' and cohort.spending_enabled()
+    from .http import create_preview
+    enabled = cohort.training_enabled()
+    acceptance = cohort.acceptance_enabled()
+    generation = cohort.generation_enabled()
     def preview_for(user_id):
         return create_preview(store_instance=SharedDatabaseStore(user_id), route_prefix=PREFIX,
             secret=token_urlsafe(48), enabled=enabled, acceptance_allowed=acceptance, native=True,

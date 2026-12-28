@@ -13,12 +13,17 @@ root = Path(__file__).resolve().parents[1]
 backend = root / 'backend'
 sys.path[:0] = [str(backend), str(root)]
 
-with TemporaryDirectory(prefix='pocketpt-tests-') as isolated, ExitStack() as policies:
+with ExitStack() as policies:
+    isolated = policies.enter_context(TemporaryDirectory(prefix='pocketpt-tests-'))
+    policies.callback(os.chdir, root)
     os.chdir(isolated)
     if Path.cwd().resolve() != Path(isolated).resolve() or Path('users.db').exists():
         raise RuntimeError('A fresh disposable working directory is required.')
     for key in ('OPENAI_API_KEY','USDA_API_KEY','POCKETPT_DB_PATH','DATABASE_URL','RENDER','RENDER_SERVICE_ID'):
         os.environ.pop(key,None)
+    for key in tuple(os.environ):
+        if key.startswith('POCKETPT_TRAINING_'):
+            os.environ.pop(key, None)
     os.environ.update(PYTHON_DOTENV_DISABLED='1', FLASK_SECRET_KEY=secrets.token_hex(32),
                       POCKETPT_HYPERTROPHY_SHARED_APPROVAL='0', POCKETPT_HYPERTROPHY_TEST_BUDGET_NANO='0')
     # Prevent old python-dotenv versions from loading the repository environment.

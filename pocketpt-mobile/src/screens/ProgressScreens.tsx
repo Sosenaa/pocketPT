@@ -7,7 +7,6 @@ import {ExerciseProgress} from "../ExerciseProgress";
 import { useAction, useResource, useToday } from "../hooks";
 import { useNav, type ScreenProps } from "../navigation";
 import type {
-  Adjustment,
   CheckinAnswers,
   ProgressData,
   Review,
@@ -27,7 +26,6 @@ import {
   Row,
   Screen,
   Txt,
-  confirm,
   fmt,
   today,
 } from "../ui";
@@ -431,7 +429,7 @@ export function CheckinScreen({ route, navigation }: ScreenProps<"Checkin">) {
           <Button
             title="Review training adjustments"
             icon="options-outline"
-            onPress={() => navigation.navigate("Coach")}
+            onPress={() => navigation.navigate("Main", { screen: "Train" })}
           />
           <Button
             title="Edit my answers"
@@ -484,165 +482,6 @@ export function CheckinScreen({ route, navigation }: ScreenProps<"Checkin">) {
           </>
         )
       )}
-    </Screen>
-  );
-}
-export function AdjustmentsScreen({
-  route,
-  navigation,
-}: ScreenProps<"Adjustments">) {
-  const { end } = route.params,
-    resource = useResource<{ proposals: Adjustment[] }>(
-      `trainingAdjustments?end=${end}`,
-    ),
-    action = useAction(),
-    [clarification, setClarification] = useState("");
-  const latest = resource.data?.proposals[0];
-  function generate() {
-    void action.run(async () => {
-      await api("trainingAdjustments", {
-        method: "POST",
-        body: {
-          review_end: end,
-          ...(latest?.proposal.decision === "needs_information"
-            ? { clarification, clarification_for: latest.id }
-            : {}),
-        },
-      });
-      setClarification("");
-      await resource.refresh();
-    });
-  }
-  return (
-    <Screen
-      title="Training review"
-      report={<ReportIssue screen="Training adjustments" context={{
-        date: end, recommendations: resource.data?.proposals.flatMap(({ proposal }) =>
-          [[proposal.title, proposal.reason, ...proposal.questions].join("\n")]),
-        workouts: resource.data?.proposals.flatMap(({ proposal }) => proposal.changes.map(change => ({
-          date: change.date, exercises: [{
-            exercise_id: change.exercise_id, name: change.name, sets: change.after.sets,
-            reps: change.after.reps, load_kg: change.after.weight_kg, recommendations: [change.reason],
-          }],
-        }))),
-        errors: [!!resource.error && "review_load", !!action.error && "review_action"],
-      }} />}
-      subtitle={`Check-in ${end}`}
-      onBack={navigation.goBack}
-      onRefresh={resource.refresh}
-      refreshing={resource.loading}
-    >
-      <Notice text="Request a review using your plan, recorded performance and check-in. Any suggested changes are shown before you apply them." />
-      <Loader
-        loading={resource.loading}
-        error={resource.error}
-        retry={resource.refresh}
-      />
-      <Notice error text={action.error} />
-      {resource.data?.proposals.map((proposal) => (
-        <Card key={proposal.id}>
-          <Txt muted size={12}>
-            {proposal.status.toUpperCase()} · {proposal.start_date} to{" "}
-            {proposal.end_date}
-          </Txt>
-          <Txt bold size={22}>
-            {proposal.proposal.title}
-          </Txt>
-          <Txt muted>{proposal.proposal.reason}</Txt>
-          {proposal.proposal.questions.map((question, index) => (
-            <Txt key={index}>{question}</Txt>
-          ))}
-          {proposal.proposal.changes.map((change) => (
-            <Card key={change.exercise_id}>
-              <Txt bold>
-                {change.name} · {change.date}
-              </Txt>
-              <Txt muted size={13}>
-                Before: {change.before.sets} × {change.before.reps}
-                {change.before.weight_kg != null
-                  ? ` · ${change.before.weight_kg} kg`
-                  : ""}
-              </Txt>
-              <Txt size={13}>
-                After: {change.after.sets} × {change.after.reps}
-                {change.after.weight_kg != null
-                  ? ` · ${change.after.weight_kg} kg`
-                  : ""}
-              </Txt>
-              <Txt muted size={12}>
-                {change.reason}
-              </Txt>
-            </Card>
-          ))}
-          <Txt>{proposal.proposal.follow_up}</Txt>
-          {proposal.status === "proposed" &&
-            proposal.proposal.decision === "adjust" && (
-              <Button
-                title="Apply these changes"
-                loading={action.busy}
-                onPress={() =>
-                  confirm(
-                    "Apply training changes?",
-                    `Use these temporary adjustments from ${proposal.start_date} to ${proposal.end_date}?`,
-                    () =>
-                      void action.run(async () => {
-                        await api(`trainingAdjustments/${proposal.id}/apply`, {
-                          method: "POST",
-                          body: {},
-                        });
-                        await resource.refresh();
-                      }),
-                  )
-                }
-              />
-            )}
-          {proposal.status === "applied" && (
-            <Button
-              title="Stop adjustment"
-              secondary
-              loading={action.busy}
-              onPress={() =>
-                confirm(
-                  "Stop adjustment?",
-                  "Future sessions return to your base plan. Completed sessions stay saved.",
-                  () =>
-                    void action.run(async () => {
-                      await api(`trainingAdjustments/${proposal.id}/stop`, {
-                        method: "POST",
-                        body: {},
-                      });
-                      await resource.refresh();
-                    }),
-                )
-              }
-            />
-          )}
-        </Card>
-      ))}
-      {latest?.proposal.decision === "needs_information" && (
-        <Input
-          label="Your reply"
-          multiline
-          maxLength={600}
-          value={clarification}
-          onChangeText={setClarification}
-        />
-      )}
-      <Button
-        title={
-          latest?.proposal.decision === "needs_information"
-            ? "Send reply for review"
-            : "Request AI review"
-        }
-        loading={action.busy}
-        disabled={
-          resource.loading ||
-          !!resource.error ||
-          (latest?.proposal.decision === "needs_information" &&
-            !clarification.trim())
-        }
-        onPress={generate}
-      />
     </Screen>
   );
 }

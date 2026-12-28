@@ -23,15 +23,11 @@ class GenerationProgressTests(unittest.TestCase):
         return (client or self.client).get('/api/planGeneration/progress/'+self.request_id)
 
     def test_server_stages_and_ready_status_are_owned_and_not_cached(self):
-        self.profile(); observed = []
-        def report(stage):
-            progress.report(stage)
-            observed.append(progress.read(1, self.request_id)['stage'])
-        with self.provider(workflow.programme()), patch('training_coach.report_generation', side_effect=report):
+        self.profile()
+        with patch('coaching.private_alpha.normal.begin_training', return_value={'id':'fixture-job','status':'queued'}) as shared:
             response = self.client.post('/api/generateTrainingPlan', json={}, headers={'X-PocketPT-Generation': self.request_id})
-        self.assertEqual(response.status_code, 201, response.get_json())
-        self.assertEqual(observed[0], 'reviewing')
-        self.assertIn('building', observed); self.assertIn('checking', observed)
+        self.assertEqual(response.status_code, 202, response.get_json())
+        shared.assert_called_once()
         state = self.status()
         self.assertEqual(state.get_json()['stage'], 'ready')
         self.assertEqual(set(state.get_json()), {'stage', 'updated_at'})
@@ -40,22 +36,19 @@ class GenerationProgressTests(unittest.TestCase):
         self.assertEqual(self.status(self.app.test_client()).status_code, 401)
 
     def test_failed_validation_reports_refining_then_failed_not_ready(self):
-        self.profile(); observed = []
-        draft = workflow.programme()
-        draft['weeks'][0]['workouts'][1]['exercises'][0]['targets'][0]['load_kg'] = 90
-        with self.provider(draft), patch('training_coach.report_generation', side_effect=lambda stage: observed.append(stage)):
+        self.profile()
+        with patch('app.OpenAI') as retired:
             response = self.client.post('/api/generateTrainingPlan', json={}, headers={'X-PocketPT-Generation': self.request_id})
-        self.assertEqual(response.status_code, 502)
-        self.assertIn('refining', observed)
+        self.assertEqual(response.status_code, 422)
+        retired.assert_not_called()
         self.assertEqual(self.status().get_json()['stage'], 'failed')
 
     def test_missing_results_reports_unchanged_without_ai_or_a_new_plan(self):
         plan_id = self.generate()
         with patch('app.OpenAI') as provider:
             response = self.client.post('/api/trainingCoach/review', json={'feedback': ''}, headers={'X-PocketPT-Generation': self.request_id})
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.get_json()['programme']['decision'], 'keep')
-        self.assertEqual(self.status().get_json()['stage'], 'unchanged')
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(self.status().get_json()['stage'], 'failed')
         provider.return_value.responses.create.assert_not_called()
         self.assertEqual(self.plan()['plan_id'], plan_id)
 
@@ -72,11 +65,11 @@ class GenerationProgressTests(unittest.TestCase):
         self.profile()
         entered, release = Event(), Event()
         generating_client = self.client_for(1)
-        def readiness(*args):
+        def readiness(*args,**kwargs):
             entered.set()
             if not release.wait(5): raise ValueError('Fixture did not release.')
-            return {'decision': 'ready', 'assessment': 'Fixture information supports planning.', 'questions': []}
-        with self.provider(workflow.programme()), patch('training_coach.assess_readiness', side_effect=readiness), ThreadPoolExecutor(max_workers=1) as pool:
+            return {'id':'fixture-job','status':'queued'}
+        with patch('coaching.private_alpha.normal.begin_training', side_effect=readiness), ThreadPoolExecutor(max_workers=1) as pool:
             pending = pool.submit(generating_client.post, '/api/generateTrainingPlan', json={}, headers={'X-PocketPT-Generation': self.request_id})
             try:
                 self.assertTrue(entered.wait(3))
@@ -84,7 +77,7 @@ class GenerationProgressTests(unittest.TestCase):
                 self.assertEqual(self.status().get_json()['stage'], 'reviewing')
             finally:
                 release.set()
-            self.assertEqual(pending.result(timeout=5).status_code, 201)
+            self.assertEqual(pending.result(timeout=5).status_code, 202)
 
     def test_invalid_identifiers_and_stale_status_are_not_accepted(self):
         with patch('app.OpenAI') as provider:

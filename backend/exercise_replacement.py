@@ -31,6 +31,13 @@ def _context(con, user_id, exercise_id, day):
         JOIN training_plans p ON w.plan_id=p.id WHERE e.id=? AND p.user_id=?''', (exercise_id, user_id)).fetchone()
     if row is None:
         raise TrackingNotFound('This exercise was not found.')
+    prescription = json.loads(row['prescription_json']) if row['prescription_json'] else {}
+    shared = (con.execute('''SELECT 1 FROM alpha_candidates WHERE owner_id=? AND plan_id=? AND status='accepted' LIMIT 1''',
+                          (user_id,row['plan_id'])).fetchone()
+              if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='alpha_candidates'").fetchone()
+              else None)
+    if prescription.get('alpha_policy') or shared:
+        raise SetConflict('Open Train to review changes to this programme.')
     active = con.execute('SELECT * FROM training_plans WHERE user_id=? AND (effective_from IS NULL OR effective_from<=?) ORDER BY id DESC LIMIT 1', (user_id, day)).fetchone()
     if active is None or active['id'] != row['plan_id'] or row['day_name'] != WEEKDAYS[validate_date(day).weekday()] or (row['coaching_json'] and week_index(active, day) != row['week_index']):
         raise SetConflict('This session is no longer scheduled for that date. Reload your workout.')

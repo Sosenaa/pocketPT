@@ -189,11 +189,11 @@ class RoadmapTests(unittest.TestCase):
         result=self.propose().get_json(); self.accept(result); calls=len(self.tasks)
         with patch('app.OpenAI',side_effect=AssertionError('No old-engine call')):
             held=self.client.post('/api/trainingCoach/review',json={'feedback':'no logs'})
-            self.assertEqual(held.status_code,200,held.get_json())
-            self.assertEqual(held.get_json()['programme']['decision'],'keep')
+            self.assertEqual(held.status_code,422,held.get_json())
+            self.assertEqual(held.get_json()['code'],'checkin_required')
             concern=self.client.post('/api/trainingCoach/review',json={'feedback':'Poor recovery; please reconsider the strategy.'})
-            self.assertEqual(concern.status_code,409)
-            self.assertEqual(concern.get_json()['code'],'roadmap_review_required')
+            self.assertEqual(concern.status_code,422)
+            self.assertEqual(concern.get_json()['code'],'checkin_required')
         self.assertEqual(len(self.tasks),calls)
 
     def test_inflight_duplicate_has_no_second_provider_request(self):

@@ -38,41 +38,40 @@ class MobileSetupTests(unittest.TestCase):
         with closing(self.connection()) as con:
             return tuple(con.execute(f'SELECT COUNT(*) FROM {table} WHERE user_id=1').fetchone()[0] for table in ('training_plans', 'weekly_diet_plans'))
 
-    def test_macros_mode_generates_training_once_and_survives_retries(self):
+    def test_macros_setup_finishes_without_generation_and_survives_retries(self):
         self.details()
         self.assertTrue(self.client.get('/api/mobile/me').get_json()['setup_pending'])
         first = self.client.post('/api/mobile/setup/complete', json={})
         self.assertEqual(first.status_code, 200, first.get_json())
         self.assertEqual(first.get_json()['status'], 'complete')
-        self.assertEqual(self.counts(), (1, 0))
+        self.assertEqual(self.counts(), (0, 0))
         self.client.post('/api/mobile/setup/complete', json={})
-        self.assertEqual(self.counts(), (1, 0))
+        self.assertEqual(self.counts(), (0, 0))
+        self.provider.assert_not_called()
         self.assertFalse(self.client_for(1).get('/api/mobile/me').get_json()['setup_pending'])
 
-    def test_meal_failure_keeps_training_and_retry_only_builds_missing_meals(self):
+    def test_meal_failure_retries_meals_without_dispatching_training(self):
         self.details('meal_plan')
         import app
         original = app.generate_catalogue_week
         with patch('app.generate_catalogue_week', side_effect=RuntimeError('fixture unavailable')):
             self.assertEqual(self.client.post('/api/mobile/setup/complete', json={}).status_code, 502)
-        self.assertEqual(self.counts(), (1, 0))
+        self.assertEqual(self.counts(), (0, 0))
         self.assertTrue(self.client_for(1).get('/api/mobile/me').get_json()['setup_pending'])
         with patch('app.generate_catalogue_week', wraps=original) as meals:
             completed = self.client.post('/api/mobile/setup/complete', json={})
         self.assertEqual(completed.status_code, 200, completed.get_json())
-        self.assertEqual(self.counts(), (1, 1))
+        self.assertEqual(self.counts(), (0, 1))
         meals.assert_called_once()
-        self.assertEqual(self.provider.call_count, 1)
+        self.provider.assert_not_called()
 
-    def test_provider_failure_stays_pending_and_existing_plan_is_preserved(self):
+    def test_generation_provider_is_not_needed_to_finish_resistance_setup(self):
         self.details()
         self.provider.side_effect = OpenAIError('fixture unavailable')
-        self.assertEqual(self.client.post('/api/mobile/setup/complete', json={}).status_code, 502)
+        self.assertEqual(self.client.post('/api/mobile/setup/complete', json={}).status_code, 200)
         self.assertEqual(self.counts(), (0, 0))
-        self.assertEqual(self.client.get('/api/mobile/setup').get_json()['status'], 'pending')
-        self.provider.side_effect = None
-        self.client.post('/api/mobile/setup/complete', json={})
-        self.assertEqual(self.counts(), (1, 0))
+        self.assertEqual(self.client.get('/api/mobile/setup').get_json()['status'], 'complete')
+        self.provider.assert_not_called()
 
     def test_busy_lease_and_incomplete_details_cannot_start_another_generation(self):
         self.assertEqual(self.client.post('/api/mobile/setup/complete', json={}).status_code, 502)
@@ -104,7 +103,7 @@ class MobileSetupTests(unittest.TestCase):
              patch('app.generate_catalogue_week',side_effect=prepare):
             response=self.client.post('/api/mobile/setup/complete',json={})
         self.assertEqual(response.status_code,200,response.get_json())
-        self.assertEqual(self.counts(),(1,1))
+        self.assertEqual(self.counts(),(0,1))
         self.assertEqual(self.client.get('/api/mobile/setup').get_json()['status'],'complete')
 
     def test_expired_worker_cannot_finish_replacement_claim_in_either_order(self):
@@ -139,7 +138,7 @@ class MobileSetupTests(unittest.TestCase):
             response=self.client.post('/api/mobile/setup/complete',json={})
         self.assertEqual(response.status_code,200,response.get_json())
         self.assertEqual(response.get_json()['status'],'complete')
-        self.assertEqual(self.counts(),(1,1))
+        self.assertEqual(self.counts(),(0,1))
 
     def test_hypertrophy_onboarding_finishes_without_calling_legacy_generator(self):
         self.details()
@@ -147,7 +146,7 @@ class MobileSetupTests(unittest.TestCase):
             con.execute("UPDATE user_details SET goal='gain_muscle' WHERE user_id=1")
             from training_coach import default_profile
             con.execute("INSERT INTO coaching_profiles(user_id,profile_json) VALUES(1,?)", (json.dumps(default_profile({'goal':'gain_muscle'})),))
-        with patch('app.trainingPlanGen', side_effect=AssertionError('legacy training generator was called')) as legacy:
+        with patch('app.start_hypertrophy_training', side_effect=AssertionError('setup dispatched a programme')) as legacy:
             completed = self.client.post('/api/mobile/setup/complete', json={})
         self.assertEqual(completed.status_code, 200, completed.get_json())
         self.assertEqual(completed.get_json()['status'], 'complete')
@@ -172,31 +171,21 @@ class MobileSetupTests(unittest.TestCase):
             ('post', '/api/trainingAdjustments', {'review_end':'2026-11-26'}),
         ):
             response = getattr(self.client, method)(path, json=payload)
-            self.assertEqual(response.status_code, 409, (path, response.get_json()))
-            self.assertEqual(response.get_json()['code'], 'coaching_temporarily_disabled', path)
+            self.assertIn(response.status_code, (409,422), (path, response.get_json()))
         replacement = self.client.post('/api/trainingDiary/exercises/11/replace', json={'date':'2026-11-26'})
         self.assertEqual(replacement.status_code, 409, replacement.get_json())
         self.assertEqual(replacement.get_json()['code'], 'stage84_replacement_unavailable')
-        with self.app.test_request_context('/api/generateTrainingPlan'):
-            from flask import session
-            session['id'] = 1
-            with patch('app._generate_training_plan', side_effect=AssertionError('legacy generator was called')) as legacy:
-                from app import trainingPlanGen
-                result = trainingPlanGen()
-            self.assertEqual(result[1], 409)
-            legacy.assert_not_called()
-            with patch('app.OpenAI') as provider:
-                from app import _generate_training_plan
-                result = _generate_training_plan({'goal':'gain_muscle'})
-            self.assertEqual(result[1], 409)
-            provider.assert_not_called()
-        with patch('app.trainingPlanGen', side_effect=AssertionError('legacy training generator was called')) as legacy:
+        with patch('coaching.private_alpha.normal.begin_training', side_effect=ValueError('disabled')) as shared:
+            response=self.client.post('/api/generateTrainingPlan',json={})
+        self.assertEqual(response.status_code,422)
+        shared.assert_called_once()
+        with patch('app.OpenAI') as legacy:
             diet = self.client.post('/api/generateFullPlan', json={'target_mode':'manual','targets':TARGETS,'meals_per_day':3})
-        self.assertEqual(diet.status_code, 201, diet.get_json())
+        self.assertEqual(diet.status_code, 422, diet.get_json())
         legacy.assert_not_called()
         self.provider.assert_not_called()
 
-    def test_hypertrophy_current_plan_does_not_fall_back_but_past_plan_is_readable(self):
+    def test_saved_workouts_remain_readable_without_activating_a_reviewed_programme(self):
         from datetime import date
         self.patches.enter_context(patch('app.current_day', return_value=date(2026, 12, 14)))
         self.details()
@@ -206,9 +195,10 @@ class MobileSetupTests(unittest.TestCase):
             plan_id = con.execute("INSERT INTO training_plans(user_id,plan_name) VALUES(1,'Old programme')").lastrowid
             workout_id = con.execute("INSERT INTO workouts(plan_id,day_name,focus,exercise_duration) VALUES(?,'Thursday','Old session','45 Min')", (plan_id,)).lastrowid
             con.execute("INSERT INTO exercises(workout_id,exercise_name,sets,reps) VALUES(?,'Historical squat','3','8')", (workout_id,))
-        current = self.client.get('/api/getTrainingPlan?date=2026-12-14')
-        self.assertEqual(current.status_code, 409)
-        self.assertEqual(current.get_json()['code'], 'hypertrophy_programme_unavailable')
-        historical = self.client.get('/api/getTrainingPlan?date=2026-11-26')
-        self.assertEqual(historical.status_code, 200, historical.get_json())
-        self.assertEqual(historical.get_json()['programme_source'], {'origin':'legacy_historical','read_only_history':True})
+        for day in ('2026-12-14', '2026-11-26'):
+            saved = self.client.get('/api/getTrainingPlan?date=' + day)
+            self.assertEqual(saved.status_code, 200, saved.get_json())
+            self.assertEqual(saved.get_json()['plan_id'], plan_id)
+            self.assertEqual(saved.get_json()['programme_source'], {'origin':'legacy_historical','read_only_history':True})
+        with closing(self.connection()) as con:
+            self.assertIsNone(con.execute('SELECT active_candidate FROM alpha_state WHERE owner_id=1').fetchone()[0])

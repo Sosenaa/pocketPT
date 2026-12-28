@@ -9,24 +9,16 @@ from collections import deque
 from flask import Flask,request,session,jsonify,g
 from werkzeug.security import check_password_hash
 from coaching.contracts import CoachingError,Owner
-from .store import Store
+from coaching.adapters.training_http import register_training_routes
 from .service import Service
-from training_diary import get_training_diary,set_exercise_sets,SetConflict
+from training_diary import SetConflict
 from tracking_dates import TrackingNotFound
 from .authority import POLICY
-
-EXPERIMENTAL_DDL='''
-CREATE TABLE IF NOT EXISTS alpha_state(owner_id INTEGER PRIMARY KEY,revision INTEGER NOT NULL DEFAULT 0,assessment_id INTEGER,screen_id INTEGER,active_candidate INTEGER,paused INTEGER NOT NULL DEFAULT 0,legacy_fallback_plan_id INTEGER);
-CREATE TABLE IF NOT EXISTS alpha_assessments(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,body_json TEXT NOT NULL,digest TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE IF NOT EXISTS alpha_screens(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,assessment_id INTEGER NOT NULL,body_json TEXT NOT NULL,digest TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE IF NOT EXISTS alpha_candidates(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,request_key TEXT NOT NULL,digest TEXT NOT NULL,assessment_id INTEGER NOT NULL,screen_id INTEGER NOT NULL,state_revision INTEGER NOT NULL,roadmap_id INTEGER,plan_id INTEGER,status TEXT NOT NULL,bundle_json TEXT NOT NULL,validation_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(owner_id,request_key));
-CREATE TABLE IF NOT EXISTS alpha_human_reviews(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,candidate_id INTEGER NOT NULL,digest TEXT NOT NULL,body_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE IF NOT EXISTS alpha_events(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL,kind TEXT NOT NULL,from_candidate INTEGER,to_candidate INTEGER,body_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-'''
 
 def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/private-alpha',secret,root=None,enabled=False,acceptance_allowed=False,owner_ids=None,native=False,require_https=False,generation_options=None,operator_secret=None):
     if not isinstance(secret,str) or len(secret)<32:raise ValueError('Use a dedicated preview session secret of at least32characters.')
     if (store_instance is None)==(store_path is None):raise ValueError('Provide exactly one preview or shared PocketPT store.')
+    from .store import Store
     store=store_instance or Store(store_path,**({'root':root} if root is not None else {}))
     allow=frozenset(owner_ids if owner_ids is not None else (store.owner_id,))
     if allow!=frozenset((store.owner_id,)):raise ValueError('Server owner allowlist must match this isolated store.')
@@ -173,10 +165,6 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
     @owned(write=True)
     def assessment():
         data=payload();return service.save_assessment(data.get('assessment'),data.get('expected_revision'))
-    @app.put(route_prefix+'/screening')
-    @owned(write=True)
-    def screening():
-        data=payload();return service.save_screen(data.get('screening'),data.get('expected_revision'))
     @app.post(route_prefix+'/authority')
     @owned(write=True)
     def authority():
@@ -187,12 +175,6 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
     @owned(write=True)
     def import_reviewed():
         data=payload();return service.import_programme(data.get('request_key'),data.get('raw_bundle')),201
-    @app.get(route_prefix+'/candidates/<int:identity>')
-    @owned()
-    def candidate(identity):return service.candidate(identity)
-    @app.post(route_prefix+'/candidates/<int:identity>/units')
-    @owned(write=True)
-    def candidate_units(identity):return service.select_units(identity,payload()),201
     @app.post(route_prefix+'/candidates/<int:identity>/review')
     @owned(write=True)
     def review(identity):return service.review(identity,payload())
@@ -200,49 +182,6 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
     @owned(write=True,activation=True)
     def accept(identity):
         data=payload();return service.accept(identity,data.get('expected_revision'),data.get('confirm_acceptance'))
-    @app.get(route_prefix+'/plan')
-    @owned()
-    def plan():return {'plan':service.plan(request.args.get('candidate_id',type=int))}
-    @app.get(route_prefix+'/diary')
-    @owned()
-    def diary():
-        day=request.args.get('date')
-        workout_id=request.args.get('workout_id',type=int)
-        if 'workout_id' in request.args and (workout_id is None or workout_id<1):
-            raise ValueError('Choose a valid workout.')
-        if workout_id is not None:
-            from training_diary import _workout
-            from training_coach import WEEKDAYS,week_index
-            from tracking_dates import validate_date
-            selected=validate_date(day)
-            with closing(store.connect()) as con:
-                workout=_workout(con,store.owner_id,workout_id)
-                plan=con.execute('SELECT * FROM training_plans WHERE id=? AND user_id=?',(workout['plan_id'],store.owner_id)).fetchone()
-            if (not plan['effective_from'] or day<plan['effective_from'] or
-                WEEKDAYS[selected.weekday()]!=workout['day_name'] or week_index(plan,day)!=workout['week_index']):
-                raise TrackingNotFound('This workout is not scheduled for that date.')
-        return get_training_diary(store.owner_id,day,workout_id,
-                                  progression_service=service if app.config['ALPHA_ENABLED'] else None)
-    @app.put(route_prefix+'/exercises/<int:identity>/sets')
-    @owned(write=True)
-    def actuals(identity):return set_exercise_sets(store.owner_id,identity,payload())
-    @app.post(route_prefix+'/observations')
-    @owned(write=True)
-    def observations():
-        data=payload();return service.save_observation(data.get('report'),data.get('request_key'))
-    @app.get(route_prefix+'/manual-review')
-    @owned()
-    def manual_review():return service.manual_review()
-    @app.post(route_prefix+'/concerns/<int:identity>/resolve')
-    @owned(write=True)
-    def resolve_concern(identity):return service.resolve_concern(identity,payload())
-    @app.post(route_prefix+'/manual-proposals')
-    @owned(write=True)
-    def manual_proposal():return service.propose_adjustment(payload()),201
-    @app.post(route_prefix+'/rollback')
-    @owned(write=True,activation=True)
-    def rollback():
-        data=payload();return service.rollback(data.get('expected_revision'),data.get('candidate_id'))
     @app.post(route_prefix+'/pause')
     @owned(write=True)
     def pause():
@@ -254,18 +193,6 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
     def generation_disabled():
         if engine is None:return jsonify(error='Autonomous paid generation is disabled in this alpha.',code='generation_disabled'),403
         data=payload();return engine.prepare(data.get('request_key'),data.get('start_date')),201
-    @app.get(route_prefix+'/generations')
-    @owned()
-    def generations():
-        if engine is None:return {'jobs':[]}
-        with closing(store.connect()) as con:
-            identities=[r[0] for r in con.execute('SELECT id FROM alpha_generation_jobs WHERE owner_id=? ORDER BY created_at DESC,rowid DESC LIMIT 20',(store.owner_id,))]
-        return {'jobs':[engine.job(i) for i in identities]}
-    @app.get(route_prefix+'/generations/<identity>')
-    @owned()
-    def generation_status(identity):
-        if engine is None:raise ValueError('Generation is not configured.')
-        return engine.job(identity)
     @app.post(route_prefix+'/generations/<identity>/start')
     @owned(write=True)
     def generation_start(identity):
@@ -279,6 +206,8 @@ def create_preview(store_path=None,*,store_instance=None,route_prefix='/api/priv
         if payload().get('confirm_spending_authorisation') is not True:
             raise ValueError('Explicit owner spending authorisation required.')
         return engine.owner_authorize(identity),201
+    register_training_routes(app,route_prefix,store,service,engine,owned,payload,
+                             lambda: app.config['ALPHA_ENABLED'])
     if operator_secret is not None:
         if not isinstance(operator_secret,str) or len(operator_secret)<48:raise ValueError('Use a separate strong backend-only operator secret.')
         def operator_only(fn):

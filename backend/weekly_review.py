@@ -121,6 +121,11 @@ def hypertrophy_performance(con, user_id, end_date):
         return None
     service = Service(SharedDatabaseStore(user_id))
     plan = service._plan(con)
+    state = service.state(con)
+    candidate = service._row(con, 'alpha_candidates', state['active_candidate'])
+    if (state['paused'] or not state['screen_id'] or candidate['assessment_id'] != state['assessment_id']
+            or json.loads(service._row(con, 'alpha_screens', state['screen_id'])['body_json'])['status'] != 'completed_no_reported_concerns'):
+        return 'readiness', []
     logs = service._logs(con)
     first = (end_date - timedelta(days=6)).isoformat()
     history_start = (end_date - timedelta(days=27)).isoformat()
@@ -150,7 +155,7 @@ def hypertrophy_performance(con, user_id, end_date):
         if after['prescription']['measurement_unit'] not in ('kg_total', 'kg_per_hand', 'kg_stack', 'kg_added'):
             continue
         finding, _, load_ready = compare_hypertrophy_sets(before, old, after, new)
-        if load_ready:
+        if load_ready and plan.get('training_goal') != 'maintenance':
             finding = 'ready'
         if finding in ('ready', 'improved', 'steady'):
             findings.append((finding, key, after, before_date, after_date))
@@ -251,11 +256,14 @@ def workout_recommendations(con, service, day, workout_id, today):
                 )
                 within_range = all(t['reps_min'] <= s['reps'] <= t['reps_max']
                                    for s, t in zip(sets, targets))
-                if within_effort and load_ready:
+                if within_effort and load_ready and plan.get('training_goal') == 'strength':
+                    objective = ('The recorded load was manageable across two comparable sessions. '
+                                 'Keep the planned reps and effort. Consider a small load increase only if technique stays consistent.')
+                elif within_effort and load_ready and plan.get('training_goal') != 'maintenance':
                     objective = ('You reached the top of the rep range at the prescribed effort in two comparable sessions. '
                                  'Consider the smallest practical load increase if you can stay within the prescribed rep range and effort.')
                 elif within_effort and within_range:
-                    if finding != 'higher_load_in_range' and any(
+                    if plan.get('training_goal') not in ('strength', 'maintenance') and finding != 'higher_load_in_range' and any(
                         s['reps'] < t['reps_max'] for s, t in zip(sets, targets)
                     ):
                         objective = ('Keep the same resistance. Try one more rep on a working set below its upper target '
@@ -380,6 +388,10 @@ def build_guidance(progress, end_date, profile, feedback, history, measurements,
             add('training_concern', 'Review your reported training concern',
                 'A saved training concern still needs individual review.',
                 'Hold progression and review the concern in your coaching history.', '/Plan')
+        elif status == 'readiness':
+            add('training_evidence_readiness', 'Review readiness before increasing training',
+                'This review needs readiness for your current training details.',
+                'Open Train to review your current programme and readiness.', '/Plan')
         elif status == 'incomplete' and not needs_recovery:
             add('training_evidence_incomplete', 'Hold progression while training evidence is incomplete',
                 'Recent scheduled work is missing or only partly recorded.',

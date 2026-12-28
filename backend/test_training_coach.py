@@ -55,17 +55,19 @@ class CoachingTests(unittest.TestCase):
             create=response)))
 
     def profile(self, **changes):
-        p = {**coach.default_profile(base.PROFILE), 'available_days': ['Tuesday'], **changes}
+        p = {**coach.default_profile(base.PROFILE), 'sport': 'other', 'available_days': ['Tuesday'], **changes}
         result = self.client.put('/api/trainingCoach/profile', json=p)
         self.assertEqual(result.status_code, 200, result.get_json())
         return p
 
     def generate(self, raw=None):
+        # Historical imported plans still exercise the dated diary and progress
+        # readers. Creation through the retired HTTP generator is covered below.
         self.profile()
-        with self.provider(raw or programme()):
-            response = self.client.post('/api/generateTrainingPlan', json={})
-        self.assertEqual(response.status_code, 201, response.get_json())
-        return response.get_json()['id']
+        context = coach.build_context(1, base.PROFILE, __import__('datetime').date(2026, 12, 1))
+        validated = coach.validate_programme(deepcopy(raw or programme()), context)
+        with closing(self.connection()) as con, con:
+            return coach.save_programme(con, 1, validated, '2026-12-01')
 
     def plan(self, day='2026-12-01'):
         response = self.client.get('/api/getTrainingPlan?date='+day)
@@ -84,20 +86,23 @@ class CoachingTests(unittest.TestCase):
         self.assertEqual(second['coaching']['week'], 2)
         self.assertNotEqual(first['workouts'][1]['id'], second['workouts'][1]['id'])
         self.assertEqual(second['workouts'][1]['date'], '2026-12-08')
-        self.assertEqual(self.plan('2026-12-29')['workouts'], [])
-        self.assertTrue(self.plan('2026-12-29')['coaching']['review_due'])
+        expired = self.client.get('/api/getTrainingPlan?date=2026-12-29')
+        self.assertEqual(expired.status_code, 409)
+        self.assertEqual(expired.json['code'], 'hypertrophy_programme_unavailable')
+        self.assertEqual(self.plan('2026-12-08')['plan_id'], first['plan_id'])
 
     def test_unknown_load_rejected_no_partial_writes_and_questions_preserve_old_plan(self):
         plan_id = self.generate()
         bad = programme()
         bad['weeks'][0]['workouts'][1]['exercises'][0]['targets'][0]['load_kg'] = 90
-        with self.provider(bad):
-            self.assertEqual(self.client.post('/api/generateTrainingPlan', json={}).status_code, 502)
+        context = coach.build_context(1, base.PROFILE, __import__('datetime').date(2026, 12, 2))
+        with self.assertRaises(ValueError):
+            coach.validate_programme(bad, context)
         questions = {**programme(), 'decision': 'needs_information', 'questions': ['Which contest and date?'], 'weeks': []}
-        with self.provider(questions):
-            response = self.client.post('/api/generateTrainingPlan', json={})
-        self.assertEqual(response.status_code, 422)
-        self.assertTrue(response.get_json()['requires_information'])
+        self.assertEqual(coach.validate_programme(questions, context)['questions'], ['Which contest and date?'])
+        with patch('app.OpenAI') as provider:
+            self.assertEqual(self.client.post('/api/generateTrainingPlan', json={}).status_code, 422)
+            provider.assert_not_called()
         self.assertEqual(self.plan()['plan_id'], plan_id)
 
     def test_actual_mixed_sets_are_separate_from_targets_and_feed_review(self):
@@ -135,27 +140,18 @@ class CoachingTests(unittest.TestCase):
 
     def test_review_is_preview_then_future_apply_with_ownership_and_stale_guards(self):
         first = self.generate()
-        adjusted = programme()
-        for w in adjusted['weeks']:
-            w['workouts'][1]['exercises'][0]['targets'][0].update(reps_min=4, reps_max=4)
-        with self.provider(adjusted):
-            response = self.client.post('/api/trainingCoach/review', json={'feedback': 'Please review whether this routine needs changes.'})
-        self.assertEqual(response.status_code, 201, response.get_json())
-        review = response.get_json()
+        with closing(self.connection()) as con, con:
+            review_id = con.execute('INSERT INTO coaching_reviews(user_id,programme_json,effective_from,state_token) VALUES(?,?,?,?)',
+                                    (1,json.dumps(programme()),'2026-12-02','historical')).lastrowid
+        response = self.client.post('/api/trainingCoach/review', json={'feedback': 'Please review whether this routine needs changes.'})
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(response.json['code'], 'checkin_required')
         self.assertEqual(self.plan()['plan_id'], first)
-        url = f'/api/trainingCoach/reviews/{review["id"]}/apply'
-        self.assertEqual(self.client_for(2).post(url).status_code, 404)
-        applied = self.client.post(url)
-        self.assertEqual(applied.status_code, 201)
-        self.assertEqual(self.client.post(url).get_json(), applied.get_json())
-        self.assertEqual(self.plan()['plan_id'], first)
-        self.assertEqual(self.plan('2026-12-02')['plan_id'], applied.get_json()['id'])
-        for w in adjusted['weeks']:
-            w['workouts'][1]['exercises'][0]['targets'][0].update(reps_min=3, reps_max=3)
-        with self.provider(adjusted):
-            pending = self.client.post('/api/trainingCoach/review', json={'feedback': 'Please review whether this routine needs changes.'}).get_json()
-        self.profile(specific_focus='Bench')
-        self.assertEqual(self.client.post(f'/api/trainingCoach/reviews/{pending["id"]}/apply').status_code, 409)
+        url = f'/api/trainingCoach/reviews/{review_id}/apply'
+        self.assertEqual(self.client.post(url).status_code, 409)
+        self.assertEqual(self.client_for(2).post(url).status_code, 409)
+        with closing(self.connection()) as con:
+            self.assertIsNone(con.execute('SELECT applied_plan_id FROM coaching_reviews WHERE id=?',(review_id,)).fetchone()[0])
 
     def test_profile_validation_is_isolated_from_nutrition_goal(self):
         self.profile(primary_goal='endurance', sport='triathlon', event_type='Sprint triathlon')
@@ -204,18 +200,18 @@ class CoachingTests(unittest.TestCase):
         with closing(self.connection()) as con, con:
             con.execute("CREATE TRIGGER fail_coaching BEFORE INSERT ON exercises BEGIN SELECT RAISE(ABORT, 'fixture failure'); END")
             before = con.execute('SELECT COUNT(*) FROM training_plans').fetchone()[0]
-        with self.provider(programme()), self.assertRaises(sqlite3.IntegrityError):
-            self.client.post('/api/generateTrainingPlan', json={})
+        context=coach.build_context(1,base.PROFILE,__import__('datetime').date(2026,12,1))
+        validated=coach.validate_programme(programme(),context)
+        with self.assertRaises(sqlite3.IntegrityError):
+            with closing(self.connection()) as con, con:
+                coach.save_programme(con,1,validated,'2026-12-01')
         with closing(self.connection()) as con, con:
             self.assertEqual(con.execute('SELECT COUNT(*) FROM training_plans').fetchone()[0], before)
             con.execute('DROP TRIGGER fail_coaching')
-        def changed(client, context):
-            self.profile(specific_focus='Changed while AI was running')
-            return programme()
-        with patch('app.OpenAI',return_value=object()), patch('training_coach.generate_validated', side_effect=changed) as generated:
+        with patch('app.OpenAI') as provider, patch('training_coach.generate_validated') as generated:
             response = self.client.post('/api/generateTrainingPlan', json={})
-        generated.assert_called_once()
-        self.assertEqual(response.status_code, 409)
+        generated.assert_not_called(); provider.assert_not_called()
+        self.assertEqual(response.status_code, 422)
 
     def test_completed_endurance_adds_progress_and_rejects_invented_whole_session_completion(self):
         self.generate(programme('running'))
@@ -236,14 +232,13 @@ class CoachingTests(unittest.TestCase):
     def test_preview_becomes_stale_when_actual_performance_changes(self):
         self.generate()
         exercise = self.plan()['workouts'][1]['exercises'][0]
-        adjusted = programme()
-        for w in adjusted['weeks']:
-            w['workouts'][1]['exercises'][0]['targets'][0].update(reps_min=4, reps_max=4)
-        with self.provider(adjusted):
-            draft = self.client.post('/api/trainingCoach/review', json={'feedback': 'Please review whether this routine needs changes.'}).get_json()
+        with closing(self.connection()) as con, con:
+            review_id=con.execute('INSERT INTO coaching_reviews(user_id,programme_json,effective_from,state_token) VALUES(?,?,?,?)',
+                                  (1,json.dumps(programme()),'2026-12-02','historical')).lastrowid
         rows = [{'id': str(i), 'weight': 50, 'reps': 5, 'seconds': None, 'completed': True} for i in range(3)]
         self.client.put(f'/api/trainingDiary/exercises/{exercise["exercise_id"]}', json={'date': '2026-12-01', 'expected_revision': 0, 'sets': rows})
-        self.assertEqual(self.client.post(f'/api/trainingCoach/reviews/{draft["id"]}/apply').status_code, 409)
+        self.assertEqual(self.client.post(f'/api/trainingCoach/reviews/{review_id}/apply').status_code, 409)
+        self.assertEqual(self.plan()['plan_id'], self.plan('2026-12-01')['plan_id'])
 
     def test_validator_rejects_nonfinite_units_and_work_exceeding_session_time(self):
         context = {'profile': self.profile(), 'recent_results': []}
