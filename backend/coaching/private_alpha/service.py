@@ -22,6 +22,34 @@ def fail(code,message):raise CoachingError(code,message)
 def text(value,label,low=1,high=2000):
     if not isinstance(value,str) or not low<=len(value.strip())<=high:fail('invalid_input','Check '+label+'.')
     return value.strip()
+def project_profile_assessment(previous,body,profile):
+    """Map the saved PocketPT training profile to the current assessment contract."""
+    from .authority import programme_supported
+    from .integrated import coaching_body
+    if not programme_supported(profile):return None
+    focus=[]
+    for kind_key,priority_key,label in (
+        ('primary_priority_kind','primary_priority','Primary'),
+        ('secondary_priority_kind','secondary_priority','Secondary'),
+    ):
+        priority=str(profile.get(priority_key) or '').strip()
+        kind=profile.get(kind_key)
+        if priority:
+            description='exercise performance' if kind=='exercise_performance' else 'muscle development' if kind=='muscle_development' else 'focus'
+            focus.append(f'{label} {description}: {priority}')
+    existing=str(profile.get('specific_focus') or '').strip()
+    details='; '.join(focus)
+    combined='; '.join(part for part in (existing,details) if part)
+    if details and details.casefold() not in existing.casefold() and len(combined)<=1200:
+        profile['specific_focus']=combined
+    saved_minutes=(previous or {}).get('profile',{}).get('session_minutes')
+    if 'session_minutes' not in profile and saved_minutes is not None:
+        profile.update(session_minutes=saved_minutes,weekly_minutes=saved_minutes*len(profile['available_days']))
+    flex=(previous or {}).get('allow_time_flexibility',False)
+    limits=(previous or {}).get('session_time_limits',{})
+    training_goal={'hypertrophy':'gain_muscle','strength':'increase_strength'}.get(profile['primary_goal'],'maintain_weight')
+    return {'body_details':coaching_body({**body,'goal':training_goal}),
+            'profile':profile,'allow_time_flexibility':flex,'session_time_limits':limits}
 def completion_recorded(snapshot):
     """Whether a stored completion records the exercise as finished.
 
@@ -112,6 +140,26 @@ class Service:
             con.execute('UPDATE alpha_state SET assessment_id=?,screen_id=NULL,revision=revision+1 WHERE owner_id=?',(cur.lastrowid,self.owner.user_id))
             self.event(con,'assessment_saved',{'assessment_id':cur.lastrowid,'previous':state['assessment_id']})
         return self.status()
+    def sync_profile_assessment(self,con,*,setup_attempt=None):
+        """Bring the saved assessment in line with the current PocketPT profile."""
+        import training_coach as coach
+        row=con.execute('SELECT age,weight,height,gender,goal,trainingEnvironment,activity FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1',(self.owner.user_id,)).fetchone()
+        body=dict(row) if row else None
+        if not body:return False
+        profile=coach.get_profile(self.owner.user_id,body)
+        state=self.state(con)
+        require_claim(con,self.owner.user_id,setup_attempt)
+        self.writable(state)
+        saved=self._row(con,'alpha_assessments',state['assessment_id']) if state['assessment_id'] else None
+        previous=json.loads(saved['body_json']) if saved else {}
+        value=project_profile_assessment(previous,body,profile)
+        if value is None or (previous and {k:previous.get(k) for k in value}==value):return False
+        cur=con.execute('INSERT INTO alpha_assessments(owner_id,body_json,digest) VALUES (?,?,?)',
+                        (self.owner.user_id,json.dumps(value),fingerprint(value)))
+        con.execute('UPDATE alpha_state SET assessment_id=?,screen_id=NULL,revision=revision+1 WHERE owner_id=?',
+                    (cur.lastrowid,self.owner.user_id))
+        self.event(con,'assessment_saved',{'assessment_id':cur.lastrowid,'previous':state['assessment_id']})
+        return True
     def save_screen(self,raw,expected,*,setup_attempt=None,replay=False,replay_only=False):
         fields={'answers','restrictions','attested','observed_on'}
         if not isinstance(raw,dict) or set(raw)!=fields or raw['attested'] is not True:fail('invalid_input','Complete and attest the readiness questions.')
@@ -128,6 +176,7 @@ class Service:
             self.writable(state)
             if not state['assessment_id']:fail('invalid_input','Save the actual athlete assessment first.')
             if type(expected) is not int or expected!=state['revision']:fail('stale_revision','Assessment or screening changed. Reload first.')
+            if self.sync_profile_assessment(con,setup_attempt=setup_attempt):state=self.state(con)
             prior=self._row(con,'alpha_screens',state['screen_id']) if replay and state['screen_id'] else None
             if prior and prior['assessment_id']==state['assessment_id']:
                 previous=json.loads(prior['body_json'])

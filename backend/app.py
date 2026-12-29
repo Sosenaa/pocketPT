@@ -4,6 +4,7 @@ import database
 from database import create_tables
 import os
 from dotenv import load_dotenv
+from contextlib import closing
 from functools import wraps
 from datetime import date
 from openai import OpenAI, OpenAIError
@@ -123,62 +124,17 @@ def login_required(f):
 
 def sync_stage84_assessment(user_id, *, setup_attempt=None):
     """Create a readiness snapshot from the current saved training profile."""
-    from coaching.private_alpha.integrated import account_enabled
+    from coaching.private_alpha.integrated import account_enabled, access_snapshot
     if not account_enabled(user_id):
         return False
-    from coaching.private_alpha.integrated import access_snapshot
     if access_snapshot(user_id).get('code') == 'schema_missing':
         return False
     from coaching.private_alpha.shared_store import SharedDatabaseStore
     from coaching.private_alpha.service import Service
-    from coaching.private_alpha.integrated import coaching_body
     service = Service(SharedDatabaseStore(user_id))
-    current = service.status()
-    import training_coach as coach
-    body = getUserData() if session.get('id') == user_id else None
-    if body is None:
-        con=get_db_connection()
-        try:
-            row=con.execute('SELECT age,weight,height,gender,goal,trainingEnvironment,activity FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1',(user_id,)).fetchone()
-            body=dict(row) if row else None
-        finally:
-            con.close()
-    if not body:
-        return False
-    profile=coach.get_profile(user_id,body)
-    from coaching.private_alpha.authority import programme_supported
-    if not programme_supported(profile):
-        return False
-    # Keep the typed priority fields, while also giving the frozen Stage 8.4
-    # authority the human-readable focus it already understands.
-    focus=[]
-    for kind_key,priority_key,label in (
-        ('primary_priority_kind','primary_priority','Primary'),
-        ('secondary_priority_kind','secondary_priority','Secondary'),
-    ):
-        priority=str(profile.get(priority_key) or '').strip()
-        kind=profile.get(kind_key)
-        if priority:
-            description='exercise performance' if kind=='exercise_performance' else 'muscle development' if kind=='muscle_development' else 'focus'
-            focus.append(f'{label} {description}: {priority}')
-    existing=str(profile.get('specific_focus') or '').strip()
-    details='; '.join(focus)
-    combined='; '.join(part for part in (existing,details) if part)
-    if details and details.casefold() not in existing.casefold() and len(combined)<=1200:
-        profile['specific_focus']=combined
-    previous=current['assessment']
-    saved_minutes=(previous or {}).get('profile',{}).get('session_minutes')
-    if 'session_minutes' not in profile and saved_minutes is not None:
-        profile.update(session_minutes=saved_minutes,weekly_minutes=saved_minutes*len(profile['available_days']))
-    flex=previous.get('allow_time_flexibility',False) if previous else False
-    limits=(previous or {}).get('session_time_limits',{})
-    training_goal = {'hypertrophy':'gain_muscle', 'strength':'increase_strength'}.get(profile['primary_goal'], 'maintain_weight')
-    value={'body_details':coaching_body({**body, 'goal': training_goal}),
-        'profile':profile,'allow_time_flexibility':flex,'session_time_limits':limits}
-    if previous and {k:previous.get(k) for k in value}==value:
-        return False
-    service.save_assessment(value,current['state']['revision'],setup_attempt=setup_attempt)
-    return True
+    with closing(service.store.connect()) as con, con:
+        con.execute('BEGIN IMMEDIATE')
+        return service.sync_profile_assessment(con, setup_attempt=setup_attempt)
 
 
 @app.after_request
@@ -1955,8 +1911,6 @@ def start_hypertrophy_training():
         access = access_snapshot(session['id'])
         if not access.get('programme_required') and getUserData() is not None:
             return jsonify(error='Open Train to generate a programme for your saved goal.'), 409
-        if access.get('generation_enabled'):
-            sync_stage84_assessment(session['id'])
         return jsonify(begin_training(session['id'], request_key=(data or {}).get('request_key'))), 202
     except (ValueError, CoachingError) as error:
         return jsonify(error=str(error)), 422
