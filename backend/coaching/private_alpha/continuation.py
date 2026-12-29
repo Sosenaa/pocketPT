@@ -121,8 +121,7 @@ def assess(service, con, state, today):
             # Readiness and unresolved concerns are checked before this decision.
             return None
     plan = service._plan(con, identity)
-    if validate_date(plan['effective_until']) >= today:
-        raise ValueError('Your current programme is already active.')
+    evidence_end = max(today, validate_date(plan['effective_until']))
     owner = service.owner.user_id
     reports = concerns.load_reports(con, owner)
     if concerns.unresolved(con, owner, today, reports):
@@ -131,7 +130,7 @@ def assess(service, con, state, today):
                      key=lambda item: (item[1]['observed_on'], item[0]))
 
     logs = service._logs(con)
-    outcomes = workout_evidence(plan, logs, today)
+    outcomes = workout_evidence(plan, logs, evidence_end)
     gaps = [r for r in outcomes if r['status'] != 'recorded_complete']
     if outcomes and not gaps:
         return None
@@ -142,7 +141,7 @@ def assess(service, con, state, today):
     last_gap = max(gaps, key=lambda r: r['date']) if gaps else None
     later = defaultdict(list)
     for workout in plan['workouts']:
-        if required(workout) and last_gap and last_gap['date'] < workout['date'] <= today.isoformat():
+        if required(workout) and last_gap and last_gap['date'] < workout['date'] <= evidence_end.isoformat():
             later[workout['day_name']].append(workout)
     weekdays = {w['day_name'] for w in plan['workouts'] if required(w)}
     count = RULES['progress_exposures']

@@ -39,8 +39,8 @@ class AlphaTests(unittest.TestCase):
         r=self.request('PUT','assessment',{'assessment':self.assessment(flex),'expected_revision':self.service.status()['state']['revision']});self.assertEqual(r.status_code,200,r.json)
         s=self.service.status();screen={'answers':{k:'no' for k in ('symptoms','clinician_limits','pain_injury_illness','other_uncertainty')},'restrictions':'','attested':True,'observed_on':TODAY.isoformat()}
         r=self.request('PUT','screening',{'screening':screen,'expected_revision':s['state']['revision']});self.assertEqual(r.status_code,200,r.json)
-    def packet(self, *, horizon=None):
-        roadmap=deepcopy(FIX[1]['base_data']['roadmap']);start='2026-12-14'
+    def packet(self, *, horizon=None, start='2026-12-14'):
+        roadmap=deepcopy(FIX[1]['base_data']['roadmap'])
         if horizon is not None:
             roadmap['phases'][0]['horizon_weeks'] = horizon
         a,token,_=self.service.authority(roadmap,start)

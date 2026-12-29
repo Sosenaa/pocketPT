@@ -1,6 +1,6 @@
 {
   "name": "pocketpt-mobile",
-  "version": "0.5.9",
+  "version": "0.5.12",
   "main": "index.ts",
   "scripts": {
     "start": "expo start",

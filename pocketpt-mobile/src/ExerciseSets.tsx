@@ -5,7 +5,6 @@ import type { Exercise, ExerciseCompletion, LoggedSet } from "./types";
 import type { ComparableSets, WorkoutRecommendation } from "./contracts/tracking";
 import { Button, Card, Icon, Input, Notice, Row, Txt, c, confirm, font, num } from "./ui";
 import {loadWithUnit,measurementConvention} from './coachingUnits';
-import { targetLabel } from "./CoachingProfileForm";
 import { discardPreparedExercise } from './workoutNotifications';
 import {readWorkoutDraft,writeWorkoutDraft} from './workoutDrafts';
 
@@ -24,7 +23,7 @@ const text = (value: number | null | undefined) =>
   value == null ? "" : String(value);
 function conciseProgression(recommendation?:WorkoutRecommendation) {
   if(!recommendation)return null;
-  if(recommendation.status==='recovery_hold')return recommendation.message;
+  if(recommendation.status==='recovery_hold')return null;
   const sentences=recommendation.message.match(/[^.!?]+[.!?]?/g)?.map(sentence=>sentence.trim()) ?? [];
   return sentences.reverse().find(sentence=>/^(Try|Consider|Aim|Confirm|Avoid|Repeat)\b/i.test(sentence)
     && !/^Repeat manageable work within the planned targets/i.test(sentence)) ?? null;
@@ -135,6 +134,7 @@ export function ExerciseSets({
   const unit=exercise.prescription?.measurement_unit;
   const guidance = saved && recommendation?.status!=='recovery_hold' ? undefined : recommendation;
   const progression=conciseProgression(guidance);
+  const safetyHold=guidance?.status==='recovery_hold' && guidance.message!=='Hold progression and review your training feedback before increasing demand.' ? guidance.message : null;
   const safetyAdjustment=exercise.adjustment?.reason && /recover|pain|injur|concern|hold|stop/i.test(exercise.adjustment.reason)
     ? exercise.adjustment.reason : null;
   const lastPerformance = guidance?.previous ?? comparable;
@@ -297,22 +297,16 @@ export function ExerciseSets({
       </Pressable>}
       </Row>
       {safetyAdjustment && <Notice text={safetyAdjustment} />}
-      {!open && guidance?.status==='recovery_hold' && <Notice text={guidance.message} />}
+      {safetyHold && <Notice text={safetyHold} />}
       {open && (
         <>
           {progression && <Txt size={12}>{progression}</Txt>}
           {showGuidance && <View style={{ gap: 6 }}>
+            {alpha && <Txt muted size={12}>Use a controlled range of motion and keep your technique steady. Stop the set if form breaks down.</Txt>}
             {exercise.adjustment && !safetyAdjustment && <Txt muted>{exercise.adjustment.reason}</Txt>}
             {lastPerformance?.sets[0] && <Txt muted size={12}>Last recorded · {lastPerformance.date} · {lastPerformance.sets[0].reps} reps{lastPerformance.sets[0].weight==null?'':` · ${loadWithUnit(lastPerformance.sets[0].weight,lastPerformance.unit)}`}</Txt>}
             {guidance?.suggested_load_kg!=null && guidance.previous && <Txt muted size={12}>Suggested load · {loadWithUnit(guidance.suggested_load_kg,guidance.previous.unit)}</Txt>}
-            {exercise.prescription && <>
-              <Txt bold size={13}>Current prescription</Txt>
-              {exercise.prescription.targets.map((target, i) => <Txt key={i} muted size={11}>Target {i + 1}: {targetLabel(target, unit)}</Txt>)}
-              {exercise.prescription.instructions && <>
-                <Txt bold size={12}>Coaching note (not the current load prescription)</Txt>
-                <Txt muted size={12}>{exercise.prescription.instructions}</Txt>
-              </>}
-            </>}
+            {!alpha && exercise.prescription?.instructions && <Txt muted size={12}>{exercise.prescription.instructions}</Txt>}
             <Txt muted size={12}>{alpha?`${measurementConvention(unit)}. RIR means reps you could still do with good form. The target is guidance; actual RIR is optional and stays unknown if blank.`:timed?'Enter actual time or distance, then tick Done.':'Enter actual load and reps, then tick Done.'}</Txt>
           </View>}
           <Notice error text={localError || error} />
@@ -327,7 +321,7 @@ export function ExerciseSets({
           {saved && !saved.sets && saved.sets_completed == null && (
             <Notice text="Previously completed without set details. Recording sets will replace that earlier completion." />
           )}
-          {alpha && <><Txt bold size={14}>Working sets</Txt>{sameWorkingPrescription && <Txt muted size={12}>{targetSummary(workingTargets[0])}</Txt>}{workingTargets[0]?.rir!=null && sameWorkingPrescription && <Txt size={12} style={{color:c.lime}}>Aim to leave {workingTargets[0].rir} reps in reserve.</Txt>}</>}
+          {alpha && <><Txt bold size={14}>Working sets</Txt>{sameWorkingPrescription && <Txt muted size={12}>{targetSummary(workingTargets[0])}{workingTargets[0]?.rir==null?'':` · ${workingTargets[0].rir} RIR`}</Txt>}</>}
           <View
             style={{
               flexDirection: "row",
@@ -433,7 +427,7 @@ export function ExerciseSets({
                 />}
               </Pressable>
             </View>
-            {alpha && <Pressable accessibilityRole="button" accessibilityLabel={`Additional details for set ${index+1}`} onPress={()=>setShowSetDetails(showSetDetails===index?null:index)} style={{minHeight:30,justifyContent:'center'}}><Txt muted size={11}>{showSetDetails===index?'Hide details':'Set details'}</Txt></Pressable>}
+            {alpha && <Pressable accessibilityRole="button" accessibilityLabel={`Additional details for set ${index+1}`} onPress={()=>setShowSetDetails(showSetDetails===index?null:index)} style={{alignSelf:'flex-end',minHeight:32,minWidth:44,alignItems:'center',justifyContent:'center'}}><Icon name={showSetDetails===index?'chevron-up':'ellipsis-horizontal'} size={18} color={c.muted} /></Pressable>}
             {alpha && showSetDetails===index && <><Input label="Actual RIR (optional)" value={row.rir||''} editable={!disabled&&!saving} onChangeText={value=>edit(index,'rir',value)} keyboardType="numeric" /><Txt muted size={11}>Leave blank if unknown.</Txt></>}
             </View>
           ))}
@@ -450,7 +444,7 @@ export function ExerciseSets({
             {fields.filter(field=>field!=='rir').map(field=><TextInput key={field} accessibilityLabel={`${exercise.name}, warm-up ${index+1}, ${field}`} editable={!disabled&&!saving} value={row[field as 'weight'|'reps']||''} onChangeText={value=>edit(index,field as 'weight'|'reps',value)} onEndEditing={()=>confirmActual(index)} onSubmitEditing={()=>confirmActual(index)} keyboardType={field==='weight'?'decimal-pad':'numeric'} placeholder={field==='weight'?'—':`${exercise.prescription?.targets[index]?.reps_min ?? 'reps'}`} placeholderTextColor={c.muted} style={{flex:1,minHeight:48,textAlign:'center',color:c.text,fontSize:16,fontFamily:font.medium}} />)}
             <Pressable accessibilityRole="checkbox" accessibilityLabel={`${exercise.name}, warm-up ${index+1} complete`} accessibilityState={{checked:row.completed}} disabled={disabled||saving} onPress={()=>{delete confirmedInput.current[index];void save(rows.map((item,i)=>i===index?{...item,completed:!item.completed}:item),index);}} style={{width:48,minHeight:48,alignItems:'center',justifyContent:'center'}}><Icon name={row.completed?'checkbox':'square-outline'} color={row.completed?c.lime:c.muted} size={26} /></Pressable>
             </View>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Additional details for warm-up ${index+1}`} onPress={()=>setShowSetDetails(showSetDetails===index?null:index)} style={{minHeight:30,justifyContent:'center'}}><Txt muted size={11}>{showSetDetails===index?'Hide details':'Set details'}</Txt></Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel={`Additional details for warm-up ${index+1}`} onPress={()=>setShowSetDetails(showSetDetails===index?null:index)} style={{alignSelf:'flex-end',minHeight:32,minWidth:44,alignItems:'center',justifyContent:'center'}}><Icon name={showSetDetails===index?'chevron-up':'ellipsis-horizontal'} size={18} color={c.muted} /></Pressable>
             {showSetDetails===index && <Input label="Actual warm-up RIR (optional)" value={row.rir||''} editable={!disabled&&!saving} onChangeText={value=>edit(index,'rir',value)} keyboardType="numeric" />}
           </View>)}
           {onPrepareControls && showGuidance && <Button title="Use lock-screen controls" secondary icon="notifications-outline" disabled={disabled || saving} onPress={() => void (async () => {

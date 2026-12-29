@@ -176,7 +176,6 @@ function SavedWorkoutScreen({ route, onProgramme }: {route:BottomTabScreenProps<
                 )}
               </Card>
               <Heading title="Your exercises" />
-              {date > today() && <Txt muted size={12}>Preview for {date}. Log your actual sets on the day of the session.</Txt>}
               {workout.exercises.map((exercise) => (
                 <ExerciseSets
                   key={`${date}-${exercise.exercise_id}-${exercise.replacement_revision || 0}`}
@@ -204,8 +203,7 @@ function SavedWorkoutScreen({ route, onProgramme }: {route:BottomTabScreenProps<
                   disabled={
                     action.busy ||
                     diary.loading ||
-                    !!diary.error ||
-                    date > today()
+                    !!diary.error
                   }
                   error={errorFor === exercise.exercise_id ? action.error : ""}
                   onReload={() => {
@@ -238,25 +236,23 @@ function SavedWorkoutScreen({ route, onProgramme }: {route:BottomTabScreenProps<
                   }}
                 />
               ))}
-              {date <= today() && (
-                <Button
-                  title={
-                    complete
-                      ? "Workout complete · Back to Home"
-                      : "Finish workout"
-                  }
-                  disabled={action.busy || diary.loading || !!diary.error}
-                  onPress={() =>
-                    complete
-                      ? nav.navigate("Main", { screen: "Home" })
-                      : confirm(
-                          "Finish this session?",
-                          "Your checked sets are saved. Unchecked sets stay incomplete and unsaved edits are discarded. The workout streak advances when all sets are complete.",
-                          () => nav.navigate("Main", { screen: "Home" }),
-                        )
-                  }
-                />
-              )}
+              <Button
+                title={
+                  complete
+                    ? "Workout complete · Back to Home"
+                    : "Finish workout"
+                }
+                disabled={action.busy || diary.loading || !!diary.error}
+                onPress={() =>
+                  complete
+                    ? nav.navigate("Main", { screen: "Home" })
+                    : confirm(
+                        "Finish this session?",
+                        "Your checked sets are saved. Unchecked sets stay incomplete and unsaved edits are discarded. The workout streak advances when all sets are complete.",
+                        () => nav.navigate("Main", { screen: "Home" }),
+                      )
+                }
+              />
             </>
           ) : (
             <Card>

@@ -22,9 +22,25 @@ CHOICES = {
 }
 
 
-def review_date(value):
+def _alpha_future_review_allowed(user_id):
+    from coaching.private_alpha import cohort
+    if not cohort.training_enabled():
+        return False
+    con = database.get_db_connection()
+    try:
+        row = con.execute("""SELECT s.paused FROM alpha_state s
+            JOIN alpha_candidates c ON c.id=s.active_candidate AND c.owner_id=s.owner_id
+            WHERE s.owner_id=? AND c.status='accepted' AND c.plan_id IS NOT NULL LIMIT 1""", (user_id,)).fetchone()
+        return bool(row and not row['paused'])
+    except Exception:
+        return False
+    finally:
+        con.close()
+
+
+def review_date(value, *, allow_future=False):
     day = validate_date(value) if value is not None else progress_storage.current_day()
-    if day > progress_storage.current_day():
+    if not allow_future and day > progress_storage.current_day():
         raise ValueError("Choose today or an earlier check-in date.")
     try:
         day - timedelta(days=29)
@@ -34,7 +50,7 @@ def review_date(value):
 
 
 def save_weekly_checkin(user_id, payload):
-    end = review_date(payload.get("week_end"))
+    end = review_date(payload.get("week_end"), allow_future=_alpha_future_review_allowed(user_id))
     if payload.get("week_end") is None:
         raise ValueError("Choose the week-ending date.")
     feedback = {}
@@ -423,8 +439,9 @@ def build_guidance(progress, end_date, profile, feedback, history, measurements,
 
 
 def get_weekly_review(user_id, end=None):
-    end_date = review_date(end)
-    progress = progress_storage.get_progress(user_id, end_date.isoformat(), 30)
+    allow_future = _alpha_future_review_allowed(user_id)
+    end_date = review_date(end, allow_future=allow_future)
+    progress = progress_storage.get_progress(user_id, end_date.isoformat(), 30, allow_future=allow_future)
     con = database.get_db_connection()
     try:
         with con:

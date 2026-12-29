@@ -660,7 +660,11 @@ class Service:
         # in the returned history but cannot hold or satisfy this programme.
         outcomes=workout_evidence(active, logs, today)
         incomplete=not outcomes or any(w['status']!='recorded_complete' for w in outcomes)
+        block_end=max(today,validate_date(active['effective_until'])) if active and active.get('effective_until') else today
+        block_outcomes=workout_evidence(active, logs, block_end)
+        block_complete=bool(block_outcomes) and all(w['status']=='recorded_complete' for w in block_outcomes)
         return {'action':'manual_review_required' if unresolved else 'hold','incomplete_performance_evidence':incomplete,
+            'block_complete':block_complete,
             'automatic_progression':False,'provider_calls':0,'reason':'Reported concern needs individual review.' if unresolved else 'Keep the reviewed prescription. Completion or missing logs alone never authorise progression.',
             'logs':logs,'reports':[dict(report,report_id=identity) for identity,report in reports],
             'unresolved_concerns':unresolved,'decision_history':events,'workout_evidence':outcomes}

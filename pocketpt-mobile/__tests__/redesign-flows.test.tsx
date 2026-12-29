@@ -143,9 +143,9 @@ test('different target reps are displayed per set without filling actual results
   const lift: Exercise = { ...exercise, prescription: { kind: 'resistance', instructions: 'Leave two reps in reserve.', targets: [12, 10, 8].map(n => ({repeat: 1, reps_min: n, reps_max: n, load_kg: null, seconds: null, distance_m: null, rest_seconds: 120, effort: '2 RIR'})) } };
   render(<ExerciseSets exercise={lift} open onToggle={() => {}} disabled={false} error="" onSave={jest.fn()} onReload={() => {}} />);
   fireEvent.press(screen.getByRole('button', {name: 'Information for Barbell squat'}));
-  expect(screen.getByText(/Target 1: 12 reps/)).toBeTruthy();
-  expect(screen.getByText(/Target 2: 10 reps/)).toBeTruthy();
-  expect(screen.getByText(/Target 3: 8 reps/)).toBeTruthy();
+  expect(screen.queryByText(/Target 1:/)).toBeNull();
+  expect(screen.queryByText(/Target 2:/)).toBeNull();
+  expect(screen.queryByText(/Target 3:/)).toBeNull();
   expect(screen.getByLabelText('Barbell squat, set 1, reps').props.value).toBe('');
 });
 

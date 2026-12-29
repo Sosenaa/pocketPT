@@ -234,8 +234,7 @@ def set_exercise_sets(user_id, exercise_id, payload):
     from training_adjustments import effective_exercise
     positive_id(exercise_id)
     day = payload.get('date')
-    if validate_date(day) > current_day():
-        raise ValueError('Log exercise results for today or an earlier day.')
+    future_day = validate_date(day) > current_day()
     raw = payload.get('sets')
     if not isinstance(raw, list) or not 1 <= len(raw) <= 30:
         raise ValueError('Provide between 1 and 30 individual sets.')
@@ -248,6 +247,8 @@ def set_exercise_sets(user_id, exercise_id, payload):
             assert_revision(exercise, payload)
             prescription = json.loads(exercise['prescription_json']) if exercise['prescription_json'] else None
             alpha = bool(prescription and prescription.get('alpha_policy') == 'pocketpt.private-alpha.stage84.v1')
+            if future_day and not alpha:
+                raise ValueError('Log exercise results for today or an earlier day.')
             if 'skipped' in payload and (not alpha or type(payload['skipped']) is not bool):
                 raise ValueError('An explicit skip is only supported for reviewed exercise sets.')
             if alpha and con.execute('SELECT paused FROM alpha_state WHERE owner_id=?',(user_id,)).fetchone()['paused']:
@@ -260,7 +261,7 @@ def set_exercise_sets(user_id, exercise_id, payload):
                     # Experimental routing is explicit and rollback-safe. Never
                     # infer it from the numerically newest historical plan ID.
                     active = con.execute('''SELECT c.plan_id AS id FROM alpha_state s JOIN alpha_candidates c ON c.id=s.active_candidate
-                        JOIN training_plans p ON p.id=c.plan_id WHERE s.owner_id=? AND c.owner_id=? AND p.user_id=? AND p.effective_from<=?''',
+                        JOIN training_plans p ON p.id=c.plan_id WHERE s.owner_id=? AND c.owner_id=? AND c.status='accepted' AND p.user_id=? AND p.effective_from<=?''',
                         (user_id,user_id,user_id,day)).fetchone()
                 if active is None or active['id'] != scheduled['id'] or week_index(scheduled, day) != scheduled['week_index'] or WEEKDAYS[validate_date(day).weekday()] != scheduled['day_name']:
                     raise ValueError('This session is not scheduled for that date. Reload your Training tab.')

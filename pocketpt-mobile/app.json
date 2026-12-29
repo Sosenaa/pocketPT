@@ -2,7 +2,7 @@
   "expo": {
     "name": "PocketPT",
     "slug": "pocketpt-mobile",
-    "version": "0.5.9",
+    "version": "0.5.12",
     "updates": { "enabled": false },
     "scheme": "pocketpt",
     "orientation": "portrait",
@@ -19,7 +19,7 @@
     },
     "android": {
       "package": "com.sosenaa.pocketpt",
-      "versionCode": 18,
+      "versionCode": 21,
       "softwareKeyboardLayoutMode": "resize",
       "permissions": ["android.permission.CAMERA"],
       "blockedPermissions": [

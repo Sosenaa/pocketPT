@@ -20,7 +20,10 @@ import {useRestTimer,RestTimerCard} from './WorkoutRestTimer';
 
 function shortWorkoutName(focus:string,day:string) {
   const match=focus.match(/\b(upper|lower|push|pull|legs|full body)\b(?:\s*([A-C1-3])\b)?/i);
-  return match ? `${match[1].replace(/\b\w/g,c=>c.toUpperCase())}${match[2]?` ${match[2].toUpperCase()}`:''}` : `${day} workout`;
+  if(!match)return `${day} workout`;
+  const part=match[1].toLowerCase();
+  const name=part==='upper'?'Upper Body':part==='lower'||part==='legs'?'Lower Body':part==='full body'?'Full Body':part[0].toUpperCase()+part.slice(1);
+  return `${name}${match[2]?` ${match[2].toUpperCase()}`:''}`;
 }
 function HistoricalRoadmap({value}:{value:CoachingRoadmap}) {
   if(!value.phases.some(phase=>phase.exit_criteria || phase.milestones))return null;
@@ -53,7 +56,7 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
   const [editingReadiness,setEditingReadiness]=useState(false);
   const [foreground,setForeground]=useState(AppState.currentState!=='background');
   const [status,setStatus]=useState<CoachingStatus|null>(null),[plan,setPlan]=useState<CoachingPlan|null>(null),[jobs,setJobs]=useState<CoachingJob[]>([]),[candidate,setCandidate]=useState<CoachingCandidate|null>(null);
-  const [selectedDate,setSelectedDate]=useState(today()),[diary,setDiary]=useState<TrainingDiary|null>(null),[opened,setOpened]=useState<number|null>(null),[review,setReview]=useState<{reason:string;action:string;incomplete_performance_evidence:boolean;logs:unknown[];reports:unknown[];decision_history?:{id:number;kind:string;body_json:string}[]}|null>(null);
+  const [selectedDate,setSelectedDate]=useState(today()),[diary,setDiary]=useState<TrainingDiary|null>(null),[opened,setOpened]=useState<number|null>(null),[review,setReview]=useState<{reason:string;action:string;incomplete_performance_evidence:boolean;block_complete?:boolean;logs:unknown[];reports:unknown[];decision_history?:{id:number;kind:string;body_json:string}[]}|null>(null);
   const actionLock=useRef(false);
   const generationKey=useRef<string | null>(null);
   const refresh=useCallback(async()=>{
@@ -192,7 +195,7 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
         <Button title="Save readiness" disabled={busy||!status.enabled||!status.assessment||!readinessComplete(readiness)} onPress={()=>void action(async()=>{await coachingApi('screening','PUT',{screening:{...readiness,observed_on:currentDay},expected_revision:status.state.revision});await refresh();setReadiness(emptyReadiness());setEditingReadiness(false);})} />
       </> : null}
       {activeJob && <ProfessorProgress stage={activeJob.phase==='roadmap'?'reviewing':activeJob.phase==='draft'?'building':'checking'} goal={trainingGoal} />}
-      {!activeJob && !editingReadiness && (!latestCandidate || expiredCandidate) && (!plan || replacementNeeded || (plan.active && !!plan.effective_until && plan.effective_until<currentDay)) && status.screening?.status==='completed_no_reported_concerns' && <>
+      {!activeJob && !editingReadiness && (!latestCandidate || expiredCandidate) && (!plan || replacementNeeded || (plan.active && (review?.block_complete===true || (!!plan.effective_until && plan.effective_until<currentDay)))) && status.screening?.status==='completed_no_reported_concerns' && <>
         <Card><Txt bold size={22}>Your training programme</Txt><Txt muted>{plan?'Your completed programme and actual results remain in history. Review them before requesting another programme.':'Your saved assessment is ready for training preparation.'}</Txt>
         {expiredCandidate && <Notice text="This programme’s start date has passed. Request a new programme to review and accept." />}
         <Button title={replacementNeeded?'Request a replacement programme':plan?'Request next reviewed programme':jobs.length?'Generate training again':'Generate training'} disabled={busy||!status.enabled||!status.generation_enabled} onPress={()=>void action(async()=>{
@@ -239,7 +242,7 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
           {week.workouts.filter(w=>w.exercises.length>0).map(w=>{
             const exerciseNotes=w.exercises.filter(e=>e.instructions);
             return <Card key={w.day_name}>
-              <Txt bold size={20}>{w.day_name} · Est. {w.duration_minutes.toFixed(1)} min</Txt>
+              <Txt bold size={20}>{w.day_name} · Est. {Math.round(w.duration_minutes)} min</Txt>
               <Txt bold size={14}>Current working prescription</Txt>
               {w.exercises.map((e,i)=>{
                 const typed=e.typed_prescription?.sets ?? [];
@@ -283,7 +286,7 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
       {workout && <><Card style={{gap:8}}>
         <Row><View style={{flex:1,gap:4}}><Txt muted size={11}>YOUR WORKOUT</Txt>
           <Txt bold size={24}>{shortWorkoutName(workout.focus,workout.day_name)}</Txt>
-          <Txt muted size={13}>{workout.duration} · {workout.exercises.length} exercises</Txt>
+          <Txt muted size={13}>{Math.round(Number.parseFloat(workout.duration))} min · {workout.exercises.length} exercises</Txt>
         </View><MuscleMap exercises={workout.exercises} /></Row>
         {(()=>{const required=workout.exercises.filter(e=>!e.prescription?.optional);
           const planned=required.reduce((n,e)=>n+(e.prescription?.targets.filter(t=>t.set_type==='working').length ?? (Number(e.sets)||0)),0);
@@ -292,25 +295,24 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
           return <><Row><Txt bold size={13} style={{flex:1}}>{completed} / {planned} working sets</Txt><Txt muted size={12}>{volume} kg volume</Txt></Row><Bar fraction={completed/Math.max(planned,1)} /></>;
         })()}
       </Card>
-        {selectedDate>currentDay && <Notice text="Preview only. You can log this workout on the day." />}
         {visibleDiary?.completed_workout_ids.includes(workout.id) && <Txt bold size={13}>Workout complete ✓</Txt>}
         {summary ? <Card><Txt>Your saved sets are kept. Unfinished sets stay open.</Txt><Button title="Resume workout" onPress={()=>setSummary(false)} /></Card> :
           workout.exercises.map(e=><ExerciseSets key={`${workoutScope}:${e.exercise_id}`} exercise={e}
             saved={visibleDiary?.completions.find(x=>x.exercise_id===e.exercise_id)} comparable={visibleDiary?.comparable_sets?.[e.exercise_id]}
             recommendation={plan.active && status.enabled ? visibleDiary?.recommendations?.[e.exercise_id] : undefined}
             open={opened===e.exercise_id} onToggle={()=>setOpened(opened===e.exercise_id?null:e.exercise_id)}
-            disabled={!status.enabled||!plan.active||selectedDate>currentDay||!visibleDiary} error=""
+            disabled={!status.enabled||!plan.active||!visibleDiary} error=""
             draftScope={plan.active?`${API_URL}:${workoutScope}:${e.exercise_id}`:undefined}
             onConfirmedSet={(index,tap,done)=>{
-              if(scope.current!==workoutScope || selectedDate!==currentDay)return;
+              if(scope.current!==workoutScope)return;
               if(!done){timer.stop();return;}
               const laterExercise=workout.exercises.slice(workout.exercises.indexOf(e)+1).some(item=>!item.prescription?.optional && !visibleDiary?.completions.find(row=>row.exercise_id===item.exercise_id)?.is_complete);
               const laterSet=e.prescription?.targets.slice(index+1).some((target,offset)=>target.set_type==='working' && !visibleDiary?.completions.find(row=>row.exercise_id===e.exercise_id)?.sets?.[index+offset+1]?.completed);
               if(laterExercise||laterSet)timer.start(e.prescription?.targets[index]?.rest_seconds ?? 0,tap);
             }}
             onSave={(rows,revision)=>saveSets(e,rows,revision)} onReload={()=>void action(async()=>{await reloadDiary();})} />)}
-        {plan.active && selectedDate===currentDay && <RestTimerCard timer={timer} />}
-        {!summary && selectedDate<=currentDay && <Button title="Finish for now" secondary onPress={()=>{timer.stop();setSummary(true);}} />}
+        {plan.active && <RestTimerCard timer={timer} />}
+        {!summary && <Button title="Finish for now" secondary onPress={()=>{timer.stop();setSummary(true);}} />}
       </>}
       <Button title="View programme" secondary onPress={()=>setPane('programme')} />
     </>}

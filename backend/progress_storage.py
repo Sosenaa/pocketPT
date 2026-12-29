@@ -42,9 +42,9 @@ def save_weight(user_id, payload):
         con.close()
 
 
-def get_progress(user_id, end=None, days=30):
+def get_progress(user_id, end=None, days=30, *, allow_future=False):
     end_date = validate_date(end) if end is not None else current_day()
-    if end_date > current_day():
+    if not allow_future and end_date > current_day():
         raise ValueError("Choose today or an earlier review date.")
     if days not in (7, 30, 90):
         raise ValueError("Choose a 7, 30 or 90 day view.")
