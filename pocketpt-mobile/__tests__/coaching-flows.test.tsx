@@ -51,8 +51,8 @@ beforeEach(()=>{
     if(path==='candidates/1')return candidate as any;
     if(path==='candidates/1/review'){candidate={...candidate,status:'reviewed_pending_acceptance'};return candidate as any;}
     if(path==='accept-programme'){status.today='2026-12-21';plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic reviewed programme',roadmap,effective_from:'2026-12-21',effective_until:'2027-01-03',workouts:[{id:1,day_name:'Monday',date:'2026-12-21',focus:'Synthetic upper',duration:'30 Min',exercises:[exercise]}]};status.state.active_candidate=1;status.candidates=[{id:1,status:'accepted',plan_id:1}];return status as any;}
-    if(path==='exercises/11/sets')saved=b.sets;
-    if(path.startsWith('diary?') || path==='exercises/11/sets')return {date:'2026-12-21',workout_id:1,previous_sets:{},recommendations,completions:saved.length?[{exercise_id:11,sets:saved,revision:1,is_complete:true}]:[],completed_workout_ids:[],workout_totals:{completed_sets:saved.filter(s=>s.completed).length},day_totals:{},latest_logs:{}} as any;
+    if(path==='exercises/11/sets')saved=b.sets.map((row:LoggedSet,index:number)=>({...row,set_type:index===0?'warmup':'working'}));
+    if(path.startsWith('diary?') || path==='exercises/11/sets')return {date:'2026-12-21',workout_id:1,previous_sets:{},recommendations,completions:saved.length?[{exercise_id:11,sets:saved,revision:1,is_complete:true}]:[],completed_workout_ids:[],workout_totals:{completed_sets:saved.filter((s,i)=>i>0&&s.completed).length,logged_volume_kg:saved.reduce((sum,s,i)=>sum+(i>0&&s.completed?(s.weight??0)*(s.reps??0):0),0)},day_totals:{},latest_logs:{}} as any;
     if(path==='observations')return {id:1} as any;
     if(path==='pause'){status.enabled=false;return {enabled:false} as any;}
     throw new Error(`Unexpected synthetic UI call ${method} ${path}`);
@@ -81,9 +81,8 @@ test('historical roadmap renders, accepts once and opens the mounted Train view'
   await click('Synthetic bench, 0 of 1 sets logged');
   const actualLoad = await screen.findByLabelText('Synthetic bench, set 2, weight in kilograms');
   expect(actualLoad.props.value).toBe('');
-  expect(screen.getByText('Suggested working load · 42 kg total')).toBeTruthy();
-  expect(screen.getByText('Last · 2026-12-14 · 9 reps · 42 kg total · RIR 2')).toBeTruthy();
-  expect(screen.getByText('Working - 8-10 reps - planned RIR 2 - 90s rest')).toBeTruthy();
+  expect(screen.getByText('8–10 reps · 90s rest')).toBeTruthy();
+  expect(screen.getByText('Aim to leave 2 reps in reserve.')).toBeTruthy();
   result.rerender(<HypertrophyCoachScreen focused={false} />);
   recommendations[11] = {
     status:'recovery_hold', message:'Hold progression and review your training feedback before increasing demand.',
@@ -91,16 +90,19 @@ test('historical roadmap renders, accepts once and opens the mounted Train view'
   };
   result.rerender(<HypertrophyCoachScreen focused />);
   expect(await screen.findByText(recommendations[11].message)).toBeTruthy();
-  expect(screen.queryByText('Suggested working load · 42 kg total')).toBeNull();
+  expect(screen.queryByText('Confirm that result within the planned targets.')).toBeNull();
   fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, weight in kilograms'),'40');
   fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, reps'),'8');
-  fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, rir'),'0');
+  fireEvent.press(screen.getByRole('button',{name:'Additional details for set 2'}));
+  fireEvent.changeText(screen.getByLabelText('Actual RIR (optional)'),'0');
   fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
   await waitFor(()=>expect(requests.some(r=>r.path==='exercises/11/sets')).toBe(true));
   const actual=requests.find(r=>r.path==='exercises/11/sets')!.body.sets;
   expect(actual[1]).toMatchObject({weight:40,reps:8,rir:0,completed:true});
   expect(actual[0].completed).toBe(false);
-  await waitFor(()=>expect(screen.queryByText(recommendations[11].message)).toBeNull());
+  await waitFor(()=>expect(screen.getAllByText('1 / 1 working sets').length).toBeGreaterThan(0));
+  expect(screen.getByText('320 kg volume')).toBeTruthy();
+  expect(screen.getByText(recommendations[11].message)).toBeTruthy();
   expect(requests.filter(r=>r.path==='accept-programme')).toHaveLength(1);
   result.rerender(<HypertrophyCoachScreen intent={{date:'2026-12-22',intentId:'one'}} />);
   expect(await screen.findByText('Rest day')).toBeTruthy();
@@ -168,7 +170,7 @@ test('accepted programme overview shows start date, assessment and distinct volu
     effective_from:'2027-01-21',effective_until:'2027-02-17',assessment:'Four-week review retained the current exercises.',
     working_sets:49,preparation_sets:26,workouts:[]};
   render(<HypertrophyCoachScreen />);
-  await click('Programme');
+  await click('View programme');
   expect(await screen.findByText('Programme start date: 2027-01-21')).toBeTruthy();
   expect(screen.getByText('Coaching assessment')).toBeTruthy();
   expect(screen.getByText('Four-week review retained the current exercises.')).toBeTruthy();
@@ -186,29 +188,39 @@ test('current prescription and progression guidance stay separate with conventio
     previous:{date:'2027-01-18',unit:'kg_per_hand',sets:[{weight:22.5,reps:12,rir:3,seconds:null,completed:true}]},
   };
   render(<ExerciseSets exercise={calibrated} recommendation={recommendation} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
-  expect(await screen.findByText('Progression guidance')).toBeTruthy();
-  expect(screen.getByText('Suggested working load · 25 kg per hand')).toBeTruthy();
-  expect(screen.getAllByText('Starting load recommendation: 22.5 kg per hand').length).toBeGreaterThan(0);
+  expect(await screen.findByText('Repeat your last result at the same load.')).toBeTruthy();
+  expect(screen.getByText('kg per hand')).toBeTruthy();
+  expect(screen.getByLabelText('Synthetic bench, set 2, weight in kilograms').props.placeholder).toBe('22.5');
   fireEvent.press(screen.getByLabelText('Information for Synthetic bench'));
   expect(await screen.findByText('Current prescription')).toBeTruthy();
   expect(screen.getByText(/Target 2:.*22.5 kg per hand/)).toBeTruthy();
 });
 
+test('progression display keeps the actionable step and recovery holds',()=>{
+  const recommendation:WorkoutRecommendation={status:'improved',message:'You recorded more reps or load at comparable effort. Keep the same resistance. Try one more rep on a working set if effort stays manageable.',suggested_load_kg:null,previous:null};
+  const view=render(<ExerciseSets exercise={exercise} recommendation={recommendation} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
+  expect(screen.getByText('Try one more rep on a working set if effort stays manageable.')).toBeTruthy();
+  expect(screen.queryByText(/You recorded more reps/)).toBeNull();
+  view.rerender(<ExerciseSets exercise={exercise} saved={{exercise_id:11,workout_id:1,name:exercise.name,weight:null,reps:null,sets_completed:null}} recommendation={{...recommendation,status:'recovery_hold',message:'Hold progression until readiness is reviewed.'}} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
+  expect(screen.getByText('Hold progression until readiness is reviewed.')).toBeTruthy();
+  view.rerender(<ExerciseSets exercise={exercise} saved={{exercise_id:11,workout_id:1,name:exercise.name,weight:null,reps:null,sets_completed:null}} recommendation={{...recommendation,status:'recovery_hold',message:'Hold progression until readiness is reviewed.'}} disabled={false} open={false} onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
+  expect(screen.getByText('Hold progression until readiness is reviewed.')).toBeTruthy();
+});
+
 test('unknown, bodyweight and assistance loads are labelled truthfully without undefined units',async()=>{
   const unknown:Exercise={...exercise,prescription:{...exercise.prescription!,measurement_unit:'kg_total',targets:[{...target,set_type:'warmup'},{...target,set_type:'working',load_kg:null}]}};
   const {rerender}=render(<ExerciseSets exercise={unknown} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
-  expect(await screen.findByText('Starting load recommendation: unknown — choose a manageable load at the prescribed RIR')).toBeTruthy();
+  expect(screen.getByLabelText('Synthetic bench, set 2, weight in kilograms').props.placeholder).toBe('—');
   const body:Exercise={...exercise,prescription:{...exercise.prescription!,measurement_unit:'bodyweight',targets:[{...target,set_type:'warmup'},{...target,set_type:'working',load_kg:null}]}};
   rerender(<ExerciseSets exercise={body} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
-  expect(await screen.findByText('Starting load recommendation: bodyweight — no external load')).toBeTruthy();
+  expect(await screen.findByText('Bodyweight - no invented kg')).toBeTruthy();
   const assisted:Exercise={...exercise,prescription:{...exercise.prescription!,measurement_unit:'kg_assistance',targets:[{...target,set_type:'warmup'},{...target,set_type:'working',load_kg:null}]}};
   const recommendation:WorkoutRecommendation={
     status:'higher_load_in_range',message:'Repeat your last result at the same assistance.',suggested_load_kg:12,
     previous:{date:'2027-01-18',unit:'kg_assistance',sets:[{weight:12,reps:8,rir:2,seconds:null,completed:true}]},
   };
   rerender(<ExerciseSets exercise={assisted} recommendation={recommendation} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
-  expect(await screen.findByText('Starting load recommendation: assistance-based — no starting assistance load set; record the assistance used')).toBeTruthy();
-  expect(screen.getByText('Suggested working load · 12 kg assistance (more = easier)')).toBeTruthy();
+  expect(await screen.findByText('Repeat your last result at the same assistance.')).toBeTruthy();
   expect(screen.getByText(/Assistance kg \(more = easier\)/)).toBeTruthy();
   expect(screen.queryByText(/undefined/)).toBeNull();
 });
@@ -229,30 +241,51 @@ test('weekly Train keeps a calibrated prescription, recommendation and confirmed
       sets:[{weight:42,reps:9,rir:2,seconds:null,completed:true}]}};
 
   render(<HypertrophyCoachScreen />);
-  await click('Next week');
-  expect(await screen.findByText('Week of 2026-12-28')).toBeTruthy();
-  expect(screen.getByRole('button',{name:'Wednesday - Synthetic next session'})).toBeTruthy();
-  await click('Previous week');
-  expect(await screen.findByText('Week of 2026-12-21')).toBeTruthy();
+  await click('Next day');
+  expect(await screen.findByText('Rest day')).toBeTruthy();
+  await click('Previous day');
+  expect(await screen.findByText('Upper')).toBeTruthy();
 
   await click('Information for Synthetic bench');
   expect(await screen.findByText(/Target 2:.*40 kg/)).toBeTruthy();
-  expect(screen.getByText('Suggested working load · 42 kg total')).toBeTruthy();
+  expect(screen.getByText('Aim to match your last reps at the same resistance.')).toBeTruthy();
   const actualLoad=screen.getByLabelText('Synthetic bench, set 2, weight in kilograms');
   expect(actualLoad.props.value).toBe('');
   fireEvent.changeText(actualLoad,'41');
   fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, reps'),'8');
-  fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, rir'),'2');
+  fireEvent.press(screen.getByRole('button',{name:'Additional details for set 2'}));
+  fireEvent.changeText(screen.getByLabelText('Actual RIR (optional)'),'2');
   fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
   await waitFor(()=>expect(requests.find(r=>r.path==='exercises/11/sets')?.body.sets[1])
     .toMatchObject({weight:41,reps:8,rir:2,completed:true}));
-  await waitFor(()=>expect(screen.queryByText('Suggested working load · 42 kg total')).toBeNull());
+  await waitFor(()=>expect(screen.queryByText('Aim to match your last reps at the same resistance.')).toBeNull());
   expect(screen.getByText(/Target 2:.*40 kg/)).toBeTruthy();
 
   await click('Finish for now');
   expect(await screen.findByText('Your saved sets are kept. Unfinished sets stay open.')).toBeTruthy();
   await click('Resume workout');
   expect(await screen.findByRole('button',{name:'Synthetic bench, 1 of 1 sets logged'})).toBeTruthy();
+  await click('Next day');
+  expect(await screen.findByText('Rest day')).toBeTruthy();
+  await click('View programme');
+  await click('Open workouts');
+  expect(await screen.findByText('Upper')).toBeTruthy();
+});
+
+test('calendar selection previews a future workout without writing training history',async()=>{
+  status.today='2026-12-21';
+  plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic reviewed programme',roadmap,
+    effective_from:'2026-12-21',effective_until:'2027-01-03',workouts:[
+      {id:1,day_name:'Monday',date:'2026-12-21',focus:'Upper A',duration:'30 Min',exercises:[exercise]},
+      {id:2,day_name:'Wednesday',date:'2026-12-30',focus:'Lower B',duration:'40 Min',exercises:[exercise]},
+    ]};
+  render(<HypertrophyCoachScreen />);
+  expect(await screen.findByText('Upper A')).toBeTruthy();
+  await click('Choose date');
+  fireEvent(screen.getByTestId('coaching-date-picker'),'change',{type:'set'},new Date('2026-12-30T12:00:00Z'));
+  expect(await screen.findByText('Lower B')).toBeTruthy();
+  expect(screen.getByText('Preview only. You can log this workout on the day.')).toBeTruthy();
+  expect(requests.filter(request=>request.method!=='GET')).toHaveLength(0);
 });
 
 test('simplified candidate opens directly to the workout and waits for explicit confirmation',async()=>{
@@ -306,7 +339,96 @@ test('bodyweight and bands keep null kilograms and alpha cannot add unreviewed s
   expect(serializeSets(rows)[1]).toMatchObject({weight:null,reps:9,rir:null});
   render(<ExerciseSets exercise={body} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={jest.fn()} />);
   expect(screen.queryByLabelText('Synthetic bench, set 2, weight in kilograms')).toBeNull();expect(screen.queryByLabelText('Add set to Synthetic bench')).toBeNull();
-  expect(screen.getAllByText(/planned RIR 2/).length).toBeGreaterThan(0);
+  expect(screen.getByText('Aim to leave 2 reps in reserve.')).toBeTruthy();
+});
+
+test('actual input confirms one working set without completing suggested or optional warm-up rows',async()=>{
+  const save=jest.fn(async(rows:LoggedSet[])=>({exercise_id:11,workout_id:1,name:exercise.name,weight:null,reps:null,sets_completed:null,revision:1,sets:rows.map((row,index)=>({...row,id:`set-${index+1}`,set_type:(index===0?'warmup':'working') as 'warmup'|'working'}))}));
+  const view=render(<ExerciseSets exercise={exercise} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={save} />);
+  expect(save).not.toHaveBeenCalled();
+  expect(screen.queryByLabelText('Synthetic bench, warm-up 1, reps')).toBeNull();
+  const weight=screen.getByLabelText('Synthetic bench, set 2, weight in kilograms');
+  const reps=screen.getByLabelText('Synthetic bench, set 2, reps');
+  fireEvent.changeText(reps,'8');
+  expect(save).not.toHaveBeenCalled();
+  fireEvent.changeText(weight,'40');
+  expect(save).not.toHaveBeenCalled();
+  fireEvent(weight,'endEditing');
+  await waitFor(()=>expect(save).toHaveBeenCalledTimes(1));
+  expect(save.mock.calls[0][0][1]).toMatchObject({weight:40,reps:8,rir:null,completed:true});
+  expect(save.mock.calls[0][0][0].completed).toBe(false);
+  const savedCompletion=await save.mock.results[0].value;
+  view.rerender(<ExerciseSets exercise={exercise} saved={savedCompletion} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={save} />);
+  await waitFor(()=>expect(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}).props.accessibilityState).toMatchObject({checked:true,disabled:false}));
+  fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
+  await waitFor(()=>expect(save).toHaveBeenCalledTimes(2));
+  expect(save.mock.calls[1][0][1].completed).toBe(false);
+  fireEvent.press(screen.getByRole('button',{name:'Warm-up sets'}));
+  expect(screen.getByLabelText('Synthetic bench, warm-up 1, reps')).toBeTruthy();
+  fireEvent.press(screen.getByRole('button',{name:'Warm-up logging N/A'}));
+  expect(screen.queryByLabelText('Synthetic bench, warm-up 1, reps')).toBeNull();
+  expect(screen.getByText('Logging N/A')).toBeTruthy();
+  expect(save).toHaveBeenCalledTimes(2);
+});
+
+test('weight first and actual reps second also complete once; reopening shows saved actuals',async()=>{
+  const save=jest.fn(async(rows:LoggedSet[])=>({exercise_id:11,workout_id:1,name:exercise.name,weight:null,reps:null,sets_completed:null,revision:1,sets:rows.map((row,index)=>({...row,id:`set-${index+1}`,set_type:(index===0?'warmup':'working') as 'warmup'|'working'}))}));
+  const confirmed=jest.fn();
+  const view=render(<ExerciseSets exercise={exercise} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={save} onConfirmedSet={confirmed} />);
+  const weight=screen.getByLabelText('Synthetic bench, set 2, weight in kilograms');
+  fireEvent.changeText(weight,'35');
+  fireEvent(weight,'endEditing');
+  expect(save).not.toHaveBeenCalled();
+  const reps=screen.getByLabelText('Synthetic bench, set 2, reps');
+  fireEvent.changeText(reps,'10');
+  fireEvent(reps,'endEditing');
+  fireEvent(reps,'submitEditing');
+  await waitFor(()=>expect(save).toHaveBeenCalledTimes(1));
+  expect(confirmed).toHaveBeenCalledTimes(1);
+  expect(save.mock.calls[0][0][1]).toMatchObject({weight:35,reps:10,rir:null,completed:true});
+  const savedCompletion=await save.mock.results[0].value;
+  view.unmount();
+  render(<ExerciseSets exercise={exercise} saved={savedCompletion} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={save} />);
+  expect(screen.getByLabelText('Synthetic bench, set 2, weight in kilograms').props.value).toBe('35');
+  expect(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}).props.accessibilityState.checked).toBe(true);
+  expect(save).toHaveBeenCalledTimes(1);
+});
+
+test('bodyweight actual reps confirm with unknown RIR and no invented load',async()=>{
+  const body:Exercise={...exercise,prescription:{...exercise.prescription!,measurement_unit:'bodyweight'}};
+  const save=jest.fn(async(rows:LoggedSet[])=>({exercise_id:11,workout_id:1,name:body.name,weight:null,reps:null,sets_completed:null,revision:1,sets:rows.map((row,index)=>({...row,id:`set-${index+1}`,set_type:(index===0?'warmup':'working') as 'warmup'|'working'}))}));
+  render(<ExerciseSets exercise={body} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={save} />);
+  expect(screen.getByText('Weight')).toBeTruthy();
+  expect(screen.getByText('Bodyweight')).toBeTruthy();
+  const reps=screen.getByLabelText('Synthetic bench, set 2, reps');
+  fireEvent.changeText(reps,'9');
+  fireEvent(reps,'endEditing');
+  await waitFor(()=>expect(save).toHaveBeenCalledTimes(1));
+  expect(save.mock.calls[0][0][1]).toMatchObject({weight:null,reps:9,rir:null,completed:true});
+});
+
+test('assistance loads remain assistance actuals, and N/A retains recorded warm-ups',async()=>{
+  const assisted:Exercise={...exercise,prescription:{...exercise.prescription!,measurement_unit:'kg_assistance'}};
+  const warmup={id:'set-1',weight:15,reps:8,seconds:null,completed:true,set_type:'warmup' as const,rir:null};
+  const working={id:'set-2',weight:null,reps:null,seconds:null,completed:false,set_type:'working' as const,rir:null};
+  const initial={exercise_id:11,workout_id:1,name:assisted.name,weight:null,reps:null,sets_completed:null,revision:1,sets:[warmup,working]};
+  const save=jest.fn(async(rows:LoggedSet[])=>({...initial,revision:2,sets:rows.map((row,index)=>({...row,id:`set-${index+1}`,set_type:(index===0?'warmup':'working') as 'warmup'|'working'}))}));
+  render(<ExerciseSets exercise={assisted} saved={initial} disabled={false} open onToggle={()=>{}} onReload={()=>{}} error="" onSave={save} />);
+  expect(screen.getByText('Assist kg')).toBeTruthy();
+  fireEvent.press(screen.getByRole('button',{name:'Warm-up sets'}));
+  expect(screen.getByRole('checkbox',{name:'Synthetic bench, warm-up 1 complete'}).props.accessibilityState.checked).toBe(true);
+  fireEvent.press(screen.getByRole('button',{name:'Warm-up logging N/A'}));
+  expect(save).not.toHaveBeenCalled();
+  fireEvent.press(screen.getByRole('button',{name:'Warm-up sets'}));
+  expect(screen.getByRole('checkbox',{name:'Synthetic bench, warm-up 1 complete'}).props.accessibilityState.checked).toBe(true);
+  const weight=screen.getByLabelText('Synthetic bench, set 2, weight in kilograms');
+  fireEvent.changeText(weight,'12');
+  const reps=screen.getByLabelText('Synthetic bench, set 2, reps');
+  fireEvent.changeText(reps,'8');
+  fireEvent(reps,'endEditing');
+  await waitFor(()=>expect(save).toHaveBeenCalledTimes(1));
+  expect(save.mock.calls[0][0][1]).toMatchObject({weight:12,reps:8,completed:true});
+  expect(save.mock.calls[0][0][0]).toMatchObject({weight:15,reps:8,completed:true});
 });
 
 test('endurance set form offers elapsed seconds and metres',()=>{
@@ -356,7 +478,7 @@ test('completed programme keeps saved history and offers explicit next review',a
   plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic completed programme',roadmap,
     effective_from:'2026-12-01',effective_until:'2026-12-21',workouts:[]};
   render(<HypertrophyCoachScreen />);
-  await click('Programme');
+  await click('View programme');
   expect(await screen.findByRole('button',{name:'Request next reviewed programme'})).toBeTruthy();
   expect(screen.getByText(/completed programme and actual results remain in history/)).toBeTruthy();
   await click('Request next reviewed programme');

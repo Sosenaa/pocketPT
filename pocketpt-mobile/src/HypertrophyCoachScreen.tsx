@@ -10,16 +10,18 @@ import {ExerciseSets} from './ExerciseSets';
 import {measurementConvention,startingLoadRecommendation,unitName} from './coachingUnits';
 import {ProfessorProgress} from './ProfessorProgress';
 import {MuscleMap} from './MuscleMap';
+import {Bar} from './components';
 import type {Exercise,ExerciseCompletion,LoggedSet,TrainingDiary} from './types';
-import {Screen,Button,Card,Choice,Input,Loader,Notice,Row,Txt,confirm,today} from './ui';
+import {Screen,Button,Card,Choice,DateSelector,Input,Loader,Notice,Row,Txt,confirm,today} from './ui';
 import {useSession} from './session';
 import {TrainingReadiness, emptyReadiness, readinessComplete} from './TrainingReadiness';
 import {resolveWorkoutDate,type WorkoutIntent} from './workoutDate';
 import {useRestTimer,RestTimerCard} from './WorkoutRestTimer';
 
-function localDate(d: Date) {return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-function shift(day:string,n:number) {const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return localDate(d);}
-function monday(day:string) {const d=new Date(day+'T12:00:00');return shift(day,-((d.getDay()+6)%7));}
+function shortWorkoutName(focus:string,day:string) {
+  const match=focus.match(/\b(upper|lower|push|pull|legs|full body)\b(?:\s*([A-C1-3])\b)?/i);
+  return match ? `${match[1].replace(/\b\w/g,c=>c.toUpperCase())}${match[2]?` ${match[2].toUpperCase()}`:''}` : `${day} workout`;
+}
 function HistoricalRoadmap({value}:{value:CoachingRoadmap}) {
   if(!value.phases.some(phase=>phase.exit_criteria || phase.milestones))return null;
   return <Card><Txt bold>Your roadmap</Txt><Txt>{value.assessment}</Txt>{value.phases.map(phase=><View key={phase.id} style={{gap:6}}>
@@ -57,9 +59,10 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
   const refresh=useCallback(async()=>{
     const [s,p,j,r]=await Promise.all([coachingApi<CoachingStatus>('status'),coachingApi<{plan:CoachingPlan|null}>('plan'),coachingApi<{jobs:CoachingJob[]}>('generations'),coachingApi<typeof review>('manual-review')]);
     setStatus(s);setPlan(p.plan);setJobs(j.jobs);setReview(r);
+    return s;
   },[]);
   useEffect(()=>{let active=true;void refresh().catch(e=>{if(active)setError(e instanceof Error?e.message:'Could not connect to coaching.');}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[refresh,member?.id]);
-  useEffect(()=>{const back=BackHandler.addEventListener('hardwareBackPress',()=>{if(pane!=='home'){setPane('home');return true;}return false;});return()=>back.remove();},[pane]);
+  useEffect(()=>{const back=BackHandler.addEventListener('hardwareBackPress',()=>{if(pane!=='programme'){setPane('programme');return true;}return false;});return()=>back.remove();},[pane]);
   const handledIntent=useRef<WorkoutIntent|undefined>(undefined);
   const initialPlan=useRef(false);
   const [requestedWorkout,setRequestedWorkout]=useState<number>();
@@ -74,6 +77,7 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
       setSelectedDate(status?.today ?? today());setPane('train');
     }
   },[intent,plan,status?.today]);
+  useEffect(()=>{if(focused && !intent?.date && pane==='train')setSelectedDate(status?.today ?? today());},[focused]);
   const latestCandidate=status?.candidates.find(c=>c.state_revision===status.state.revision && (c.status==='validated_pending_human_review'||c.status==='reviewed_pending_acceptance'));
   useEffect(()=>{let cancelled=false;if(latestCandidate && pane==='programme') void coachingApi<CoachingCandidate>('candidates/'+latestCandidate.id).then(c=>{if(!cancelled)setCandidate(c);}).catch(e=>{if(!cancelled)setError(e.message);});return()=>{cancelled=true;};},[latestCandidate,pane]);
   const currentCandidate=latestCandidate && candidate?.id===latestCandidate.id?candidate:null;
@@ -122,7 +126,7 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
     if(authenticated && focused && foreground && diaryPath)void reloadDiary(controller.signal).catch(e=>{if(!controller.signal.aborted)setError(e.message);});
     return()=>controller.abort();
   },[authenticated,focused,foreground,diaryPath,reloadDiary]);
-  async function action(fn:()=>Promise<void>) {if(actionLock.current)return;actionLock.current=true;setBusy(true);setError('');setNotice('');try{await fn();}catch(e){setError(e instanceof Error?e.message:'Could not complete this action.');}finally{actionLock.current=false;setBusy(false);}}
+  async function action(fn:()=>Promise<unknown>) {if(actionLock.current)return;actionLock.current=true;setBusy(true);setError('');setNotice('');try{await fn();}catch(e){setError(e instanceof Error?e.message:'Could not complete this action.');}finally{actionLock.current=false;setBusy(false);}}
   async function saveSets(exercise:Exercise,sets:(LoggedSet&{id:string})[],expected_revision:number):Promise<ExerciseCompletion|undefined> {
     if(saveLock.current)throw new Error('Another set is being saved. Try again shortly.');
     saveLock.current=true;
@@ -175,7 +179,7 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
       ] : pane==='history' ? [review?.reason] : undefined,
       errors: [(!!error || (pane==='programme' && !!durationFailure)) && "coaching_action"],
     }} />}
-    onBack={pane==='home'?undefined:()=>setPane('home')} onRefresh={()=>void action(refresh)} refreshing={busy}>
+    onBack={pane==='programme'?undefined:()=>setPane('programme')} onRefresh={()=>void action(refresh)} refreshing={busy}>
     <Notice error text={error} /><Notice text={notice} />{status.synthetic && <Notice text="SYNTHETIC TEST ENVIRONMENT - these observations are not real training evidence." />}
     {!status.enabled && <Notice error text="Programme changes are paused. You can view your saved training history." />}
     {pane==='programme' && <>
@@ -214,7 +218,7 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
         {plan.assessment && <><Txt bold>Coaching assessment</Txt><Txt>{plan.assessment}</Txt></>}
       </Card>}
       {plan?.provenance?.model_identifier && <Txt muted>Programme model: {plan.provenance.model_identifier}</Txt>}
-      {plan && <Button title="Open workouts" onPress={()=>setPane('train')} />}
+      {plan && <Button title="Open workouts" onPress={()=>{setSelectedDate(currentDay);setRequestedWorkout(undefined);setOpened(null);setPane('train');}} />}
       {!editingReadiness && !activeJob && currentCandidate && candidate && (candidate.status==='validated_pending_human_review'||candidate.status==='reviewed_pending_acceptance') && <>
         <HistoricalRoadmap value={candidate.bundle.roadmap} />
         <Card>
@@ -264,34 +268,32 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
         {candidate.status==='validated_pending_human_review' && <MeasurementChoices key={candidate.digest} candidate={candidate} disabled={busy||!status.enabled}
           onSave={units=>void action(async()=>{setCandidate(await coachingApi<CoachingCandidate>(`candidates/${candidate.id}/units`,'POST',
             {candidate_digest:candidate.digest,request_key:randomUUID(),units}));await refresh();})} />}
-        <Button title="Accept programme" disabled={busy||expiredCandidate||!status.enabled||!status.acceptance_allowed||candidate.validation.mandatory_failures.length>0} onPress={()=>confirm('Accept programme?','This makes the reviewed programme your active training. Existing history is preserved.',()=>void action(async()=>{await coachingApi('accept-programme','POST',{candidate_id:candidate.id,digest:candidate.digest,expected_revision:status.state.revision,confirm_acceptance:true});setCandidate(null);await refresh();setPane('train');}))} />
+        <Button title="Accept programme" disabled={busy||expiredCandidate||!status.enabled||!status.acceptance_allowed||candidate.validation.mandatory_failures.length>0} onPress={()=>confirm('Accept programme?','This makes the reviewed programme your active training. Existing history is preserved.',()=>void action(async()=>{await coachingApi('accept-programme','POST',{candidate_id:candidate.id,digest:candidate.digest,expected_revision:status.state.revision,confirm_acceptance:true});setCandidate(null);const refreshed=await refresh();setSelectedDate(refreshed.today);setRequestedWorkout(undefined);setPane('train');}))} />
       </>}
       <Row><Button title="Training history" secondary onPress={()=>{setPane('history');void action(refresh);}} /><Button title="Feedback" secondary onPress={()=>setPane('feedback')} /></Row>
     </>}
     {pane==='train' && plan && resolved && <>
-      <Row><Button title="Programme" secondary onPress={()=>setPane('programme')} /><Button title="Today" secondary onPress={()=>{setSelectedDate(currentDay);setRequestedWorkout(undefined);}} /></Row>
-      <Txt bold size={20}>{selectedDate}</Txt>
+      <DateSelector value={selectedDate} onChange={day=>{setSelectedDate(day);setRequestedWorkout(undefined);setOpened(null);}} />
+      {status.screening?.status==='requires_review' && <Notice error text="Your latest readiness answers need review before changing training." />}
       {!plan.active && <Notice text="Previous programme. Saved results are read-only." />}
-      {resolved.state==='upcoming' && <Card><Txt>Your programme starts {resolved.start}.</Txt>{resolved.next && <Button title="Preview first workout" onPress={()=>{setSelectedDate(resolved.next!.date);setRequestedWorkout(resolved.next!.id);}} />}</Card>}
-      {resolved.state==='rest' && <Card><Txt>Rest day</Txt>{resolved.next && <Button title="View next workout" onPress={()=>{setSelectedDate(resolved.next!.date);setRequestedWorkout(resolved.next!.id);}} />}</Card>}
-      {resolved.state==='ended' && <Card><Txt>Your programme ran from {resolved.start} to {resolved.end}.</Txt><Button title="Review saved training" onPress={()=>{setPane('history');void action(async()=>setReview(await coachingApi<typeof review>('manual-review')));}} /></Card>}
+      {resolved.state==='upcoming' && <Card><Txt>Your programme starts {resolved.start}.</Txt></Card>}
+      {resolved.state==='rest' && <Card><Txt bold>Rest day</Txt></Card>}
+      {resolved.state==='ended' && <Card><Txt>No workout scheduled. Your programme ran from {resolved.start} to {resolved.end}.</Txt></Card>}
       {resolved.state==='changed' && <Card><Txt>The selected workout has changed.</Txt><Button title="Reload this date" onPress={()=>{setRequestedWorkout(undefined);void action(refresh);}} /></Card>}
-      <Row><Button title="Previous week" secondary onPress={()=>{setSelectedDate(shift(selectedDate,-7));setRequestedWorkout(undefined);}} /><Button title="Next week" secondary onPress={()=>{setSelectedDate(shift(selectedDate,7));setRequestedWorkout(undefined);}} /></Row>
-      <Txt muted>Week of {monday(selectedDate)}</Txt>
-      {plan.workouts.filter(w=>w.exercises.length>0 && monday(w.date)===monday(selectedDate)).map(w=><Button key={w.id} title={`${w.day_name} - ${w.focus}`} secondary onPress={()=>{setSelectedDate(w.date);setRequestedWorkout(w.id);setOpened(null);}} />)}
-      {workout && <><Txt bold size={22}>{workout.focus}</Txt><Txt>Est. {workout.duration}</Txt>
-        <Txt muted>Adjust the suggested rest between sets to suit your recovery.</Txt>
-        <MuscleMap exercises={workout.exercises} />
-        {selectedDate>currentDay && <Notice text="Preview only. You can log this workout on the day." />}
-        {visibleDiary && (() => {
-          const required=workout.exercises.filter(e=>!e.prescription?.optional);
-          const planned=required.reduce((count,e)=>count+(e.prescription?.targets.filter(set=>set.set_type==='working').length ?? 0),0);
-          const completed=required.reduce((count,e)=>count+(visibleDiary.completions.find(row=>row.exercise_id===e.exercise_id)?.sets?.filter(set=>set.completed&&set.set_type==='working').length ?? 0),0);
-          const next=required.find(e=>!visibleDiary.completions.some(row=>row.exercise_id===e.exercise_id&&row.is_complete));
-          return <><Txt muted>{completed} / {planned} working sets{visibleDiary.completed_workout_ids.includes(workout.id)?' · Workout complete':''}</Txt>
-            {!!next && <Button title={`Next · ${next.name}`} secondary onPress={()=>setOpened(next.exercise_id)} />}</>;
+      {workout && <><Card style={{gap:8}}>
+        <Row><View style={{flex:1,gap:4}}><Txt muted size={11}>YOUR WORKOUT</Txt>
+          <Txt bold size={24}>{shortWorkoutName(workout.focus,workout.day_name)}</Txt>
+          <Txt muted size={13}>{workout.duration} · {workout.exercises.length} exercises</Txt>
+        </View><MuscleMap exercises={workout.exercises} /></Row>
+        {(()=>{const required=workout.exercises.filter(e=>!e.prescription?.optional);
+          const planned=required.reduce((n,e)=>n+(e.prescription?.targets.filter(t=>t.set_type==='working').length ?? (Number(e.sets)||0)),0);
+          const completed=required.reduce((n,e)=>n+(visibleDiary?.completions.find(c=>c.exercise_id===e.exercise_id)?.sets?.filter(s=>s.completed&&s.set_type==='working').length ?? 0),0);
+          const volume=visibleDiary?.workout_totals.logged_volume_kg ?? 0;
+          return <><Row><Txt bold size={13} style={{flex:1}}>{completed} / {planned} working sets</Txt><Txt muted size={12}>{volume} kg volume</Txt></Row><Bar fraction={completed/Math.max(planned,1)} /></>;
         })()}
-        {plan.active && selectedDate===currentDay && <RestTimerCard timer={timer} />}
+      </Card>
+        {selectedDate>currentDay && <Notice text="Preview only. You can log this workout on the day." />}
+        {visibleDiary?.completed_workout_ids.includes(workout.id) && <Txt bold size={13}>Workout complete ✓</Txt>}
         {summary ? <Card><Txt>Your saved sets are kept. Unfinished sets stay open.</Txt><Button title="Resume workout" onPress={()=>setSummary(false)} /></Card> :
           workout.exercises.map(e=><ExerciseSets key={`${workoutScope}:${e.exercise_id}`} exercise={e}
             saved={visibleDiary?.completions.find(x=>x.exercise_id===e.exercise_id)} comparable={visibleDiary?.comparable_sets?.[e.exercise_id]}
@@ -303,12 +305,14 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
               if(scope.current!==workoutScope || selectedDate!==currentDay)return;
               if(!done){timer.stop();return;}
               const laterExercise=workout.exercises.slice(workout.exercises.indexOf(e)+1).some(item=>!item.prescription?.optional && !visibleDiary?.completions.find(row=>row.exercise_id===item.exercise_id)?.is_complete);
-              const laterSet=e.prescription?.targets.slice(index+1).some((_,offset)=>!visibleDiary?.completions.find(row=>row.exercise_id===e.exercise_id)?.sets?.[index+offset+1]?.completed);
+              const laterSet=e.prescription?.targets.slice(index+1).some((target,offset)=>target.set_type==='working' && !visibleDiary?.completions.find(row=>row.exercise_id===e.exercise_id)?.sets?.[index+offset+1]?.completed);
               if(laterExercise||laterSet)timer.start(e.prescription?.targets[index]?.rest_seconds ?? 0,tap);
             }}
             onSave={(rows,revision)=>saveSets(e,rows,revision)} onReload={()=>void action(async()=>{await reloadDiary();})} />)}
+        {plan.active && selectedDate===currentDay && <RestTimerCard timer={timer} />}
         {!summary && selectedDate<=currentDay && <Button title="Finish for now" secondary onPress={()=>{timer.stop();setSummary(true);}} />}
       </>}
+      <Button title="View programme" secondary onPress={()=>setPane('programme')} />
     </>}
     {pane==='history' && <><Txt>{review?.reason}</Txt><Txt muted>{review?.incomplete_performance_evidence?'Incomplete evidence - progression held.':'Available for manual review; no automatic progression.'}</Txt>{onSavedWorkouts && <Button title="Browse workouts by date" secondary onPress={onSavedWorkouts} />}{status.candidates.filter(x=>x.status==='accepted').map(x=><Card key={x.id}><Txt bold>Accepted programme {x.id}{x.id===status.state.active_candidate?' - current':''}</Txt><Button title="View saved workouts" secondary onPress={()=>void action(async()=>{setPlan((await coachingApi<{plan:CoachingPlan}>(`plan?candidate_id=${x.id}`)).plan);setPane('train');})} />{x.id!==status.state.active_candidate && <Button title="Restore this reviewed version" disabled={busy||!status.enabled||!status.acceptance_allowed} secondary onPress={()=>confirm('Restore reviewed programme?','Only routing changes. All dated actuals and old prescriptions remain in history.',()=>void action(async()=>{await coachingApi('rollback','POST',{expected_revision:status.state.revision,candidate_id:x.id});await refresh();}))} />}</Card>)}
       {review?.logs.map((raw,i)=>{const entry=raw as {name?:string;date?:string;measurement_unit?:string;sets?:LoggedSet[]};return <Card key={i}><Txt bold>{entry.date} - {entry.name}</Txt><Txt muted>{unitName[entry.measurement_unit || '']}</Txt>{entry.sets?.map((s,n)=><Txt key={n} size={13}>{s.set_type==='warmup'?'Warm-up':'Working'} {n+1}: {s.reps ?? '?'} reps{s.weight==null?'':` - ${s.weight} kg`} - RIR {s.rir ?? 'unknown'} - {s.completed?'done':'partial'}</Txt>)}</Card>;})}
