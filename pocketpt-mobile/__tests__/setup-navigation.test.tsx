@@ -45,7 +45,7 @@ jest.mock("../src/screens/FoodScreens", () => ({
 jest.mock("../src/screens/PlanScreens", () => ({
   ReplaceExerciseScreen: () => null,
   MealPlanScreen: () => null,
-  TrainScreen: () => null,
+  TrainScreen: () => <MockTrain />,
   LogExerciseScreen: () => null,
 }));
 jest.mock("../src/screens/ProgressScreens", () => ({
@@ -78,6 +78,7 @@ const savedDraft = {
   step: 5,
   draft: {
     profile,
+    coaching: { ...coachingDefault, training_objective: 'build_muscle', body_composition_goal: 'lose_fat' },
     mode: "macros",
     target_mode: "manual",
     targets: Object.fromEntries(
@@ -93,6 +94,7 @@ type Session = {
   error: string;
   restore: () => Promise<void>;
   finishSetup: () => void;
+  setupJustCompleted?: boolean;
   logout: () => Promise<void>;
 };
 let mockSession: Session;
@@ -114,10 +116,14 @@ function MockHome() {
     </View>
   );
 }
+function MockTrain() {
+  return <Text>Programme fixture</Text>;
+}
 function MockSignIn() {
   return <Text>Sign in fixture</Text>;
 }
 function Harness({ returning = false }: { returning?: boolean }) {
+  const [completed,setCompleted]=useState(false);
   const [needsSetup, setNeedsSetup] = useState(!returning);
   const [member, setMember] = useState<Member | null>({
     id: 1,
@@ -130,7 +136,8 @@ function Harness({ returning = false }: { returning?: boolean }) {
     loading: false,
     error: "",
     restore: async () => {},
-    finishSetup: () => setNeedsSetup(false),
+    setupJustCompleted:completed,
+    finishSetup: () => {setCompleted(true);setNeedsSetup(false);},
     logout: async () => {
       setMember(null);
       setNeedsSetup(false);
@@ -167,7 +174,7 @@ test("a new user finishes setup without reusing a cached default duration", asyn
     ...savedDraft,
     draft: {
       ...savedDraft.draft,
-      coaching: { ...coachingDefault, session_minutes: 45, weekly_minutes: 135 },
+      coaching: { ...savedDraft.draft.coaching, session_minutes: 45, weekly_minutes: 135 },
     },
   }));
   render(<Harness />);
@@ -182,7 +189,7 @@ test("a new user finishes setup without reusing a cached default duration", asyn
       }),
     ),
   );
-  expect(await screen.findByText("Dashboard fixture")).toBeTruthy();
+  expect(await screen.findByText("Programme fixture")).toBeTruthy();
   expect(screen.queryByText("Ready when you are")).toBeNull();
   const coachingSave = mockAPI.mock.calls.find(([path, options]) =>
     path === "userDetails" && options?.method === "POST");
@@ -216,7 +223,7 @@ test("failed saving keeps setup open and displays a retryable error", async () =
   ).toBe(false);
   mockAPI.mockImplementation(normal);
   fireEvent.press(screen.getByText("Finish setup"));
-  expect(await screen.findByText("Dashboard fixture")).toBeTruthy();
+  expect(await screen.findByText("Programme fixture")).toBeTruthy();
 });
 
 test("automatic targets stay ready when moving from nutrition to the final review", async () => {
@@ -241,7 +248,7 @@ test("automatic targets stay ready when moving from nutrition to the final revie
   fireEvent.press(screen.getByText("Continue"));
   await screen.findByText("Ready when you are");
   fireEvent.press(screen.getByText("Finish setup"));
-  expect(await screen.findByText("Dashboard fixture")).toBeTruthy();
+  expect(await screen.findByText("Programme fixture")).toBeTruthy();
   expect(
     mockAPI.mock.calls.filter(([path]) => path === "nutritionTargets/estimate"),
   ).toHaveLength(1);
@@ -257,7 +264,7 @@ test("automatic targets stay ready when moving from nutrition to the final revie
 test("editing a returning user's profile returns to the app and logging out clears the app screens", async () => {
   render(<Harness returning />);
   fireEvent.press(await screen.findByText("Edit profile fixture"));
-  await screen.findByRole("radio", { name: "Lose weight" });
+  await screen.findByRole("radio", { name: "Build muscle" });
   for (let index = 0; index < 5; index++) {
     const next = await screen.findByText("Continue");
     await waitFor(() =>
@@ -274,7 +281,7 @@ test("editing a returning user's profile returns to the app and logging out clea
   ).toBe(false);
 });
 
-test("setup waits for plan creation before opening the dashboard", async () => {
+test("setup waits for setup completion before opening the programme", async () => {
   const normal = mockAPI.getMockImplementation()!;
   let finish: ((value: unknown) => void) | undefined;
   mockAPI.mockImplementation(async (path, options) => {
@@ -290,7 +297,7 @@ test("setup waits for plan creation before opening the dashboard", async () => {
   expect(screen.queryByText("Dashboard fixture")).toBeNull();
   await waitFor(() => expect(finish).toBeDefined());
   finish!({ status: "complete" });
-  expect(await screen.findByText("Dashboard fixture")).toBeTruthy();
+  expect(await screen.findByText("Programme fixture")).toBeTruthy();
 });
 
 test('generation failure stays on setup and succeeds after retry', async () => {
@@ -305,5 +312,41 @@ test('generation failure stays on setup and succeeds after retry', async () => {
   expect(screen.queryByText('Dashboard fixture')).toBeNull();
   mockAPI.mockImplementation(normal);
   fireEvent.press(screen.getByText('Finish setup'));
-  expect(await screen.findByText('Dashboard fixture')).toBeTruthy();
+  expect(await screen.findByText('Programme fixture')).toBeTruthy();
+});
+
+test("onboarding enables all body-composition goals after Build muscle", async () => {
+  jest.mocked(SecureStore.getItemAsync).mockResolvedValue(null);
+  const normal=mockAPI.getMockImplementation()!;
+  mockAPI.mockImplementation((path,options)=>path==="userDetails" && options?.method!=="POST"
+    ? Promise.resolve({profile:null} as never) : normal(path,options));
+  render(<Harness />);
+  for(const goal of ["Build strength","Improve endurance","Hybrid training","General fitness"]){
+    const option=await screen.findByRole("radio",{name:goal});
+    expect(option.props.accessibilityState.disabled).toBe(true);
+    fireEvent.press(option);
+  }
+  expect(screen.getAllByText("Coming soon")).toHaveLength(4);
+  expect(screen.queryByRole("radio",{name:"Lose fat"})).toBeNull();
+  fireEvent.press(screen.getByRole("radio",{name:"Build muscle"}));
+  for(const goal of ["Lose fat","Maintain weight","Gain muscle mass","Body recomposition"]){
+    fireEvent.press(screen.getByRole("radio",{name:goal}));
+    expect(screen.getByRole("radio",{name:goal,checked:true})).toBeTruthy();
+  }
+  expect(screen.queryByText(/training readiness/i)).toBeNull();
+});
+
+test("a restored Strength draft requires an explicit training objective", async () => {
+  jest.mocked(SecureStore.getItemAsync).mockResolvedValue(JSON.stringify({
+    ...savedDraft,
+    draft: {
+      ...savedDraft.draft,
+      profile: { ...profile, goal: 'increase_strength' },
+      coaching: { ...coachingDefault, primary_goal: 'strength' },
+    },
+  }));
+  render(<Harness />);
+  expect((await screen.findByRole('radio', {name: 'Build muscle'})).props.accessibilityState.checked).toBe(false);
+  expect(screen.queryByText('Finish setup')).toBeNull();
+  expect(mockAPI.mock.calls.some(([path])=>path==='mobile/setup/complete')).toBe(false);
 });

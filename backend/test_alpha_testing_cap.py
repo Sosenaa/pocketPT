@@ -76,7 +76,7 @@ class TestingCapTests(unittest.TestCase):
                                      'POCKETPT_TRAINING_GENERATION_ENABLED':'1'}):
             os.environ.pop('POCKETPT_TRAINING_TEST_BUDGET_NANO',None)
             self.assertTrue(cohort.generation_enabled('hypertrophy'))
-            self.assertTrue(cohort.generation_enabled('strength'))
+            self.assertFalse(cohort.generation_enabled('strength'))
             with patch.dict(os.environ, {'POCKETPT_TRAINING_PRIVATE_ALPHA_TEST_MODE':'0'}):
                 self.assertFalse(cohort.generation_enabled('strength'))
 

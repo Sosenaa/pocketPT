@@ -123,7 +123,7 @@ class AssessmentSyncReadinessTests(unittest.TestCase):
         self.save_details('advanced', ['Monday', 'Tuesday', 'Thursday', 'Friday'])
         drifted = self.get('/api/training/programmes/status').json
         self.assertIsNone(drifted['screening'])
-        self.assertEqual(drifted['assessment']['profile']['experience'], 'beginner')
+        self.assertEqual(drifted['assessment']['profile']['experience'], 'advanced')
 
         # Submit readiness exactly once through the real API sequence.
         screen = self.put('/api/training/programmes/screening', {

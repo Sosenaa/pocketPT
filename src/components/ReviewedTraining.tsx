@@ -3,23 +3,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import type { CoachingCandidate, CoachingJob, CoachingPlan, CoachingStatus } from '../../pocketpt-mobile/src/coachingTypes';
 import { API_BASE_URL } from '../api';
 
-const questions = {
-  symptoms: 'Current or recent chest pain, fainting or unexplained severe breathlessness?',
-  clinician_limits: 'A condition, medication or clinician advice requiring exercise guidance?',
-  pain_injury_illness: 'Current pain, injury or illness needing exercise modification?',
-  other_uncertainty: 'Any other unresolved restriction or uncertainty about exercising?',
-};
-
 export default function ReviewedTraining() {
   const navigate = useNavigate();
   const [status, setStatus] = useState<CoachingStatus>();
   const [plan, setPlan] = useState<CoachingPlan | null>(null);
   const [job, setJob] = useState<CoachingJob>();
   const [candidate, setCandidate] = useState<CoachingCandidate>();
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [restrictions, setRestrictions] = useState('');
-  const [attested, setAttested] = useState(false);
-  const [editing, setEditing] = useState(false);
   const [reviewed, setReviewed] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -88,7 +77,6 @@ export default function ReviewedTraining() {
   const failed = job && ['rejected', 'stopped', 'needs_information'].includes(job.status);
   const findings = failed ? job.result?.independent_validation : undefined;
   const block = candidate?.validation.block;
-  const ready = status?.screening?.status === 'completed_no_reported_concerns';
   const expired = candidate && status && candidate.bundle.start_date <= status.today;
   const active = plan?.effective_until && status && plan.effective_until >= status.today &&
     (!plan.training_goal || plan.training_goal === status.assessment?.profile.primary_goal);
@@ -104,31 +92,8 @@ export default function ReviewedTraining() {
         {plan.assessment && <p>{plan.assessment}</p>}
         <Link to="/TrainingPlan">Open scheduled workouts</Link>
       </div>}
-      {!status.assessment && <p>Save your personal details before completing training readiness.</p>}
-      {status.screening?.status === 'requires_review' && <p>Your latest readiness answers require individual review.</p>}
-      {status.enabled && status.assessment && (!status.screening || editing) && <fieldset disabled={busy || generating}>
-        <legend>Training readiness</legend>
-        {Object.entries(questions).map(([key, question]) => <label key={key} style={{ display: 'block' }}>{question}
-          <select value={answers[key] ?? ''} onChange={event => {
-            setAnswers(previous => ({ ...previous, [key]: event.target.value })); setAttested(false);
-          }}>
-            <option value="">Choose an answer</option><option value="no">No</option>
-            <option value="yes">Yes</option><option value="unknown">Not sure</option>
-          </select>
-        </label>)}
-        <label>Restrictions or advice <textarea value={restrictions} onChange={event => {
-          setRestrictions(event.target.value); setAttested(false);
-        }} /></label>
-        <label><input type="checkbox" checked={attested} onChange={event => setAttested(event.target.checked)} /> These are my current answers</label>
-        <button type="button" disabled={!attested || !Object.keys(questions).every(key => answers[key])}
-          onClick={() => void change('screening', {
-            screening: { answers, restrictions, attested, observed_on: status.today },
-            expected_revision: status.state.revision,
-          }, () => { setEditing(false); setReviewed(''); }, 'PUT')}>Save readiness</button>
-      </fieldset>}
-      {status.screening && !editing && <button type="button" disabled={busy || generating || !status.enabled}
-        onClick={() => { setEditing(true); setReviewed(''); }}>Update readiness</button>}
-      {ready && (!active || status.replacement_needed) && (!candidate || expired) && !editing && <button type="button" className="pt-primary-button"
+      {!status.assessment && <p>Save your training preferences before requesting a programme.</p>}
+      {status.assessment && (!active || status.replacement_needed) && (!candidate || expired) && <button type="button" className="pt-primary-button"
         disabled={busy || generating || !status.generation_enabled} onClick={() => {
           requestKey.current ??= crypto.randomUUID();
           void change('start-training', { request_key: requestKey.current }, () => { requestKey.current = undefined; });
@@ -137,7 +102,7 @@ export default function ReviewedTraining() {
       {failed && <p role="status">{job.error || 'The request did not produce a programme for review.'}</p>}
       {findings?.questions?.map(question => <p key={question}>{question}</p>)}
       {findings?.mandatory_failures?.map((finding, index) => <p key={index}>{finding.message}</p>)}
-      {candidate && block && !editing && !generating && <div key={candidate.digest}>
+      {candidate && block && !generating && <div key={candidate.digest}>
         <h3>Programme starting {candidate.bundle.start_date}</h3>
         <p>{candidate.bundle.prescription?.assessment ?? block.assessment}</p>
         {candidate.validation.coaching_observations?.filter(observation => observation.kind === 'material_coaching_concern')

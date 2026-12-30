@@ -17,6 +17,7 @@ import { Icon, Loader, Screen, Txt, c, font, type IconName } from "./src/ui";
 import { LoginScreen, RegisterScreen } from "./src/screens/AuthScreens";
 import {AccountPrivacyScreen} from './src/screens/AccountPrivacyScreen';
 import SetupScreen from "./src/screens/SetupScreen";
+import TrainingPreferencesScreen from "./src/screens/TrainingPreferencesScreen";
 import NotificationSettings from './src/screens/NotificationSettings';
 import { WeightScreen } from "./src/screens/WeightScreen";
 import { WeighInSettings } from "./src/screens/WeighInSettings";
@@ -54,8 +55,10 @@ const icons: Record<keyof Tabs, IconName> = {
 };
 function MainTabs() {
   const insets = useSafeAreaInsets();
+  const {setupJustCompleted}=useSession();
   return (
     <Tab.Navigator
+      initialRouteName={setupJustCompleted?"Train":"Home"}
       backBehavior="history"
       screenOptions={({ route }) => ({
         headerShown: false,
@@ -148,6 +151,7 @@ export function Navigator() {
           ) : (
             <>
               <Stack.Screen name="Main" component={MainTabs} />
+              <Stack.Screen name="TrainingPreferences" component={TrainingPreferencesScreen} />
               <Stack.Screen
                 name="Setup"
                 component={SetupScreen}

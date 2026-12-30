@@ -10,6 +10,7 @@ from datetime import datetime,timedelta,timezone
 import json,time,uuid,threading,re
 from decimal import Decimal
 from coaching.contracts import CoachingError
+from training_goals import require_generation_goal
 from tracking_dates import validate_date
 from exercise_catalogue import BY_KEY
 from resistance_policy import count_groups,GROUPS
@@ -236,7 +237,7 @@ def storage_roadmap(goal='hypertrophy', sport='resistance', profile=None, start_
     event = _event_timing(profile, start_date)
     review_cadence = 4
     purpose = f'Develop {goal.replace("_", " ")} through {sport} training'
-    base_entry = ['Completed readiness screening with no unresolved restrictions.']
+    base_entry = ['Review reported restrictions before training.']
     evidence_exit = ['Review recorded results and recovery before increasing workload; incomplete evidence holds progression.']
 
     if sport == 'resistance':
@@ -451,6 +452,9 @@ def initial_request(a,data):
             'group_equivalent_sets':review['group_maxima'],
             'direct_muscle_sets':review['direct_muscle_maxima']}
         instructions=CONTINUATION_INSTRUCTIONS
+        if data.get('replace_current'):
+            instructions += (' The athlete explicitly requested a replacement programme. Use the accepted programme as '
+                             'history and prescribe for their current preferences. Incomplete results do not support progression.')
         if prior_goal and prior_goal != athlete['profile']['primary_goal']:
             instructions += (' The athlete changed goals. Use the accepted block as training history and prescribe for the new goal. '
                              'Incomplete prior results cannot justify increased load or workload.')
@@ -472,6 +476,14 @@ def initial_request(a,data):
             'maintenance': ' Choose sustainable resistance work to maintain capability and support adherence. Avoid adding fatigue or workload without a goal-specific reason.',
             'mixed': ' Balance the saved resistance priorities within available sessions. Ask for clarification when an essential competing goal cannot be accommodated safely.',
         }[goal]
+    if data['screen']['status']=='incomplete':
+        instructions += (' Use the saved restrictions and observations. The absence of a legacy readiness questionnaire '
+                         'does not require clarification by itself.')
+    if 'training_objective' in athlete['profile']:
+        instructions += (' The training objective is Build muscle. Use the separate body-composition goal and '
+                         'nutrition context alongside experience, equipment, restrictions, recovery and results. '
+                         'Do not reduce training volume merely because the athlete wants to lose fat or add mandatory cardio. '
+                         'Explain any meaningful prescription change using the individual evidence.')
     return {'model':MODEL,'reasoning':{'effort':'low'},'max_output_tokens':OUTPUT,'store':False,'service_tier':'default',
         'tools':[],'tool_choice':'none','instructions':instructions,'input':canonical(context),
         'text':{'format':{'type':'json_schema','name':'alpha_initial_programme','strict':True,'schema':initial_schema(a)}}}
@@ -900,7 +912,9 @@ class Generation:
         state,_,context,receipt,token=self.service._context(con,start,require_resolved_concerns=True)
         dated_workouts=[]
         self.service.writable(state)
-        if receipt['status']!='completed_passed':raise ValueError('Complete readiness screening and resolve reported restrictions before generation.')
+        if self.cohort_budget:
+            require_generation_goal(context['profile'])
+        if receipt['status']=='reported_restrictions':raise ValueError('Resolve reported symptoms or movement restrictions before generation.')
         if state['active_candidate'] is not None:
             previous=con.execute("""SELECT p.coaching_json FROM alpha_candidates c
                 JOIN training_plans p ON p.id=c.plan_id AND p.user_id=c.owner_id
@@ -931,6 +945,21 @@ class Generation:
         self.service.event(con,'generation_prepared',{'job_id':identity,'input_digest':digest,'provider_calls':0})
         return identity
 
+    def _request_job(self,con,key):
+        owner=self.store.owner_id
+        job=con.execute('SELECT * FROM alpha_generation_jobs WHERE owner_id=? AND request_key=?',(owner,key)).fetchone()
+        if job:
+            return job
+        return con.execute("""SELECT j.* FROM alpha_events e JOIN alpha_generation_jobs j
+            ON j.owner_id=e.owner_id AND j.id=json_extract(e.body_json,'$.job_id')
+            WHERE e.owner_id=? AND e.kind='generation_request_bound'
+              AND json_extract(e.body_json,'$.request_key')=?""",(owner,key)).fetchone()
+
+    def _bind_request_key(self,con,key,identity):
+        # Keep later request keys bound to the same job without creating a second reservation.
+        if key:
+            self.service.event(con,'generation_request_bound',{'request_key':key,'job_id':identity})
+
     def prepare(self,key,start):
         if not isinstance(key,str) or not 16<=len(key)<=100:raise ValueError('Use a stable generation request key.')
         start=validate_date(start)
@@ -939,15 +968,23 @@ class Generation:
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN IMMEDIATE')
             data=self._input(con,start.isoformat())
-            digest=fingerprint(data);prior=con.execute('SELECT * FROM alpha_generation_jobs WHERE owner_id=? AND request_key=?',(self.store.owner_id,key)).fetchone()
+            digest=fingerprint(data)
+            owner=self.store.owner_id
+            token=self.service.repo._state_token(con,owner)
+            prior=self._request_job(con,key)
             if prior:
-                if prior['input_digest']!=digest:raise ValueError('This generation key belongs to different assessment data.')
+                if (prior['input_digest'],prior['context_token'])!=(digest,token):
+                    raise CoachingError('generation_conflict','This request key belongs to a different programme request. Use a new key.')
                 return self.job(prior['id'])
-            same=con.execute("SELECT id FROM alpha_generation_jobs WHERE owner_id=? AND input_digest=? AND status IN ('awaiting_authorisation','queued','running')",(self.store.owner_id,digest)).fetchone()
-            if same:return self.job(same['id'])
+            same=con.execute("""SELECT id FROM alpha_generation_jobs WHERE owner_id=? AND input_digest=?
+                AND context_token=? AND status IN ('awaiting_authorisation','queued','running')""",(owner,digest,token)).fetchone()
+            if same:
+                self._bind_request_key(con,key,same['id'])
+                con.commit()
+                return self.job(same['id'])
             active=con.execute("SELECT id FROM alpha_generation_jobs WHERE owner_id=? AND status IN ('queued','running')",(self.store.owner_id,)).fetchone()
             if active:raise ValueError('A programme is already being generated; reopen its status rather than starting another.')
-            identity=self._prepare(con,key,data,digest,self.service.repo._state_token(con,self.store.owner_id))
+            identity=self._prepare(con,key,data,digest,token)
         return self.job(identity)
     def job(self,identity):
         with closing(self.store.connect()) as con:
@@ -963,6 +1000,41 @@ class Generation:
             'result':public_result,'approval':dict(allowance) if allowance else None,
             'provider_requests':usage,'max_requests':0 if repeat else maximum,'max_total_nano':0 if repeat else maximum*RESERVE,
             'model':None if repeat else MODEL,'reasoning':None if repeat else 'low','automatic_acceptance':False}
+    def cancel(self,identity):
+        """Stop future dispatch and discard any result after in-flight accounting."""
+        owner=self.store.owner_id
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE')
+            self.service.writable(self.service.state(con))
+            row=con.execute('SELECT status,phase,candidate_id FROM alpha_generation_jobs WHERE owner_id=? AND id=?',
+                            (owner,identity)).fetchone()
+            if not row:
+                from tracking_dates import TrackingNotFound
+                raise TrackingNotFound('Owned generation request not found.')
+            if row['status']=='cancelled' or row['phase']=='cancel_requested':
+                pass
+            elif row['status']=='running':
+                con.execute("UPDATE alpha_generation_jobs SET phase='cancel_requested' WHERE id=?",(identity,))
+                self.service.event(con,'generation_cancellation_requested',{'job_id':identity})
+            elif row['status']=='queued':
+                self._cancel_settled(con,identity)
+            elif row['status']=='awaiting_review' and row['candidate_id']:
+                con.commit()
+                self.service.discard(row['candidate_id'])
+            else:
+                raise ValueError('This generation has already finished.')
+        return self.job(identity)
+
+    def _cancel_settled(self,con,identity,candidate=None):
+        owner=self.store.owner_id
+        if candidate:
+            con.execute("""UPDATE alpha_candidates SET status='discarded' WHERE id=? AND owner_id=?
+                AND status IN ('validated_pending_human_review','reviewed_pending_acceptance')""",(candidate,owner))
+        con.execute("UPDATE alpha_generation_jobs SET status='cancelled',phase='complete',candidate_id=? WHERE id=?",
+                    (candidate,identity))
+        con.execute("UPDATE alpha_generation_approvals SET status='complete' WHERE job_id=?",(identity,))
+        self.service.event(con,'generation_cancelled',{'job_id':identity,'candidate_id':candidate})
+
     def approve(self,identity,approval_id,cap_nano,expires,source):
         if not isinstance(approval_id,str) or not 12<=len(approval_id)<=100 or not source.strip():raise ValueError('New explicit approval identity and owner authorisation reference required.')
         if type(cap_nano) is not int or cap_nano!=MAX_TOTAL_NANO:raise ValueError('Reserve at most two requests for this initial generation.')
@@ -993,7 +1065,7 @@ class Generation:
         else:self.run(identity)
         return self.job(identity)
 
-    def start_shared(self,start,*,setup_attempt=None,request_key=None):
+    def start_shared(self,start,*,setup_attempt=None,request_key=None,replace_current=False):
         """Commit preparation, shared reservation and queue ownership together."""
         from .cohort import generation_enabled, LEGACY_GRANT_SOURCE, RESISTANCE_GRANT_SOURCE, ACTIVITY_GRANT_SOURCE
         from progress_storage import current_day
@@ -1008,33 +1080,48 @@ class Generation:
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN IMMEDIATE')
             require_claim(con,owner,setup_attempt)
-            if request_key:
-                replay=con.execute('SELECT id FROM alpha_generation_jobs WHERE owner_id=? AND request_key=?',
-                                   (owner,request_key)).fetchone()
-                if replay:
-                    return self.job(replay['id'])
+            state=self.service.state(con)
+            token=self.service.repo._state_token(con,owner)
+            replay=self._request_job(con,request_key) if request_key else None
+            conflict='This request key belongs to a different programme request. Use a new key.'
+            if replay:
+                previous=json.loads(replay['input_json'])
+                if (replay['context_token']!=token or previous['start_date']!=start
+                        or previous.get('replace_current',False)!=replace_current):
+                    raise CoachingError('generation_conflict',conflict)
             data=self._input(con,start)
-            goal=data['context']['profile']['primary_goal']
+            profile=data['context']['profile']
+            goal=profile['primary_goal']
             if not generation_enabled(goal):
                 raise ValueError('Generation is not approved for this training goal.')
             source=LEGACY_GRANT_SOURCE if goal=='hypertrophy' else RESISTANCE_GRANT_SOURCE
-            if data['context']['profile']['sport']!='resistance':
+            if profile['sport']!='resistance':
                 source=ACTIVITY_GRANT_SOURCE
-            repeat=continuation.assess(self.service,con,self.service.state(con),current_day())
+            if replace_current:
+                if state['active_candidate'] is None:
+                    raise CoachingError('generation_conflict','There is no active programme to replace.')
+                data['replace_current']=True
+            repeat=None if replace_current else continuation.assess(self.service,con,state,current_day())
             if repeat:
                 data={'start_date':start,'continuation':repeat}
-            token=self.service.repo._state_token(con,owner)
             digest=fingerprint(data)
-            active=con.execute("SELECT id,context_token FROM alpha_generation_jobs WHERE owner_id=? AND status IN ('queued','running')",(owner,)).fetchone()
+            if replay:
+                if replay['input_digest']!=digest:
+                    raise CoachingError('generation_conflict',conflict)
+                return self.job(replay['id'])
+            active=con.execute("SELECT * FROM alpha_generation_jobs WHERE owner_id=? AND status IN ('queued','running')",(owner,)).fetchone()
             prior=con.execute("""SELECT j.*,a.id AS grant_id,a.status AS grant_status,a.expires_at,a.source
                 FROM alpha_generation_jobs j LEFT JOIN alpha_generation_approvals a ON a.job_id=j.id AND a.owner_id=j.owner_id
                 WHERE j.owner_id=? AND j.context_token=? AND j.status IN ('awaiting_authorisation','awaiting_review','stopped')
                 ORDER BY j.rowid DESC LIMIT 1""",(owner,token)).fetchone()
             if active:
-                if active['context_token']!=token:
-                    raise ValueError('An earlier programme request is still settling. Check its status before trying again.')
+                if active['context_token']!=token or active['input_digest']!=digest:
+                    raise CoachingError('generation_conflict','An earlier programme request is still settling. Check its status before trying again.')
                 identity=active['id']
-            elif prior and prior['status']=='awaiting_review' and prior['input_digest']==digest:
+            elif (prior and prior['status']=='awaiting_review' and
+                  json.loads(prior['input_json'])['start_date']==start):
+                if prior['input_digest']!=digest:
+                    raise CoachingError('generation_conflict','Review or discard the pending programme before starting another request.')
                 identity=prior['id']
             else:
                 grant_id=None
@@ -1064,6 +1151,8 @@ class Generation:
                 if not repeat:
                     self._queue(con,identity,grant_id)
                 launch=True
+            if active or (prior and identity==prior['id']):
+                self._bind_request_key(con,request_key,identity)
         return self._launch(identity) if launch else self.job(identity)
     def owner_authorize(self, identity):
         """Record a separate, explicit in-app owner spending authorisation."""
@@ -1100,9 +1189,11 @@ class Generation:
             if data.get('generation_contract')!=CONTRACT:
                 raise ValueError('A historical generation cannot dispatch through the current contract.')
             grant=con.execute('SELECT * FROM alpha_generation_approvals WHERE job_id=?',(identity,)).fetchone()
+            if job['phase']=='cancel_requested':raise ValueError('Generation cancelled.')
             if not self.enabled or job['status']!='running' or not grant or grant['expires_at']<=time.time():raise ValueError('Generation stopped or approval expired.')
             if self.cohort_budget:
                 from .cohort import generation_enabled, RESISTANCE_GRANT_SOURCE, ACTIVITY_GRANT_SOURCE
+                require_generation_goal(data['context']['profile'])
                 goal=data['context']['profile']['primary_goal']
                 source=RESISTANCE_GRANT_SOURCE if data['context']['profile']['sport']=='resistance' else ACTIVITY_GRANT_SOURCE
                 if not generation_enabled(goal) or (goal!='hypertrophy' and grant['source']!=source):
@@ -1133,6 +1224,13 @@ class Generation:
                 # SDK exceptions can contain credential fragments, request text
                 # or provider internals. Keep the type, not its unsafe message.
                 owner=self.store.owner_id
+                con.execute('BEGIN IMMEDIATE')
+                job=con.execute('SELECT phase FROM alpha_generation_jobs WHERE id=? AND owner_id=?',
+                                (identity,owner)).fetchone()
+                if job and job['phase']=='cancel_requested' and not con.execute(
+                        "SELECT 1 FROM alpha_generation_requests WHERE job_id=? AND status!='accounted'",(identity,)).fetchone():
+                    self._cancel_settled(con,identity)
+                    return
                 stopped=con.execute("UPDATE alpha_generation_jobs SET status='stopped',error=? WHERE id=? AND owner_id=? AND status='running'",
                     (type(error).__name__+': Generation stopped. Operator review is required; no automatic retry.',identity,owner))
                 if not stopped.rowcount:return
@@ -1234,6 +1332,9 @@ class Generation:
             con.execute('BEGIN IMMEDIATE')
             _,source=self.service._repeat_source(con,identity,start)
             _,body,ctx,receipt,token=self.service._context(con,start)
+            require_generation_goal(ctx['profile'])
+            if receipt['status']=='reported_restrictions':
+                raise ValueError('Resolve reported symptoms or movement restrictions before generation.')
         roadmap=source['roadmap']
         source_contract=source['provenance'].get('generation_contract')
         authority=Authority(ctx,roadmap,receipt,flexibility=body['allow_time_flexibility'],
@@ -1249,6 +1350,14 @@ class Generation:
         return self.finish(identity,status,result,candidate['id'])
     def finish(self,identity,status,result,candidate=None):
         with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE')
+            job=con.execute('SELECT phase FROM alpha_generation_jobs WHERE id=? AND owner_id=?',
+                            (identity,self.store.owner_id)).fetchone()
+            if job['phase']=='cancel_requested':
+                self._cancel_settled(con,identity,candidate)
+                con.execute('UPDATE alpha_generation_jobs SET result_json=? WHERE id=?',(json.dumps(result),identity))
+                con.commit()
+                return self.job(identity)
             con.execute('UPDATE alpha_generation_jobs SET status=?,phase=?,result_json=?,candidate_id=? WHERE id=?',(status,'complete',json.dumps(result),candidate,identity))
             con.execute("UPDATE alpha_generation_approvals SET status='complete' WHERE job_id=?",(identity,))
             self.service.event(con,'generation_finished',{'job_id':identity,'status':status,'candidate_id':candidate,'automatic_acceptance':False})

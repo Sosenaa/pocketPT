@@ -97,7 +97,7 @@ def replacement_needed(previous, current):
     """Recognise an incompatible accepted prescription after a saved constraint change."""
     profile_fields = ('primary_goal', 'sport', 'equipment', 'limitations', 'available_days',
                       'session_minutes', 'requested_sessions_per_week', 'committed_days',
-                      'event_date', 'event_type')
+                      'event_date', 'event_type', 'training_objective', 'body_composition_goal')
     old_profile, new_profile = previous['profile'], current['profile']
     return (any(old_profile.get(field) != new_profile.get(field) for field in profile_fields)
             or previous['body_details']['trainingEnvironment'] != current['body_details']['trainingEnvironment']
@@ -112,7 +112,7 @@ def assess(service, con, state, today):
     candidate = service._row(con, 'alpha_candidates', identity)
     if candidate['status'] != 'accepted' or not candidate['plan_id']:
         _hold('accepted_programme_required', 'Open and review your current programme before continuing.')
-    if candidate['screen_id'] != state['screen_id']:
+    if state['screen_id'] and candidate['screen_id'] != state['screen_id']:
         # A new capability screen cannot silently repeat a prescription built
         # for the old exercise eligibility set, even when the profile is same.
         return None

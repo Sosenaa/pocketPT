@@ -155,6 +155,15 @@ def validate_profile(raw):
     if not isinstance(raw, dict):
         raise ValueError('Provide your training preferences.')
     result = {}
+    if 'training_objective' in raw or 'body_composition_goal' in raw:
+        from training_goals import validate_intent
+        objective=raw.get('training_objective')
+        composition=raw.get('body_composition_goal')
+        validate_intent(objective,composition)
+        raw={'primary_goal':'hypertrophy','sport':'resistance',**raw}
+        if (raw['primary_goal'],raw['sport'])!=('hypertrophy','resistance'):
+            raise ValueError('Build muscle requires resistance training.')
+        result.update(training_objective=objective,body_composition_goal=composition)
     for key, choices in (('primary_goal', GOALS), ('sport', SPORTS), ('experience', ('beginner', 'intermediate', 'advanced'))):
         if raw.get(key) not in choices:
             raise ValueError(f'Choose your {key.replace("_", " ")}.')
@@ -225,25 +234,43 @@ def get_profile(user_id, body=None):
 
 
 def save_profile_in_transaction(con, user_id, raw):
+    from training_goals import NUTRITION_GOALS
+    saved = saved_profile(con, user_id)
+    previous = saved or {}
+    if 'training_objective' in previous and isinstance(raw,dict) and 'training_objective' not in raw:
+        raw = {**raw,'training_objective':previous['training_objective'],
+               'body_composition_goal':raw.get('body_composition_goal',previous['body_composition_goal'])}
     profile = validate_profile(raw)
     if profile['primary_goal'] in ('strength', 'hypertrophy') and profile['sport'] != 'resistance':
         raise ValueError('Choose resistance training for Strength or Build Muscle.')
     if profile['primary_goal'] == 'endurance' and profile['sport'] == 'resistance':
         raise ValueError('Choose an endurance activity for your endurance goal.')
-    saved = con.execute('SELECT profile_json FROM coaching_profiles WHERE user_id=?', (user_id,)).fetchone()
-    previous = json.loads(saved[0]) if saved else {}
     if 'session_minutes' not in profile and 'session_minutes' in previous:
         profile = validate_profile({**profile, 'session_minutes': previous['session_minutes']})
     if profile != previous:
         con.execute('INSERT INTO coaching_profiles VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET profile_json=excluded.profile_json', (user_id, json.dumps(profile)))
-        invalidate_training_readiness(con, user_id)
+    if 'body_composition_goal' in profile:
+        detail=con.execute("""SELECT age,weight,height,gender,goal,trainingEnvironment,activity
+            FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1""",(user_id,)).fetchone()
+        goal=NUTRITION_GOALS[profile['body_composition_goal']]
+        if detail and detail['goal']!=goal:
+            con.execute("""INSERT INTO user_details(age,weight,height,gender,goal,trainingEnvironment,activity,user_id)
+                VALUES(?,?,?,?,?,?,?,?)""",(detail['age'],detail['weight'],detail['height'],detail['gender'],
+                goal,detail['trainingEnvironment'],detail['activity'],user_id))
+            from nutrition_preferences import refresh_calculated_preferences
+            refresh_calculated_preferences(con,user_id,{**dict(detail),'goal':goal})
+    sync_training_assessment(con,user_id)
     return profile
 
 
-def invalidate_training_readiness(con, user_id):
+def sync_training_assessment(con, user_id):
     # Older databases can store training preferences before coaching is installed.
     if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='alpha_state'").fetchone():
-        con.execute('UPDATE alpha_state SET screen_id=NULL,revision=revision+1 WHERE owner_id=?', (user_id,))
+        state=con.execute('SELECT * FROM alpha_state WHERE owner_id=?',(user_id,)).fetchone()
+        if state:
+            from coaching.private_alpha.service import Service
+            from coaching.private_alpha.shared_store import SharedDatabaseStore
+            Service(SharedDatabaseStore(user_id)).project_saved_profile(con,dict(state))
 
 
 def save_profile(user_id, raw):

@@ -9,6 +9,7 @@ import { useAction } from "../hooks";
 import { usePlanGeneration } from '../planGeneration';
 import { ProfessorProgress } from '../ProfessorProgress';
 import { CoachingProfileForm, coachingDefault, goalNames } from "../CoachingProfileForm";
+import {buildMuscle, compositionFromLegacy, compositionGoals, nutritionGoal, TrainingGoalChoices} from "../TrainingGoalChoices";
 import {
   Button,
   Card,
@@ -23,7 +24,6 @@ import {
   confirm,
   fmt,
   num,
-  type IconName,
 } from "../ui";
 import type { ScreenProps } from "../navigation";
 import type {
@@ -34,13 +34,6 @@ import type {
   CoachingProfile,
 } from "../types";
 
-const goals = [
-  ["lose_weight", "Lose weight", "scale-outline"],
-  ["gain_muscle", "Build muscle", "body-outline"],
-  ["increase_strength", "Build strength", "barbell-outline"],
-  ["maintain_weight", "Maintain weight", "checkmark-circle-outline"],
-  ["improve_endurance", "Improve endurance", "walk-outline"],
-] as const;
 const activities = [
   ["low_activity", "Low activity", "Mostly sitting, little regular exercise"],
   [
@@ -92,7 +85,7 @@ const initial: Draft = {
   meals_per_day: 3,
 };
 const titles = [
-  "What’s your main goal?",
+  "Your training goals",
   "A little about you",
   "How active are you?",
   "Where will you train?",
@@ -176,8 +169,22 @@ export default function SetupScreen({
               if (coaching.session_minutes != null) {
                 draftCoaching.session_minutes = coaching.session_minutes;
               }
-              next = { ...parsed.draft, coaching: draftCoaching };
-              setStep(Math.min(5, Math.max(0, Number(parsed.step) || 0)));
+              const legacyGoal=parsed.draft.profile.goal;
+              const savedCoaching=parsed.draft.coaching;
+              const legacyBuildMuscle=legacyGoal==='gain_muscle'
+                && (!savedCoaching?.primary_goal || savedCoaching.primary_goal==='hypertrophy')
+                && (!savedCoaching?.sport || savedCoaching.sport==='resistance');
+              if (!savedCoaching?.training_objective) {
+                delete draftCoaching.training_objective;
+                delete draftCoaching.body_composition_goal;
+              }
+              const restored=!draftCoaching.training_objective && legacyBuildMuscle
+                ? buildMuscle(draftCoaching,'gain_muscle_mass') : draftCoaching;
+              next = { ...parsed.draft, coaching: restored,
+                profile:{...parsed.draft.profile,goal:restored.body_composition_goal
+                  ? nutritionGoal(restored.body_composition_goal) : legacyGoal} };
+              setStep(restored.training_objective==='build_muscle' && restored.body_composition_goal
+                ? Math.min(5, Math.max(0, Number(parsed.step) || 0)) : 0);
               setDraftNote("Your saved setup has been restored.");
             }
           } catch {
@@ -246,14 +253,14 @@ export default function SetupScreen({
     setDraft((previous) => ({
       ...previous,
       profile: { ...previous.profile, [key]: value },
-      ...(key === 'goal' ? { coaching: { ...previous.coaching,
-        primary_goal: ({ increase_strength: 'strength', gain_muscle: 'hypertrophy', improve_endurance: 'endurance' } as Record<string, string>)[value] || 'maintenance',
-        sport: value === 'improve_endurance' ? 'running' : 'resistance' } } : {}),
     }));
   }
   function validation(index: number) {
     const p = draft.profile;
-    if (index === 0 && !p.goal) return "Choose your main goal.";
+    if(index===0 && (!editing || draft.coaching.training_objective)){
+      if(!draft.coaching.training_objective) return "Choose your training objective.";
+      if(!draft.coaching.body_composition_goal) return "Choose your body-composition goal.";
+    }
     if (
       index === 1 &&
       (!p.age.trim() ||
@@ -422,18 +429,10 @@ export default function SetupScreen({
       {!loading && !loadError && (
         <>
           {step === 0 && (
-            <>
-              <Txt muted>We’ll shape your plan around what matters to you.</Txt>
-              {goals.map(([value, title, icon]) => (
-                <Choice
-                  key={value}
-                  title={title}
-                  icon={icon as IconName}
-                  selected={draft.profile.goal === value}
-                  onPress={() => updateProfile("goal", value)}
-                />
-              ))}
-            </>
+            <TrainingGoalChoices profile={draft.coaching} legacyGoal={editing ? draft.profile.goal : undefined}
+              onChange={coaching=>setDraft(previous=>({...previous,coaching,
+                profile:{...previous.profile,goal:coaching.body_composition_goal
+                  ? nutritionGoal(coaching.body_composition_goal):previous.profile.goal}}))} />
           )}
           {step === 1 && (
             <>
@@ -497,7 +496,8 @@ export default function SetupScreen({
                 />
               ))}
               <Card>
-                <Txt bold>{goalNames[draft.coaching.primary_goal]} · {draft.coaching.sport}</Txt>
+                <Txt bold>{goalNames[draft.coaching.primary_goal]}{draft.coaching.body_composition_goal
+                  ? ` · ${compositionGoals.find(([key])=>key===draft.coaching.body_composition_goal)?.[1]}` : ''}</Txt>
                 <Txt muted>{draft.coaching.available_days.map(d => d.slice(0, 3)).join(', ')} · {draft.coaching.experience}</Txt>
                 <Button title={showTraining ? 'Hide training preferences' : 'Change training preferences or add a focus'} secondary onPress={() => setShowTraining(!showTraining)} />
                 {showTraining && <CoachingProfileForm value={draft.coaching} onChange={coaching => setDraft(previous => ({ ...previous, coaching }))} />}
@@ -649,7 +649,8 @@ export default function SetupScreen({
             <>
               <Card>
                 <Txt muted>Training focus</Txt>
-                <Txt bold>{goalNames[draft.coaching.primary_goal]} · {draft.coaching.sport}</Txt>
+                <Txt bold>{goalNames[draft.coaching.primary_goal]}{draft.coaching.body_composition_goal
+                  ? ` · ${compositionGoals.find(([key])=>key===draft.coaching.body_composition_goal)?.[1]}` : ''}</Txt>
                 <Txt>{draft.coaching.available_days.map(d => d.slice(0, 3)).join(', ')}</Txt>
                 {!!draft.coaching.specific_focus && <Txt>{draft.coaching.specific_focus}</Txt>}
                 <Button title="Edit training focus" secondary onPress={() => { setShowTraining(true); setStep(2); }} />
@@ -657,7 +658,8 @@ export default function SetupScreen({
               <Card>
                 <Txt muted>Your goal</Txt>
                 <Txt bold size={23}>
-                  {goals.find(([value]) => value === draft.profile.goal)?.[1]}
+                  {compositionGoals.find(([key])=>key===draft.coaching.body_composition_goal)?.[1]
+                    ?? compositionGoals.find(([key])=>key===compositionFromLegacy(draft.profile.goal))?.[1]}
                 </Txt>
                 <Button
                   title="Edit goal"

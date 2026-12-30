@@ -409,8 +409,9 @@ class P01ContinuationTest(unittest.TestCase):
                 normal.begin_training(1)
             self.assert_unused_budget(service)
             with con:
-                con.execute('UPDATE alpha_state SET screen_id=NULL WHERE owner_id=1')
-            with self.assertRaisesRegex(CoachingError,'Save your assessment and readiness'):
+                con.execute("UPDATE alpha_candidates SET status='accepted' WHERE id=3")
+                con.execute('UPDATE alpha_state SET assessment_id=NULL WHERE owner_id=1')
+            with self.assertRaisesRegex(CoachingError,'Save your training preferences'):
                 normal.begin_training(1)
             self.assert_unused_budget(service)
 

@@ -100,7 +100,7 @@ export default function WeeklyReview({ end, refreshKey, blocked, onBusyChange, o
         <details className="pt-weekly-method"><summary>How we choose these suggestions</summary><p>We compare your saved goal, recorded sessions, weekly weight averages and check-in answers. Missing logs are not treated as missed meals. A target review needs four weeks with weigh-ins, confirmed complete food diaries, mostly following the plan and consistent saved targets.</p><p>These are cautious app rules, not a guarantee of progress. Suggestions do not change calories, exercise loads or past records. Recheck your answers if a suggestion doesn’t fit.</p><a href="https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/" target="_blank" rel="noreferrer">NHS: building strength gradually</a></details>
       </div>
     </div>}
-    {data && <p className="pt-progress-note">For programme changes, review your saved results and readiness in <Link to="/TrainingCoach">Training review</Link>.</p>}
+    {data && <p className="pt-progress-note">For programme changes, review your saved results and training preferences in <Link to="/TrainingCoach">Training review</Link>.</p>}
     {data && data.history.length > 0 && <details className="pt-weekly-history"><summary>Previous check-ins</summary><ul>{data.history.map(entry => <li key={entry.week_end}><div><strong>Week ending {labelDate(entry.week_end)}</strong><span>Hunger: {entry.hunger} · Energy: {entry.energy} · Recovery: {entry.recovery}</span>{entry.notes && <p>{entry.notes}</p>}</div><button type="button" disabled={disabled || entry.week_end === end} onClick={() => onSelectDate(entry.week_end)}>{entry.week_end === end ? "Viewing" : "View & edit"}</button></li>)}</ul></details>}
   </section>;
 }

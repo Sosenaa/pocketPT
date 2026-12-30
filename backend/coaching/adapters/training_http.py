@@ -36,7 +36,7 @@ def install(app, login_required):
                 if write and not browser and not getattr(g, 'mobile_authenticated', False):
                     return jsonify(error='Open the PocketPT app to update training.', code='mobile_required'), 403
                 if browser and not access.get('programme_required'):
-                    return jsonify(error='Update your readiness for your current training goal.', code='training_goal_changed'), 409
+                    return jsonify(error='Review your current training preferences.', code='training_goal_changed'), 409
                 if write and not access['enabled']:
                     return jsonify(error='Programme changes are paused.', code='engine_disabled'), 503
                 if activation and not access['acceptance_allowed']:
@@ -110,6 +110,14 @@ def register_training_routes(app, route_prefix, store, service, engine, owned, p
     @app.post(route_prefix+'/candidates/<int:identity>/units')
     @owned(write=True)
     def candidate_units(identity):return service.select_units(identity,payload()),201
+    @app.post(route_prefix+'/candidates/<int:identity>/discard')
+    @owned(write=True)
+    def discard_candidate(identity):return service.discard(identity)
+    @app.post(route_prefix+'/generations/<identity>/cancel')
+    @owned(write=True)
+    def cancel_generation(identity):
+        if engine is None:raise ValueError('Generation is not configured.')
+        return engine.cancel(identity)
     @app.get(route_prefix+'/plan')
     @owned()
     def plan():return {'plan':service.plan(request.args.get('candidate_id',type=int))}

@@ -184,10 +184,13 @@ class RoadmapPlanningTests(unittest.TestCase):
 
 
 class ActivityJourneyTests(unittest.TestCase):
-    setUp = cohort_tests.CohortTests.setUp
     call = cohort_tests.CohortTests.call
     setup_details = cohort_tests.CohortTests.setup_details
     sample_exercise = staticmethod(cohort_tests.CohortTests.sample_exercise)
+
+    def setUp(self):
+        cohort_tests.CohortTests.setUp(self)
+        self.stack.enter_context(cohort_tests.dormant_generation())
 
     def _run_journey(self, *, goal, sport, label, kind, days, seconds, distance_m=None, event_date=None, event_type=''):
         from app import app

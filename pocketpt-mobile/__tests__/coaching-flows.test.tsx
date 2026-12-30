@@ -24,8 +24,9 @@ const exercise:Exercise={exercise_id:11,name:'Synthetic bench',sets:'1',reps:'8-
 const roadmap={assessment:'Authored synthetic UI roadmap, not a suitability or professional assessment.',phases:[{id:'entry',purpose:'Synthetic application entry',horizon_weeks:2,exit_criteria:['Individual review before progressing'],milestones:['Record comparable actual results']}]};
 let status:CoachingStatus,job:CoachingJob|null,candidate:CoachingCandidate,plan:CoachingPlan|null,saved:LoggedSet[],requests:{path:string;method:string;body:any}[];
 let recommendations: Record<number, WorkoutRecommendation>;
+let finishOnStart:boolean;
 beforeEach(()=>{
-  jest.clearAllMocks();saved=[];requests=[];job=null;plan=null;recommendations={};
+  jest.clearAllMocks();finishOnStart=false;saved=[];requests=[];job=null;plan=null;recommendations={};
   status={today:'2026-12-14',enabled:true,synthetic:true,generation_enabled:true,acceptance_allowed:true,state:{revision:0,assessment_id:null,screen_id:null,active_candidate:null},assessment:null,screening:null,candidates:[]};
   candidate={id:1,digest:'synthetic-digest',status:'validated_pending_human_review',bundle:{start_date:'2026-12-21',roadmap,units:{barbell_bench:'kg_total'}},validation:{status:'valid_awaiting_qualitative_review',mandatory_failures:[],block:{weeks:[{workouts:[{day_name:'Monday',focus:'Synthetic upper',duration_minutes:30,exercises:[{name:'Synthetic bench',exercise_key:'barbell_bench',typed_prescription:{sets:[{set_type:'working',repeat:1,reps_min:8,reps_max:10,rir:2,rest_seconds:90}]}}]}]}]}}};
   jest.spyOn(Alert,'alert').mockImplementation((_,__,buttons)=>{buttons?.find(b=>b.text==='Confirm')?.onPress?.();});
@@ -47,6 +48,12 @@ beforeEach(()=>{
     if(path==='generations/synthetic-job/authorize'){job={...job!,approval:{status:'granted',cap_nano:1794375000,expires_at:9999999999}};return job as any;}
     if(path==='generations'){return {jobs:job?[job]:[]} as any;}
     if(path==='generations/synthetic-job/start'){job={...job!,status:'awaiting_review',phase:'complete',candidate_id:1,result:{roadmap}};status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null}];return job as any;}
+    if(path==='start-training' && finishOnStart){
+      status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null,state_revision:status.state.revision}];
+      job={id:'new-explicit-job',request_key:b.request_key,status:'awaiting_review',phase:'complete',
+        candidate_id:1,error:null,max_total_nano:1196250000,approval:null};
+      return job as any;
+    }
     if(path==='start-training'){job={id:'new-explicit-job',request_key:'new-explicit-job',status:'queued',phase:'prepared',candidate_id:null,error:null,max_total_nano:1794375000,approval:null};return job as any;}
     if(path==='candidates/1')return candidate as any;
     if(path==='candidates/1/review'){candidate={...candidate,status:'reviewed_pending_acceptance'};return candidate as any;}
@@ -306,7 +313,7 @@ test('simplified candidate opens directly to the workout and waits for explicit 
     body:{candidate_id:1,digest:candidate.digest,expected_revision:0,confirm_acceptance:true}}]);
 });
 
-test('readiness questions appear on the programme screen without a candidate to accept',async()=>{
+test('coaching questions appear on the programme screen without a candidate to accept',async()=>{
   status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
   const questions=['Which movement is limited?','What equipment is available for the alternative?'];
   job={id:'readiness-hold',request_key:'readiness-hold',status:'needs_information',phase:'complete',candidate_id:null,
@@ -314,7 +321,7 @@ test('readiness questions appear on the programme screen without a candidate to 
   render(<HypertrophyCoachScreen />);
   expect(await screen.findByText('More information needed')).toBeTruthy();
   questions.forEach(question=>expect(screen.getByText(question)).toBeTruthy());
-  expect(screen.getByRole('button',{name:'Update readiness'})).toBeTruthy();
+  expect(screen.queryByRole('button',{name:'Update readiness'})).toBeNull();
   expect(screen.queryByRole('button',{name:'Accept programme'})).toBeNull();
   expect(requests.some(r=>r.path==='start-training'||r.path==='accept-programme')).toBe(false);
 });
@@ -442,25 +449,53 @@ test('endurance set form offers elapsed seconds and metres',()=>{
   expect(screen.getByLabelText('Synthetic run, set 1, distance in metres')).toBeTruthy();
 });
 
-test('a changed readiness answer removes the previous pending acceptance from Train',async()=>{
-  status.assessment={} as CoachingAssessment;
-  status.state.assessment_id=1;
+test('a newly generated candidate automatically opens programme preview without readiness',async()=>{
+  status.screening=null;
   status.state.revision=2;
-  status.screening={status:'completed_no_reported_concerns',answers:{},restrictions:'',observed_on:status.today};
-  status.candidates=[{id:1,status:'validated_pending_human_review',plan_id:null,state_revision:2}];
+  status.generation_enabled=true;
+  status.candidates=[];
+  const view=render(<HypertrophyCoachScreen />);
+  await screen.findByRole('button',{name:'Generate new programme'});
+  expect(screen.queryByText('Training readiness')).toBeNull();
+  finishOnStart=true;
+  await click('Generate new programme');
+  expect(await screen.findByRole('button',{name:'Accept programme'})).toBeTruthy();
+  expect(screen.getByRole('button',{name:'Discard programme'})).toBeTruthy();
+  expect(requests.some(r=>r.path==='screening')).toBe(false);
+  view.unmount();
+});
+
+test('replacement selection waits for confirmation and the dated exercise survives reopening',async()=>{
+  status.today='2026-12-21';
+  plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic plan',effective_from:status.today,
+    effective_until:'2026-12-28',roadmap,workouts:[{id:1,day_name:'Monday',date:status.today,
+      focus:'Upper',duration:'30 Min',exercises:[exercise]}]};
+  const original=jest.mocked(coachingApi).getMockImplementation()!;
+  const replace=jest.fn(async()=>{
+    plan={...plan!,workouts:[{...plan!.workouts[0],exercises:[
+      {...exercise,name:'Machine chest press',replacement_revision:1,prescription:{...exercise.prescription!,exercise_key:'machine_chest_press'}},
+    ]}]};
+    return {replaced:true};
+  });
+  jest.mocked(coachingApi).mockImplementation(async(path,method,body,signal)=>{
+    if(path.includes('/alternatives?'))return {replacement_revision:0,
+      alternatives:[{key:'machine_chest_press',name:'Machine chest press'}],message:null} as never;
+    if(path==='exercises/11/replace')return await replace() as never;
+    return original(path,method,body,signal);
+  });
+  const first=render(<HypertrophyCoachScreen />);
+  await click('Replace Synthetic bench');
+  await click('Keep original exercise');
+  expect(replace).not.toHaveBeenCalled();
+  await click('Replace Synthetic bench');
+  fireEvent.press(await screen.findByRole('radio',{name:'Machine chest press'}));
+  expect(replace).not.toHaveBeenCalled();
+  await click('Confirm replacement');
+  expect(await screen.findByRole('button',{name:/^Machine chest press, .* sets logged$/})).toBeTruthy();
+  expect(replace).toHaveBeenCalledTimes(1);
+  first.unmount();
   render(<HypertrophyCoachScreen />);
-  await screen.findByRole('button',{name:'Accept programme'});
-  await click('Update readiness');
-  expect(screen.queryByRole('button',{name:'Accept programme'})).toBeNull();
-  for(const button of screen.getAllByRole('button',{name:'No'}))fireEvent.press(button);
-  fireEvent.press(screen.getAllByRole('button',{name:'Yes'})[2]);
-  fireEvent.press(screen.getByText('These are my current answers'));
-  await click('Save readiness');
-  expect(await screen.findByText(/latest readiness answers need review/)).toBeTruthy();
-  expect(requests.find(r=>r.path==='screening')).toMatchObject({method:'PUT',body:{
-    expected_revision:2,screening:{attested:true,answers:{pain_injury_illness:'yes'}}}});
-  expect(screen.queryByRole('button',{name:'Accept programme'})).toBeNull();
-  expect(requests.some(r=>r.path==='start-training'||r.path==='accept-programme')).toBe(false);
+  expect(await screen.findByRole('button',{name:/^Machine chest press, .* sets logged$/})).toBeTruthy();
 });
 
 test('expired unaccepted programme offers explicit recovery after reopening',async()=>{
@@ -470,7 +505,7 @@ test('expired unaccepted programme offers explicit recovery after reopening',asy
   render(<HypertrophyCoachScreen />);
   expect(await screen.findByText(/start date has passed/)).toBeTruthy();
   expect(screen.getByRole('button',{name:'Accept programme'}).props.accessibilityState.disabled).toBe(true);
-  await click('Generate training');
+  await click('Generate new programme');
   expect(requests.filter(r=>r.path==='start-training')).toHaveLength(1);
   expect(requests.filter(r=>r.path==='accept-programme')).toHaveLength(0);
 });
@@ -482,9 +517,8 @@ test('completed programme keeps saved history and offers explicit next review',a
     effective_from:'2026-12-01',effective_until:'2026-12-21',workouts:[]};
   render(<HypertrophyCoachScreen />);
   await click('View programme');
-  expect(await screen.findByRole('button',{name:'Request next reviewed programme'})).toBeTruthy();
-  expect(screen.getByText(/completed programme and actual results remain in history/)).toBeTruthy();
-  await click('Request next reviewed programme');
+  expect(await screen.findByRole('button',{name:'Continue programme'})).toBeTruthy();
+  await click('Continue programme');
   expect(requests.filter(r=>r.path==='start-training')).toHaveLength(1);
 });
 
@@ -518,5 +552,5 @@ test('programme generation remains unavailable without server spending authorisa
   // Use an actual shaped saved assessment, rather than bypassing UI state contracts.
   status.assessment={body_details:{age:30,weight:80,height:175,gender:'male',goal:'gain_muscle',trainingEnvironment:'full_gym',activity:'medium_activity'},profile:{primary_goal:'hypertrophy',sport:'resistance',experience:'intermediate',available_days:['Monday'],session_minutes:60,weekly_minutes:60,specific_focus:'',secondary_goal:'',baseline:'',equipment:'',limitations:'',event_type:'',event_date:null},allow_time_flexibility:false,session_time_limits:{}};
   job={id:'ungranted',request_key:'ungranted-fixture',status:'awaiting_authorisation',phase:'prepared',candidate_id:null,error:null,max_total_nano:1794375000,approval:null};
-  render(<HypertrophyCoachScreen />);const button=await screen.findByRole('button',{name:'Generate training again'});expect(button.props.accessibilityState.disabled).toBe(true);expect(requests.some(r=>r.path.endsWith('/start')||r.path.endsWith('/authorize'))).toBe(false);
+  render(<HypertrophyCoachScreen />);const button=await screen.findByRole('button',{name:'Generate new programme'});expect(button.props.accessibilityState.disabled).toBe(true);expect(requests.some(r=>r.path.endsWith('/start')||r.path.endsWith('/authorize'))).toBe(false);
 });

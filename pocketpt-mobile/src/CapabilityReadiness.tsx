@@ -1,14 +1,7 @@
 import {Button,Card,Choice,Txt} from './ui';
 
-export type IndividualCapabilities={
-  version:1;duration:'temporary'|'permanent'|'unknown';mobility:'full'|'limited'|'unknown';
-  weight_bearing:{left_leg:'yes'|'no'|'unknown';right_leg:'yes'|'no'|'unknown'};
-  range_of_motion:{left_arm:'full'|'limited'|'none'|'unknown';right_arm:'full'|'limited'|'none'|'unknown';left_leg:'full'|'limited'|'none'|'unknown';right_leg:'full'|'limited'|'none'|'unknown'};
-  balance:'stable'|'limited'|'unknown';grip:{left:'yes'|'no'|'unknown';right:'yes'|'no'|'unknown'};
-  transfer:'independent'|'assisted'|'unavailable'|'unknown';accessible_equipment:string[];
-  confirmed_exercises:string[];avoid_exercises:string[];setup_confirmed:boolean;
-};
-export type CapabilityExercise={key:string;name:string;equipment:string[]};
+import type {CapabilityExercise,IndividualCapabilities} from './coachingTypes';
+
 export const emptyCapabilities=():IndividualCapabilities=>({version:1,duration:'unknown',mobility:'unknown',
   weight_bearing:{left_leg:'unknown',right_leg:'unknown'},
   range_of_motion:{left_arm:'unknown',right_arm:'unknown',left_leg:'unknown',right_leg:'unknown'},

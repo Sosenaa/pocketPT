@@ -50,7 +50,10 @@ export type TrainingTarget = {
   repeat: number; reps_min: number | null; reps_max: number | null; load_kg: number | null;
   seconds: number | null; distance_m: number | null; rest_seconds: number; effort: string;
 };
+export type BodyCompositionGoal = 'lose_fat' | 'maintain_weight' | 'gain_muscle_mass' | 'body_recomposition';
 export type CoachingProfile = {
+  training_objective?: 'build_muscle';
+  body_composition_goal?: BodyCompositionGoal;
   primary_goal: string; sport: string; experience: string; available_days: string[];
   session_minutes?: number; weekly_minutes?: number; specific_focus: string; secondary_goal: string;
   baseline: string; equipment: string; limitations: string; event_type: string; event_date: string | null;

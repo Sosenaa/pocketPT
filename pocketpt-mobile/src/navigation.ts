@@ -8,7 +8,7 @@ import type { FoodEntry, MealOccasion } from "./types";
 export type Tabs = {
   Home: undefined;
   Food: { date?: string } | undefined;
-  Train: { date?: string; workoutId?: number; intentId?: string; savedWorkout?: boolean } | undefined;
+  Train: { date?: string; workoutId?: number; intentId?: string; savedWorkout?: boolean; programme?: boolean } | undefined;
   Progress: undefined;
   More: undefined;
 };
@@ -17,6 +17,7 @@ export type RootStack = {
   Login: undefined;
   Register: undefined;
   Main: NavigatorScreenParams<Tabs> | undefined;
+  TrainingPreferences: undefined;
   Setup: { editing?: boolean } | undefined;
   AddFood: { date: string; occasion?: MealOccasion; replacement?: FoodReplacement };
   EditFood: { date: string; entry: FoodEntry };

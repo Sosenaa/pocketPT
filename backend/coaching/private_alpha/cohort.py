@@ -21,14 +21,8 @@ def training_enabled():
 
 
 def generation_enabled(goal='hypertrophy'):
-    if goal not in ('hypertrophy', 'strength', 'maintenance', 'mixed', 'endurance'):
-        return False
-    approved_scope = goal == 'hypertrophy' or (
-        os.environ.get('POCKETPT_TRAINING_GENERATION_ENABLED') == '1'
-        and os.environ.get('POCKETPT_TRAINING_SHARED_APPROVAL') == '1'
-        and (private_alpha_testing_mode() or 'POCKETPT_TRAINING_TEST_BUDGET_NANO' in os.environ))
-    return (training_enabled()
-            and approved_scope
+    return (goal == 'hypertrophy'
+            and training_enabled()
             and setting('POCKETPT_TRAINING_GENERATION_ENABLED', 'POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED') == '1'
             and spending_enabled())
 

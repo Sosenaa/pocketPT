@@ -123,7 +123,7 @@ def login_required(f):
 
 
 def sync_stage84_assessment(user_id, *, setup_attempt=None):
-    """Create a readiness snapshot from the current saved training profile."""
+    """Synchronize the assessment from the current saved training profile."""
     from coaching.private_alpha.integrated import account_enabled, access_snapshot
     if not account_enabled(user_id):
         return False
@@ -1130,6 +1130,11 @@ def mobile_setup_complete():
     if details is not None and not isinstance(details,dict):
         return jsonify(error='Provide your setup details.'),422
     details=details or {}
+    from training_goals import BUILD_MUSCLE, BUILD_MUSCLE_ONLY
+    if (details.get('training_objective',BUILD_MUSCLE)!=BUILD_MUSCLE
+            or details.get('primary_goal','hypertrophy')!='hypertrophy'
+            or details.get('sport','resistance')!='resistance'):
+        return jsonify(error=BUILD_MUSCLE_ONLY),422
     try:
         attempt=mobile_setup.claim(user_id)
         if attempt is None:
@@ -1145,15 +1150,15 @@ def mobile_setup_complete():
                 if access.get('allowed') and access.get('code') not in ('schema_missing', 'backend_unavailable'):
                     sync_stage84_assessment(user_id,setup_attempt=attempt)
                     from coaching.private_alpha.normal import save_readiness, begin_training
-                    if 'readiness' in details:
-                        screening=save_readiness(user_id,details['readiness'],setup_attempt=attempt)
-                        if not status['training_ready'] and screening['screening']['status']=='completed_no_reported_concerns':
-                            try:
-                                begin_training(user_id,setup_attempt=attempt)
-                            except mobile_setup.SetupBusy:
-                                raise
-                            except ValueError as error:
-                                app.logger.info('Training generation deferred: %s', error)
+                    legacy_screen=save_readiness(user_id,details['readiness'],setup_attempt=attempt) if 'readiness' in details else None
+                    if not status['training_ready'] and (legacy_screen is None or
+                            legacy_screen['screening']['status']=='completed_no_reported_concerns'):
+                        try:
+                            begin_training(user_id,setup_attempt=attempt)
+                        except mobile_setup.SetupBusy:
+                            raise
+                        except (ValueError, CoachingError) as error:
+                            app.logger.info('Training generation deferred: %s', error)
                 else:
                     raise ValueError('Training setup is temporarily unavailable.')
             elif not status['training_ready']:
@@ -1288,17 +1293,23 @@ def userDetails():
         with con:
             con.execute("BEGIN IMMEDIATE")
             import training_coach as coach
-            previous = con.execute('''SELECT age,weight,height,gender,goal,trainingEnvironment,activity FROM user_details
-                                      WHERE user_id=? ORDER BY id DESC LIMIT 1''', (user_id,)).fetchone()
-            if previous:
-                detail_changed = (float(previous['age']), float(previous['weight']), float(previous['height']),
-                                  previous['gender'], previous['trainingEnvironment'], previous['activity']) != (
-                    float(age), float(weight), float(height), gender, trainingEnvironment, activity)
-                fallback_changed = ('training_profile' not in data and coach.saved_profile(con, user_id) is None
-                                    and coach.default_profile(dict(previous))['primary_goal']
-                                    != coach.default_profile(data)['primary_goal'])
-                if detail_changed or fallback_changed:
-                    coach.invalidate_training_readiness(con, user_id)
+            from training_goals import NUTRITION_GOALS, composition_from_legacy
+            training_profile = data.get('training_profile')
+            if 'training_objective' in data or 'body_composition_goal' in data:
+                raise ValueError('Save training objective and body-composition goal together in training preferences.')
+            if 'training_profile' in data:
+                if not isinstance(training_profile,dict):
+                    raise ValueError('Provide your training preferences.')
+                if 'training_objective' in training_profile or 'body_composition_goal' in training_profile:
+                    training_profile=coach.validate_profile(training_profile)
+                    goal=NUTRITION_GOALS[training_profile['body_composition_goal']]
+            saved_profile = coach.saved_profile(con,user_id)
+            if saved_profile and 'training_objective' in saved_profile and not (
+                    training_profile is not None and 'training_objective' in training_profile):
+                composition=composition_from_legacy(goal,saved_profile['body_composition_goal'])
+                goal=NUTRITION_GOALS[composition]
+                training_profile={**(training_profile if training_profile is not None else saved_profile),
+                                  'body_composition_goal':composition}
             con.execute('''INSERT INTO user_details
                         (age, weight, height, gender, goal, trainingEnvironment, activity, user_id)
                         VALUES(?,?,?,?,?,?,?,?)''',
@@ -1310,8 +1321,10 @@ def userDetails():
             if isinstance(weight, bool):
                 raise ValueError("Enter a valid weight in kilograms.")
             record_weight(con, user_id, current_day().isoformat(), float(weight))
-            if 'training_profile' in data:
-                coach.save_profile_in_transaction(con, user_id, data['training_profile'])
+            if training_profile is not None:
+                coach.save_profile_in_transaction(con,user_id,training_profile)
+            else:
+                coach.sync_training_assessment(con,user_id)
     except (ValueError, TypeError, OverflowError) as error:
         return jsonify({"error": str(error)}), 422
     finally:
@@ -1912,14 +1925,36 @@ def start_hypertrophy_training():
         data = request.get_json(silent=True)
         if not isinstance(data, dict) and not (data is None and getattr(g, 'mobile_authenticated', False)):
             return jsonify(error='Provide a valid programme request.'), 422
+        data=data or {}
+        from training_goals import BUILD_MUSCLE, BUILD_MUSCLE_ONLY, validate_intent
+        if 'training_objective' in data and data['training_objective']!=BUILD_MUSCLE:
+            raise ValueError(BUILD_MUSCLE_ONLY)
+        if data.get('primary_goal','hypertrophy')!='hypertrophy' or data.get('sport','resistance')!='resistance':
+            raise ValueError('Use the saved training preferences for programme generation.')
+        if 'body_composition_goal' in data:
+            validate_intent(data.get('training_objective',BUILD_MUSCLE),data['body_composition_goal'])
+            import training_coach as coach
+            if coach.get_profile(session['id'],getUserData()).get('body_composition_goal')!=data['body_composition_goal']:
+                raise ValueError('Save your body-composition goal in training preferences first.')
         access = access_snapshot(session['id'])
+        if ('training_objective' in data or 'body_composition_goal' in data) and access.get('training_goal')!='hypertrophy':
+            raise ValueError('Save Build muscle as your training objective first.')
         if not access.get('programme_required') and getUserData() is not None:
             return jsonify(error='Open Train to generate a programme for your saved goal.'), 409
-        return jsonify(begin_training(session['id'], request_key=(data or {}).get('request_key'))), 202
-    except (ValueError, CoachingError) as error:
+        replace_current = (data or {}).get('replace_current', False)
+        if type(replace_current) is not bool:
+            raise ValueError('Choose a valid programme request.')
+        if access.get('programme_required') and access.get('enabled'):
+            sync_stage84_assessment(session['id'])
+        return jsonify(begin_training(session['id'], request_key=(data or {}).get('request_key'),
+                                      replace_current=replace_current)), 202
+    except CoachingError as error:
+        return jsonify(error=str(error),code=error.code), 409 if error.code=='generation_conflict' else 422
+    except ValueError as error:
         return jsonify(error=str(error)), 422
 
 
+@app.get('/api/training/programmes/exercises/<int:exercise_id>/alternatives')
 @app.get('/api/coaching/hypertrophy/exercises/<int:exercise_id>/alternatives')
 @login_required
 def shared_exercise_alternatives(exercise_id):
@@ -1936,6 +1971,7 @@ def shared_exercise_alternatives(exercise_id):
         return jsonify(error=str(error)), 422
 
 
+@app.post('/api/training/programmes/exercises/<int:exercise_id>/replace')
 @app.post('/api/coaching/hypertrophy/exercises/<int:exercise_id>/replace')
 @login_required
 def shared_exercise_replace(exercise_id):

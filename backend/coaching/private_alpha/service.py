@@ -12,6 +12,7 @@ from tracking_dates import number,validate_date
 from training_coach import validate_profile,save_programme,WEEKDAYS,week_index
 from .authority import Authority,POLICY,units_for
 from .wire import fingerprint,unpack
+from .shared_store import SharedDatabaseStore
 from .frozen import assess,VERSION
 from .continuation import diary_targets
 from . import concerns
@@ -48,7 +49,7 @@ def project_profile_assessment(previous,body,profile):
     flex=(previous or {}).get('allow_time_flexibility',False)
     limits=(previous or {}).get('session_time_limits',{})
     training_goal={'hypertrophy':'gain_muscle','strength':'increase_strength'}.get(profile['primary_goal'],'maintain_weight')
-    return {'body_details':coaching_body({**body,'goal':training_goal}),
+    return {'body_details':coaching_body({**body,'goal':body['goal'] if 'training_objective' in profile else training_goal}),
             'profile':profile,'allow_time_flexibility':flex,'session_time_limits':limits}
 def completion_recorded(snapshot):
     """Whether a stored completion records the exercise as finished.
@@ -142,14 +143,18 @@ class Service:
         return self.status()
     def sync_profile_assessment(self,con,*,setup_attempt=None):
         """Bring the saved assessment in line with the current PocketPT profile."""
+        state=self.state(con)
+        require_claim(con,self.owner.user_id,setup_attempt)
+        self.writable(state)
+        return self.project_saved_profile(con,state)
+
+    def project_saved_profile(self,con,state):
+        """Reflect saved preferences in the caller's transaction, including while paused."""
         import training_coach as coach
         row=con.execute('SELECT age,weight,height,gender,goal,trainingEnvironment,activity FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1',(self.owner.user_id,)).fetchone()
         body=dict(row) if row else None
         if not body:return False
-        profile=coach.get_profile(self.owner.user_id,body)
-        state=self.state(con)
-        require_claim(con,self.owner.user_id,setup_attempt)
-        self.writable(state)
+        profile=coach.profile_in_transaction(con,self.owner.user_id,body)
         saved=self._row(con,'alpha_assessments',state['assessment_id']) if state['assessment_id'] else None
         previous=json.loads(saved['body_json']) if saved else {}
         value=project_profile_assessment(previous,body,profile)
@@ -203,12 +208,44 @@ class Service:
             con.execute('UPDATE alpha_state SET screen_id=?,revision=revision+1 WHERE owner_id=?',(cur.lastrowid,self.owner.user_id))
             self.event(con,'readiness_saved',{'screen_id':cur.lastrowid,'status':value['status']})
         return self.status()
+    def _restriction_evidence(self,con,state,body):
+        """Keep relevant legacy safety evidence when training preferences change."""
+        screen_id=state['screen_id']
+        if screen_id:
+            return self._row(con,'alpha_screens',screen_id)
+        latest=con.execute('SELECT * FROM alpha_screens WHERE owner_id=? ORDER BY id DESC LIMIT 1',
+                           (self.owner.user_id,)).fetchone()
+        if latest:
+            screen=json.loads(latest['body_json'])
+            if screen['status']=='requires_review':
+                return dict(latest)
+            if screen.get('capabilities'):
+                prior=json.loads(self._row(con,'alpha_assessments',latest['assessment_id'])['body_json'])
+                if prior['profile'].get('limitations')==body['profile'].get('limitations'):
+                    return dict(latest)
+        return None
+
+    def has_training_restrictions(self,con,state):
+        if not state['assessment_id']:
+            return True
+        body=json.loads(self._row(con,'alpha_assessments',state['assessment_id'])['body_json'])
+        evidence=self._restriction_evidence(con,state,body)
+        screen=json.loads(evidence['body_json']) if evidence else {}
+        from coaching.disciplines.hypertrophy_readiness import readiness_concern
+        return screen.get('status')=='requires_review' or readiness_concern({
+            'profile':body['profile'],'body_details':body['body_details'],
+            'capabilities':screen.get('capabilities'),'readiness_answers':screen.get('answers'),
+        }) is not None
+
     def _context(self,con,start,*,require_resolved_concerns=False):
         state=self.state(con)
-        if not state['assessment_id'] or not state['screen_id']:fail('invalid_input','Save your assessment and readiness screening first.')
-        a=self._row(con,'alpha_assessments',state['assessment_id']);s=self._row(con,'alpha_screens',state['screen_id'])
-        body=json.loads(a['body_json']);screen=json.loads(s['body_json'])
-        if s['assessment_id']!=a['id']:fail('stale_revision','Screening does not match the current assessment.')
+        if not state['assessment_id']:fail('invalid_input','Save your training preferences first.')
+        if not state['screen_id'] and not isinstance(self.store,SharedDatabaseStore):
+            fail('invalid_input','The isolated preview requires its historical screening record.')
+        a=self._row(con,'alpha_assessments',state['assessment_id'])
+        body=json.loads(a['body_json'])
+        s=self._restriction_evidence(con,state,body)
+        screen=json.loads(s['body_json']) if s else {}
         today=current_day()
         actuals=self._logs(con)
         reports=concerns.load_reports(con,self.owner.user_id)
@@ -221,7 +258,16 @@ class Service:
             'feedback':'','previous_programme':None,'replaces_plan_id':None}
         if 'capabilities' in screen:
             context['capabilities']=screen['capabilities']
-        context['readiness_answers']=screen['answers']
+        if 'training_objective' in body['profile']:
+            from nutrition_preferences import preferences_row
+            targets=preferences_row(con,self.owner.user_id,start)
+            nutrition={'goal':body['body_details']['goal']}
+            if targets:
+                value=json.loads(targets['preferences_json'])
+                nutrition.update(targets=value.get('targets'),target_mode=value['target_calculation']['mode'])
+            context['nutrition_context']=nutrition
+        if screen:
+            context['readiness_answers']=screen['answers']
         checkins = con.execute('SELECT week_end,feedback_json FROM weekly_checkins WHERE user_id=? AND week_end<=? '
                                'ORDER BY week_end DESC LIMIT 4', (self.owner.user_id,today.isoformat()))
         context['checkins'].extend({**json.loads(row['feedback_json']), 'week_end':row['week_end']} for row in checkins)
@@ -231,11 +277,21 @@ class Service:
                         default=None)
         if preferred:
             context['exercise_preferences'] = preferred[2]
-        ready=screen['status']=='completed_no_reported_concerns' and not structured_restriction
-        receipt={'version':1,'status':'completed_passed' if ready else 'reported_restrictions',
-            'source':'Persisted alpha owner readiness self-report; not medical certification.',
-            'evidence_ref':f'alpha_screen:{s["id"]}:{s["digest"]}','reported_restrictions':screen['restrictions'] if ready else (screen['restrictions'] or 'Unresolved screening or structured limitation concern')}
-        token=fingerprint({'assessment':a['digest'],'screen':s['digest'],'ids':[a['id'],s['id']]})
+        from coaching.disciplines.hypertrophy_readiness import readiness_concern
+        concern=readiness_concern(context)
+        restricted=bool(concern or structured_restriction or screen.get('status')=='requires_review')
+        if screen and state['screen_id']:
+            status='reported_restrictions' if restricted else 'completed_passed'
+            source='Persisted alpha owner readiness self-report; not medical certification.'
+            reference=f'alpha_screen:{s["id"]}:{s["digest"]}'
+        else:
+            status='reported_restrictions' if restricted else 'incomplete'
+            source='Saved training preferences and reported restrictions.'
+            reference=f'alpha_assessment:{a["id"]}:{a["digest"]}'
+        receipt={'version':1,'status':status,'source':source,'evidence_ref':reference,
+            'reported_restrictions':(screen.get('restrictions') or 'Unresolved symptom or movement restriction') if restricted else ''}
+        token=fingerprint({'assessment':a['digest'],'screen':s['digest'] if s else None,
+                           'ids':[a['id'],s['id'] if s else None]})
         return state,body,context,receipt,token
     def authority(self,roadmap,start,*,full_catalogue=False,initial_contract=False):
         if initial_contract:
@@ -377,6 +433,9 @@ class Service:
                 goal={'schema_version':1,'objective':'build_muscle' if primary=='hypertrophy' else primary,
                       'priority':'primary','target_date':context['profile'].get('event_date'),
                       'parameters':{'focus':context['profile']['specific_focus']}}
+                if 'training_objective' in context['profile']:
+                    goal['parameters'].update(training_objective=context['profile']['training_objective'],
+                                              body_composition_goal=context['profile']['body_composition_goal'])
                 roadmap_id=self.repo.save_roadmap(self.owner,claim['id'],goal,packet['roadmap'],context)
                 self.repo.finish(self.owner,claim['id'],{'status':'proposal','block':result['block'],'policy_version':POLICY,'provider_mode':'disabled-reviewed-import'})
             except BaseException:
@@ -385,13 +444,34 @@ class Service:
             con.execute('BEGIN IMMEDIATE');now=self.state(con)
             self.writable(now)
             if now!=state:fail('stale_revision','Assessment, screening or active routing changed during import; nothing was activated.')
+            job_id=(generated_by or {}).get('job_id') or continuation_job
+            if job_id and con.execute("SELECT 1 FROM alpha_generation_jobs WHERE id=? AND owner_id=? AND phase='cancel_requested'",
+                                      (job_id,self.owner.user_id)).fetchone():
+                fail('invalid_state','Programme generation was cancelled.')
             if continuation_job is not None:
                 self._repeat_source(con,continuation_job,packet['start_date'])
+            # Zero preserves the existing NOT NULL candidate contract without fabricating a screen row.
             cur=con.execute('INSERT INTO alpha_candidates(owner_id,request_key,digest,assessment_id,screen_id,state_revision,roadmap_id,status,bundle_json,validation_json) VALUES (?,?,?,?,?,?,?,?,?,?)',
-                (self.owner.user_id,key,digest,state['assessment_id'],state['screen_id'],state['revision'],roadmap_id,
+                (self.owner.user_id,key,digest,state['assessment_id'],state['screen_id'] or 0,state['revision'],roadmap_id,
                  'validated_pending_human_review' if roadmap_id else 'validation_rejected',json.dumps(packet),json.dumps(result)))
             self.event(con,'programme_imported',{'candidate':cur.lastrowid,'digest':digest,'policy':POLICY,'mandatory_status':result['status']})
         return self.candidate(cur.lastrowid)
+    def discard(self,identity):
+        with closing(self.store.connect()) as con,con:
+            con.execute('BEGIN IMMEDIATE')
+            self.writable(self.state(con))
+            row=self._row(con,'alpha_candidates',identity)
+            if row['status']=='discarded':
+                return {'discarded':True}
+            if row['status'] not in ('validated_pending_human_review','reviewed_pending_acceptance'):
+                fail('invalid_state','Only an unaccepted programme can be discarded.')
+            con.execute("UPDATE alpha_candidates SET status='discarded' WHERE id=? AND owner_id=?",
+                        (identity,self.owner.user_id))
+            con.execute("UPDATE alpha_generation_jobs SET status='cancelled' WHERE candidate_id=? AND owner_id=? AND status='awaiting_review'",
+                        (identity,self.owner.user_id))
+            self.event(con,'programme_discarded',{'candidate_id':identity})
+        return {'discarded':True}
+
     def candidate(self,identity):
         with closing(self.store.connect()) as con:
             row=self._row(con,'alpha_candidates',identity)
@@ -424,7 +504,7 @@ class Service:
             con.execute('BEGIN IMMEDIATE');row=self._row(con,'alpha_candidates',identity);state=self.state(con)
             self.writable(state)
             if row['status']!='validated_pending_human_review' or row['digest']!=raw['candidate_digest']:fail('invalid_state','Review the exact validated pending candidate.')
-            if (row['assessment_id'],row['screen_id'],row['state_revision'])!=(state['assessment_id'],state['screen_id'],state['revision']):fail('stale_revision','The programme requires review for the latest assessment.')
+            if (row['assessment_id'],row['screen_id'],row['state_revision'])!=(state['assessment_id'],state['screen_id'] or 0,state['revision']):fail('stale_revision','The programme requires review for the latest assessment.')
             body={**raw,'schema_version':'alpha.human-review.v1','source':'synthetic_fixture' if self.store.synthetic else 'owner-attested_individual_human_review',
                   'professional_credentials_independently_verified':False}
             con.execute('INSERT INTO alpha_human_reviews(owner_id,candidate_id,digest,body_json) VALUES (?,?,?,?)',(self.owner.user_id,identity,row['digest'],json.dumps(body)))
@@ -437,10 +517,8 @@ class Service:
             con.execute('BEGIN IMMEDIATE');row=self._row(con,'alpha_candidates',identity);state=self.state(con)
             self.writable(state)
             if row['status']!='reviewed_pending_acceptance':fail('invalid_state','Only an individually reviewed, unaccepted candidate can be accepted.')
-            if type(expected) is not int or expected!=state['revision'] or row['state_revision']!=expected or row['assessment_id']!=state['assessment_id'] or row['screen_id']!=state['screen_id']:
+            if type(expected) is not int or expected!=state['revision'] or row['state_revision']!=expected or row['assessment_id']!=state['assessment_id'] or row['screen_id']!=(state['screen_id'] or 0):
                 fail('stale_revision','The current assessment, screening or programme changed.')
-            screen=json.loads(self._row(con,'alpha_screens',row['screen_id'])['body_json'])
-            if screen['status']!='completed_no_reported_concerns':fail('screening_required','Unresolved readiness concerns require qualified review; acceptance remains blocked.')
             review=con.execute('SELECT * FROM alpha_human_reviews WHERE owner_id=? AND candidate_id=? AND digest=?',(self.owner.user_id,identity,row['digest'])).fetchone()
             if not review:fail('review_required','Individual human review is required.')
             roadmap=con.execute('SELECT request_id FROM coaching_roadmaps WHERE user_id=? AND id=?',(self.owner.user_id,row['roadmap_id'])).fetchone()
@@ -453,8 +531,14 @@ class Service:
             if start<=current_day():fail('stale_revision','Choose a future start, then prepare and review a fresh import.')
             # Rebuild trusted authority within the publication transaction; no provider.
             _,body,ctx,receipt,token=self._context(con,start.isoformat(),require_resolved_concerns=True)
+            if receipt['status']=='reported_restrictions':
+                fail('screening_required','Resolve reported training restrictions before accepting a programme.')
             if token!=packet['assessment_token']:fail('stale_revision','Assessment identity changed.')
             provenance=packet['provenance']
+            if provenance.get('job_id') and con.execute("""SELECT 1 FROM alpha_generation_jobs
+                    WHERE id=? AND owner_id=? AND (phase='cancel_requested' OR status='cancelled')""",
+                    (provenance['job_id'],self.owner.user_id)).fetchone():
+                fail('invalid_state','Programme generation was cancelled.')
             generation_contract=provenance.get('generation_contract')
             repeat_plan = None
             if provenance['kind']=='reviewed_repeat':
@@ -545,7 +629,7 @@ class Service:
             row=self._row(con,'alpha_candidates',target) if target is not None else None
             if row:self.writable(state)
             if row and (row['status']!='accepted' or not row['plan_id']):fail('invalid_input','Rollback can only restore an already reviewed and accepted version.')
-            if row and (row['assessment_id'],row['screen_id'])!=(state['assessment_id'],state['screen_id']):
+            if row and (row['assessment_id'],row['screen_id'])!=(state['assessment_id'],state['screen_id'] or 0):
                 fail('stale_revision','The previous programme needs review against the current assessment before restoring routing.')
             if row and concerns.unresolved(con,self.owner.user_id,current_day()):
                 fail('review_required','Reported concerns require individual review before restoring a programme.')
@@ -566,7 +650,7 @@ class Service:
             replacement=False
             if assessment and state['active_candidate']:
                 accepted=self._row(con,'alpha_candidates',state['active_candidate'])
-                if accepted['screen_id']!=state['screen_id']:
+                if accepted['screen_id']!=(state['screen_id'] or 0) and state['screen_id']:
                     replacement=True
                 if accepted['assessment_id']!=state['assessment_id']:
                     from .continuation import replacement_needed
@@ -633,6 +717,8 @@ class Service:
         volume = weekly_volume(stored_plan)
         return {'plan_id':p['id'],'candidate_id':identity,'active':identity==state['active_candidate'],'name':p['plan_name'],
             'training_goal':stored_metadata.get('profile',{}).get('primary_goal'),
+            **{key:stored_metadata['profile'][key] for key in ('training_objective','body_composition_goal')
+               if key in stored_metadata.get('profile',{})},
             'effective_from':start.isoformat(),'effective_until':(start + timedelta(days=7*horizon-1)).isoformat(),
             'assessment':stored_plan.get('assessment'),'working_sets':volume['working_sets'],'preparation_sets':volume['preparation_sets'],
             'roadmap':json.loads(row['bundle_json'])['roadmap'],'workouts':workouts,

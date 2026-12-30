@@ -26,6 +26,7 @@ type State = {
   loading: boolean;
   error: string;
   needsSetup: boolean;
+  setupJustCompleted?: boolean;
   restore: () => Promise<void>;
   login: (username: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -37,9 +38,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [member, setMember] = useState<Member | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [setupJustCompleted,setSetupJustCompleted]=useState(false);
   const [needsSetup, setNeedsSetup] = useState(false);
   const clear = useCallback(async () => {
     setMember(null);
+    setSetupJustCompleted(false);
     setNeedsSetup(false);
     await storeToken(null);
     await clearDeviceNotifications().catch(() => {});
@@ -118,7 +121,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         login,
         logout,
         clearLocalSession:clear,
-        finishSetup: () => setNeedsSetup(false),
+        setupJustCompleted,
+        finishSetup: () => { setSetupJustCompleted(true); setNeedsSetup(false); },
       }}
     >
       {children}

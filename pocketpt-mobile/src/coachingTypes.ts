@@ -1,5 +1,13 @@
-import type {CoachingProfile,Exercise,TrainingTarget} from './types';
-import type {CapabilityExercise,IndividualCapabilities} from './CapabilityReadiness';
+import type {BodyCompositionGoal,CoachingProfile,Exercise,TrainingTarget} from './types';
+export type IndividualCapabilities={
+  version:1;duration:'temporary'|'permanent'|'unknown';mobility:'full'|'limited'|'unknown';
+  weight_bearing:{left_leg:'yes'|'no'|'unknown';right_leg:'yes'|'no'|'unknown'};
+  range_of_motion:{left_arm:'full'|'limited'|'none'|'unknown';right_arm:'full'|'limited'|'none'|'unknown';left_leg:'full'|'limited'|'none'|'unknown';right_leg:'full'|'limited'|'none'|'unknown'};
+  balance:'stable'|'limited'|'unknown';grip:{left:'yes'|'no'|'unknown';right:'yes'|'no'|'unknown'};
+  transfer:'independent'|'assisted'|'unavailable'|'unknown';accessible_equipment:string[];
+  confirmed_exercises:string[];avoid_exercises:string[];setup_confirmed:boolean;
+};
+export type CapabilityExercise={key:string;name:string;equipment:string[]};
 export type CoachingAssessment={body_details:{age:number;weight:number;height:number;gender:string;goal:string;trainingEnvironment:string;activity:string};
   profile:CoachingProfile;allow_time_flexibility:boolean;session_time_limits:Record<string,number>};
 export type CoachingAccess={allowed:boolean;enabled:boolean;code:string|null;hypertrophy_required?:boolean|null;programme_required?:boolean;generation_enabled?:boolean;acceptance_allowed?:boolean};
@@ -14,7 +22,7 @@ export type CoachingStatus={today:string;enabled:boolean;synthetic:boolean;gener
 export type CoachingRoadmap={assessment:string;phases:{id:string;purpose:string;horizon_weeks:number;exit_criteria?:string[];milestones?:string[]}[]};
 export type CoachingWorkout={id:number;day_name:string;date:string;focus:string;duration:string;exercises:Exercise[]};
 export type CoachingPlan={plan_id:number;candidate_id:number;active:boolean;name:string;roadmap:CoachingRoadmap;workouts:CoachingWorkout[];
-  effective_from?:string;effective_until?:string;assessment?:string;working_sets?:number;preparation_sets?:number;training_goal?:string|null;
+  effective_from?:string;effective_until?:string;assessment?:string;working_sets?:number;preparation_sets?:number;training_goal?:string|null;training_objective?:'build_muscle';body_composition_goal?:BodyCompositionGoal;
   provenance?:{origin?:string;model_identifier?:string|null;reasoning_effort?:string|null;provider_mode?:string|null;generated_at?:string|null;accepted_at?:string|null;independent_validation?:string|null;block_horizon_weeks?:number|null}};
 export type CoachingCandidate={id:number;digest:string;status:string;unit_options?:Record<string,string[]>;bundle:{start_date:string;roadmap:CoachingRoadmap;units:Record<string,string>;
     prescription?:{assessment?:string}};

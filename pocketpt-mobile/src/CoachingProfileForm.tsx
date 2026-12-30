@@ -30,24 +30,6 @@ export function CoachingProfileForm({ value, onChange }: { value: CoachingProfil
     onChange({ ...value, [key]: next });
   };
   return <>
-    <Txt bold>Your training goal</Txt>
-    <Row style={{ flexWrap: "wrap" }}>
-      {Object.entries(goalNames).map(([key, title]) => <Button key={key} title={title} secondary={value.primary_goal !== key} onPress={() => {
-        const sport = key === 'strength' || key === 'hypertrophy' ? 'resistance'
-          : key === 'endurance' && value.sport === 'resistance' ? 'running' : value.sport;
-        onChange({ ...value, primary_goal: key, sport });
-      }} />)}
-    </Row>
-    <Txt bold>Activity</Txt>
-    <Row style={{ flexWrap: "wrap" }}>
-      {[['resistance', 'Weights'], ['running', 'Running'], ['cycling', 'Cycling'], ['swimming', 'Swimming'], ['triathlon', 'Triathlon'], ['other', 'Other']].map(([key, title]) =>
-        <Button key={key} title={title} secondary={value.sport !== key} onPress={() => {
-          const primary_goal = key === 'resistance' && value.primary_goal === 'endurance' ? 'maintenance'
-            : key !== 'resistance' && (value.primary_goal === 'strength' || value.primary_goal === 'hypertrophy')
-              ? 'endurance' : value.primary_goal;
-          onChange({ ...value, sport: key, primary_goal });
-        }} />)}
-    </Row>
     <Txt bold>Your experience in this activity</Txt>
     <Row style={{ flexWrap: "wrap" }}>{["beginner", "intermediate", "advanced"].map(key => <Button key={key} title={key} secondary={value.experience !== key} onPress={() => set("experience", key)} />)}</Row>
     <Txt bold>Days that work for you</Txt>

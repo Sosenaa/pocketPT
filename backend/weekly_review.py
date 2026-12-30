@@ -139,9 +139,10 @@ def hypertrophy_performance(con, user_id, end_date):
     plan = service._plan(con)
     state = service.state(con)
     candidate = service._row(con, 'alpha_candidates', state['active_candidate'])
-    if (state['paused'] or not state['screen_id'] or candidate['assessment_id'] != state['assessment_id']
-            or json.loads(service._row(con, 'alpha_screens', state['screen_id'])['body_json'])['status'] != 'completed_no_reported_concerns'):
-        return 'readiness', []
+    if state['paused'] or candidate['assessment_id'] != state['assessment_id']:
+        return 'preferences_review', []
+    if service.has_training_restrictions(con,state):
+        return 'concern', []
     logs = service._logs(con)
     first = (end_date - timedelta(days=6)).isoformat()
     history_start = (end_date - timedelta(days=27)).isoformat()
@@ -198,9 +199,8 @@ def workout_recommendations(con, service, day, workout_id, today):
     selected = next((w for w in plan['workouts'] if w['id'] == workout_id and w['date'] == date_key), None)
     if not selected:
         return {}
-    screen = (service._row(con, 'alpha_screens', state['screen_id']) if state['screen_id'] else None)
-    ready = (screen and candidate['assessment_id'] == state['assessment_id'] == screen['assessment_id']
-             and json.loads(screen['body_json'])['status'] == 'completed_no_reported_concerns')
+    review_preferences = candidate['assessment_id'] != state['assessment_id']
+    restricted = service.has_training_restrictions(con,state)
 
     user_id = service.owner.user_id
     end = day - timedelta(days=1)
@@ -252,9 +252,9 @@ def workout_recommendations(con, service, day, workout_id, today):
                         and identity(prior_record, item) == expected_identity]
             if measured:
                 result['previous'] = {'date': latest[0], 'unit': unit, 'sets': measured}
-        if not ready:
-            result.update(status='recovery_hold', message='Hold progression until your current training details and readiness are reviewed.')
-        elif concern or ((report or feedback) and not positive):
+        if review_preferences:
+            result.update(status='recovery_hold', message='Review your changed training preferences before increasing demand.')
+        elif restricted or concern or ((report or feedback) and not positive):
             result.update(status='recovery_hold', message='Hold progression and review your training feedback before increasing demand.')
         elif len(history) == 2 and history[0][0] < history[1][0] and history[1][0] >= first:
             older, latest = history
@@ -410,10 +410,10 @@ def build_guidance(progress, end_date, profile, feedback, history, measurements,
             add('training_concern', 'Review your reported training concern',
                 'A saved training concern still needs individual review.',
                 'Hold progression and review the concern in your coaching history.', '/Plan')
-        elif status == 'readiness':
-            add('training_evidence_readiness', 'Review readiness before increasing training',
-                'This review needs readiness for your current training details.',
-                'Open Train to review your current programme and readiness.', '/Plan')
+        elif status == 'preferences_review':
+            add('training_evidence_preferences', 'Review preferences before increasing training',
+                'Your saved preferences and current programme need review.',
+                'Open Train to review your current programme.', '/Plan')
         elif status == 'incomplete' and not needs_recovery:
             add('training_evidence_incomplete', 'Hold progression while training evidence is incomplete',
                 'Recent scheduled work is missing or only partly recorded.',

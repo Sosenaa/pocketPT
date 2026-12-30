@@ -25,7 +25,7 @@ export function AccountPrivacyScreen({navigation}:ScreenProps<'AccountPrivacy'>)
   return <Screen title="Account & privacy" onBack={navigation.goBack}>
     <Notice text={action.message} /><Notice error text={action.error} />
     <Card><Heading title="How PocketPT uses your data" />
-      <Txt muted>Your account stores the training and food you log and the information you provide for planning. When you request a training programme, training preferences and relevant readiness information are used to prepare it. A barcode lookup sends the product code to the food search service when it is needed.</Txt>
+      <Txt muted>Your account stores the training and food you log and the information you provide for planning. When you request a training programme, training preferences, relevant restrictions, workout results and nutrition targets are used to prepare it. A barcode lookup sends the product code to the food search service when it is needed.</Txt>
     </Card>
     <Card><Heading title="Confirm it’s you" />
       <Input label="Current password" value={password} onChangeText={setPassword} secureTextEntry />

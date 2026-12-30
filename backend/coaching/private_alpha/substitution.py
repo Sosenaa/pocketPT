@@ -4,7 +4,7 @@ import json
 import re
 
 from exercise_catalogue import BY_KEY
-from coaching.capabilities import eligible as capability_eligible
+from .authority import eligible_catalogue, units_for
 from progress_storage import current_day
 from tracking_dates import positive_id, validate_date, TrackingNotFound
 from training_diary import SetConflict
@@ -21,14 +21,9 @@ def _slot(con, owner, exercise_id, day):
     state=service.state(con)
     if state['paused']:
         raise SetConflict('Training changes are paused for this account.')
-    screen=con.execute('SELECT assessment_id,body_json FROM alpha_screens WHERE id=? AND owner_id=?',
-                       (state['screen_id'],owner)).fetchone()
-    if (not screen or screen['assessment_id']!=state['assessment_id']
-            or json.loads(screen['body_json']).get('status')!='completed_no_reported_concerns'):
-        raise SetConflict('Review your current readiness before changing an exercise.')
-    from . import concerns
-    if concerns.unresolved(con,owner,current_day()):
-        raise SetConflict('Review reported training concerns before changing an exercise.')
+    _,_,context,receipt,_=service._context(con,day,require_resolved_concerns=True)
+    if receipt['status']=='reported_restrictions':
+        raise SetConflict('Review reported training restrictions before changing this exercise.')
     plan=service._plan(con)
     if not plan or not plan['active']:
         raise SetConflict('Open your active reviewed programme.')
@@ -45,22 +40,12 @@ def _slot(con, owner, exercise_id, day):
     original=BY_KEY.get(prescription.get('exercise_key'))
     if not original or prescription.get('kind')!='resistance':
         raise ValueError('Catalogue replacement is unavailable for this exercise.')
-    assessment=con.execute('SELECT body_json FROM alpha_assessments WHERE id=(SELECT assessment_id FROM alpha_state WHERE owner_id=?) AND owner_id=?',(owner,owner)).fetchone()
-    if not assessment:
-        raise SetConflict('Review your current training assessment first.')
-    context=json.loads(assessment['body_json'])
-    screening=json.loads(screen['body_json'])
-    context['capabilities']=screening.get('capabilities')
-    context['readiness_answers']=screening['answers']
-    from coaching.disciplines.hypertrophy_readiness import readiness_concern
-    if readiness_concern(context):
-        raise SetConflict('Review your current capabilities and restrictions before changing this exercise.')
-    used={e['prescription']['exercise_key'] for e in workout['exercises']}
+    used={e['prescription'].get('exercise_key') for e in workout['exercises']}
     past=con.execute('SELECT history_json FROM exercise_replacements WHERE user_id=? AND entry_date=? AND exercise_id=?',(owner,day,exercise_id)).fetchone()
     history=json.loads(past['history_json']) if past else [row['exercise_name']]
     from exercise_catalogue import resolve
     used.update(e['key'] for name in history if (e:=resolve(name)))
-    options=[e for e in capability_eligible(context) if e['key'] not in used and e['pattern']==original['pattern']
+    options=[e for e in eligible_catalogue(context) if e['key'] not in used and e['pattern']==original['pattern']
              and e['primary']==original['primary']]
     from .catalogue import enrich, ALIGNED
     def variant(entry):
@@ -111,8 +96,11 @@ def replace(owner,exercise_id,body):
         if not chosen:
             raise SetConflict('That alternative is no longer eligible. Your exercise is unchanged.')
         prescription=json.loads(current['prescription_json'])
+        supported=units_for(key)
+        current_unit=prescription.get('measurement_unit')
         prescription.update(exercise_key=key,name=chosen['name'],replaces_exercise_key=prescription['exercise_key'],
-                            load_reference=None)
+                            measurement_unit=current_unit if current_unit in supported else supported[0],load_reference=None,
+                            instructions='Use a controlled movement and keep to the planned reps and effort. Set the load for this exercise.')
         for target in prescription['targets']:
             target['load_kg']=None
         replacement={'exercise_name':chosen['name'],'sets':current['sets'],'reps':current['reps'],

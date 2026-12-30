@@ -2,7 +2,7 @@ import React from 'react';
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react-native';
 import {ExerciseSets, initialSets, midpointReps, serializeSets} from '../src/ExerciseSets';
 import {MuscleMap} from '../src/MuscleMap';
-import {TrainingReadiness,emptyReadiness} from '../src/TrainingReadiness';
+import {CapabilityReadiness,emptyCapabilities} from '../src/CapabilityReadiness';
 import {writeWorkoutDraft, readWorkoutDraft} from '../src/workoutDrafts';
 import type {Exercise, ExerciseCompletion, LoggedSet} from '../src/types';
 
@@ -77,10 +77,10 @@ beforeEach(() => {
   for (const key of Object.keys(mockDrafts)) delete mockDrafts[key];
 });
 
-test('PT-008: readiness asks individual bilateral and unilateral capability questions', () => {
+test('PT-008: individual movement review captures bilateral and unilateral capability questions', () => {
   const onChange=jest.fn();
-  render(<TrainingReadiness value={emptyReadiness()} onChange={onChange}
-    capabilityExercises={[{key:'machine_row',name:'Machine Seated Row',equipment:['row_machine']}]} />);
+  render(<CapabilityReadiness value={emptyCapabilities()} onChange={onChange}
+    exercises={[{key:'machine_row',name:'Machine Seated Row',equipment:['row_machine']}]} />);
   expect(screen.getByText('Individual movement capabilities')).toBeTruthy();
   expect(screen.getByText('left leg weight bearing')).toBeTruthy();
   expect(screen.getByText('right leg weight bearing')).toBeTruthy();

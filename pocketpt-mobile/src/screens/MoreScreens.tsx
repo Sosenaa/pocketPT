@@ -1,14 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ReportIssue } from "../ReportIssue";
 import { Linking, Pressable, View } from "react-native";
 import Constants from "expo-constants";
 import { api, ApiError, API_URL } from "../api";
-import { coachingApi } from "../coachingApi";
 import { useAction, useResource, useToday } from "../hooks";
 import { useNav, type ScreenProps } from "../navigation";
 import { useSession } from "../session";
-import type { CoachingProfile, Preferences, Shopping } from "../types";
-import type { CoachingAccess } from "../coachingTypes";
+import type { Preferences, Shopping } from "../types";
 import {
   Button,
   Card,
@@ -227,29 +225,15 @@ export function ShoppingScreen({ navigation, route }: ScreenProps<"Shopping">) {
   );
 }
 export function MoreScreen() {
-  const coaching = useResource<CoachingProfile>('trainingCoach/profile');
   const nav = useNav(),
     session = useSession(),
     prefs = useResource<Preferences>("nutritionPreferences"),
     action = useAction();
-  const memberId=session.member?.id;
-  const [coachingAccess, setCoachingAccess] = useState<{status:'checking'|'ready'|'error'; value?:CoachingAccess; error?:string}>({status:'checking'});
-  const [accessAttempt, setAccessAttempt] = useState(0);
-  useEffect(() => {
-    let active = true;
-    void Promise.resolve().then(() => { if (active) setCoachingAccess({status:'checking'}); });
-    if (memberId) void coachingApi<CoachingAccess>("access")
-      .then(value => { if (active) setCoachingAccess({status:'ready',value}); })
-      .catch(error => { if (active) setCoachingAccess({status:'error',error:error instanceof Error ? error.message : 'The coaching access check failed.'}); });
-    return () => { active = false; };
-  }, [memberId,accessAttempt,coaching.data?.primary_goal,coaching.data?.sport]);
-  const programmeRequested = (coachingAccess.value?.programme_required ?? coachingAccess.value?.hypertrophy_required) === true;
-  const coachingAvailable = coachingAccess.status === 'ready' && coachingAccess.value?.allowed === true && coachingAccess.value.enabled === true;
   return (
     <Screen
       title="Your PocketPT"
       report={<ReportIssue screen="More" context={{
-        errors: [!!prefs.error && "settings_load", coachingAccess.status === "error" && "coaching_access",
+        errors: [!!prefs.error && "settings_load",
           !!action.error && "coaching_action"],
       }} />}
       subtitle={session.member?.username}
@@ -316,19 +300,8 @@ export function MoreScreen() {
         icon="chatbubble-ellipses-outline"
         onPress={() => nav.navigate("Checkin", {})}
       />
-      {(programmeRequested || coaching.data) && <Card>
-        <Heading title="Your training programme" />
-        <Notice error={!coachingAvailable} text={coachingAvailable
-          ? 'Open Train to generate or review your programme.'
-          : coachingAccess.status === 'checking'
-          ? 'Checking training availability.'
-          : coachingAccess.status === 'error'
-            ? `Could not verify training availability. ${coachingAccess.error}`
-            : coachingAccess.value?.code === 'schema_missing'
-              ? 'Training setup is incomplete. Contact support if the problem continues.'
-              : 'Programme generation is temporarily unavailable. Open Train to view your saved workouts.'} />
-        {!coachingAvailable && <Button title="Retry access check" secondary onPress={() => setAccessAttempt(value => value + 1)} />}
-      </Card>}
+      <Button title="Your training programme" secondary icon="barbell-outline"
+        onPress={()=>nav.navigate("Main",{screen:"Train",params:{programme:true,intentId:`programme-${Date.now()}`}})} />
 
       <Button
         title="About PocketPT"

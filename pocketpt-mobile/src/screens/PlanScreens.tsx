@@ -363,7 +363,7 @@ export function TrainScreen({ route, navigation }: BottomTabScreenProps<Tabs, "T
   if(gate.kind==='error')return <Screen title="Train" report={<ReportIssue screen="Train" context={{errors:["coaching_access"]}} />}><Notice error text={gate.message} /><Button title="Retry access check" secondary onPress={()=>setAttempt(n=>n+1)} /></Screen>;
   if (gate.kind !== 'coaching') return <SavedWorkoutScreen route={route} />;
   if (history) return <SavedWorkoutScreen route={route} onProgramme={() => setHistory(false)} />;
-  return <HypertrophyCoachScreen key={member?.id} intent={route.params} focused={focused} onSavedWorkouts={() => setHistory(true)} />;
+  return <HypertrophyCoachScreen key={member?.id} intent={route.params} focused={focused} onEditPreferences={()=>navigation?.getParent()?.navigate("TrainingPreferences")} onSavedWorkouts={() => setHistory(true)} />;
 }
 
 export function ReplaceExerciseScreen({ route, navigation }: ScreenProps<'ReplaceExercise'>) {
