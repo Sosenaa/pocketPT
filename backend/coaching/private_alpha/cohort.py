@@ -26,7 +26,7 @@ def generation_enabled(goal='hypertrophy'):
     approved_scope = goal == 'hypertrophy' or (
         os.environ.get('POCKETPT_TRAINING_GENERATION_ENABLED') == '1'
         and os.environ.get('POCKETPT_TRAINING_SHARED_APPROVAL') == '1'
-        and 'POCKETPT_TRAINING_TEST_BUDGET_NANO' in os.environ)
+        and (private_alpha_testing_mode() or 'POCKETPT_TRAINING_TEST_BUDGET_NANO' in os.environ))
     return (training_enabled()
             and approved_scope
             and setting('POCKETPT_TRAINING_GENERATION_ENABLED', 'POCKETPT_EXPERIMENTAL_HYPERTROPHY_GENERATION_ENABLED') == '1'
@@ -40,7 +40,8 @@ def acceptance_enabled(goal='hypertrophy'):
 
 
 def spending_enabled():
-    return setting('POCKETPT_TRAINING_SHARED_APPROVAL', 'POCKETPT_HYPERTROPHY_SHARED_APPROVAL') == '1' and budget() > 0
+    return (setting('POCKETPT_TRAINING_SHARED_APPROVAL', 'POCKETPT_HYPERTROPHY_SHARED_APPROVAL') == '1'
+            and (private_alpha_testing_mode() or budget() > 0))
 
 
 def ensure_user(user_id):
@@ -58,21 +59,9 @@ def budget():
     return value if 0 < value <= MAX_BUDGET_NANO else 0
 
 
-def testing_cap_bypass(con, user_id):
-    """Opt-in cumulative-cap exception for named, authenticated test owners only.
-
-    A numeric account ID is taken from the server-owned store, never request data.
-    The username allowlist is resolved against that same connection.
-    """
-    if os.environ.get('POCKETPT_TRAINING_TEST_CAP_BYPASS') != '1':
-        return False
-    names = {item.strip().casefold() for item in
-             os.environ.get('POCKETPT_TRAINING_TEST_CAP_BYPASS_USERNAMES', '').split(',')
-             if item.strip()}
-    if not names or not spending_enabled():
-        return False
-    account = con.execute('SELECT username FROM users WHERE id=?', (user_id,)).fetchone()
-    return bool(account and account['username'].casefold() in names)
+def private_alpha_testing_mode():
+    """Explicit global exception to historical approval slots and cumulative spend."""
+    return os.environ.get('POCKETPT_TRAINING_PRIVATE_ALPHA_TEST_MODE') == '1'
 
 
 def reserve_approval(con, user_id, cap):
@@ -83,7 +72,9 @@ def reserve_approval(con, user_id, cap):
         raise ValueError('Testing generation spending is disabled.')
     if type(cap) is not int or cap != 2 * RESERVE:
         raise ValueError('Reserve exactly one bounded generation job.')
-    if testing_cap_bypass(con, user_id):
+    if private_alpha_testing_mode():
+        if type(user_id) is not int or not con.execute('SELECT 1 FROM users WHERE id=?', (user_id,)).fetchone():
+            raise ValueError('An authenticated PocketPT account is required.')
         return
     count, total = con.execute(
         """SELECT

@@ -1,20 +1,15 @@
-# PT-010 local testing cap mode
+# PT-010 global private-alpha testing mode
 
-This backend setting is **off by default**. It changes only the cumulative historical approval count and shared reservation ceiling for a named test account. It does not change the explicit in-app paid job request, the per-job USD 1.19625 reservation, the provider request limit, accounting, concern holds, acceptance, or account ownership. It never treats a zero or invalid budget as unlimited.
+`POCKETPT_TRAINING_PRIVATE_ALPHA_TEST_MODE=1` is an explicit, server-side testing switch. It is off by default. While enabled, every authenticated PocketPT account, including an account registered after the switch is enabled, can request a bounded generation job without an account allowlist or an account-specific operator grant. Historical approval slots and cumulative shared spending are not generation blockers in this mode. The old `POCKETPT_TRAINING_TEST_CAP_BYPASS` and `POCKETPT_TRAINING_TEST_CAP_BYPASS_USERNAMES` settings have no effect.
 
-## Server settings
+The operator must still set the global `POCKETPT_TRAINING_PROGRAMMES_ENABLED=1`, `POCKETPT_TRAINING_GENERATION_ENABLED=1` and `POCKETPT_TRAINING_SHARED_APPROVAL=1` gates. Testing mode does not require `POCKETPT_TRAINING_TEST_BUDGET_NANO`; the normal positive, bounded budget becomes mandatory again when testing mode is disabled. Acceptance remains separately gated by `POCKETPT_TRAINING_ACCEPTANCE_ENABLED`. All modes require an authenticated account, current assessment and readiness, resolved concerns, and an explicit in-app generation request.
 
-- `POCKETPT_TRAINING_TEST_CAP_BYPASS=1` enables the exception.
-- `POCKETPT_TRAINING_TEST_CAP_BYPASS_USERNAMES=owner_test_username` is a comma-separated list of exact PocketPT account usernames (case-insensitive). An empty list grants no exception. The account must exist in the shared database and be the authenticated owner of the generation job.
-- Keep the existing `POCKETPT_TRAINING_SHARED_APPROVAL=1`, `POCKETPT_TRAINING_TEST_BUDGET_NANO=<positive bounded integer>`, `POCKETPT_TRAINING_PROGRAMMES_ENABLED=1` and `POCKETPT_TRAINING_GENERATION_ENABLED=1` gates. Existing legacy equivalents still apply where defined. A zero, negative, malformed or above-hard-max budget disables paid generation.
+Each initial job still creates a durable, account-owned approval with exactly `1196250000` nano-USD reserved for at most two provider requests. Per-request reservation and accounted cost, model constraints, request-key replay, active-job concurrency, safety holds, independent candidate validation and explicit acceptance are unchanged. No historical approvals or costs are deleted when the switch changes state. While the mode is on, cumulative spending has no software ceiling, so the operator must monitor usage and turn the switch off to restore normal restrictions.
 
-The mobile client has no bypass setting or request parameter. Do not enable this mode in production under this mission.
+## Operator procedure
 
-## Later operator verification, only after separate approval
+1. In the Render service's Environment page, set `POCKETPT_TRAINING_PRIVATE_ALPHA_TEST_MODE=1` and retain the three global gates above only for an authorised testing period. Remove the obsolete username bypass variables. Do not put a username or testing-mode parameter in the mobile client.
+2. Check that each new account can register, complete its own readiness flow and request a programme. No per-account operator setup is required. Check a second account, same-key retry and parallel requests against the account-owned job ledger. Use mocked providers for local verification.
+3. To end testing, set `POCKETPT_TRAINING_PRIVATE_ALPHA_TEST_MODE=0` or remove it. Normal historical approval slots and the positive `POCKETPT_TRAINING_TEST_BUDGET_NANO` cumulative ceiling apply again. Keep all prior approvals, costs and logs.
 
-1. Configure the server settings and a dedicated test username. Verify only that username is on the list.
-2. Confirm the account is signed in, readiness and concern status are current, and each paid job is explicitly requested in app.
-3. Use provider-free synthetic fixtures locally to check the fifth approval, spending beyond the nominal cumulative ceiling, other accounts, zero budget and same-key retries. Inspect the actual provider accounting ledger after any separately authorised deployment test.
-4. Disable by setting `POCKETPT_TRAINING_TEST_CAP_BYPASS=0` or removing it, then verify the cumulative gate again. Retain all historical approvals and costs.
-
-No production activation, deployment or paid provider call was performed for this change.
+No production environment setting, paid provider request or deployment was made for this correction.

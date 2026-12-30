@@ -6,6 +6,7 @@ import json
 import os
 import sqlite3
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -101,7 +102,7 @@ class CohortTests(unittest.TestCase):
         self.assertEqual(accepted.json['actor_user_id'],1)
         self.assertEqual(self.call(0,'GET','manual-review').json['unresolved_concerns'],[])
 
-    def setup_details(self, mode='macros'):
+    def setup_details(self, mode='macros', account=0):
         from test_daily_tracking import TARGETS
         raw=deepcopy(FIX[1]['state']['original']['input'])
         profile={**raw['profile'],'session_minutes':75,'weekly_minutes':75*len(raw['profile']['available_days'])}
@@ -111,13 +112,57 @@ class CohortTests(unittest.TestCase):
             ('/api/trainingCoach/profile','PUT',profile),
             ('/api/nutritionPreferences','PUT',{'mode':mode,'target_mode':'manual','targets':TARGETS,'meals_per_day':3}),
         ):
-            response=self.client.open(path,method=method,json=value,headers=self.headers[0])
+            response=self.client.open(path,method=method,json=value,headers=self.headers[account])
             self.assertEqual(response.status_code,200,(path,response.json))
         return {'answers':dict.fromkeys(('symptoms','clinician_limits','pain_injury_illness','other_uncertainty'),'no'),
                 'restrictions':'','attested':True}
 
-    def finish_setup(self, readiness):
-        return self.client.post('/api/mobile/setup/complete',json={'readiness':readiness},headers=self.headers[0])
+    def finish_setup(self, readiness, account=0):
+        return self.client.post('/api/mobile/setup/complete',json={'readiness':readiness},headers=self.headers[account])
+
+    def test_new_registration_generates_in_global_testing_mode_without_account_configuration(self):
+        name='newlyregistered'
+        registered=self.client.post('/api/register',json={'username':name,'name':name,'lastName':'Fixture',
+            'email':name+'@example.invalid','password':PASSWORD,'confirmPassword':PASSWORD})
+        self.assertEqual(registered.status_code,201,registered.json)
+        token=login_mobile({'username':name,'password':PASSWORD})['token']
+        self.headers.append({'Authorization':'Bearer '+token})
+        with closing(database.get_db_connection()) as con,con:
+            new_id=con.execute('SELECT id FROM users WHERE username=?',(name,)).fetchone()[0]
+            for n in range(cohort.MAX_MEMBERS):
+                con.execute('''INSERT INTO alpha_generation_approvals
+                    (id,owner_id,job_id,cap_nano,expires_at,status,source) VALUES(?,?,?,?,?,?,?)''',
+                    (f'old-grant-{n}',1,f'old-job-{n}',2*cohort.RESERVE,
+                     int(time.time()+3600),'consumed','synthetic historical grant'))
+        clear=self.setup_details(account=2)
+        provider=MockProvider()
+        original=Generation.__init__
+        def synchronous(instance,*args,**kwargs):
+            original(instance,*args,**kwargs)
+            instance.background=False
+        settings={'POCKETPT_TRAINING_PRIVATE_ALPHA_TEST_MODE':'1',
+                  'POCKETPT_TRAINING_PROGRAMMES_ENABLED':'1',
+                  'POCKETPT_TRAINING_GENERATION_ENABLED':'1',
+                  'POCKETPT_TRAINING_SHARED_APPROVAL':'1',
+                  'POCKETPT_TRAINING_TEST_BUDGET_NANO':'0'}
+        with patch.dict(os.environ,settings), patch.object(Generation,'__init__',synchronous), patch(
+                'coaching.private_alpha.generation.LiveProvider.send',side_effect=provider.send):
+            self.assertEqual(self.client.application.test_client().post(PREFIX+'/start-training',json={}).status_code,401)
+            completed=self.finish_setup(clear,account=2)
+            self.assertEqual(completed.status_code,200,completed.json)
+        jobs=self.call(2,'GET','generations').json['jobs']
+        self.assertEqual(len(jobs),1)
+        self.assertEqual(jobs[0]['status'],'awaiting_review')
+        self.assertEqual(len(provider.requests),1)
+        with closing(database.get_db_connection()) as con:
+            grants=con.execute('SELECT owner_id,cap_nano FROM alpha_generation_approvals').fetchall()
+            self.assertEqual(len(grants),cohort.MAX_MEMBERS+1)
+            self.assertIn((new_id,2*cohort.RESERVE),[(r['owner_id'],r['cap_nano']) for r in grants])
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_requests').fetchone()[0],1)
+            with patch.dict(os.environ, {'POCKETPT_TRAINING_PRIVATE_ALPHA_TEST_MODE':'0',
+                                         'POCKETPT_TRAINING_TEST_BUDGET_NANO':str(cohort.MAX_BUDGET_NANO)}):
+                with self.assertRaisesRegex(ValueError,'ceiling'):
+                    cohort.reserve_approval(con,new_id,2*cohort.RESERVE)
 
     def test_normal_resistance_routes_keep_history_and_require_readiness_after_goal_switch(self):
         from app import app
