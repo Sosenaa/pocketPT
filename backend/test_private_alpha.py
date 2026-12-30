@@ -202,7 +202,11 @@ class AlphaTests(unittest.TestCase):
                 save(latest, last_exercise, measured(original_latest, 22.5))
                 response = self.request('GET', f'diary?date={later["date"]}&workout_id={later["id"]}')
                 self.assertEqual(response.status_code, 200, response.json)
-                self.assertNotIn(str(later_exercise['exercise_id']), response.json['recommendations'])
+                # A later preview can show confirmed exercise history even while
+                # an earlier matching session is still unstarted.
+                later_guidance = response.json['recommendations'][str(later_exercise['exercise_id'])]
+                self.assertEqual(later_guidance['status'], 'insufficient')
+                self.assertEqual(later_guidance['previous']['date'], latest['date'])
                 save(older, old_exercise, measured(original_old, 20, top=True))
                 save(latest, last_exercise, measured(original_latest, 20, top=True))
                 poor = self.request('POST', 'observations', {'report': {**report, 'recovery': 'poor'},

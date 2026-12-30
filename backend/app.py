@@ -1303,6 +1303,10 @@ def userDetails():
                         (age, weight, height, gender, goal, trainingEnvironment, activity, user_id)
                         VALUES(?,?,?,?,?,?,?,?)''',
                         (age,weight,height,gender,goal, trainingEnvironment, activity, user_id))
+            from nutrition_preferences import refresh_calculated_preferences
+            refresh_calculated_preferences(con, user_id, {
+                'age': age, 'weight': weight, 'height': height, 'gender': gender,
+                'goal': goal, 'activity': activity})
             if isinstance(weight, bool):
                 raise ValueError("Enter a valid weight in kilograms.")
             record_weight(con, user_id, current_day().isoformat(), float(weight))
@@ -1913,6 +1917,38 @@ def start_hypertrophy_training():
             return jsonify(error='Open Train to generate a programme for your saved goal.'), 409
         return jsonify(begin_training(session['id'], request_key=(data or {}).get('request_key'))), 202
     except (ValueError, CoachingError) as error:
+        return jsonify(error=str(error)), 422
+
+
+@app.get('/api/coaching/hypertrophy/exercises/<int:exercise_id>/alternatives')
+@login_required
+def shared_exercise_alternatives(exercise_id):
+    from coaching.private_alpha.substitution import alternatives
+    from training_diary import SetConflict
+    from tracking_dates import TrackingNotFound
+    try:
+        return jsonify(alternatives(session['id'], exercise_id, request.args.get('date'))), 200
+    except TrackingNotFound as error:
+        return jsonify(error=str(error)), 404
+    except SetConflict as error:
+        return jsonify(error=str(error)), 409
+    except ValueError as error:
+        return jsonify(error=str(error)), 422
+
+
+@app.post('/api/coaching/hypertrophy/exercises/<int:exercise_id>/replace')
+@login_required
+def shared_exercise_replace(exercise_id):
+    from coaching.private_alpha.substitution import replace
+    from training_diary import SetConflict
+    from tracking_dates import TrackingNotFound
+    try:
+        return jsonify(replace(session['id'], exercise_id, request.get_json(silent=True))), 200
+    except TrackingNotFound as error:
+        return jsonify(error=str(error)), 404
+    except SetConflict as error:
+        return jsonify(error=str(error)), 409
+    except ValueError as error:
         return jsonify(error=str(error)), 422
 
 

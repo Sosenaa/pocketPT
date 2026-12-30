@@ -4,7 +4,8 @@ Fatigue/skill/stability labels are reviewable engineering heuristics, not measur
 physiology or specialist certification. They guide comparison, never a blanket ban.
 """
 from copy import deepcopy
-from exercise_catalogue import available, BY_KEY, resolve
+from exercise_catalogue import BY_KEY, resolve
+from coaching.capabilities import eligible as capability_eligible
 
 VERSION='hypertrophy-candidates-2026-12-09.1'
 COMPOUNDS={'squat','hinge','horizontal_push','horizontal_pull','vertical_push','vertical_pull','hip_extension'}
@@ -38,7 +39,7 @@ def candidates(context):
     avoid=set(preferences.get('avoid',[]));prefer=set(preferences.get('prefer',[]))
     known={r.get('prescription',{}).get('exercise_key') or (resolve(r.get('name','')) or {}).get('key')
            for r in context.get('recent_results',[])}
-    entries=[enrich(e) for e in available(context) if e['key'] not in avoid]
+    entries=[enrich(e) for e in capability_eligible(context) if e['key'] not in avoid]
     def rank(e):
         requested=e['key'] in prefer or e['name'].lower() in focus or e['key'].replace('_',' ') in focus
         novice=profile['experience']=='beginner'

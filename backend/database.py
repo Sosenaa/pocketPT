@@ -20,6 +20,10 @@ def get_db_connection():
      factory = _connection_factory.get()
      if factory is not None:
           return factory()
+     # Test suites opt into a process-wide guard so worker threads cannot
+     # silently fall back to a local users.db when their ContextVar is absent.
+     if os.environ.get('POCKETPT_REQUIRE_SCOPED_DB') == '1':
+          raise RuntimeError('An explicitly scoped temporary test database is required.')
      configured = os.environ.get('POCKETPT_DB_PATH')
      if configured:
           path = Path(configured)

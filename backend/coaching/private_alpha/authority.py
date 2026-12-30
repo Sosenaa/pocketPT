@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import hashlib,json
 from coaching.adapters.bootstrap import default_registry
 from coaching.contracts import Request
-from exercise_catalogue import available
+from coaching.capabilities import eligible as capability_eligible
 from training_audit import starting_volume_caps
 from . import catalogue,strategy
 from .wire import fingerprint
@@ -35,7 +35,7 @@ def programme_supported(profile):
 def eligible_catalogue(ctx):
     preferences=ctx.get('exercise_preferences') or ctx.get('review_report',{}).get('preferences',{})
     avoided=set(preferences.get('avoid',[]))
-    return sorted((catalogue.enrich(e,catalogue.ALIGNED) for e in available(ctx) if e['key'] not in avoided),key=lambda e:e['key'])
+    return sorted((catalogue.enrich(e,catalogue.ALIGNED) for e in capability_eligible(ctx) if e['key'] not in avoided),key=lambda e:e['key'])
 
 def full_contract(ctx,entries):
     contract=catalogue.contract(ctx,catalogue.ALIGNED)

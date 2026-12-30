@@ -179,12 +179,13 @@ def hypertrophy_performance(con, user_id, end_date):
 
 
 def workout_recommendations(con, service, day, workout_id, today):
-    """Project weekly guidance onto the next unstarted, matching Train exercise."""
+    """Exercise guidance uses preceding confirmed sessions, independently of weekly review."""
     from coaching.disciplines.hypertrophy_lifecycle import fresh_report, good_report
     from coaching.private_alpha import concerns, continuation
     from exercise_history import identity
+    from training_diary import recorded_sets
 
-    if not today <= day <= today + timedelta(days=6):
+    if day < today:
         return {}
     state = service.state(con)
     if state['paused'] or not state['active_candidate']:
@@ -202,7 +203,7 @@ def workout_recommendations(con, service, day, workout_id, today):
              and json.loads(screen['body_json'])['status'] == 'completed_no_reported_concerns')
 
     user_id = service.owner.user_id
-    end = min(today, day - timedelta(days=1))
+    end = day - timedelta(days=1)
     first = (end - timedelta(days=6)).isoformat()
     start = (end - timedelta(days=27)).isoformat()
     logs = [{**json.loads(row['snapshot_json']), 'date': row['entry_date'],
@@ -211,9 +212,6 @@ def workout_recommendations(con, service, day, workout_id, today):
            WHERE c.user_id=? AND w.plan_id=? AND c.entry_date BETWEEN ? AND ?""",
         (user_id, plan['plan_id'], start, date_key))]
     records = {(r['date'], r['workout_id'], r['exercise_id']): r for r in logs}
-    outcomes = [w for w in continuation.workout_evidence(plan, logs, end) if w['date'] >= first]
-    complete = bool(outcomes) and all(w['status'] == 'recorded_complete' for w in outcomes)
-
     reports = concerns.load_reports(con, user_id)
     current = today.isoformat()
     report = max(((report['observed_on'], i, report) for i, report in reports
@@ -240,17 +238,25 @@ def workout_recommendations(con, service, day, workout_id, today):
         matching = sorted(((d, w, e['exercise_id'], e) for d, w, e in opportunities
                            if comparison_prescription(e) == signature),
                           key=lambda row: row[:3])
-        upcoming = next((row[:3] for row in matching if row[0] >= current and row[:3] not in records), None)
-        if upcoming != (date_key, workout_id, exercise_id):
+        if (date_key, workout_id, exercise_id) in records:
             continue
-        history = [row for row in matching if row[0] <= end.isoformat()][-2:]
+        history = [row for row in matching if row[0] <= end.isoformat() and row[:3] in records][-2:]
         result = {'status': 'insufficient', 'message': 'Keep the planned targets and record comparable working sets.',
                   'suggested_load_kg': None, 'previous': None}
+        if history:
+            latest = history[-1]
+            prior_record = records[latest[:3]]
+            expected_identity = identity({'prescription': exercise['prescription']}, {})
+            measured = [item for item in recorded_sets(prior_record)
+                        if item.get('set_type') != 'warmup'
+                        and identity(prior_record, item) == expected_identity]
+            if measured:
+                result['previous'] = {'date': latest[0], 'unit': unit, 'sets': measured}
         if not ready:
             result.update(status='recovery_hold', message='Hold progression until your current training details and readiness are reviewed.')
         elif concern or ((report or feedback) and not positive):
             result.update(status='recovery_hold', message='Hold progression and review your training feedback before increasing demand.')
-        elif complete and len(history) == 2 and history[0][0] < history[1][0] and history[1][0] >= first:
+        elif len(history) == 2 and history[0][0] < history[1][0] and history[1][0] >= first:
             older, latest = history
             latest_record = records.get(latest[:3], {})
             finding, sets, load_ready = compare_hypertrophy_sets(

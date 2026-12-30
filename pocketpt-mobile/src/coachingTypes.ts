@@ -1,11 +1,15 @@
 import type {CoachingProfile,Exercise,TrainingTarget} from './types';
+import type {CapabilityExercise,IndividualCapabilities} from './CapabilityReadiness';
 export type CoachingAssessment={body_details:{age:number;weight:number;height:number;gender:string;goal:string;trainingEnvironment:string;activity:string};
   profile:CoachingProfile;allow_time_flexibility:boolean;session_time_limits:Record<string,number>};
 export type CoachingAccess={allowed:boolean;enabled:boolean;code:string|null;hypertrophy_required?:boolean|null;programme_required?:boolean;generation_enabled?:boolean;acceptance_allowed?:boolean};
 export type CoachingStatus={today:string;enabled:boolean;synthetic:boolean;generation_enabled:boolean;acceptance_allowed:boolean;
   replacement_needed?:boolean;
+  capability_required?:boolean;
+  capability_questions?:string[];
+  capability_exercises?:CapabilityExercise[];
   state:{revision:number;assessment_id:number|null;screen_id:number|null;active_candidate:number|null};assessment:CoachingAssessment|null;
-  screening:{status:string;answers:Record<string,string>;restrictions:string;observed_on:string}|null;
+  screening:{status:string;answers:Record<string,string>;restrictions:string;observed_on:string;capabilities?:IndividualCapabilities}|null;
   candidates:{id:number;status:string;plan_id:number|null;state_revision?:number}[]};
 export type CoachingRoadmap={assessment:string;phases:{id:string;purpose:string;horizon_weeks:number;exit_criteria?:string[];milestones?:string[]}[]};
 export type CoachingWorkout={id:number;day_name:string;date:string;focus:string;duration:string;exercises:Exercise[]};

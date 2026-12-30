@@ -18,6 +18,8 @@ class DailyTrackingTests(unittest.TestCase):
         self.patches = ExitStack()
         import database
         self.patches.enter_context(patch.object(database, "get_db_connection", side_effect=self.connection))
+        import diet_storage
+        self.patches.enter_context(patch.object(diet_storage, "get_db_connection", side_effect=self.connection))
         import app
         self.patches.enter_context(patch.object(app, "get_db_connection", side_effect=self.connection))
         database.create_tables()

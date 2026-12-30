@@ -58,12 +58,33 @@ def budget():
     return value if 0 < value <= MAX_BUDGET_NANO else 0
 
 
+def testing_cap_bypass(con, user_id):
+    """Opt-in cumulative-cap exception for named, authenticated test owners only.
+
+    A numeric account ID is taken from the server-owned store, never request data.
+    The username allowlist is resolved against that same connection.
+    """
+    if os.environ.get('POCKETPT_TRAINING_TEST_CAP_BYPASS') != '1':
+        return False
+    names = {item.strip().casefold() for item in
+             os.environ.get('POCKETPT_TRAINING_TEST_CAP_BYPASS_USERNAMES', '').split(',')
+             if item.strip()}
+    if not names or not spending_enabled():
+        return False
+    account = con.execute('SELECT username FROM users WHERE id=?', (user_id,)).fetchone()
+    return bool(account and account['username'].casefold() in names)
+
+
 def reserve_approval(con, user_id, cap):
     """Record a grant inside the caller's transaction. Released grants no longer
     consume a slot, but their accounted provider costs remain charged to the ceiling."""
     ceiling = budget()
     if not spending_enabled():
         raise ValueError('Testing generation spending is disabled.')
+    if type(cap) is not int or cap != 2 * RESERVE:
+        raise ValueError('Reserve exactly one bounded generation job.')
+    if testing_cap_bypass(con, user_id):
+        return
     count, total = con.execute(
         """SELECT
              (SELECT COUNT(*) FROM alpha_generation_approvals WHERE status!='released'),

@@ -16,7 +16,8 @@ def service_for(user_id):
 def save_readiness(user_id, answers, *, setup_attempt=None, replay_only=False):
     from progress_storage import current_day
     service = service_for(user_id)
-    if not isinstance(answers,dict) or set(answers)!={'answers','restrictions','attested'}:
+    if not isinstance(answers,dict) or set(answers) not in ({'answers','restrictions','attested'},
+            {'answers','restrictions','attested','capabilities'}):
         raise CoachingError('invalid_input','Complete and attest the readiness questions.')
     current=service.status()
     observed=(current['screening'] or {}).get('observed_on') if replay_only else None

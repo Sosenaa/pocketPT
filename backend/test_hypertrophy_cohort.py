@@ -31,7 +31,8 @@ class CohortTests(unittest.TestCase):
             con.row_factory = sqlite3.Row
             return con
         self.stack.enter_context(database.connection_scope(connect))
-        self.stack.enter_context(patch.dict(os.environ, {'POCKETPT_HYPERTROPHY_TEST_COHORT':'0'}))
+        self.stack.enter_context(patch.dict(os.environ, {'POCKETPT_HYPERTROPHY_TEST_COHORT':'0',
+                                                          'POCKETPT_REQUIRE_SCOPED_DB':'1'}))
         database.create_tables()
         # Register the original endpoint without starting a second application or database.
         import app as main
@@ -492,6 +493,194 @@ class CohortTests(unittest.TestCase):
     def sample_exercise(plan):
         return next((workout,exercise) for workout in plan['workouts']
             for exercise in workout['exercises'] if not exercise['prescription'].get('optional'))
+
+    def test_confirmed_exercise_guides_later_preview_before_weekly_completion(self):
+        plan,_,_=self.accept_generated_plan()
+        first,exercise=self.sample_exercise(plan)
+        from datetime import date
+        actual=self.actual_sets(exercise)
+        if exercise['prescription']['measurement_unit']!='band_setup':
+            for row in actual:row['setup_note']=''
+        with patch('progress_storage.current_day',return_value=date.fromisoformat(first['date'])):
+            logged=self.call(0,'PUT',f"exercises/{exercise['exercise_id']}/sets",
+                {'date':first['date'],'sets':actual,'expected_revision':0})
+        self.assertEqual(logged.status_code,200,logged.json)
+        signature=(exercise['prescription']['exercise_key'],exercise['prescription']['measurement_unit'])
+        later=next(((workout,item) for workout in plan['workouts'] for item in workout['exercises']
+                    if workout['date']>first['date'] and
+                    (item['prescription']['exercise_key'],item['prescription']['measurement_unit'])==signature),None)
+        self.assertIsNotNone(later)
+        workout,item=later
+        diary=self.call(0,'GET',f"diary?date={workout['date']}&workout_id={workout['id']}")
+        self.assertEqual(diary.status_code,200,diary.json)
+        self.assertEqual(diary.json['recommendations'][str(item['exercise_id'])]['previous']['date'],first['date'])
+        self.assertEqual(diary.json['recommendations'][str(item['exercise_id'])]['status'],'insufficient')
+
+    def test_shared_catalogue_replacement_preserves_slot_and_rejects_stale_choice(self):
+        from coaching.private_alpha.substitution import alternatives, replace
+        from coaching.private_alpha.normal import service_for
+        from training_diary import SetConflict
+        plan,_,_=self.accept_generated_plan()
+        chosen=None
+        for workout in plan['workouts']:
+            for exercise in workout['exercises']:
+                if exercise['prescription']['kind']!='resistance':continue
+                options=alternatives(1,exercise['exercise_id'],workout['date'])
+                if options['alternatives']:
+                    chosen=(workout,exercise,options);break
+            if chosen:break
+        self.assertIsNotNone(chosen)
+        workout,exercise,options=chosen
+        alternative=options['alternatives'][0]
+        self.assertNotEqual(alternative['key'],exercise['prescription']['exercise_key'])
+        self.assertNotIn(alternative['key'],{item['prescription']['exercise_key'] for item in workout['exercises']})
+        request={'date':workout['date'],'exercise_key':alternative['key'],
+                 'replacement_revision':options['replacement_revision'],'request_id':'synthetic-replace-request-001'}
+        self.assertTrue(replace(1,exercise['exercise_id'],request)['replaced'])
+        self.assertTrue(replace(1,exercise['exercise_id'],request)['idempotent'])
+        with self.assertRaisesRegex(SetConflict,'different replacement'):
+            replace(1,exercise['exercise_id'],{**request,'exercise_key':'not-the-selected-exercise'})
+        changed=next(item for session in service_for(1).plan()['workouts'] if session['id']==workout['id']
+                     for item in session['exercises'] if item['exercise_id']==exercise['exercise_id'])
+        self.assertEqual(changed['prescription']['exercise_key'],alternative['key'])
+        self.assertTrue(all(target['load_kg'] is None for target in changed['prescription']['targets']))
+        self.assertEqual(changed['replacement_revision'],1)
+        with self.assertRaises(SetConflict):
+            replace(1,exercise['exercise_id'],{**request,'request_id':'synthetic-replace-request-002'})
+        later=alternatives(1,exercise['exercise_id'],workout['date'])
+        self.assertNotIn(alternative['key'],{item['key'] for item in later['alternatives']})
+        from datetime import date
+        with patch('progress_storage.current_day',return_value=date.fromisoformat(workout['date'])):
+            logged=self.call(0,'PUT',f"exercises/{exercise['exercise_id']}/sets",
+                {'date':workout['date'],'sets':self.actual_sets(changed),
+                 'expected_revision':0,'replacement_revision':1})
+        self.assertEqual(logged.status_code,200,logged.json)
+        with self.assertRaises(SetConflict):
+            alternatives(1,exercise['exercise_id'],workout['date'])
+        with closing(database.get_db_connection()) as con:
+            saved=con.execute('SELECT snapshot_json FROM exercise_completions WHERE user_id=? AND exercise_id=? AND entry_date=?',
+                              (1,exercise['exercise_id'],workout['date'])).fetchone()
+            self.assertIsNotNone(saved)
+            before=saved['snapshot_json']
+        self.assertTrue(replace(1,exercise['exercise_id'],request)['idempotent'])
+        with closing(database.get_db_connection()) as con:
+            after=con.execute('SELECT snapshot_json FROM exercise_completions WHERE user_id=? AND exercise_id=? AND entry_date=?',
+                              (1,exercise['exercise_id'],workout['date'])).fetchone()['snapshot_json']
+        self.assertEqual(after,before)
+
+    def test_concurrent_replacements_are_serial_and_owned(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from contextvars import copy_context
+        from coaching.private_alpha.substitution import alternatives, replace
+        from training_diary import SetConflict
+        plan,_,_=self.accept_generated_plan()
+        chosen=next(((w,e,options) for w in plan['workouts'] for e in w['exercises']
+                     if e['prescription']['kind']=='resistance'
+                     for options in [alternatives(1,e['exercise_id'],w['date'])]
+                     if options['alternatives']),None)
+        self.assertIsNotNone(chosen)
+        workout,exercise,options=chosen
+        with self.assertRaises((SetConflict,ValueError)):
+            alternatives(2,exercise['exercise_id'],workout['date'])
+        base={'date':workout['date'],'exercise_key':options['alternatives'][0]['key'],
+              'replacement_revision':options['replacement_revision']}
+        def attempt(index):
+            try:
+                return replace(1,exercise['exercise_id'],{**base,'request_id':f'synthetic-concurrent-request-{index:03d}'})
+            except SetConflict:
+                return 'conflict'
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            contexts=(copy_context(),copy_context())
+            results=list(pool.map(lambda item:item[0].run(attempt,item[1]),zip(contexts,(1,2))))
+        self.assertEqual(sum(isinstance(result,dict) and result.get('replaced') for result in results),1)
+        self.assertEqual(results.count('conflict'),1)
+        with closing(database.get_db_connection()) as con:
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM exercise_replacements WHERE user_id=? AND entry_date=? AND exercise_id=?',
+                                         (1,workout['date'],exercise['exercise_id'])).fetchone()[0],1)
+
+    def test_worker_without_explicit_temp_database_fails_closed(self):
+        from concurrent.futures import ThreadPoolExecutor
+        def unscoped():
+            with self.assertRaisesRegex(RuntimeError,'scoped temporary test database'):
+                database.get_db_connection()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pool.submit(unscoped).result()
+
+    def test_capability_limited_generation_uses_only_confirmed_adapted_exercises(self):
+        from test_capabilities import capability
+        from exercise_catalogue import BY_KEY
+        from coaching.private_alpha.normal import service_for
+        original=Generation.__init__
+        class AdaptedProvider(MockProvider):
+            def send(self,request):
+                result=super().send(request)
+                value=json.loads(result['output'][0]['content'][0]['text'])
+                replacements={'barbell_rdl':'lying_leg_curl','standing_calf_raise':'seated_calf_raise',
+                              'dumbbell_split_squat':'leg_press'}
+                for session in value['sessions'].values():
+                    for exercise in session['exercises']:
+                        exercise['exercise_key']=replacements.get(exercise['exercise_key'],exercise['exercise_key'])
+                result['output'][0]['content'][0]['text']=json.dumps(value)
+                return result
+        raw=deepcopy(FIX[1]['state']['original']['input'])
+        keys={e['exercise_key'] for session in FIX[1]['wire']['sessions'].values() for e in session['exercises']}
+        keys=(keys-{'barbell_rdl','standing_calf_raise','dumbbell_split_squat'})|{'lying_leg_curl','seated_calf_raise','leg_press','dumbbell_bench'}
+        cap=capability(sorted(keys))
+        cap['balance']='limited'
+        cap['accessible_equipment']=sorted({gear for key in keys for gear in BY_KEY[key]['equipment']})
+        clear=self.setup_details()
+        profile={**raw['profile'],'session_minutes':75,'weekly_minutes':75*len(raw['profile']['available_days']),
+                 'limitations':'wheelchair use'}
+        updated=self.client.put('/api/trainingCoach/profile',json=profile,headers=self.headers[0])
+        self.assertEqual(updated.status_code,200,updated.json)
+        with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'0'}):
+            saved=self.finish_setup({**clear,'capabilities':cap})
+        self.assertEqual(saved.status_code,200,saved.json)
+        status=self.call(0,'GET','status').json
+        self.assertEqual(status['screening']['status'],'completed_no_reported_concerns')
+        self.assertTrue(status['capability_required'])
+        provider=AdaptedProvider()
+        def synchronous(instance,*args,**kwargs):
+            original(instance,*args,**kwargs);instance.background=False
+        with patch.object(Generation,'__init__',synchronous),patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=provider.send):
+            started=self.call(0,'POST','start-training',{'request_key':'synthetic-capability-generation-001'})
+        self.assertEqual(started.status_code,202,started.json)
+        self.assertEqual(started.json['status'],'awaiting_review',started.json)
+        self.assertEqual(len(provider.requests),1)
+        proposed=self.call(0,'GET',f"candidates/{started.json['candidate_id']}").json
+        self.assertEqual(proposed['validation']['status'],'valid_awaiting_qualitative_review')
+        self.assertTrue(set(proposed['bundle']['units']) <= keys)
+        self.assertFalse({'barbell_rdl','standing_calf_raise','dumbbell_split_squat'} & set(proposed['bundle']['units']))
+        self.assertIsNone(service_for(1).plan())
+        current=self.call(0,'GET','status').json
+        accepted=self.call(0,'POST','accept-programme',{'candidate_id':proposed['id'],'digest':proposed['digest'],
+            'expected_revision':current['state']['revision'],'confirm_acceptance':True})
+        self.assertEqual(accepted.status_code,200,accepted.json)
+        plan=service_for(1).plan()
+        self.assertTrue({exercise['prescription']['exercise_key'] for workout in plan['workouts']
+                         for exercise in workout['exercises']} <= keys)
+        from coaching.private_alpha.substitution import alternatives, replace
+        bench=next((workout,exercise) for workout in plan['workouts'] for exercise in workout['exercises']
+                   if exercise['prescription']['exercise_key']=='barbell_bench')
+        options=alternatives(1,bench[1]['exercise_id'],bench[0]['date'])
+        self.assertIn('dumbbell_bench',{row['key'] for row in options['alternatives']})
+        replaced=replace(1,bench[1]['exercise_id'],{'date':bench[0]['date'],'exercise_key':'dumbbell_bench',
+            'replacement_revision':options['replacement_revision'],'request_id':'synthetic-adapted-replace-001'})
+        self.assertTrue(replaced['replaced'])
+        limited=deepcopy(cap)
+        limited['confirmed_exercises']=[key for key in cap['confirmed_exercises'] if key!='machine_chest_press']
+        status=self.call(0,'GET','status').json
+        changed=self.call(0,'PUT','screening',{'screening':{**clear,'capabilities':limited,'observed_on':TODAY.isoformat()},
+            'expected_revision':status['state']['revision']})
+        self.assertEqual(changed.status_code,200,changed.json)
+        self.assertTrue(self.call(0,'GET','status').json['replacement_needed'])
+        unsafe=MockProvider()
+        with patch.object(Generation,'__init__',synchronous),patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=unsafe.send):
+            rejected=self.call(0,'POST','start-training',{'request_key':'synthetic-ineligible-generation-001'})
+        self.assertEqual(rejected.status_code,202,rejected.json)
+        self.assertNotEqual(rejected.json['status'],'awaiting_review')
+        self.assertTrue(unsafe.requests)
+        self.assertEqual(service_for(1).plan()['plan_id'],plan['plan_id'])
 
     def test_changed_readiness_after_interrupted_setup_blocks_generation(self):
         clear=self.setup_details('meal_plan')
@@ -965,6 +1154,33 @@ class CohortTests(unittest.TestCase):
         with patch.dict(os.environ,{'POCKETPT_HYPERTROPHY_SHARED_APPROVAL':'0'}):
             with self.assertRaises(ValueError): begin_training(1)
         self.assertTrue(self.call(0,'GET','access').json['enabled'])
+        with closing(database.get_db_connection()) as con:
+            self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_requests').fetchone()[0],0)
+
+    def test_synthetic_wheelchair_capabilities_remain_on_generation_hold(self):
+        from coaching.disciplines.hypertrophy_readiness import readiness_concern
+        from coaching.private_alpha.normal import begin_training
+        raw=deepcopy(FIX[1]['state']['original']['input'])
+        for capability in (
+            'Wheelchair user; seated upper-body movement comfortable; transfers require assistance',
+            'Wheelchair user; upper-body movement comfortable; lower-body capacity unknown',
+        ):
+            with self.subTest(capability=capability):
+                context={'profile':{**raw['profile'],'limitations':capability,'baseline':''},'checkins':[]}
+                concern=readiness_concern(context)
+                self.assertEqual(concern['status'],'needs_information')
+                self.assertTrue(any('left and right limb' in q for q in concern['questions']))
+        # An attested screen with no other reported symptoms cannot erase the
+        # structured assessment limitation or dispatch a provider request.
+        screen=self.setup_details()
+        profile={**raw['profile'],'session_minutes':75,'weekly_minutes':75*len(raw['profile']['available_days']),
+                 'limitations':'Wheelchair user; seated upper-body movement comfortable; transfers require assistance'}
+        updated=self.client.put('/api/trainingCoach/profile',json=profile,headers=self.headers[0])
+        self.assertEqual(updated.status_code,200,updated.json)
+        self.assertEqual(self.finish_setup(screen).status_code,200)
+        with patch('coaching.private_alpha.generation.LiveProvider.send',side_effect=AssertionError('provider dispatched')):
+            with self.assertRaisesRegex(ValueError,'readiness screening'):
+                begin_training(1)
         with closing(database.get_db_connection()) as con:
             self.assertEqual(con.execute('SELECT COUNT(*) FROM alpha_generation_requests').fetchone()[0],0)
 

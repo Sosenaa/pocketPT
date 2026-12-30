@@ -68,6 +68,15 @@ class HypertrophyLifecycle:
         if ctx['profile']['primary_goal']!='hypertrophy' or ctx['profile']['sport']!='resistance':
             return self.decision('needs_information','revise_roadmap','The objective changed outside this specialist.',evidence,
                 questions=['Review the new goal with its appropriate specialist; existing history is retained.'])
+        from coaching.capabilities import limited, eligible
+        if limited(ctx['profile']):
+            allowed={entry['key'] for entry in eligible(ctx)}
+            prescribed={exercise['exercise_key'] for week in base['weeks'] for workout in week['workouts']
+                        for exercise in workout['exercises']}
+            if prescribed-allowed:
+                return self.decision('needs_information','recalibrate',
+                    'Current capabilities no longer confirm every prescribed exercise.',evidence,
+                    questions=['Review the changed movement and equipment limits before continuing this programme.'])
         if report and report['limitations']['status']=='active':
             return self.decision('needs_information','recalibrate','The reported limitation needs an assessed prescription constraint.',evidence,
                 questions=['What assessed movement restrictions currently apply?'])

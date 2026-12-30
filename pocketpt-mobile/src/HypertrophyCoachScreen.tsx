@@ -57,11 +57,13 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
   const [foreground,setForeground]=useState(AppState.currentState!=='background');
   const [status,setStatus]=useState<CoachingStatus|null>(null),[plan,setPlan]=useState<CoachingPlan|null>(null),[jobs,setJobs]=useState<CoachingJob[]>([]),[candidate,setCandidate]=useState<CoachingCandidate|null>(null);
   const [selectedDate,setSelectedDate]=useState(today()),[diary,setDiary]=useState<TrainingDiary|null>(null),[opened,setOpened]=useState<number|null>(null),[review,setReview]=useState<{reason:string;action:string;incomplete_performance_evidence:boolean;block_complete?:boolean;logs:unknown[];reports:unknown[];decision_history?:{id:number;kind:string;body_json:string}[]}|null>(null);
+  const [replacementPicker,setReplacementPicker]=useState<{exerciseId:number;revision:number;alternatives:{key:string;name:string}[];message:string|null}|null>(null);
   const actionLock=useRef(false);
   const generationKey=useRef<string | null>(null);
   const refresh=useCallback(async()=>{
     const [s,p,j,r]=await Promise.all([coachingApi<CoachingStatus>('status'),coachingApi<{plan:CoachingPlan|null}>('plan'),coachingApi<{jobs:CoachingJob[]}>('generations'),coachingApi<typeof review>('manual-review')]);
-    setStatus(s);setPlan(p.plan);setJobs(j.jobs);setReview(r);
+    const unchanged=<T,>(previous:T,next:T)=>JSON.stringify(previous)===JSON.stringify(next)?previous:next;
+    setStatus(previous=>unchanged(previous,s));setPlan(previous=>unchanged(previous,p.plan));setJobs(previous=>unchanged(previous,j.jobs));setReview(previous=>unchanged(previous,r));
     return s;
   },[]);
   useEffect(()=>{let active=true;void refresh().catch(e=>{if(active)setError(e instanceof Error?e.message:'Could not connect to coaching.');}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[refresh,member?.id]);
@@ -123,19 +125,24 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
     if(!signal?.aborted && scope.current===workoutScope && version===diaryVersion.current)setDiary(data);
     return data;
   },[diaryPath,workoutScope]);
+  const diaryLoadKey=`${member?.id ?? ''}:${diaryPath}`;
+  const loadedDiaryPath=useRef('');
   useEffect(()=>{
     const controller=new AbortController();
-    setDiary(null);setSummary(false);
+    if(loadedDiaryPath.current!==diaryLoadKey){
+      loadedDiaryPath.current=diaryLoadKey;
+      setDiary(null);setSummary(false);
+    }
     if(authenticated && focused && foreground && diaryPath)void reloadDiary(controller.signal).catch(e=>{if(!controller.signal.aborted)setError(e.message);});
     return()=>controller.abort();
-  },[authenticated,focused,foreground,diaryPath,reloadDiary]);
+  },[authenticated,focused,foreground,diaryPath,diaryLoadKey,reloadDiary]);
   async function action(fn:()=>Promise<unknown>) {if(actionLock.current)return;actionLock.current=true;setBusy(true);setError('');setNotice('');try{await fn();}catch(e){setError(e instanceof Error?e.message:'Could not complete this action.');}finally{actionLock.current=false;setBusy(false);}}
   async function saveSets(exercise:Exercise,sets:(LoggedSet&{id:string})[],expected_revision:number):Promise<ExerciseCompletion|undefined> {
     if(saveLock.current)throw new Error('Another set is being saved. Try again shortly.');
     saveLock.current=true;
     ++diaryVersion.current;
     try {
-      const saved=await coachingApi<TrainingDiary>(`exercises/${exercise.exercise_id}/sets`,'PUT',{date:selectedDate,sets,expected_revision});
+      const saved=await coachingApi<TrainingDiary>(`exercises/${exercise.exercise_id}/sets`,'PUT',{date:selectedDate,sets,expected_revision,replacement_revision:exercise.replacement_revision??0});
       if(scope.current===workoutScope)setDiary(previous => ({
         ...saved,
         recommendations: previous?.date===saved.date && previous.workout_id===saved.workout_id
@@ -150,6 +157,12 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
         fields.every(field=>(row[field]??null)===(sets[i][field]??null))))return recorded;
       throw error;
     }finally{saveLock.current=false;}
+  }
+  async function openReplacement(exercise:Exercise){
+    await action(async()=>{
+      const options=await coachingApi<{replacement_revision:number;alternatives:{key:string;name:string}[];message:string|null}>(`exercises/${exercise.exercise_id}/alternatives?date=${selectedDate}`);
+      setReplacementPicker({exerciseId:exercise.exercise_id,revision:options.replacement_revision,alternatives:options.alternatives,message:options.message});
+    });
   }
   const currentDay=status?.today || today();
   const trainingGoal = status?.assessment?.profile?.primary_goal;
@@ -187,11 +200,13 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
     {!status.enabled && <Notice error text="Programme changes are paused. You can view your saved training history." />}
     {pane==='programme' && <>
       {status.screening?.status==='requires_review' && <Notice text="Your latest readiness answers need review before PocketPT can prepare or accept training." />}
+      {status.screening?.status==='requires_review' && !!status.assessment?.profile?.limitations &&
+        <Card><Txt bold>Individual movement review needed</Txt>{(status.capability_questions ?? []).map((question,index)=><Txt key={index}>{question}</Txt>)}</Card>}
       {status.screening?.status==='completed_no_reported_concerns' && !editingReadiness &&
         <Button title="Update readiness" secondary disabled={busy||!status.enabled||!status.assessment}
-          onPress={()=>{setReadiness(emptyReadiness());setEditingReadiness(true);}} />}
+          onPress={()=>{setReadiness({...emptyReadiness(),capabilities:status.screening?.capabilities});setEditingReadiness(true);}} />}
       {editingReadiness || !status.screening || status.screening.status!=='completed_no_reported_concerns' ? <>
-        <TrainingReadiness value={readiness} onChange={setReadiness} />
+        <TrainingReadiness value={readiness} onChange={setReadiness} capabilityExercises={status.capability_required?status.capability_exercises ?? []:undefined} />
         <Button title="Save readiness" disabled={busy||!status.enabled||!status.assessment||!readinessComplete(readiness)} onPress={()=>void action(async()=>{await coachingApi('screening','PUT',{screening:{...readiness,observed_on:currentDay},expected_revision:status.state.revision});await refresh();setReadiness(emptyReadiness());setEditingReadiness(false);})} />
       </> : null}
       {activeJob && <ProfessorProgress stage={activeJob.phase==='roadmap'?'reviewing':activeJob.phase==='draft'?'building':'checking'} goal={trainingGoal} />}
@@ -297,12 +312,14 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
       </Card>
         {visibleDiary?.completed_workout_ids.includes(workout.id) && <Txt bold size={13}>Workout complete ✓</Txt>}
         {summary ? <Card><Txt>Your saved sets are kept. Unfinished sets stay open.</Txt><Button title="Resume workout" onPress={()=>setSummary(false)} /></Card> :
-          workout.exercises.map(e=><ExerciseSets key={`${workoutScope}:${e.exercise_id}`} exercise={e}
+          workout.exercises.map(e=><ExerciseSets key={`${workoutScope}:${e.exercise_id}:${e.prescription?.exercise_key}:${e.replacement_revision??0}`} exercise={e}
             saved={visibleDiary?.completions.find(x=>x.exercise_id===e.exercise_id)} comparable={visibleDiary?.comparable_sets?.[e.exercise_id]}
             recommendation={plan.active && status.enabled ? visibleDiary?.recommendations?.[e.exercise_id] : undefined}
             open={opened===e.exercise_id} onToggle={()=>setOpened(opened===e.exercise_id?null:e.exercise_id)}
             disabled={!status.enabled||!plan.active||!visibleDiary} error=""
-            draftScope={plan.active?`${API_URL}:${workoutScope}:${e.exercise_id}`:undefined}
+            draftScope={plan.active?`${API_URL}:${workoutScope}:${e.exercise_id}:${e.prescription?.exercise_key}:${e.replacement_revision??0}`:undefined}
+            onReplace={e.prescription?.alpha_policy?()=>void openReplacement(e):undefined}
+            canReplace={Boolean(status.enabled&&plan.active&&selectedDate>=currentDay&&!visibleDiary?.completions.some(row=>row.exercise_id===e.exercise_id))}
             onConfirmedSet={(index,tap,done)=>{
               if(scope.current!==workoutScope)return;
               if(!done){timer.stop();return;}
@@ -311,6 +328,15 @@ export default function HypertrophyCoachScreen({intent,focused=true,onSavedWorko
               if(laterExercise||laterSet)timer.start(e.prescription?.targets[index]?.rest_seconds ?? 0,tap);
             }}
             onSave={(rows,revision)=>saveSets(e,rows,revision)} onReload={()=>void action(async()=>{await reloadDiary();})} />)}
+        {replacementPicker && <Card style={{gap:6}}><Txt bold>Choose a replacement</Txt>
+          {replacementPicker.message && <Txt muted>{replacementPicker.message}</Txt>}
+          {replacementPicker.alternatives.map(option=><Button key={option.key} title={option.name} secondary disabled={busy} onPress={()=>void action(async()=>{
+            await coachingApi(`exercises/${replacementPicker.exerciseId}/replace`,'POST',{
+              date:selectedDate,exercise_key:option.key,replacement_revision:replacementPicker.revision,request_id:randomUUID()});
+            setReplacementPicker(null);await refresh();await reloadDiary();
+          })} />)}
+          <Button title="Keep original exercise" secondary onPress={()=>setReplacementPicker(null)} />
+        </Card>}
         {plan.active && <RestTimerCard timer={timer} />}
         {!summary && <Button title="Finish for now" secondary onPress={()=>{timer.stop();setSummary(true);}} />}
       </>}

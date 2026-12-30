@@ -9,6 +9,7 @@ import re
 ABSENT={'','none','no','no limitations','no restrictions','no injuries','no pain',
         'no pain or limitations','no injuries or limitations','no known limitations'}
 HEALTH_TERMS=r'\b(pain|hurts?|hurting|injur(?:y|ies|ed)|surgery|faint(?:ing|ed)?|dizz(?:y|iness)|illness|unwell)\b'
+CURRENT_HEALTH=r'\b(?:current|new|ongoing|worsening|unresolved)\s+(?:pain|injur(?:y|ies)|illness|dizziness|fainting)\b|\b(?:hurts?|hurting|dizz(?:y|iness)|fainting|unwell)\b'
 NEGATED=r'\b(?:no|without) (?:new |current |known )?(?:pain|injury|injuries|illness|symptoms|limitations)(?: (?:or|and) (?:pain|injury|injuries|illness|symptoms|limitations))*\b'
 
 
@@ -16,8 +17,16 @@ def normalise(text):return re.sub(r'\s+',' ',str(text or '').lower().strip().rst
 
 
 def readiness_concern(context,feedback=None):
+    from coaching.capabilities import limited, questions, eligible
     limitation=normalise(context['profile'].get('limitations',''))
-    unresolved=limitation not in ABSENT
+    capability_questions=questions(context.get('capabilities')) if limited(context['profile']) else []
+    if limited(context['profile']) and not capability_questions and not eligible(context):
+        capability_questions=['No confirmed exercise remains eligible with the recorded limb, balance, transfer and equipment limits. Review individual exercises and accessible setups.']
+    unresolved=bool(capability_questions)
+    answers=context.get('readiness_answers') or {}
+    if limited(context['profile']) and (re.search(CURRENT_HEALTH,limitation) or (re.search(HEALTH_TERMS,limitation) and
+            (capability_questions or not answers or any(value!='no' for value in answers.values())))):
+        unresolved=True
     reports=[context['profile'].get('baseline',''),context.get('feedback','') if feedback is None else feedback]
     reports.extend(c.get('notes','') for c in context.get('checkins',[]))
     for report in reports:
@@ -25,9 +34,10 @@ def readiness_concern(context,feedback=None):
         text=re.sub(NEGATED,'',normalise(report))
         if re.search(HEALTH_TERMS,text):unresolved=True
     if not unresolved:return None
+    followups=capability_questions or ['Has the reported symptom or restriction been assessed, and what current training limits apply?']
     return {'status':'needs_information',
         'assessment':'Clarify the reported symptom or movement restriction before prescribing changes in this preview. The current prescription is unchanged.',
-        'questions':['Has the reported concern been assessed, and what current movement or training restrictions should be followed?']}
+        'questions':followups}
 
 
 def positive_reported_tolerance(context):

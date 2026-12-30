@@ -20,28 +20,29 @@ type Muscle =
   | "glutes"
   | "hamstrings"
   | "calves";
+// Coarse display groups derived from the reviewed backend/exercise_catalogue.py
+// primary and supporting muscle mappings (not measured activation).
 const rules: [RegExp, Muscle[]][] = [
-  [/romanian|stiff.?leg|good morning/i, ["hamstrings", "glutes"]],
+  [/romanian|stiff.?leg|good morning|\brdl\b/i, ["hamstrings", "glutes"]],
   [/deadlift/i, ["hamstrings", "glutes", "quads", "back"]],
   [/squat|lunge|leg press|step.?up|split squat/i, ["quads", "glutes"]],
   [/hip thrust|glute bridge|kickback/i, ["glutes"]],
   [/leg curl|hamstring curl/i, ["hamstrings"]],
   [/leg extension/i, ["quads"]],
   [/calf|calves/i, ["calves"]],
+  [/pike push.?up/i, ["shoulders", "triceps"]],
+  [/rear.?delt|reverse fly|face pull/i, ["shoulders", "back"]],
   [
-    /bench press|chest press|incline press|push.?up|dip/i,
+    /bench press|chest press|floor press|incline (?:barbell |dumbbell |db )?press|push.?up|press.?up|dip/i,
     ["chest", "shoulders", "triceps"],
   ],
   [/shoulder press|overhead press|military press/i, ["shoulders", "triceps"]],
-  [/lateral raise|front raise|reverse fly|face pull/i, ["shoulders"]],
+  [/lateral raise|front raise/i, ["shoulders"]],
   [/fly|pec deck/i, ["chest"]],
   [/upright row/i, ["shoulders"]],
   [/row|pull.?down|pull.?up|chin.?up/i, ["back", "biceps"]],
-  [
-    /bicep|hammer curl|preacher curl|concentration curl|barbell curl|dumbbell curl/i,
-    ["biceps"],
-  ],
   [/tricep|pushdown|skull.?crusher/i, ["triceps"]],
+  [/bicep|\bcurl\b|curls/i, ["biceps"]],
   [/plank|crunch|sit.?up|ab wheel|leg raise|russian twist|dead bug/i, ["core"]],
 ];
 const labels: Record<Muscle, string> = {

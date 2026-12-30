@@ -112,6 +112,10 @@ def assess(service, con, state, today):
     candidate = service._row(con, 'alpha_candidates', identity)
     if candidate['status'] != 'accepted' or not candidate['plan_id']:
         _hold('accepted_programme_required', 'Open and review your current programme before continuing.')
+    if candidate['screen_id'] != state['screen_id']:
+        # A new capability screen cannot silently repeat a prescription built
+        # for the old exercise eligibility set, even when the profile is same.
+        return None
     assessment_changed = candidate['assessment_id'] != state['assessment_id']
     if assessment_changed:
         before = service._row(con, 'alpha_assessments', candidate['assessment_id'])

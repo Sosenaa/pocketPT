@@ -22,8 +22,15 @@ def get_preferences(user_id):
         plan = con.execute("SELECT plan_json FROM weekly_diet_plans WHERE user_id=? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
         if plan:
             value = json.loads(plan["plan_json"])
-            return {"id": None, "mode": "meal_plan", "target_calculation": value.get("target_calculation", {"mode": "manual", "targets": value["targets"]}),
-                    "targets": value["targets"], "meals_per_day": value.get("meals_per_day", 3), "effective_from": value.get("effective_from")}
+            calculation = value.get('target_calculation')
+            if calculation is None:
+                profile = con.execute("SELECT * FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
+                try:
+                    calculation = calculate_nutrition_targets(dict(profile) if profile else None)
+                except ValueError:
+                    calculation = {'mode': 'automatic', 'targets': None}
+            return {"id": None, "mode": "meal_plan", "target_calculation": calculation,
+                    "targets": calculation['targets'], "meals_per_day": value.get("meals_per_day", 3), "effective_from": value.get("effective_from")}
         profile = con.execute("SELECT * FROM user_details WHERE user_id=? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
         try:
             calculation = calculate_nutrition_targets(dict(profile) if profile else None)
@@ -70,3 +77,19 @@ def save_preferences(user_id, payload):
             return {"id": cursor.lastrowid, "effective_from": effective, **value}
     finally:
         con.close()
+
+
+def refresh_calculated_preferences(con, user_id, profile):
+    """Version current calculated targets with a changed profile, without touching food logs."""
+    latest = preferences_row(con, user_id)
+    if not latest:
+        return
+    previous = json.loads(latest['preferences_json'])
+    if previous.get('target_calculation', {}).get('mode') != 'automatic':
+        return
+    calculation = calculate_nutrition_targets(profile)
+    updated = {**previous, 'targets': calculation['targets'], 'target_calculation': calculation}
+    if updated != previous:
+        day = max(progress_storage.current_day().isoformat(), latest['effective_from'])
+        con.execute('INSERT INTO nutrition_preferences(user_id,effective_from,preferences_json) VALUES(?,?,?)',
+                    (user_id, day, json.dumps(updated, sort_keys=True, allow_nan=False)))

@@ -1,5 +1,5 @@
 import React from 'react';
-import {Alert} from 'react-native';
+import {Alert,AppState} from 'react-native';
 import {act,fireEvent,render,screen,waitFor} from '@testing-library/react-native';
 import HypertrophyCoachScreen from '../src/HypertrophyCoachScreen';
 import {ExerciseSets,initialSets,serializeSets} from '../src/ExerciseSets';
@@ -80,7 +80,7 @@ test('historical roadmap renders, accepts once and opens the mounted Train view'
   await click('Accept programme');
   await click('Synthetic bench, 0 of 1 sets logged');
   const actualLoad = await screen.findByLabelText('Synthetic bench, set 2, weight in kilograms');
-  expect(actualLoad.props.value).toBe('');
+  expect(actualLoad.props.value).toBe('42');
   expect(screen.getByText('8–10 reps · 90s rest · 2 RIR')).toBeTruthy();
   result.rerender(<HypertrophyCoachScreen focused={false} />);
   recommendations[11] = {
@@ -240,11 +240,11 @@ test('weekly Train keeps a calibrated prescription, recommendation and confirmed
   expect(screen.queryByText(/Target 2:/)).toBeNull();
   expect(screen.getByText('Aim to match your last reps at the same resistance.')).toBeTruthy();
   const actualLoad=screen.getByLabelText('Synthetic bench, set 2, weight in kilograms');
-  expect(actualLoad.props.value).toBe('');
+  expect(actualLoad.props.value).toBe('42');
   fireEvent.changeText(actualLoad,'41');
   fireEvent.changeText(screen.getByLabelText('Synthetic bench, set 2, reps'),'8');
-  fireEvent.press(screen.getByRole('button',{name:'Additional details for set 2'}));
-  fireEvent.changeText(screen.getByLabelText('Actual RIR (optional)'),'2');
+  expect(screen.queryByRole('button',{name:'Additional details for set 2'})).toBeNull();
+  fireEvent.changeText(screen.getByLabelText('Actual RIR for set 2 (optional)'),'2');
   fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
   await waitFor(()=>expect(requests.find(r=>r.path==='exercises/11/sets')?.body.sets[1])
     .toMatchObject({weight:41,reps:8,rir:2,completed:true}));
@@ -351,6 +351,8 @@ test('actual input confirms one working set without completing suggested or opti
   fireEvent.changeText(weight,'40');
   expect(save).not.toHaveBeenCalled();
   fireEvent(weight,'endEditing');
+  expect(save).not.toHaveBeenCalled();
+  fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
   await waitFor(()=>expect(save).toHaveBeenCalledTimes(1));
   expect(save.mock.calls[0][0][1]).toMatchObject({weight:40,reps:8,rir:null,completed:true});
   expect(save.mock.calls[0][0][0].completed).toBe(false);
@@ -380,6 +382,8 @@ test('weight first and actual reps second also complete once; reopening shows sa
   fireEvent.changeText(reps,'10');
   fireEvent(reps,'endEditing');
   fireEvent(reps,'submitEditing');
+  expect(save).not.toHaveBeenCalled();
+  fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
   await waitFor(()=>expect(save).toHaveBeenCalledTimes(1));
   expect(confirmed).toHaveBeenCalledTimes(1);
   expect(save.mock.calls[0][0][1]).toMatchObject({weight:35,reps:10,rir:null,completed:true});
@@ -400,6 +404,7 @@ test('bodyweight actual reps confirm with unknown RIR and no invented load',asyn
   const reps=screen.getByLabelText('Synthetic bench, set 2, reps');
   fireEvent.changeText(reps,'9');
   fireEvent(reps,'endEditing');
+  fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
   await waitFor(()=>expect(save).toHaveBeenCalledTimes(1));
   expect(save.mock.calls[0][0][1]).toMatchObject({weight:null,reps:9,rir:null,completed:true});
 });
@@ -423,6 +428,7 @@ test('assistance loads remain assistance actuals, and N/A retains recorded warm-
   const reps=screen.getByLabelText('Synthetic bench, set 2, reps');
   fireEvent.changeText(reps,'8');
   fireEvent(reps,'endEditing');
+  fireEvent.press(screen.getByRole('checkbox',{name:'Synthetic bench, set 2 complete'}));
   await waitFor(()=>expect(save).toHaveBeenCalledTimes(1));
   expect(save.mock.calls[0][0][1]).toMatchObject({weight:12,reps:8,completed:true});
   expect(save.mock.calls[0][0][0]).toMatchObject({weight:15,reps:8,completed:true});
@@ -480,6 +486,31 @@ test('completed programme keeps saved history and offers explicit next review',a
   expect(screen.getByText(/completed programme and actual results remain in history/)).toBeTruthy();
   await click('Request next reviewed programme');
   expect(requests.filter(r=>r.path==='start-training')).toHaveLength(1);
+});
+
+test('foreground refresh keeps edited workout fields, focus readiness and stable draft status',async()=>{
+  status.today='2026-12-21';
+  plan={plan_id:1,candidate_id:1,active:true,name:'Synthetic reviewed programme',roadmap,
+    effective_from:'2026-12-21',effective_until:'2027-01-03',workouts:[
+      {id:1,day_name:'Monday',date:'2026-12-21',focus:'Synthetic upper',duration:'30 Min',exercises:[exercise]},
+    ]};
+  const emitState=(state:string)=>{
+    const handler=jest.mocked(AppState.addEventListener).mock.calls.find(([event])=>event==='change')?.[1] as (state:string)=>void;
+    handler(state);
+  };
+  render(<HypertrophyCoachScreen />);
+  await click('Synthetic bench, 0 of 1 sets logged');
+  const weight=await screen.findByLabelText('Synthetic bench, set 2, weight in kilograms');
+  fireEvent.changeText(weight,'80');
+  await act(async()=>{emitState('background');await Promise.resolve();});
+  await act(async()=>{emitState('active');await Promise.resolve();});
+  const field=screen.getByLabelText('Synthetic bench, set 2, weight in kilograms');
+  expect(field.props.value).toBe('80');
+  expect(field.props.editable).toBe(true);
+  expect(screen.getByText('Draft saved on this phone.').props.numberOfLines).toBe(1);
+  expect(screen.queryByText('Unsaved changes')).toBeNull();
+  expect(requests.filter(r=>r.path==='status').length).toBeGreaterThan(1);
+  expect(requests.filter(r=>r.path==='exercises/11/sets')).toHaveLength(0);
 });
 
 test('programme generation remains unavailable without server spending authorisation',async()=>{

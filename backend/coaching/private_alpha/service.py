@@ -162,7 +162,7 @@ class Service:
         return True
     def save_screen(self,raw,expected,*,setup_attempt=None,replay=False,replay_only=False):
         fields={'answers','restrictions','attested','observed_on'}
-        if not isinstance(raw,dict) or set(raw)!=fields or raw['attested'] is not True:fail('invalid_input','Complete and attest the readiness questions.')
+        if not isinstance(raw,dict) or set(raw) not in (fields,fields|{'capabilities'}) or raw['attested'] is not True:fail('invalid_input','Complete and attest the readiness questions.')
         answers=raw['answers'];keys={'symptoms','clinician_limits','pain_injury_illness','other_uncertainty'}
         if not isinstance(answers,dict) or set(answers)!=keys or any(v not in ('no','yes','unknown') for v in answers.values()):fail('invalid_input','Answer each readiness question.')
         observed=validate_date(raw['observed_on'])
@@ -180,12 +180,19 @@ class Service:
             prior=self._row(con,'alpha_screens',state['screen_id']) if replay and state['screen_id'] else None
             if prior and prior['assessment_id']==state['assessment_id']:
                 previous=json.loads(prior['body_json'])
-                if all(previous[key]==raw[key] for key in fields):
+                if all(previous.get(key)==raw.get(key) for key in fields|{'capabilities'}):
                     return self.status()
             if replay_only:
                 fail('stale_revision','Setup is already complete. Open Train to update your readiness answers.')
             a=json.loads(self._row(con,'alpha_assessments',state['assessment_id'])['body_json'])
-            concern=concern or normalise(a['profile']['limitations']) not in ABSENT
+            from coaching.capabilities import limited, validate as validate_capabilities
+            capabilities=raw.get('capabilities')
+            if capabilities is not None:
+                validate_capabilities(capabilities)
+                if not limited(a['profile']):fail('invalid_input','Capability restrictions require a matching current assessment.')
+            from coaching.disciplines.hypertrophy_readiness import readiness_concern
+            concern=concern or readiness_concern({'profile':a['profile'],'body_details':a['body_details'],
+                'capabilities':capabilities,'readiness_answers':answers,'checkins':[]}) is not None
             value={**deepcopy(raw),'source':'synthetic_test' if self.store.synthetic else 'owner_self_report',
                 'schema_version':'alpha.readiness.v1','assessment_id':state['assessment_id'],
                 'status':'requires_review' if concern else 'completed_no_reported_concerns',
@@ -212,6 +219,9 @@ class Service:
         context={'body_details':body['body_details'],'profile':body['profile'],'effective_from':start,
             'session_time_limits':body['session_time_limits'],'recent_results':actuals,'checkins':[{**r,'week_end':r['observed_on']} for _,r in reports],
             'feedback':'','previous_programme':None,'replaces_plan_id':None}
+        if 'capabilities' in screen:
+            context['capabilities']=screen['capabilities']
+        context['readiness_answers']=screen['answers']
         checkins = con.execute('SELECT week_end,feedback_json FROM weekly_checkins WHERE user_id=? AND week_end<=? '
                                'ORDER BY week_end DESC LIMIT 4', (self.owner.user_id,today.isoformat()))
         context['checkins'].extend({**json.loads(row['feedback_json']), 'week_end':row['week_end']} for row in checkins)
@@ -335,6 +345,9 @@ class Service:
             result=assess_initial(a,packet['prescription'],units,repeat_plan=repeat_plan)
         else:result=assess(a,packet['prescription'],units,repeat_plan=repeat_plan)
         keys={e['exercise_key'] for s in packet['prescription'].get('sessions',{}).values() for e in s.get('exercises',[])}
+        from coaching.capabilities import limited, eligible as capability_eligible
+        if limited(context['profile']) and not keys <= {e['key'] for e in capability_eligible(context)}:
+            fail('validation_failed','A proposed exercise is outside the confirmed individual capability set.')
         if set(units)!=keys or any(unit not in units_for(k) for k,unit in units.items()):fail('invalid_input','Review the measurement convention for every exact exercise variant.')
         digest=fingerprint(packet)
         with closing(self.store.connect()) as con:
@@ -464,6 +477,11 @@ class Service:
                 valid=assess_initial(a,packet['prescription'],packet['units'],repeat_plan=repeat_plan)
             elif not activity:valid=assess(a,packet['prescription'],packet['units'],repeat_plan=repeat_plan)
             if valid['status']!='valid_awaiting_qualitative_review':fail('validation_failed','The complete imported programme no longer passes independent validation.')
+            from coaching.capabilities import limited, eligible as capability_eligible
+            if limited(ctx['profile']):
+                keys={e['exercise_key'] for s in packet['prescription'].get('sessions',{}).values() for e in s.get('exercises',[])}
+                if not keys <= {e['key'] for e in capability_eligible(ctx)}:
+                    fail('validation_failed','A reviewed exercise is outside the current individual capability set.')
             reviewed_block = json.loads(row['validation_json'])['block']
             if fingerprint(valid['block']) != fingerprint(reviewed_block):
                 fail('stale_revision','The projected prescription changed. Import a fresh candidate for individual review.')
@@ -537,6 +555,9 @@ class Service:
             self.event(con,'rollback',{'preserved_all_history':True},state['active_candidate'],target)
         return self.status()
     def status(self):
+        from coaching.capabilities import limited
+        from coaching.disciplines.hypertrophy_readiness import readiness_concern
+        from exercise_catalogue import available
         with closing(self.store.connect()) as con,con:
             con.execute('BEGIN')
             state=self.state(con)
@@ -545,10 +566,12 @@ class Service:
             replacement=False
             if assessment and state['active_candidate']:
                 accepted=self._row(con,'alpha_candidates',state['active_candidate'])
+                if accepted['screen_id']!=state['screen_id']:
+                    replacement=True
                 if accepted['assessment_id']!=state['assessment_id']:
                     from .continuation import replacement_needed
                     previous=self._row(con,'alpha_assessments',accepted['assessment_id'])
-                    replacement=replacement_needed(json.loads(previous['body_json']),assessment)
+                    replacement=replacement or replacement_needed(json.loads(previous['body_json']),assessment)
             candidates=[]
             token=None
             for row in con.execute('''SELECT id,digest,status,plan_id,created_at,state_revision,
@@ -567,7 +590,17 @@ class Service:
                         if not job or job['status']!='awaiting_review' or job['context_token']!=token:
                             candidate['status']='stale'
                 candidates.append(candidate)
+        concern=readiness_concern({'profile':assessment['profile'],'body_details':assessment['body_details'],
+            'capabilities':screen.get('capabilities') if screen else None,
+            'readiness_answers':screen.get('answers') if screen else None,'checkins':[]}) if assessment else None
+        followups=list(concern['questions']) if concern else []
+        if screen and any(answer!='no' for answer in screen['answers'].values()):
+            followups.append('Review reported symptoms, uncertainty or clinician advice before requesting training.')
         return {'policy_version':POLICY,'synthetic':self.store.synthetic,'state':state,'assessment':assessment,'screening':screen,
+            'capability_questions':followups,
+            'capability_required':bool(assessment and limited(assessment['profile'])),
+            'capability_exercises':([{'key':e['key'],'name':e['name'],'equipment':e['equipment']} for e in available(assessment)]
+                                    if assessment and limited(assessment['profile']) else []),
             'candidates':candidates,'replacement_needed':replacement,
             'autonomous_generation':False,'automatic_progression':False,'public_gate':'CLOSED'}
     def plan(self,identity=None):
@@ -587,8 +620,13 @@ class Service:
             'accepted_at','independent_validation','block_horizon_weeks') if key in stored_metadata}
         for w in con.execute('SELECT * FROM workouts WHERE plan_id=? ORDER BY id',(p['id'],)):
             day=start+timedelta(days=(w['week_index']-1)*7+(WEEKDAYS.index(w['day_name'])-start.weekday())%7)
-            exercises=[{'exercise_id':e['id'],'name':e['exercise_name'],'sets':e['sets'],'reps':e['reps'],'prescription':json.loads(e['prescription_json'])}
-                for e in con.execute('SELECT * FROM exercises WHERE workout_id=? ORDER BY id',(w['id'],))]
+            from training_adjustments import effective_exercise
+            exercises=[]
+            for original in con.execute('SELECT * FROM exercises WHERE workout_id=? ORDER BY id',(w['id'],)):
+                e=effective_exercise(con,self.owner.user_id,day.isoformat(),original)
+                exercises.append({'exercise_id':e['id'],'name':e['exercise_name'],'sets':e['sets'],'reps':e['reps'],
+                    'prescription':json.loads(e['prescription_json']),
+                    'replacement_revision':e.get('replacement_revision',0)})
             workouts.append({'id':w['id'],'day_name':w['day_name'],'date':day.isoformat(),'focus':w['focus'],'duration':w['exercise_duration'],'exercises':exercises})
         last_week = con.execute('SELECT MAX(week_index) FROM workouts WHERE plan_id=?',(p['id'],)).fetchone()[0]
         horizon = stored_metadata.get('block_horizon_weeks') or last_week or 1
